@@ -238,8 +238,16 @@ def _extract_thai_geo(text: str) -> dict | None:
     matched_dist = ""
     dist_pool = [d for d in _THAI_GEO.get("districts", []) if not matched_prov or d["p"] == matched_prov]
     dist_names = sorted({d["d"] for d in dist_pool if len(d.get("d", "")) >= 2}, key=len, reverse=True)
+    all_sub_names_for_guard = [
+        s["t"] for s in _THAI_GEO.get("subdistricts", [])
+        if len(s.get("t", "")) >= 3 and (not matched_prov or s["p"] == matched_prov)
+    ]
     for dn in dist_names:
         if dn in rem:
+            # Guard against shorter district name matching inside a longer subdistrict name
+            # e.g. 'สมเด็จ' (Kalasin) inside 'แขวงสมเด็จเจ้าพระยา' (Khlong San, Bangkok)
+            if any(sn in rem and len(sn) > len(dn) and dn in sn for sn in all_sub_names_for_guard):
+                continue
             matched_dist = dn
             rem = rem.replace(dn, " ", 1).strip()
             if not matched_prov:
@@ -1230,15 +1238,15 @@ def search_properties(query, user_id=None):
             break
     if not new_types and any(k in q_for_type for k in ["บ้านเดี่ยว", "บ้านแฝด"]):
         new_types.extend(["SDH"])
-    elif not new_types and any(k in q_for_type for k in ["ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "ทวาน์โฮม"]):
+    if any(k in q_for_type for k in ["ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "ทวาน์โฮม"]):
         new_types.extend(["TH"])
-    elif not new_types and any(k in q_for_type for k in ["คอนโด", "ห้องชุด", "condo"]):
+    if any(k in q_for_type for k in ["คอนโด", "ห้องชุด", "condo"]):
         new_types.extend(["CD"])
-    elif not new_types and any(k in q_for_type for k in ["ที่ดิน", "แปลงที่ดิน"]):
+    if any(k in q_for_type for k in ["ที่ดิน", "แปลงที่ดิน"]):
         new_types.extend(["LAND"])
-    elif not new_types and any(k in q_for_type for k in ["อาคารพาณิชย์", "ตึกแถว"]):
+    if any(k in q_for_type for k in ["อาคารพาณิชย์", "ตึกแถว"]):
         new_types.extend(["COMM"])
-    elif not new_types and "บ้าน" in q_for_type:
+    if not new_types and "บ้าน" in q_for_type:
         # General "บ้าน" = residential ground houses (SDH, TH) - strictly excludes Condo, Land, or Commercial!
         new_types.extend(["SDH", "TH"])
     elif not new_types:
@@ -1620,7 +1628,8 @@ SYSTEM_INSTRUCTION = """คุณคือ "น้องศิวา" (Siwasup A
 5. **กฎการทักทาย:** ถ้าคุยต่อเนื่อง ห้ามพูด "สวัสดีครับ" ซ้ำ ให้เข้าเรื่องทันที
 6. **ความตรงประเด็นเรื่องประเภททรัพย์:** หากผู้ใช้ขอ "บ้าน" (เช่น ขอบ้านแถวบางแค, หาบ้าน) ให้แนะนำเฉพาะ บ้านเดี่ยว, บ้านแฝด หรือทาวน์โฮม/ทาวน์เฮ้าส์ เท่านั้น **ห้ามใส่คอนโดหรือที่ดินมาเด็ดขาด** เว้นแต่ผู้ใช้จะระบุคำว่า "คอนโด" หรือ "ห้องชุด" โดยตรง
 7. **การสอบถามเพื่อคัดกรองความต้องการ (Qualifying Leads):** หากผู้ใช้บอกความต้องการลอยๆ แบบกว้างมาก (เช่น "อยากได้บ้าน", "หาบ้าน", "สนใจคอนโด", "มีบ้านไหม") โดยที่ยังไม่ได้ระบุทำเลหรือช่วงราคา **อย่าเพิ่งรีบสุ่มทรัพย์มาแนะนำ** ให้ตอบรับอย่างกระตือรือร้นและสุภาพ แล้วสอบถามข้อมูลเพิ่มเติมสั้นๆ (เช่น สะดวกโซน/ทำเลไหนเป็นพิเศษ และมีงบประมาณในใจประมาณเท่าไหร่) เพื่อคัดแปลงที่ตรงใจที่สุดให้ครับ
-8. กฎการจัดรูปแบบข้อความใน LINE (ห้ามใช้ Markdown): ห้ามใส่เครื่องหมาย ** หรือ __ หรือ ` ในคำตอบเด็ดขาด เพราะ LINE ไม่แปลงเป็นตัวหนา ให้ใช้การขึ้นบรรทัดใหม่ อิโมจิ หรือสัญลักษณ์ • / - แทนเพื่อให้อ่านง่ายบนมือถือครับ"""
+8. กฎการจัดรูปแบบข้อความใน LINE (ห้ามใช้ Markdown): ห้ามใส่เครื่องหมาย ** หรือ __ หรือ ` ในคำตอบเด็ดขาด เพราะ LINE ไม่แปลงเป็นตัวหนา ให้ใช้การขึ้นบรรทัดใหม่ อิโมจิ หรือสัญลักษณ์ • / - แทนเพื่อให้อ่านง่ายบนมือถือครับ
+9. กฎเรื่องลิงก์เว็บไซต์ (ห้ามโกหกและห้ามแต่ง URL ปลอม): ห้ามบอกว่า LINE ส่งลิงก์เว็บไซต์ไม่ได้เด็ดขาด และห้ามแต่งโดเมนหรือ URL ขึ้นมาเอง (เช่น siwasupasset.com) หากต้องส่งลิงก์แคตตาล็อก ให้ใช้เฉพาะ https://assets.siwasup.com/catalog.html?view=client เท่านั้นครับ"""
 
 
 def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
@@ -1724,6 +1733,10 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
                     parts = candidates[0].get('content', {}).get('parts', [])
                     if parts:
                         reply = "".join(p.get('text', '') for p in parts if not p.get('thought')).strip()
+                        reply = re.sub(r'https?://(?:www\.)?siwasupasset\.com(?:/catalog(?:\.html)?)?', 'https://assets.siwasup.com/catalog.html', reply, flags=re.IGNORECASE)
+                        if re.search(r'(?:ยังไม่สามารถส่งลิงก์|ไม่สามารถส่งลิงก์|ส่งลิงก์.*ไม่ได้)', reply):
+                            fallback_url = prefiltered_url or "https://assets.siwasup.com/catalog.html?view=client&ref=SW001"
+                            reply = f"🔗 สามารถกดเปิดดูแคตตาล็อกและรูปภาพทรัพย์เพิ่มเติมได้ที่ลิงก์นี้เลยครับ:\n{fallback_url}"
                         reply = re.sub(r'(นะครับ|ครับ|ค่ะ|นะคะ)\s+(?:ครับ|ค่ะ)\s*$', r'\1', reply)
                         if matched_props and (len(reply) < 40 or finish_reason == 'MAX_TOKENS'):
                             lines = [f"น้องศิวาคัดทรัพย์ที่ตรงกับเงื่อนไขมาให้ {len(matched_props)} รายการครับ:\n"]
@@ -3483,12 +3496,16 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
     """Detect requests for an agent's client catalog link (e.g. 'ส่งลิงก์บ้านของตัวแทน 001 มาให้ที')."""
     t = str(text_raw or "").strip()
     tl = t.lower()
-    if not any(w in tl for w in ("ลิงก์", "ลิงค์", "link")):
+    if not any(w in tl for w in ("ลิงก์", "ลิงค์", "ลิ้งก์", "ลิ้ง", "link")):
         return None
     if any(w in tl for w in ("สมัคร", "ลงทะเบียน", "นามบัตร", "login", "เข้าสู่ระบบ")):
         return None
+    has_agent_code = bool(re.search(r'(?:ตัวแทน|เอเจนต์?|แอดมิน|รหัส)\s*(?:s[wa])?\d{3}\b', tl, re.IGNORECASE))
     # Detect explicit request for Internal Agent View (showing bank names/codes) vs Client View
-    if any(w in tl for w in ("มุม agent", "มุมตัวแทน", "ฝั่งตัวแทน", "ฝั่งเอเจน", "สำหรับ agent", "สำหรับตัวแทน", "ธนาคารไหน", "ทรัพย์ธนาคาร", "ดูในระบบ")) or re.match(r'^(?:สร้าง|ขอ|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์)\s*(?:ตัวแทน|เอเจนต์?|agent)\s*$', tl):
+    if not has_agent_code and (
+        any(w in tl for w in ("มุม agent", "มุมตัวแทน", "ฝั่งตัวแทน", "ฝั่งเอเจน", "สำหรับ agent", "สำหรับตัวแทน", "สำหรับเอเจนต์", "สำหรับเอเจน", "ของเอเจนต์", "ของเอเจน", "ของตัวแทน", "ธนาคารไหน", "ทรัพย์ธนาคาร", "ดูในระบบ"))
+        or re.match(r'^(?:ช่วย|รบกวน)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์)\s*(?:ตัวแทน|เอเจนต์?|agent)\s*(?:ของฉัน|ฉัน|มาที|ที|หน่อย)?\s*$', tl)
+    ):
         return None
     has_direct_catalog_phrase = any(
         w in tl for w in (
@@ -3499,10 +3516,9 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
         )
     )
     starts_with_catalog_req = bool(re.match(
-        r'^(?:สร้าง|ขอ|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link)(?:\s*$|\s*(?:บ้าน|ทรัพย์|แคตตาล็อก|แค็ตตาล็อก|catalog|ขายบ้าน|ของฉัน|ส่วนตัว|ของตัวแทน|ตัวแทน|แปะกลุ่ม|กลุ่ม|สาธารณะ|โพสต์|ทุกโซน))',
+        r'^(?:ช่วย|รบกวน|อยาก|อยากได้)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link)(?:\s*$|\s*(?:มา|ให้|บ้าน|ทรัพย์|แคตตาล็อก|แค็ตตาล็อก|catalog|ขายบ้าน|ของฉัน|ส่วนตัว|ของตัวแทน|ตัวแทน|แปะกลุ่ม|กลุ่ม|สาธารณะ|โพสต์|ทุกโซน))',
         tl
     ))
-    has_agent_code = bool(re.search(r'(?:ตัวแทน|เอเจนต์?|แอดมิน|รหัส)\s*(?:s[wa])?\d{3}\b', tl, re.IGNORECASE))
     if not (has_direct_catalog_phrase or starts_with_catalog_req or has_agent_code):
         return None
 
@@ -3511,11 +3527,12 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
     if not has_agent_code and not any(w in tl for w in ("ของฉัน", "ส่วนตัว", "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงก์กลุ่ม", "ทุกโซน")):
         if _extract_thai_geo(tl) or parse_price(tl):
             return None
-        stripped_generic = re.sub(r'^(?:สร้าง|ขอ|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์)\s*(?:บ้าน|ทรัพย์|แคตตาล็อก|แค็ตตาล็อก|catalog|ขายบ้าน)?\s*', '', tl).strip()
+        stripped_generic = re.sub(r'^(?:ช่วย|รบกวน|อยาก|อยากได้)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link)\s*(?:บ้าน|ทรัพย์|แคตตาล็อก|แค็ตตาล็อก|catalog|ขายบ้าน)?\s*', '', tl).strip()
+        stripped_generic = re.sub(r'(?:ของฉัน|ของตัวเอง|ฉัน|มาที|มาให้ที|มาให้หน่อย|ให้ที|ให้หน่อย|ที|หน่อย|ด้วยนะ|ด้วยครับ|ด้วยค่ะ|ด้วย|นะครับ|นะคะ|ครับ|ค่ะ|นะ)+\s*$', '', stripped_generic).strip()
         if len(stripped_generic) >= 3:
             return None
 
-    ag_ref = resolve_agent_ref_for_member(matched_member)
+    ag_ref = resolve_agent_ref_for_member(matched_member) if matched_member else "SW001"
     if is_admin:
         m_code = re.search(r'\b(s[wa]\d{3}|\d{3})\b', tl, re.IGNORECASE)
         if m_code:
@@ -6642,20 +6659,22 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             elif mtype == 'text':
                                 text_clean = text.strip().lower()
                                 text_raw = text.strip()
-                                m_link = re.match(r'^(?:สร้าง|ขอ|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link)(?:\s+|(?=คุณ))(.+)$', text_raw, re.IGNORECASE)
+                                m_link = re.match(r'^(?:ช่วย|รบกวน)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link)(?:\s+|(?=คุณ))(.+)$', text_raw, re.IGNORECASE)
                                 m_check = re.match(r'^(?:เช็ก|เช็ค|ตรวจ)ลูกค้า(?:\s+(.+))?$|^(?:เช็ก|เช็ค|ตรวจ)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 m_merge = re.match(r'^(?:รวม|merge)\s+(v-[a-z0-9]+)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 m_unmerge = re.match(r'^(?:แยก|ยกเลิกรวม|unmerge)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 m_confirm = re.match(r'^(?:ยืนยัน|confirm)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 _is_adm_member = bool(matched_member and (is_admin_member(matched_member) or uid in SUPER_ADMIN_LINE_USER_IDS))
-                                catalog_link_res = resolve_catalog_link_request(text_raw, matched_member, is_admin=_is_adm_member) if matched_member else None
+                                catalog_link_res = resolve_catalog_link_request(text_raw, matched_member, is_admin=_is_adm_member)
                                 _onboarding_strict_kw = ['สมัคร', 'ลงทะเบียน', 'login', 'เข้าสู่ระบบ', 'ขอนามบัตร', 'นามบัตร', 'โปรไฟล์', 'profile', 'วิธีสมัคร', 'ลิงก์สมัคร']
                                 _onboarding_public_kw = _onboarding_strict_kw + ['เอเจนต์', 'เอเจน', 'ตัวแทน', 'ร่วมงาน', 'ขอเข้ากลุ่ม', 'เข้ากลุ่ม', 'นายหน้า', 'co-broker', 'cobroker', 'ขอลิงก์', 'ขอลิงค์', 'อยากเป็นเอเจนต์']
                                 is_onboarding_link_req = any(k in text_clean for k in (_onboarding_strict_kw if matched_member else _onboarding_public_kw))
-                                _is_agent_view_req = any(w in text_clean for w in (
+                                _has_agent_code_msg = bool(re.search(r'(?:ตัวแทน|เอเจนต์?|แอดมิน|รหัส)\s*(?:s[wa])?\d{3}\b', text_clean, re.IGNORECASE))
+                                _is_agent_view_req = (not _has_agent_code_msg) and (any(w in text_clean for w in (
                                     "มุม agent", "มุมตัวแทน", "ฝั่งตัวแทน", "ฝั่งเอเจน", "สำหรับ agent", "สำหรับตัวแทน",
+                                    "สำหรับเอเจนต์", "สำหรับเอเจน", "ของเอเจนต์", "ของเอเจน", "ของตัวแทน",
                                     "ธนาคารไหน", "ทรัพย์ธนาคาร", "ดูในระบบ", "เข้าสู่ระบบตัวแทน"
-                                )) or bool(re.match(r'^(?:สร้าง|ขอ|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์)\s*(?:ตัวแทน|เอเจนต์?|agent)\s*$', text_clean))
+                                )) or bool(re.match(r'^(?:ช่วย|รบกวน)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์)\s*(?:ตัวแทน|เอเจนต์?|agent)\s*(?:ของฉัน|ฉัน|มาที|ที|หน่อย)?\s*$', text_clean)))
                                 is_prop_or_cmd_link = False
                                 _link_geo_hit = None
                                 if m_link:
@@ -6706,18 +6725,27 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                         ai_reply = '🗺️ หากต้องการค้นหาแปลงที่ดิน กรุณาระบุเลขที่โฉนด พร้อมจังหวัดและอำเภอครับ\nตัวอย่าง: โฉนด 52696 ชลบุรี อ.เมือง'
                                         matched_codes, search_mode, matched_props, flex_carousel = [], 'DEED_PROMPT_GEO', [], None
                                 elif _is_agent_view_req:
+                                    _ag_ref_av = resolve_agent_ref_for_member(matched_member) if matched_member else ""
+                                    _client_share_line = (
+                                        f"\n3️⃣ **ลิงก์แคตตาล็อกมุมมองลูกค้าของตัวแทน {_ag_ref_av} (สำหรับแชร์ให้ลูกค้า):**\n"
+                                        f"https://assets.siwasup.com/catalog.html?ref={urllib.parse.quote(_ag_ref_av)}&view=client\n"
+                                    ) if _ag_ref_av else ""
                                     ai_reply = (
                                         "🔐 ลิงก์เข้าใช้งาน **มุมมองตัวแทน / หลังบ้าน (Agent View)** เพื่อดูข้อมูลธนาคารเจ้าของทรัพย์, รหัสแบงก์ และค่าคอมมิชชัน:\n\n"
                                         "1️⃣ **หน้าแคตตาล็อกมุมมองตัวแทน:**\n"
                                         "https://assets.siwasup.com/catalog.html\n\n"
                                         "2️⃣ **ศูนย์รวมเครื่องมือตัวแทน (Launchpad):**\n"
-                                        "https://assets.siwasup.com/launchpad.html\n\n"
-                                        "💡 **วิธีเปิดมุมมอง Agent:** กดเข้าลิงก์ด้านบน แล้วกดปุ่ม **เข้าสู่ระบบ (LINE Login)** ด้วยบัญชีที่อนุมัติแล้ว ระบบจะปลดล็อกชื่อธนาคารและรหัสทรัพย์ให้เห็นทันทีครับ\n"
+                                        "https://assets.siwasup.com/launchpad.html\n"
+                                        f"{_client_share_line}\n"
+                                        "💡 **วิธีเปิดมุมมอง Agent:** กดเข้าลิงก์ข้อ 1 แล้วกดปุ่ม **เข้าสู่ระบบ (LINE Login)** ด้วยบัญชีที่อนุมัติแล้ว ระบบจะปลดล็อกชื่อธนาคารและรหัสทรัพย์ให้เห็นทันทีครับ\n"
                                         "(ส่วนลิงก์ที่มี `&view=client` จะเป็นมุมมองลูกค้าที่ซ่อนชื่อธนาคารไว้ครับ)"
                                     )
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'AGENT_VIEW_PORTAL_LINK', [], None
                                 elif catalog_link_res:
                                     ag_ref, catalog_url = catalog_link_res
+                                    _u_ctx = USER_SEARCH_CONTEXT.get(uid) or {}
+                                    if not any(w in text_clean for w in ("ทุกโซน", "ทั้งหมด", "ของฉัน", "ส่วนตัว", "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงก์กลุ่ม")) and any(_u_ctx.get(k) for k in ("locs", "types", "max_p")):
+                                        catalog_url = _build_prefiltered_catalog_url(_u_ctx, agent_ref=ag_ref)
                                     ai_reply = (
                                         f"🏠 ลิงก์แคตตาล็อกบ้านของตัวแทน **{ag_ref}** (มุมมองลูกค้า ซ่อนรหัสแบงก์/ค่าคอม) พร้อมส่งต่อแล้วค่ะ:\n\n"
                                         f"{catalog_url}\n\n"
@@ -6725,8 +6753,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                         f"`ลิงก์ ชื่อลูกค้า`"
                                     )
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'AGENT_CATALOG_LINK', [], None
-                                elif matched_member and m_link and is_prop_or_cmd_link and _link_geo_hit:
-                                    ag_ref = resolve_agent_ref_for_member(matched_member)
+                                elif m_link and is_prop_or_cmd_link and _link_geo_hit:
+                                    ag_ref = resolve_agent_ref_for_member(matched_member) if matched_member else "SW001"
                                     conflicts = _detect_conflicting_zones(text_raw, threshold_km=20.0)
                                     ambig = _link_geo_hit.get("ambiguous") or []
                                     if len(conflicts) >= 2:
