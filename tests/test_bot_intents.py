@@ -96,6 +96,8 @@ def run_tests():
     assert btns[1]["action"]["uri"].startswith("https://line.me/R/share?text=")
     assert btns[2]["action"]["type"] == "postback"
     assert btns[2]["action"]["data"].startswith("copy_shortlink:")
+    _sc_flex = btns[2]["action"]["data"].split(":", 1)[1]
+    assert "ids=" in w.load_shortlinks().get(_sc_flex, {}).get("url", "")
 
     # 11. Shortlink Creation, Open-Redirect Guard & Share URL Integration
     assert w.create_shortlink("https://evil.example.com/phish", "SW001") == "https://evil.example.com/phish"

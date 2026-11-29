@@ -2400,8 +2400,20 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
     if not bubbles:
         return None
     if view_all_url and len(bubbles) < 10:
-        from urllib.parse import quote as _url_quote
-        short_share_url = create_shortlink(view_all_url, agent_ref=agent_ref)
+        from urllib.parse import quote as _url_quote, urlencode as _url_encode
+        curated_ids = ",".join(
+            _mask_client_prop_code(str(p.get("id") or p.get("code") or ""))
+            for p in props[:max_items] if p and (p.get("id") or p.get("code"))
+        )
+        curated_client_url = (
+            "https://assets.siwasup.com/catalog.html?" + _url_encode({
+                "view": "client",
+                "ref": agent_ref or "SW000",
+                "ids": curated_ids
+            })
+            if curated_ids else view_all_url
+        )
+        short_share_url = create_shortlink(curated_client_url, agent_ref=agent_ref)
         short_code = short_share_url.rsplit("/g/", 1)[-1] if "/g/" in short_share_url else ""
         share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_share_url}"
         share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
