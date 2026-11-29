@@ -1217,8 +1217,8 @@ def search_properties(query, user_id=None):
     if any(q_low == trigger or q_low.startswith(trigger) for trigger in ["มีไหม", "มีมั้ย", "มีหรือเปล่า", "มีมั่งไหม", "ขอดูหน่อย", "ส่งมาดู"]) and ctx.get("last_matched"):
         return ctx["last_matched"], "MULTI_TURN_PROJECT_FOLLOWUP"
 
-    # Clean query for type check (strip viewing verbs)
-    q_for_type = re.sub(r'(?:เปิดบ้าน|ชมบ้าน|ดูบ้าน|กุญแจบ้าน|เข้าบ้าน|ล็อกบ้าน|หน้าบ้าน)', '', query)
+    # Clean query for type check (strip non-search viewing/keybox verbs without breaking บ้านเดี่ยว/บ้านแฝด/ดูบ้าน)
+    q_for_type = re.sub(r'(?:เปิดบ้าน|ชมบ้าน|กุญแจบ้าน|เข้าบ้าน|ล็อกบ้าน|หน้าบ้าน)(?!เดี่ยว|แฝด)', '', query)
 
     # Detect new types in current message (Strict type discrimination + Commercial Sub-Type Synonyms)
     new_types = []
@@ -1487,7 +1487,7 @@ def search_properties(query, user_id=None):
             continue
         sp_cat = sp.get("category") or ""
         if allowed_cats and not any(ac in sp_cat for ac in allowed_cats):
-            if not eff_sub_kws:
+            if not (eff_sub_kws and eff_types == ["COMM"]):
                 continue
         if eff_sub_kws:
             sp_text = f"{sp_cat} {sp.get('title') or ''} {sp.get('description') or ''} {sp.get('search_keywords') or ''}".lower()
@@ -1563,8 +1563,23 @@ def search_properties(query, user_id=None):
         web_results.sort(key=lambda x: (x.get('_loc_tier', 0), x.get('_kw_boost', 0), abs((x.get('pr') or 0) - 4000000)))
         results.sort(key=lambda x: abs((x.get('pr') or 0) - 4000000))
 
-    seen_codes = {x.get('c') for x in web_results}
-    results = web_results + [r for r in results if r.get('c') not in seen_codes]
+    def _norm_dedup_code(code_str: str) -> str:
+        s = str(code_str or "").strip().upper()
+        return re.sub(r'^(?:PAMCO_|KTB-|KBANK-|SCB-|TTB-|GSB-|SAM-|ALPHA-)', '', s)
+
+    seen_codes = set()
+    deduped_results = []
+    for item in web_results + results:
+        raw_c = item.get('c')
+        norm_c = _norm_dedup_code(raw_c)
+        if raw_c in seen_codes or (norm_c and norm_c in seen_codes):
+            continue
+        if raw_c:
+            seen_codes.add(raw_c)
+        if norm_c:
+            seen_codes.add(norm_c)
+        deduped_results.append(item)
+    results = deduped_results
 
     if not results:
         return [], "EMPTY_SEARCH_RESULT"
@@ -1709,6 +1724,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
                     parts = candidates[0].get('content', {}).get('parts', [])
                     if parts:
                         reply = "".join(p.get('text', '') for p in parts if not p.get('thought')).strip()
+                        reply = re.sub(r'(นะครับ|ครับ|ค่ะ|นะคะ)\s+(?:ครับ|ค่ะ)\s*$', r'\1', reply)
                         if matched_props and (len(reply) < 40 or finish_reason == 'MAX_TOKENS'):
                             lines = [f"น้องศิวาคัดทรัพย์ที่ตรงกับเงื่อนไขมาให้ {len(matched_props)} รายการครับ:\n"]
                             for idx_p, mp in enumerate(matched_props, 1):
