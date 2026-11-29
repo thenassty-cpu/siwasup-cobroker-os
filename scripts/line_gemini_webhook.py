@@ -2554,11 +2554,13 @@ def reply_line(reply_token, reply_text, flex_message=None):
         "Content-Type": "application/json",
         "Authorization": f"Bearer {LINE_ACCESS_TOKEN}"
     }
+    text_list = reply_text if isinstance(reply_text, (list, tuple)) else [reply_text]
     messages = [
         {
             "type": "text",
-            "text": strip_line_markdown(reply_text)
+            "text": strip_line_markdown(t)
         }
+        for t in text_list if t
     ]
     if flex_message and isinstance(flex_message, dict) and flex_message.get("type") == "flex":
         messages.append(flex_message)
@@ -6871,7 +6873,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             if re.fullmatch(r'[a-zA-Z0-9_-]{4,24}', sc) and load_shortlinks().get(sc):
                                 base = globals().get("PUBLIC_BASE_URL", "https://siwasup-cobroker-os.onrender.com").rstrip("/")
                                 short_u = f"{base}/g/{sc}"
-                                reply_line(rtoken, f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_u}")
+                                reply_line(rtoken, ["ลิงก์สำหรับกดค้างคัดลอกครับ 👇", short_u])
                             else:
                                 reply_line(rtoken, "ขออภัยครับ ลิงก์ชุดนี้ไม่พบหรือหมดอายุแล้ว รบกวนค้นหาใหม่อีกครั้งนะครับ")
 
