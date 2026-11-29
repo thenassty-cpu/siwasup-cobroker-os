@@ -7844,6 +7844,64 @@
       ? '/api/track/tag'
       : 'https://siwasup-cobroker-os.onrender.com/api/track/tag';
 
+    // --- CLIENT IMAGE ERROR LOGGER (รายงานรูปโหลดไม่ขึ้นบนเครื่องผู้ใช้จริง) ---
+    (function initSiwasupImgErrorLogger() {
+      const ENDPOINT = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? '/api/track/img-error'
+        : 'https://siwasup-cobroker-os.onrender.com/api/track/img-error';
+      const IGNORE_HOSTS = ['images.unsplash.com', 'sprofile.line-scdn.net', 'profile.line-scdn.net'];
+      const seen = new Set();
+      let queue = [];
+      let timer = null;
+      let sentCount = 0;
+      function flush() {
+        timer = null;
+        if (!queue.length || sentCount >= 60) { queue = []; return; }
+        const batch = queue.splice(0, 20);
+        sentCount += batch.length;
+        try {
+          const qp = new URLSearchParams(window.location.search);
+          const body = JSON.stringify({
+            errors: batch,
+            ref: qp.get('ref') || '',
+            view: qp.get('view') || '',
+            page: (window.location.pathname + window.location.search).slice(0, 200),
+            ua: (navigator.userAgent || '').slice(0, 120)
+          });
+          // text/plain = CORS-safelisted (no preflight); keepalive survives page close
+          fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, keepalive: true, mode: 'cors' }).catch(() => {});
+        } catch (e) {}
+      }
+      function findPropId(img) {
+        try {
+          const holder = img.closest('[data-prop-id],[data-id],[data-property-id]');
+          if (holder) return holder.getAttribute('data-prop-id') || holder.getAttribute('data-id') || holder.getAttribute('data-property-id') || '';
+          if (img.closest('#detail-modal, #property-detail-modal, [id*="detail"]') && typeof activeDetailPropertyId !== 'undefined' && activeDetailPropertyId) {
+            return String(activeDetailPropertyId);
+          }
+        } catch (e) {}
+        return '';
+      }
+      window.addEventListener('error', function (ev) {
+        const img = ev && ev.target;
+        if (!img || img.tagName !== 'IMG') return;
+        const url = img.currentSrc || img.src || '';
+        if (!/^https?:\/\//i.test(url)) return;
+        let host = '';
+        try { host = new URL(url).hostname; } catch (e) { return; }
+        if (IGNORE_HOSTS.includes(host) || host === window.location.hostname && /\/assets\/icons\//.test(url)) return;
+        if (seen.has(url)) return;
+        seen.add(url);
+        let slot = 'card';
+        if (img.id === 'detail-main-img') slot = 'detail-0';
+        else if (img.closest('[data-slide-idx]')) slot = 'detail-' + img.closest('[data-slide-idx]').getAttribute('data-slide-idx');
+        else if (img.closest('[data-thumb-idx]')) slot = 'thumb';
+        queue.push({ url: url.slice(0, 400), prop_id: findPropId(img).slice(0, 60), slot });
+        if (!timer) timer = setTimeout(flush, 4000);
+      }, true);
+      window.addEventListener('pagehide', flush);
+    })();
+
     window._siwasupTrackTagCache = window._siwasupTrackTagCache || {};
     window._siwasupTrackTagInflight = window._siwasupTrackTagInflight || {};
     let _siwasupShareTagTimer = null;

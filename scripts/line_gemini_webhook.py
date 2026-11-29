@@ -3772,6 +3772,120 @@ def _check_track_ip_rate(client_ip: str) -> bool:
     return True
 
 
+# ---------------------------------------------------------------------------
+# Client-side Image Error Log (รูปโหลดไม่ขึ้นบนเครื่องลูกค้า/ตัวแทน)
+# ---------------------------------------------------------------------------
+_IMG_ERR_LOCK = threading.RLock()
+_R2_IMG_ERR_KEY = "_vault/img_errors_" + hmac.new(ADMIN_EXPORT_SECRET.encode("utf-8"), b"siwasup_img_errors_v1", hashlib.sha256).hexdigest()[:32] + ".json"
+_IMG_ERR_MEM = None
+_IMG_ERR_DIRTY_AT = 0.0
+_IMG_ERR_FLUSH_SECS = 20
+
+
+def _load_img_errors() -> list:
+    global _IMG_ERR_MEM
+    with _IMG_ERR_LOCK:
+        if isinstance(_IMG_ERR_MEM, list):
+            return _IMG_ERR_MEM
+        try:
+            data = _fetch_r2_json(_R2_IMG_ERR_KEY, timeout=8)
+            if isinstance(data, list):
+                _IMG_ERR_MEM = data
+                return _IMG_ERR_MEM
+        except Exception:
+            pass
+        _IMG_ERR_MEM = []
+        return _IMG_ERR_MEM
+
+
+def _flush_img_errors_r2():
+    global _IMG_ERR_DIRTY_AT
+    with _IMG_ERR_LOCK:
+        if not _IMG_ERR_DIRTY_AT or put_object_r2 is None:
+            return
+        raw = json.dumps(list(_IMG_ERR_MEM or [])[:1000], ensure_ascii=False).encode("utf-8")
+        _IMG_ERR_DIRTY_AT = 0.0
+    try:
+        put_object_r2(_R2_IMG_ERR_KEY, raw, "application/json; charset=utf-8")
+    except Exception as e:
+        print(f"[ImgErr R2 Flush Warn]: {e}")
+
+
+def record_img_errors(payload: dict) -> int:
+    """Store batched client image-load failures (deduped per url+prop within 10 min)."""
+    global _IMG_ERR_DIRTY_AT
+    items = payload.get("errors") if isinstance(payload.get("errors"), list) else [payload]
+    ref = re.sub(r"[^A-Za-z0-9_-]", "", str(payload.get("ref") or ""))[:12]
+    view = re.sub(r"[^a-z_]", "", str(payload.get("view") or "").lower())[:12]
+    ua = str(payload.get("ua") or "")[:120]
+    page = str(payload.get("page") or "")[:200]
+    now_dt = bkk_now()
+    now_s = now_dt.strftime("%Y-%m-%d %H:%M:%S")
+    added = 0
+    with _IMG_ERR_LOCK:
+        store = _load_img_errors()
+        recent_keys = set()
+        cutoff = (now_dt - timedelta(minutes=10)).strftime("%Y-%m-%d %H:%M:%S")
+        for r in store[:300]:
+            if str(r.get("ts", "")) >= cutoff:
+                recent_keys.add((r.get("url"), r.get("prop_id")))
+        for it in items[:20]:
+            if not isinstance(it, dict):
+                continue
+            url = str(it.get("url") or "").strip()[:400]
+            if not url.startswith("http"):
+                continue
+            prop_id = re.sub(r"[^A-Za-z0-9_\-]", "", str(it.get("prop_id") or ""))[:60]
+            key = (url, prop_id)
+            if key in recent_keys:
+                continue
+            recent_keys.add(key)
+            store.insert(0, {
+                "ts": now_s,
+                "url": url,
+                "host": url.split("/")[2] if url.count("/") >= 2 else "",
+                "prop_id": prop_id,
+                "slot": str(it.get("slot") or "")[:20],
+                "ref": ref,
+                "view": view,
+                "page": page,
+                "ua": ua,
+            })
+            added += 1
+        if added:
+            del store[1000:]
+            if not _IMG_ERR_DIRTY_AT:
+                _IMG_ERR_DIRTY_AT = time.time()
+                threading.Timer(_IMG_ERR_FLUSH_SECS, _flush_img_errors_r2).start()
+    return added
+
+
+def format_img_error_report(hours: int = 24) -> str:
+    store = _load_img_errors()
+    cutoff = (bkk_now() - timedelta(hours=hours)).strftime("%Y-%m-%d %H:%M:%S")
+    recent = [r for r in store if str(r.get("ts", "")) >= cutoff]
+    if not recent:
+        return f"✅ {hours} ชม.ล่าสุด ยังไม่พบรายงานรูปโหลดไม่ขึ้นจากหน้าเว็บครับ"
+    by_prop = {}
+    for r in recent:
+        k = r.get("prop_id") or "(ไม่ทราบรหัส)"
+        by_prop.setdefault(k, []).append(r)
+    host_cnt = {}
+    for r in recent:
+        host_cnt[r.get("host", "")] = host_cnt.get(r.get("host", ""), 0) + 1
+    lines = [f"🖼️ รายงานรูปโหลดไม่ขึ้น ({hours} ชม.ล่าสุด): {len(recent)} รูป / {len(by_prop)} ทรัพย์", ""]
+    lines.append("🌐 แยกตามเซิร์ฟเวอร์รูป:")
+    for h, c in sorted(host_cnt.items(), key=lambda x: -x[1])[:5]:
+        lines.append(f"• {h or '-'}: {c} รูป")
+    lines.append("")
+    lines.append("🏠 ทรัพย์ที่เจอปัญหา (ล่าสุดก่อน):")
+    for pid, rows in list(by_prop.items())[:12]:
+        first = rows[0]
+        refs = sorted({x.get("ref") for x in rows if x.get("ref")})
+        lines.append(f"• {pid} — {len(rows)} รูป | ล่าสุด {first.get('ts', '')[11:16]} น. | {first.get('view') or '-'} {('ref ' + ','.join(refs)) if refs else ''}".rstrip())
+    return "\n".join(lines)
+
+
 def _should_send_client_alert(raw_vid: str, event_type: str, property_id: str = "", ref: str = "SW001") -> bool:
     cooldown = 300 if event_type == "property_click" else 900
     key = (raw_vid, event_type, property_id if event_type == "property_click" else "")
@@ -5014,6 +5128,13 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(200, {"status": "ok", "reports": _load_bug_reports()})
             return
 
+        if path == "/api/track/img-errors":
+            acting = self._require("admin")
+            if not acting:
+                return
+            self._send_json(200, {"status": "ok", "errors": _load_img_errors()[:500]})
+            return
+
         if path == "/api/stats/daily-active":
             acting = self._require("admin")
             if not acting:
@@ -5322,6 +5443,29 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     return
                 res = record_client_tracking_event(payload)
                 self._send_json(200, res)
+            except Exception as e:
+                self._send_json(400, {"status": "error", "message": str(e)})
+            return
+
+        if path == "/api/track/img-error":
+            try:
+                client_ip = (
+                    (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+                    or (self.client_address[0] if hasattr(self, "client_address") and self.client_address else "")
+                )
+                if not _check_track_ip_rate(client_ip):
+                    self._send_json(429, {"status": "rate_limited"})
+                    return
+                content_length = int(self.headers.get('Content-Length', 0))
+                if content_length <= 0 or content_length > 16384:
+                    self._send_json(400, {"error": "Invalid payload size"})
+                    return
+                payload = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                if not isinstance(payload, dict):
+                    self._send_json(400, {"error": "Invalid JSON object"})
+                    return
+                added = record_img_errors(payload)
+                self._send_json(200, {"status": "ok", "added": added})
             except Exception as e:
                 self._send_json(400, {"status": "error", "message": str(e)})
             return
@@ -6866,6 +7010,11 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                             f"🔔 ทันทีที่ลูกค้ากดเปิดดู น้องศิวาจะแจ้งเตือนกลับมาในแชทนี้ทันทีค่ะ{zone_ask_hint}"
                                         )
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_LINK_GEN', [], None
+                                elif matched_member and _is_adm_member and re.match(r'^(?:เช็ก|เช็ค|ตรวจ)\s*รูป\s*(?:เสีย|พัง|ไม่ขึ้น)(?:\s*(\d{1,3})\s*(?:ชม|ชั่วโมง)?\.?)?\s*$', text_clean):
+                                    _m_img = re.match(r'^(?:เช็ก|เช็ค|ตรวจ)\s*รูป\s*(?:เสีย|พัง|ไม่ขึ้น)(?:\s*(\d{1,3}))?', text_clean)
+                                    _hrs = min(max(int(_m_img.group(1)), 1), 168) if (_m_img and _m_img.group(1)) else 24
+                                    ai_reply = format_img_error_report(hours=_hrs)
+                                    matched_codes, search_mode, matched_props, flex_carousel = [], 'IMG_ERROR_REPORT', [], None
                                 elif matched_member and m_check:
                                     ag_ref = resolve_agent_ref_for_member(matched_member)
                                     is_adm = _is_adm_member
