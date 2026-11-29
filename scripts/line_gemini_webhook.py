@@ -1704,7 +1704,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
         ],
         "generationConfig": {
             "temperature": 0.25,
-            "maxOutputTokens": 1200
+            "maxOutputTokens": 2048
         }
     }
 
@@ -1722,15 +1722,15 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
                 data = json.loads(resp.read().decode('utf-8'))
                 candidates = data.get('candidates', [])
                 if candidates:
+                    finish_reason = candidates[0].get('finishReason', '')
                     parts = candidates[0].get('content', {}).get('parts', [])
                     if parts:
-                        reply = parts[0].get('text', '').strip()
-                        if matched_props and len(reply) < 40:
-                            prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(user_id, {}))
+                        reply = "".join(p.get('text', '') for p in parts if not p.get('thought')).strip()
+                        if matched_props and (len(reply) < 40 or finish_reason == 'MAX_TOKENS'):
                             lines = [f"น้องศิวาคัดทรัพย์ที่ตรงกับเงื่อนไขมาให้ {len(matched_props)} รายการครับ:\n"]
                             for idx_p, mp in enumerate(matched_props, 1):
-                                lines.append(f"{idx_p}. รหัส {mp.get('code')} ({mp.get('type')})\n   - ทำเล: {mp.get('district')} {mp.get('province')}\n   - ราคา: {mp.get('price')}")
-                            lines.append(f"\nดูรูปภาพและรายละเอียดเพิ่มเติมได้ที่:\n👉 {prefiltered_url}")
+                                lines.append(f"{idx_p}. รหัส {mp.get('code')} ({mp.get('type')})\n   • ทำเล: {mp.get('district')} {mp.get('province')}\n   • ราคา: {mp.get('price')}")
+                            lines.append("\nเลือกดูรายละเอียดหรือส่งต่อจากเมนูการ์ดด้านล่างได้เลยครับ")
                             reply = "\n".join(lines)
                         if reply:
                             # Save to user memory
@@ -2369,9 +2369,9 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
         share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_share_url}"
         share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
         copy_action = (
-            {"type": "postback", "label": "ขอลิงก์คัดลอก ❐", "data": f"copy_shortlink:{short_code}"}
+            {"type": "postback", "label": "รับลิงก์ในแชต ❐", "data": f"copy_shortlink:{short_code}"}
             if short_code
-            else {"type": "message", "label": "ขอลิงก์คัดลอก ❐", "text": "ขอลิงก์"}
+            else {"type": "message", "label": "รับลิงก์ในแชต ❐", "text": "ขอลิงก์"}
         )
         bubbles.append({
             "type": "bubble",
