@@ -95,7 +95,16 @@ def run_tests():
     assert all(len(b["action"]["label"]) <= 20 for b in btns), [b["action"]["label"] for b in btns]
     assert btns[1]["action"]["uri"].startswith("https://line.me/R/share?text=")
 
-    print("ALL 10 REGRESSION TEST SUITES PASSED!")
+    # 11. Shortlink Creation, Open-Redirect Guard & Share URL Integration
+    assert w.create_shortlink("https://evil.example.com/phish", "SW001") == "https://evil.example.com/phish"
+    sample_long = "https://assets.siwasup.com/catalog.html?view=client&ref=SW001&cat=%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99"
+    s_url = w.create_shortlink(sample_long, "SW001")
+    assert "/g/" in s_url and len(s_url) < 65, s_url
+    s_code = s_url.rsplit("/g/", 1)[-1]
+    assert w.load_shortlinks().get(s_code, {}).get("url") == sample_long
+    assert "%2Fg%2F" in btns[1]["action"]["uri"] or "/g/" in btns[1]["action"]["uri"]
+
+    print("ALL 11 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":

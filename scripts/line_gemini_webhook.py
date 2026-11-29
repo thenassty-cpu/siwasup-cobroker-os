@@ -417,6 +417,80 @@ _MSG_DEBOUNCE_BUF = {}  # uid -> {"texts": [...], "token": ..., "continuous": bo
 CHAT_LOG_PATH = os.path.join(DATA_DIR, "line_chat_logs.json")
 LOG_LOCK = threading.Lock()
 
+SHORTLINKS_PATH = os.path.join(DATA_DIR, "shortlinks.json")
+_SHORTLINK_LOCK = threading.Lock()
+_R2_SHORTLINKS_KEY = "_vault/shortlinks_" + hmac.new(ADMIN_EXPORT_SECRET.encode("utf-8"), b"siwasup_shortlinks_vault_v1", hashlib.sha256).hexdigest()[:32] + ".json"
+_R2_SHORTLINKS_RESTORED = False
+
+
+def load_shortlinks():
+    global _R2_SHORTLINKS_RESTORED
+    with _SHORTLINK_LOCK:
+        store = {}
+        if os.path.exists(SHORTLINKS_PATH):
+            try:
+                with open(SHORTLINKS_PATH, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    if isinstance(data, dict):
+                        store = data
+            except Exception:
+                pass
+        if not _R2_SHORTLINKS_RESTORED:
+            _R2_SHORTLINKS_RESTORED = True
+            try:
+                req = urllib.request.Request(
+                    "https://assets.siwasup.com/" + _R2_SHORTLINKS_KEY + "?t=" + str(int(time.time())),
+                    headers={"User-Agent": "SiwasupSync/1.0"}
+                )
+                with urllib.request.urlopen(req, timeout=8) as r:
+                    r2_data = json.loads(r.read().decode("utf-8"))
+                    if isinstance(r2_data, dict) and r2_data:
+                        merged = dict(r2_data)
+                        merged.update(store)
+                        store = merged
+                        os.makedirs(DATA_DIR, exist_ok=True)
+                        tmp_p = SHORTLINKS_PATH + ".tmp"
+                        with open(tmp_p, "w", encoding="utf-8") as tf:
+                            json.dump(store, tf, ensure_ascii=False)
+                        os.replace(tmp_p, SHORTLINKS_PATH)
+            except Exception:
+                pass
+        return store
+
+
+def create_shortlink(target_url: str, agent_ref: str = "") -> str:
+    target = str(target_url or "").strip()
+    if not target.startswith("https://assets.siwasup.com/"):
+        return target
+    code = hashlib.sha256(target.encode("utf-8")).hexdigest()[:8]
+    store = load_shortlinks()
+    with _SHORTLINK_LOCK:
+        existing = store.get(code)
+        if not existing or existing.get("url") != target:
+            store[code] = {
+                "url": target,
+                "ref": str(agent_ref or ""),
+                "created_at": bkk_now().strftime("%Y-%m-%d %H:%M:%S")
+            }
+            try:
+                os.makedirs(DATA_DIR, exist_ok=True)
+                tmp_p = SHORTLINKS_PATH + ".tmp"
+                with open(tmp_p, "w", encoding="utf-8") as tf:
+                    json.dump(store, tf, ensure_ascii=False)
+                os.replace(tmp_p, SHORTLINKS_PATH)
+            except Exception as _se:
+                print(f"[Shortlink Save Warn]: {_se}")
+            if put_object_r2:
+                payload_bytes = json.dumps(store, ensure_ascii=False).encode("utf-8")
+                def _sync_sl(b=payload_bytes):
+                    try:
+                        put_object_r2(_R2_SHORTLINKS_KEY, b, "application/json; charset=utf-8")
+                    except Exception as _r2e:
+                        print(f"[Shortlink R2 Warn]: {_r2e}")
+                threading.Thread(target=_sync_sl, daemon=True).start()
+    base = globals().get("PUBLIC_BASE_URL", "https://siwasup-cobroker-os.onrender.com").rstrip("/")
+    return f"{base}/g/{code}"
+
 # 1. Load Both Siwasup Curated Portfolio (801 items) AND NPA Catalog (15,117 items)
 SIWASUP_PROPS = []
 for fname in ["all_curation_properties.json", "siwasup_all_properties.json"]:
@@ -2284,7 +2358,8 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
         return None
     if view_all_url and len(bubbles) < 10:
         from urllib.parse import quote as _url_quote
-        share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{view_all_url}"
+        short_share_url = create_shortlink(view_all_url, agent_ref=agent_ref)
+        share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_share_url}"
         share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
         bubbles.append({
             "type": "bubble",
@@ -4751,6 +4826,21 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
         parsed_url = urllib.parse.urlparse(self.path)
         path = parsed_url.path
         query = urllib.parse.parse_qs(parsed_url.query)
+
+        # Shortlink Redirect (/g/<code> -> https://assets.siwasup.com/...)
+        if path.startswith("/g/"):
+            sc_code = path[3:].split("/")[0].strip()
+            if re.fullmatch(r'[a-zA-Z0-9_-]{4,24}', sc_code):
+                sc_entry = load_shortlinks().get(sc_code)
+                sc_target = str((sc_entry or {}).get("url") or "").strip()
+                if sc_target.startswith("https://assets.siwasup.com/"):
+                    self.send_response(302)
+                    self.send_header("Location", sc_target)
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    return
+            self._send_json(404, {"error": "Shortlink not found or expired"})
+            return
 
         # Health & Keep-Alive Heartbeat Endpoint (Wake up Nong Siwa)
         if path in ("/health", "/api/health", "/ping"):
