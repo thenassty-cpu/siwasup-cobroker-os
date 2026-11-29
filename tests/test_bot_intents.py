@@ -86,7 +86,16 @@ def run_tests():
     assert m_miss != "PROJECT_NAME_MATCH", m_miss
     assert w.USER_SEARCH_CONTEXT.get("test_uid_proj_miss", {}).get("missing_project_name") == "โนเบิล", w.USER_SEARCH_CONTEXT.get("test_uid_proj_miss")
 
-    print("ALL 9 REGRESSION TEST SUITES PASSED!")
+    # 10. Framed Agent Tools Flex Bubble (3 action buttons <= 20 chars + line.me/R/share)
+    flex_tools = w.build_property_flex_carousel(fps, agent_ref="SW001", view_all_url="https://assets.siwasup.com/catalog.html?ref=SW001")
+    tool_bubble = flex_tools["contents"]["contents"][-1]
+    assert "AGENT TOOLS" in tool_bubble["header"]["contents"][0]["text"]
+    btns = [c for c in tool_bubble["body"]["contents"][0]["contents"] if c.get("type") == "button"]
+    assert len(btns) == 3, len(btns)
+    assert all(len(b["action"]["label"]) <= 20 for b in btns), [b["action"]["label"] for b in btns]
+    assert btns[1]["action"]["uri"].startswith("https://line.me/R/share?text=")
+
+    print("ALL 10 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":

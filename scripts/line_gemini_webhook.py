@@ -1594,7 +1594,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
         prompt_parts.append(
             f"\n[ข้อมูลทรัพย์จริงที่ระบบดึงมาให้ตอบ ({search_mode}) ทั้งหมด {len(matched_props)} หลัง]:\n"
             + json.dumps(matched_props, ensure_ascii=False, indent=2)
-            + f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบทั้ง {len(matched_props)} หลัง อย่าตัดทิ้งหรือสรุปย่อ ระบุรหัสทรัพย์ ราคา และทำเลให้ครบถ้วนทุกแปลง และแนบลิงก์ดูทั้งหมดที่ตรงเงื่อนไข: {prefiltered_url}{flood_guard}{project_guard}"
+            + f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบทั้ง {len(matched_props)} หลัง อย่าตัดทิ้งหรือสรุปย่อ ระบุรหัสทรัพย์ ราคา และทำเลให้ครบถ้วนทุกแปลง และไม่ต้องวาง URL ยาวๆ ลงในข้อความ (ระบบจะส่งการ์ดปุ่มกด 'เครื่องมือตัวแทน' แนบไปให้ท้าย Carousel โดยอัตโนมัติ){flood_guard}{project_guard}"
         )
     elif search_mode == "TOO_VAGUE_NEEDS_MORE_INFO":
         ctx_types = USER_SEARCH_CONTEXT.get(user_id, {}).get("types", [])
@@ -2283,20 +2283,47 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
     if not bubbles:
         return None
     if view_all_url and len(bubbles) < 10:
+        from urllib.parse import quote as _url_quote
+        share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{view_all_url}"
+        share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
         bubbles.append({
             "type": "bubble",
             "size": "kilo",
+            "header": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#18181B",
+                "paddingAll": "14px",
+                "contents": [
+                    {"type": "text", "text": "AGENT TOOLS", "weight": "bold", "size": "xs", "color": "#D4AF37"},
+                    {"type": "text", "text": f"เครื่องมือตัวแทน • รหัส {agent_ref}", "size": "sm", "weight": "bold", "color": "#FFFFFF", "margin": "xs"}
+                ]
+            },
             "body": {
                 "type": "box",
                 "layout": "vertical",
-                "justifyContent": "center",
-                "alignItems": "center",
-                "spacing": "md",
-                "paddingAll": "20px",
+                "backgroundColor": "#F8FAFC",
+                "paddingAll": "14px",
+                "spacing": "sm",
                 "contents": [
-                    {"type": "text", "text": "🔎 ดูทรัพย์ทั้งหมดที่ตรงเงื่อนไข", "weight": "bold", "size": "md", "color": "#111111", "wrap": True, "align": "center"},
-                    {"type": "text", "text": "เปิดหน้าเว็บ Catalog แบบกรองให้แล้ว พร้อมรูปภาพและแผนที่ครบทุกหลัง", "size": "xs", "color": "#666666", "wrap": True, "align": "center"},
-                    {"type": "button", "style": "primary", "color": "#990000", "action": {"type": "uri", "label": "ดูทั้งหมดบน Catalog", "uri": view_all_url}}
+                    {
+                        "type": "box",
+                        "layout": "vertical",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#CBD5E1",
+                        "borderWidth": "1px",
+                        "cornerRadius": "10px",
+                        "paddingAll": "12px",
+                        "spacing": "sm",
+                        "contents": [
+                            {"type": "text", "text": "จัดการลิงก์และส่งต่อลูกค้า", "weight": "bold", "size": "sm", "color": "#0F172A"},
+                            {"type": "text", "text": "เลือกเปิดดูเอง ส่งต่อให้ลูกค้าใน LINE หรือขอลิงก์ไปคัดลอกโพสต์ได้เลยครับ", "size": "xs", "color": "#475569", "wrap": True},
+                            {"type": "separator", "color": "#E2E8F0", "margin": "sm"},
+                            {"type": "button", "style": "primary", "color": "#990000", "height": "sm", "margin": "sm", "action": {"type": "uri", "label": "เปิดดูทั้งหมด ↗", "uri": view_all_url}},
+                            {"type": "button", "style": "primary", "color": "#B45309", "height": "sm", "action": {"type": "uri", "label": "ส่งต่อให้ลูกค้า →", "uri": share_uri}},
+                            {"type": "button", "style": "secondary", "height": "sm", "action": {"type": "message", "label": "ขอลิงก์คัดลอก ❐", "text": "ขอลิงก์"}}
+                        ]
+                    }
                 ]
             }
         })
@@ -6707,6 +6734,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     def process_msg(token, uid, text, mtype, continuous):
                         t0 = time.time()
                         try:
+                            req_agent_ref = ""
+                            prefiltered_url = ""
                             prof = get_line_profile(uid)
                             print(f"[User Message from {prof.get('displayName')}]: {text}")
                             matched_member = None
@@ -6972,6 +7001,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                             "ขออภัยครับ น้องศิวาไม่พบรหัสทรัพย์ดังกล่าวในระบบ — "
                                             "รบกวนเช็กรหัสอีกครั้ง หรือแจ้ง ชื่อโครงการ / ทำเล / ช่วงราคา ของหลังที่ต้องการ เพื่อให้น้องศิวาช่วยค้นหาและส่งรูปให้ครับ"
                                         )
+                                    req_agent_ref = ""
+                                    prefiltered_url = ""
                                     if matched_props:
                                         full_props = []
                                         for mp in matched_props:
@@ -6988,6 +7019,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                 prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref)
                                                 flex_carousel = build_property_flex_carousel(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url)
                             else:
+                                req_agent_ref = ""
+                                prefiltered_url = ""
                                 ai_reply = "น้องศิวาได้รับไฟล์/สติกเกอร์เรียบร้อยครับ หากต้องการค้นหาทรัพย์ พิมพ์รหัสทรัพย์หรือทำเล เช่น '1090965' หรือ 'บ้านเดี่ยว นนทบุรี งบ 4 ล้าน' ได้เลยครับ!"
                                 matched_codes, search_mode, matched_props, flex_carousel = [], "NON_TEXT", [], None
 
@@ -7006,6 +7039,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 "ai_reply": ai_reply,
                                 "matched_codes": matched_codes,
                                 "search_mode": search_mode,
+                                "agent_ref": req_agent_ref,
+                                "catalog_url": prefiltered_url,
                                 "latency_ms": latency_ms
                             })
                         except Exception as th_err:

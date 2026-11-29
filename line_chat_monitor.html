@@ -161,6 +161,13 @@
               ${item.matched_codes.map(c => `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">#${c}</span>`).join('')}
              </div>`
           : '';
+        const safeCatalogUrl = (item.catalog_url && String(item.catalog_url).startsWith('https://')) ? String(item.catalog_url) : '';
+        const flexMetaHtml = (item.agent_ref || safeCatalogUrl)
+          ? `<div class="flex flex-wrap items-center gap-2 mt-2 pt-2 border-t border-slate-800/70 text-[10px]">
+              ${item.agent_ref ? `<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-mono font-bold">ref: ${escapeHtml(item.agent_ref)}</span>` : ''}
+              ${safeCatalogUrl ? `<a href="${escapeHtml(safeCatalogUrl)}" target="_blank" rel="noopener" class="text-amber-300 hover:underline font-mono truncate max-w-md" title="${escapeHtml(safeCatalogUrl)}">${escapeHtml(safeCatalogUrl)} ↗</a>` : ''}
+             </div>`
+          : '';
 
         return `
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3 shadow-md">
@@ -191,6 +198,7 @@
               <div class="text-[10px] font-bold text-emerald-400">🤖 คำตอบจาก "น้องศิวา AI":</div>
               <div class="text-slate-200 whitespace-pre-line leading-relaxed">${escapeHtml(item.ai_reply || '')}</div>
               ${codesHtml}
+              ${flexMetaHtml}
             </div>
           </div>
         `;
@@ -201,7 +209,9 @@
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     loadLogs();
