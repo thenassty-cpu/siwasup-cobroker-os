@@ -704,7 +704,7 @@ SUB_TYPE_SYNONYMS = [
 ]
 
 
-def _build_prefiltered_catalog_url(ctx: dict, agent_ref: str = "SW001") -> str:
+def _build_prefiltered_catalog_url(ctx: dict, agent_ref: str = "SW001", fallback_ids: list = None) -> str:
     """Build a pre-filtered client catalog URL matching the user's search context."""
     from urllib.parse import urlencode
     params = {"view": "client", "ref": agent_ref or "SW001"}
@@ -727,6 +727,8 @@ def _build_prefiltered_catalog_url(ctx: dict, agent_ref: str = "SW001") -> str:
         params["q"] = " ".join(q_parts)
     if max_p:
         params["budget"] = str(int(max_p))
+    if fallback_ids and not any(k in params for k in ("cat", "q", "budget")):
+        params["ids"] = ",".join(str(x) for x in fallback_ids[:10] if x)
     return "https://assets.siwasup.com/catalog.html?" + urlencode(params)
 
 
@@ -1229,6 +1231,10 @@ def search_properties(query, user_id=None):
                     "types": [], "sub_kws": [], "locs": [], "max_p": None, "unlimited": False, "updated_at": time.time()
                 })
                 u_ctx["last_matched"] = out
+                u_ctx["types"] = ["CD"] if req_condo_only else (["SDH", "TH"] if req_house_only else [])
+                u_ctx["sub_kws"] = [detected_brand_label] if detected_brand_label else []
+                u_ctx["locs"] = []
+                u_ctx["max_p"] = None
                 u_ctx["updated_at"] = time.time()
                 u_ctx.pop("missing_project_name", None)
             return out, "PROJECT_NAME_MATCH"
@@ -7130,7 +7136,16 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                 if not flex_carousel:
                                                     ai_reply = (ai_reply or "").rstrip() + "\n\n📌 หมายเหตุ: ทรัพย์นี้ยังไม่มีรูปภาพเพิ่มเติมในระบบครับ — หากต้องการดูหลังอื่นในโซนใกล้เคียง หรือให้ทีมงานประสานขอรูปเพิ่มเติม แจ้งได้เลยนะครับ"
                                             if not flex_carousel:
-                                                prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref)
+                                                fb_ids = [_mask_client_prop_code(str(fp.get("id") or fp.get("code") or "")) for fp in full_props]
+                                                if search_mode in ("PROJECT_NAME_MATCH", "MULTI_TURN_PROJECT_FOLLOWUP"):
+                                                    from urllib.parse import urlencode as _urlencode
+                                                    prefiltered_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
+                                                        "view": "client",
+                                                        "ref": req_agent_ref or "SW000",
+                                                        "ids": ",".join(x for x in fb_ids[:10] if x)
+                                                    })
+                                                else:
+                                                    prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
                                                 flex_carousel = build_property_flex_carousel(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url)
                             else:
                                 req_agent_ref = ""

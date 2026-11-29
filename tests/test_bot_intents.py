@@ -106,7 +106,12 @@ def run_tests():
     assert w.load_shortlinks().get(s_code, {}).get("url") == sample_long
     assert "%2Fg%2F" in btns[1]["action"]["uri"] or "/g/" in btns[1]["action"]["uri"]
 
-    print("ALL 11 REGRESSION TEST SUITES PASSED!")
+    # 12. Prefiltered Catalog URL never drops to bare unfiltered catalog when fallback_ids or PROJECT_NAME_MATCH is used
+    pf_fb = w._build_prefiltered_catalog_url({}, agent_ref="SA000", fallback_ids=["SW-8F8374", "SW-42D68E"])
+    assert "ids=SW-8F8374%2CSW-42D68E" in pf_fb, pf_fb
+    assert w.USER_SEARCH_CONTEXT.get("test_uid_proj1", {}).get("sub_kws") == ["ไอดีโอ"]
+
+    print("ALL 12 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":
