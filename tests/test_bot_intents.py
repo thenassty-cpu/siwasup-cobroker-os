@@ -117,7 +117,12 @@ def run_tests():
     res_kb, m_kb = w.search_properties("ขอดูบ้านเดี่ยวลำลูกกา ราคาไม่เกิน 5 ล้าน ของแบงค์เขียว", "test_uid_bank1")
     assert len(res_kb) > 0 and all("KBANK" in str(p.get("bank", "")).upper() for p in res_kb), (m_kb, res_kb)
 
-    print("ALL 13 REGRESSION TEST SUITES PASSED!")
+    # 14. Chatuchak SCB Condo must not leak to Lam Luk Ka via Phahonyothin
+    res_jj, m_jj = w.search_properties("ขอดู คอนโด แบงค์ม่วง จตุจักร", "test_uid_jj")
+    assert len(res_jj) > 0 and all("SCB" in str(p.get("bank", "")).upper() for p in res_jj), (m_jj, res_jj)
+    assert all("ลำลูกกา" not in str(p.get("district", "")) for p in res_jj), res_jj
+
+    print("ALL 14 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":
