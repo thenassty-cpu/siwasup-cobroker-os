@@ -1391,6 +1391,35 @@ def search_properties(query, user_id=None):
     elif zone_matches:
         ctx["locs"] = []
 
+    # Detect bank/source filter (e.g. แบงค์เขียว/กสิกร/KBANK, แบงค์ม่วง/SCB, กรุงไทย/KTB, TTB, SAM, etc.)
+    bank_filter_map = {
+        "KBANK": ("แบงค์เขียว", "แบงก์เขียว", "กสิกรไทย", "กสิกร", "kbank", "k-bank"),
+        "SCB": ("แบงค์ม่วง", "แบงก์ม่วง", "ไทยพาณิชย์", "scb"),
+        "KTB": ("แบงค์ฟ้า", "แบงก์ฟ้า", "กรุงไทย", "ktb"),
+        "TTB": ("แบงค์น้ำเงิน", "แบงก์น้ำเงิน", "แบงค์ส้ม", "แบงก์ส้ม", "ทหารไทย", "ธนชาต", "ttb"),
+        "GSB": ("แบงค์ชมพู", "แบงก์ชมพู", "ออมสิน", "gsb"),
+        "GHB": ("ธอส", "อาคารสงเคราะห์", "ghb"),
+        "SAM": ("บสส", "บริหารสินทรัพย์สุขุมวิท", "sam"),
+        "ALPHA": ("อัลฟ่า", "alpha"),
+        "PAMCO": ("แพมโก้", "pamco"),
+        "BBL": ("แบงค์กรุงเทพ", "แบงก์กรุงเทพ", "ธนาคารกรุงเทพ", "bbl"),
+        "BAY": ("กรุงศรี", "แบงค์เหลือง", "แบงก์เหลือง", "bay"),
+    }
+    new_banks = []
+    for b_code, b_terms in bank_filter_map.items():
+        for bt in b_terms:
+            if re.fullmatch(r'[a-z0-9\-]+', bt):
+                if re.search(r'(?<![a-z0-9])' + re.escape(bt) + r'(?![a-z0-9])', q_low):
+                    new_banks.append(b_code)
+                    break
+            elif bt in q_low:
+                new_banks.append(b_code)
+                break
+    if new_banks:
+        ctx["banks"] = list(dict.fromkeys(new_banks))
+    elif any(w in q_low for w in ("ทุกแบงค์", "ทุกแบงก์", "ทุกธนาคาร")) or (new_types and new_locs):
+        ctx["banks"] = []
+
     # Detect budget changes
     if any(w in q_low for w in ["ไม่อั้น", "ทุ่มเพิ่ม", "งบเปิด", "ไม่จำกัด", "เท่าไหร่ก็ได้", "กี่บาทก็ได้", "แพงแค่ไหน"]):
         ctx["unlimited"] = True
@@ -1410,13 +1439,15 @@ def search_properties(query, user_id=None):
     has_type = bool(new_types)
     has_loc = bool(new_locs)
     has_price = bool(parse_price_range(query)[1]) or bool(ctx.get("unlimited", False))
+    has_bank = bool(new_banks)
 
-    if not (has_trigger or has_type or has_loc or has_price):
+    if not (has_trigger or has_type or has_loc or has_price or has_bank):
         return [], "NOT_PROPERTY_SEARCH"
 
     # Search Catalog using effective Context
     eff_types = ctx.get("types", [])
     eff_locs = ctx.get("locs", [])
+    eff_banks = ctx.get("banks", [])
     eff_min_p = ctx.get("min_p")
     eff_max_p = ctx.get("max_p")
     eff_unlimited = bool(ctx.get("unlimited", False))
@@ -1439,6 +1470,8 @@ def search_properties(query, user_id=None):
     eff_sub_kws = ctx.get("sub_kws") or []
     results = []
     for p in CATALOG:
+        if eff_banks and str(p.get('b') or '').upper() not in eff_banks:
+            continue
         if eff_types and p.get('t') not in eff_types:
             continue
         if eff_sub_kws:
@@ -1473,6 +1506,8 @@ def search_properties(query, user_id=None):
         for p in CATALOG:
             if len(results) >= target_count * 2:
                 break
+            if eff_banks and str(p.get('b') or '').upper() not in eff_banks:
+                continue
             if p.get('c') in existing_cat_codes:
                 continue
             if eff_types and p.get('t') not in eff_types:
@@ -1501,6 +1536,8 @@ def search_properties(query, user_id=None):
 
     for sp in SIWASUP_PROPS:
         if sp.get("status") in ("sold_archive", "transferred") or sp.get("is_image_soldout"):
+            continue
+        if eff_banks and str(sp.get("bank_source") or "").upper() not in eff_banks:
             continue
         sp_cat = sp.get("category") or ""
         if allowed_cats and not any(ac in sp_cat for ac in allowed_cats):
@@ -1556,7 +1593,7 @@ def search_properties(query, user_id=None):
         })
 
     # Nationwide Geo + Haversine Nearest Fallback when standard keyword search returns empty
-    if not web_results and not results:
+    if not web_results and not results and not eff_banks:
         geo_hit = _extract_thai_geo(query)
         if geo_hit and geo_hit.get("lat") and geo_hit.get("lng"):
             nearest = _find_nearest_siwasup_props(

@@ -111,7 +111,11 @@ def run_tests():
     assert "ids=SW-8F8374%2CSW-42D68E" in pf_fb, pf_fb
     assert w.USER_SEARCH_CONTEXT.get("test_uid_proj1", {}).get("sub_kws") == ["ไอดีโอ"]
 
-    print("ALL 12 REGRESSION TEST SUITES PASSED!")
+    # 13. Bank Filter ('แบงค์เขียว' -> KBANK only)
+    res_kb, m_kb = w.search_properties("ขอดูบ้านเดี่ยวลำลูกกา ราคาไม่เกิน 5 ล้าน ของแบงค์เขียว", "test_uid_bank1")
+    assert len(res_kb) > 0 and all("KBANK" in str(p.get("bank", "")).upper() for p in res_kb), (m_kb, res_kb)
+
+    print("ALL 13 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":
