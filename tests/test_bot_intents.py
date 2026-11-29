@@ -74,7 +74,19 @@ def run_tests():
     assert codes["SW-APP-866"] == "SA002"
     assert codes["SW-APP-905"] == "SA003"
 
-    print("ALL 8 REGRESSION TEST SUITES PASSED!")
+    # 9. Bilingual Project Name Match, Filler Stop-Words, Word-Boundary & Missing Project Guard
+    p_ideo1, m_ideo1 = w.search_properties("Ideo พระราม 9 อโศก", "test_uid_proj1")
+    assert m_ideo1 == "PROJECT_NAME_MATCH" and any(p["code"] == "1334412" for p in p_ideo1), (m_ideo1, p_ideo1)
+    p_ideo2, m_ideo2 = w.search_properties("มีคอนโด ideo สาทร ไหมครับ", "test_uid_proj2")
+    assert m_ideo2 == "PROJECT_NAME_MATCH" and any("สาทร" in p["title"] for p in p_ideo2) and all("บางนา" not in p["title"] for p in p_ideo2), (m_ideo2, p_ideo2)
+    _, m_vid = w.search_properties("video พระราม 9", "test_uid_proj3")
+    assert m_vid != "PROJECT_NAME_MATCH", m_vid
+    w.USER_SEARCH_CONTEXT.pop("test_uid_proj_miss", None)
+    _, m_miss = w.search_properties("คอนโด โนเบิล สาทร", "test_uid_proj_miss")
+    assert m_miss != "PROJECT_NAME_MATCH", m_miss
+    assert w.USER_SEARCH_CONTEXT.get("test_uid_proj_miss", {}).get("missing_project_name") == "โนเบิล", w.USER_SEARCH_CONTEXT.get("test_uid_proj_miss")
+
+    print("ALL 9 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":

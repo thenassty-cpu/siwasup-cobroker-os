@@ -1061,28 +1061,86 @@ def search_properties(query, user_id=None):
                 "status": "พร้อมเปิดให้เข้าชม"
             }], "EXACT_NPA_CODE"
 
-    # 2. Project / Title Keyword Match in Siwasup Portfolio (Smart Substring & Brand Parsing)
-    known_project_brands = [
-        "ซิกเนเจอร์", "มัณฑนา", "พาทิโอ", "ลุมพินี", "lumpini", "เพลส",
-        "ศุภาลัย", "ยูดีไลท์", "ชวนชื่น", "พฤกษา", "เซ็นทริค",
-        "ไอดีโอ", "แอสปาย", "ดีคอนโด", "พลัมคอนโด"
+    # 2. Project / Title Keyword Match in Siwasup Portfolio (Bilingual Alias & Brand Parsing)
+    project_brand_groups = [
+        ("ไอดีโอ", "ideo"),
+        ("ลุมพินี", "lumpini", "lpn"),
+        ("ศุภาลัย", "supalai"),
+        ("พฤกษลดา", "pruksalada"),
+        ("พฤกษา", "pruksa"),
+        ("แอสปาย", "aspire"),
+        ("ดีคอนโด", "dcondo"),
+        ("พลัมคอนโด", "พลัม", "plum"),
+        ("ยูดีไลท์", "u delight", "u-delight"),
+        ("พลีโน่", "pleno"),
+        ("ซิกเนเจอร์", "signature"),
+        ("มัณฑนา", "mantana"),
+        ("พาทิโอ", "patio"),
+        ("ชวนชื่น", "chuan chuen"),
+        ("เซ็นทริค", "centric"),
+        ("โนเบิล", "noble"),
+        ("เดอะไลน์", "the line"),
+        ("ริทึ่ม", "rhythm"),
+        ("วิลลาจจิโอ", "villaggio"),
+        ("เซนโทร", "centro"),
+        ("คาซ่า", "casa"),
+        ("ภัสสร", "passorn"),
+        ("เดอะแพลนท์", "the plant"),
     ]
-    detected_brand_kws = [k for k in known_project_brands if k.lower() in q_low]
-    stop_words = ["เป๊ะนะครับ", "เป็น", "ทวาน์โฮม", "ทาวน์โฮม", "บ้านเดี่ยว", "คอนโด", "ช่วยตรวจสอบให้หน่อย", "อยากนัดเปิดบ้าน", "ใกล้สถานีรถไฟฟ้า"]
-    raw_split = [w for w in re.split(r'\s+', query) if len(w) >= 3 and w not in stop_words and not w.startswith("ช่วย") and not w.startswith("อยาก")]
-    all_search_kws = list(set(raw_split + detected_brand_kws))
 
-    if detected_brand_kws or any(k in query for k in ["ซิกเนเจอร์", "มัณฑนา", "พาทิโอ", "ลุมพินี", "ชวนชื่น", "พฤกษา", "เซ็นทริค"]):
+    def _brand_in_query(term: str, text_low: str) -> bool:
+        if re.fullmatch(r'[a-z0-9\s\-]+', term):
+            return bool(re.search(r'(?<![a-z0-9])' + re.escape(term) + r'(?![a-z0-9])', text_low))
+        return term in text_low
+
+    detected_brand_aliases = []
+    detected_brand_label = ""
+    for grp in project_brand_groups:
+        for term in grp:
+            if _brand_in_query(term, q_low):
+                detected_brand_aliases.extend(grp)
+                if not detected_brand_label:
+                    detected_brand_label = grp[0]
+                break
+    detected_brand_aliases = list(dict.fromkeys(detected_brand_aliases))
+
+    stop_words = {
+        "เป๊ะนะครับ", "เป็น", "ทวาน์โฮม", "ทาวน์โฮม", "บ้านเดี่ยว", "คอนโด",
+        "ช่วยตรวจสอบให้หน่อย", "อยากนัดเปิดบ้าน", "ใกล้สถานีรถไฟฟ้า",
+        "แถว", "โซน", "ใกล้", "ช่วยหา", "ขอดู", "มี", "ไหม", "มั้ย", "หน่อย",
+        "ครับ", "ค่ะ", "นะ", "ราคา", "ไม่เกิน", "ล้าน", "บาท", "บ้าน", "หา",
+        "ขอ", "ดู", "ห้อง", "หลัง", "ที่", "ใน", "ให้", "ที", "อยู่", "หรือ",
+        "และ", "กับ", "อยากได้", "สนใจ", "ช่วย", "อยาก"
+    }
+    brand_set_low = {b.lower() for b in detected_brand_aliases}
+    raw_split = [w for w in re.split(r'\s+', query) if len(w) >= 2 and w not in stop_words and w.lower() not in brand_set_low and not w.startswith("ช่วย") and not w.startswith("อยาก")]
+
+    req_condo_only = any(w in q_low for w in ("คอนโด", "ห้องชุด", "condo"))
+    req_house_only = any(w in q_low for w in ("บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม", "ทาวน์เฮ้าส์", "หมู่บ้าน"))
+
+    if detected_brand_aliases:
         matched_siwa = []
         for sp in SIWASUP_PROPS:
-            title_desc = ((sp.get("title") or "") + " " + (sp.get("description") or "") + " " + (sp.get("location") or "")).lower()
-            score = sum(1 for kw in all_search_kws if kw.lower() in title_desc)
-            if score >= 1 and (not detected_brand_kws or any(dk.lower() in title_desc for dk in detected_brand_kws)):
-                matched_siwa.append((score, sp))
+            is_sold = (sp.get("status") == "sold_archive" or sp.get("is_image_soldout"))
+            cat_str = (sp.get("category") or "").lower()
+            if req_condo_only and "คอนโด" not in cat_str and "condo" not in cat_str:
+                continue
+            if req_house_only and ("คอนโด" in cat_str or "ที่ดิน" in cat_str):
+                continue
+            title_only = (sp.get("title") or "").lower()
+            title_desc = (title_only + " " + (sp.get("description") or "") + " " + (sp.get("location") or "")).lower()
+            if not any(_brand_in_query(dk.lower(), title_desc) for dk in detected_brand_aliases):
+                continue
+            brand_in_title = 3 if any(_brand_in_query(dk.lower(), title_only) for dk in detected_brand_aliases) else 1
+            extra_score = sum(1 for kw in raw_split if kw.lower() in title_desc)
+            score = (0 if is_sold else 100) + extra_score * 20 + brand_in_title * 5
+            matched_siwa.append((score, extra_score, sp))
         if matched_siwa:
+            if any(es > 0 for _, es, _ in matched_siwa):
+                matched_siwa = [x for x in matched_siwa if x[1] > 0]
             matched_siwa.sort(key=lambda x: x[0], reverse=True)
             out = []
-            for _, sp in matched_siwa[:3]:
+            for _, _, sp in matched_siwa[:5]:
                 out.append({
                     "code": str(sp.get("id")),
                     "bank": sp.get("bank_source") or "Siwasup",
@@ -1093,8 +1151,21 @@ def search_properties(query, user_id=None):
                     "status": "ขายแล้ว/ตัดสต็อก" if (sp.get("status") == "sold_archive" or sp.get("is_image_soldout")) else "พร้อมเปิดให้เข้าชม"
                 })
             if user_id:
-                USER_SEARCH_CONTEXT.setdefault(user_id, {})["last_matched"] = out
+                u_ctx = USER_SEARCH_CONTEXT.setdefault(user_id, {
+                    "types": [], "sub_kws": [], "locs": [], "max_p": None, "unlimited": False, "updated_at": time.time()
+                })
+                u_ctx["last_matched"] = out
+                u_ctx["updated_at"] = time.time()
+                u_ctx.pop("missing_project_name", None)
             return out, "PROJECT_NAME_MATCH"
+        elif user_id and detected_brand_label:
+            u_ctx = USER_SEARCH_CONTEXT.setdefault(user_id, {
+                "types": [], "sub_kws": [], "locs": [], "max_p": None, "unlimited": False, "updated_at": time.time()
+            })
+            u_ctx["missing_project_name"] = detected_brand_label
+            u_ctx["updated_at"] = time.time()
+    elif user_id and user_id in USER_SEARCH_CONTEXT:
+        USER_SEARCH_CONTEXT[user_id].pop("missing_project_name", None)
 
     # 3. Check if this is purely a workflow/process/booking question
     if any(w in q_low for w in WORKFLOW_KEYWORDS):
@@ -1113,6 +1184,8 @@ def search_properties(query, user_id=None):
         "unlimited": False,
         "updated_at": time.time()
     })
+    for _ck, _cv in (("types", []), ("sub_kws", []), ("locs", []), ("max_p", None), ("unlimited", False)):
+        ctx.setdefault(_ck, list(_cv) if isinstance(_cv, list) else _cv)
 
     # If this turn is simply "มีไหม", "มีหรือเปล่า", "มีห้องไหม" and we recently matched a project:
     if any(q_low == trigger or q_low.startswith(trigger) for trigger in ["มีไหม", "มีมั้ย", "มีหรือเปล่า", "มีมั่งไหม", "ขอดูหน่อย", "ส่งมาดู"]) and ctx.get("last_matched"):
@@ -1256,17 +1329,17 @@ def search_properties(query, user_id=None):
     has_trigger = any(w in q_low for w in SEARCH_ACTION_KEYWORDS) or bool(m_count) or bool(m_count2) or any(w in q_low for w in ['ขอไป', 'ขอเพิ่ม', 'เอาอีก', 'ส่งมาอีก'])
     has_type = bool(new_types)
     has_loc = bool(new_locs)
-    has_price = bool(parse_price_range(query)[1]) or ctx["unlimited"]
+    has_price = bool(parse_price_range(query)[1]) or bool(ctx.get("unlimited", False))
 
     if not (has_trigger or has_type or has_loc or has_price):
         return [], "NOT_PROPERTY_SEARCH"
 
     # Search Catalog using effective Context
-    eff_types = ctx["types"]
-    eff_locs = ctx["locs"]
+    eff_types = ctx.get("types", [])
+    eff_locs = ctx.get("locs", [])
     eff_min_p = ctx.get("min_p")
-    eff_max_p = ctx["max_p"]
-    eff_unlimited = ctx["unlimited"]
+    eff_max_p = ctx.get("max_p")
+    eff_unlimited = bool(ctx.get("unlimited", False))
 
     # When query is too vague (e.g. only says 'อยากได้บ้าน', 'หาบ้าน', 'สนใจคอนโด')
     # without specifying ANY location, price, or explicit dump command:
@@ -1505,15 +1578,23 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
         )
         return msg, [], "EMPTY_SEARCH_RESULT", []
 
+    missing_proj = USER_SEARCH_CONTEXT.get(user_id, {}).pop("missing_project_name", None) if user_id else None
     if matched_props:
         prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(user_id, {}))
         flood_guard = ""
         if any(w in user_text for w in ("น้ำไม่ท่วม", "ไม่ท่วม", "น้ำท่วม")):
             flood_guard = "\n[คำสั่งความปลอดภัย]: ผู้ใช้ระบุเรื่อง 'น้ำไม่ท่วม' — ห้ามรับรองหรือการันตีเองเด็ดขาดว่าทรัพย์เหล่านี้น้ำไม่ท่วม 100% ให้แนะนำทรัพย์ตามทำเล/งบ พร้อมระบุชัดเจนว่า 'ข้อมูลประวัติ/ความเสี่ยงน้ำท่วมของแต่ละแปลง แนะนำให้ตรวจสอบระดับถนนและสอบถามนิติบุคคลหน้างานจริงในวันเข้าชมครับ'"
+        project_guard = ""
+        if missing_proj and search_mode not in ("PROJECT_NAME_MATCH", "EXACT_SIWASUP_CODE", "EXACT_NPA_CODE", "WORKFLOW_QUESTION"):
+            project_guard = (
+                f"\n[คำสั่งเฉพาะเรื่องชื่อโครงการ]: ผู้ใช้ระบุชื่อโครงการ '{missing_proj}' แต่ในระบบยังไม่มีทรัพย์ของโครงการนี้ว่างอยู่โดยตรง "
+                f"ห้ามทำเหมือนว่าทรัพย์ที่แสดงเป็นโครงการ {missing_proj} เด็ดขาด ให้แจ้งตรงๆ อย่างสุภาพขึ้นต้นก่อนว่า "
+                f"'ตอนนี้ในระบบยังไม่มีโครงการ {missing_proj} ว่างอยู่โดยตรงครับ น้องศิวาเลยคัดทรัพย์ในโซนใกล้เคียงมาให้พิจารณาแทนดังนี้ครับ'"
+            )
         prompt_parts.append(
             f"\n[ข้อมูลทรัพย์จริงที่ระบบดึงมาให้ตอบ ({search_mode}) ทั้งหมด {len(matched_props)} หลัง]:\n"
             + json.dumps(matched_props, ensure_ascii=False, indent=2)
-            + f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบทั้ง {len(matched_props)} หลัง อย่าตัดทิ้งหรือสรุปย่อ ระบุรหัสทรัพย์ ราคา และทำเลให้ครบถ้วนทุกแปลง และแนบลิงก์ดูทั้งหมดที่ตรงเงื่อนไข: {prefiltered_url}{flood_guard}"
+            + f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบทั้ง {len(matched_props)} หลัง อย่าตัดทิ้งหรือสรุปย่อ ระบุรหัสทรัพย์ ราคา และทำเลให้ครบถ้วนทุกแปลง และแนบลิงก์ดูทั้งหมดที่ตรงเงื่อนไข: {prefiltered_url}{flood_guard}{project_guard}"
         )
     elif search_mode == "TOO_VAGUE_NEEDS_MORE_INFO":
         ctx_types = USER_SEARCH_CONTEXT.get(user_id, {}).get("types", [])
