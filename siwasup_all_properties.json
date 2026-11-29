@@ -100373,7 +100373,7 @@
     "sub_source": "KTB",
     "province": "กรุงเทพมหานคร",
     "is_bkk_vicinity": true,
-    "price": "8,330,000 บาท",
+    "price": "10,780,000 บาท",
     "size": "70.2 ตร.ว.",
     "usable_area": "อาคาร 3 ชั้น",
     "bedrooms": "5 ห้องนอน",
@@ -100397,11 +100397,7 @@
     "lat": 13.778528,
     "lng": 100.705806,
     "province_th": "กรุงเทพมหานคร",
-    "beneficiary": "ไม่มีผู้ใช้ประโยชน์ในทรัพย์",
-    "original_price": "10,780,000 บาท",
-    "special_price": "8,330,000 บาท",
-    "promo_start_date": "2026-10-06",
-    "promo_end_date": "2026-12-16"
+    "beneficiary": "ไม่มีผู้ใช้ประโยชน์ในทรัพย์"
   },
   {
     "id": "KTB-66BK010500606",
@@ -114278,7 +114274,7 @@
     "beneficiary": "ไม่มีผู้ใช้ประโยชน์ในทรัพย์",
     "original_price": "2,860,000 บาท",
     "special_price": "2,435,000 บาท",
-    "promo_start_date": "2026-10-06",
+    "promo_start_date": "2026-11-29",
     "promo_end_date": "2026-12-16"
   },
   {
@@ -116188,7 +116184,7 @@
     "sub_source": "KTB",
     "province": "กรุงเทพมหานคร",
     "is_bkk_vicinity": true,
-    "price": "4,400,000",
+    "price": "3,400,000 บาท",
     "size": "30.2 ตร.ม.",
     "usable_area": "อาคาร 15 ชั้น",
     "bedrooms": "1 ห้องนอน",
@@ -116222,7 +116218,11 @@
     "lng": 100.5018,
     "latitude": 13.7563,
     "longitude": 100.5018,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "original_price": "4,400,000 บาท",
+    "special_price": "3,400,000 บาท",
+    "promo_start_date": "2026-11-28",
+    "promo_end_date": "2027-06-30"
   },
   {
     "id": "KTB-63MT010502931",
