@@ -2359,8 +2359,14 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
     if view_all_url and len(bubbles) < 10:
         from urllib.parse import quote as _url_quote
         short_share_url = create_shortlink(view_all_url, agent_ref=agent_ref)
+        short_code = short_share_url.rsplit("/g/", 1)[-1] if "/g/" in short_share_url else ""
         share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_share_url}"
         share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
+        copy_action = (
+            {"type": "postback", "label": "ขอลิงก์คัดลอก ❐", "data": f"copy_shortlink:{short_code}"}
+            if short_code
+            else {"type": "message", "label": "ขอลิงก์คัดลอก ❐", "text": "ขอลิงก์"}
+        )
         bubbles.append({
             "type": "bubble",
             "size": "kilo",
@@ -2396,7 +2402,7 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
                             {"type": "separator", "color": "#E2E8F0", "margin": "sm"},
                             {"type": "button", "style": "primary", "color": "#990000", "height": "sm", "margin": "sm", "action": {"type": "uri", "label": "เปิดดูทั้งหมด ↗", "uri": view_all_url}},
                             {"type": "button", "style": "primary", "color": "#B45309", "height": "sm", "action": {"type": "uri", "label": "ส่งต่อให้ลูกค้า →", "uri": share_uri}},
-                            {"type": "button", "style": "secondary", "height": "sm", "action": {"type": "message", "label": "ขอลิงก์คัดลอก ❐", "text": "ขอลิงก์"}}
+                            {"type": "button", "style": "secondary", "height": "sm", "action": copy_action}
                         ]
                     }
                 ]
@@ -6809,6 +6815,24 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             "latency_ms": 0
                         })
                     threading.Thread(target=process_follow, args=(user_id, reply_token), daemon=True).start()
+
+                elif ev_type == 'postback':
+                    pb_data = str((event.get('postback') or {}).get('data') or '').strip()
+                    reply_token = event.get('replyToken')
+
+                    def process_postback(rtoken, pdata):
+                        if not rtoken:
+                            return
+                        if pdata.startswith("copy_shortlink:"):
+                            sc = pdata.split(":", 1)[1].strip()
+                            if re.fullmatch(r'[a-zA-Z0-9_-]{4,24}', sc) and load_shortlinks().get(sc):
+                                base = globals().get("PUBLIC_BASE_URL", "https://siwasup-cobroker-os.onrender.com").rstrip("/")
+                                short_u = f"{base}/g/{sc}"
+                                reply_line(rtoken, f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_u}")
+                            else:
+                                reply_line(rtoken, "ขออภัยครับ ลิงก์ชุดนี้ไม่พบหรือหมดอายุแล้ว รบกวนค้นหาใหม่อีกครั้งนะครับ")
+
+                    threading.Thread(target=process_postback, args=(reply_token, pb_data), daemon=True).start()
 
                 elif ev_type == 'message':
                     msg = event.get('message', {})

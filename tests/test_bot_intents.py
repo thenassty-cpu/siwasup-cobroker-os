@@ -94,6 +94,8 @@ def run_tests():
     assert len(btns) == 3, len(btns)
     assert all(len(b["action"]["label"]) <= 20 for b in btns), [b["action"]["label"] for b in btns]
     assert btns[1]["action"]["uri"].startswith("https://line.me/R/share?text=")
+    assert btns[2]["action"]["type"] == "postback"
+    assert btns[2]["action"]["data"].startswith("copy_shortlink:")
 
     # 11. Shortlink Creation, Open-Redirect Guard & Share URL Integration
     assert w.create_shortlink("https://evil.example.com/phish", "SW001") == "https://evil.example.com/phish"
