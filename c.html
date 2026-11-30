@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ศิวาทรัพย์ แอสเซท — แคตตาล็อกทรัพย์ NPA และบ้านมือสอง</title>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siwasup.com/">
+  <meta property="og:title" content="ศิวาทรัพย์ แอสเซท — แคตตาล็อกทรัพย์ NPA และบ้านมือสอง">
+  <meta property="og:description" content="ศูนย์รวมทรัพย์สินรอการขาย (NPA) บ้านเดี่ยว ทาวน์เฮาส์ คอนโด และที่ดินคัดสรรคุณภาพมาตรฐานธนาคาร นัดชมทรัพย์และรับคำปรึกษาผ่านตัวแทนศิวาทรัพย์">
+  <meta property="og:image" content="https://assets.siwasup.com/assets/siwasup_og_logo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ศิวาทรัพย์ แอสเซท — แคตตาล็อกทรัพย์ NPA และบ้านมือสอง">
+  <meta name="twitter:description" content="ศูนย์รวมทรัพย์สินรอการขาย (NPA) และบ้านมือสองคุณภาพมาตรฐานธนาคาร">
+  <meta name="twitter:image" content="https://assets.siwasup.com/assets/siwasup_og_logo.png">
+
+  <link rel="icon" type="image/svg+xml" href="https://assets.siwasup.com/siwasup_logo.svg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Prompt", sans-serif;
+      background: radial-gradient(circle at 50% 20%, #2A1C16 0%, #150E0B 100%);
+      color: #F5EBE1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 20px;
+      padding: 32px 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      display: block;
+      animation: pulse 2s infinite ease-in-out;
+    }
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #E6C875;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    p {
+      font-size: 0.85rem;
+      color: #C7B299;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: #D4AF37;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 18px;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #C2A460 0%, #967332 100%);
+      color: #1A110B;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(194, 164, 96, 0.3);
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(194, 164, 96, 0.4);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="https://assets.siwasup.com/siwasup_logo.svg" alt="ศิวาทรัพย์" class="logo" onerror="this.style.display='none'">
+    <div class="spinner" id="spinner"></div>
+    <h1>กำลังเปิดแคตตาล็อกทรัพย์...</h1>
+    <p id="subtext">ศิวาทรัพย์ Co-Broker OS กำลังพาคุณไปยังหน้าทรัพย์สินที่คัดสรร</p>
+    <a href="https://assets.siwasup.com/catalog.html?view=client" class="btn" id="fallbackBtn">เข้าสู่แคตตาล็อกทันที</a>
+  </div>
+
+  <script>
+    (function () {
+      // Known aliases
+      const ALIASES = {
+        'jeab': 'SW001',
+        'gool': 'SW001',
+        'bua': 'SW002',
+        'poppy': 'SW003',
+        'ton': 'SW004',
+        'nassty': 'SW004',
+        'lily': 'SW005',
+        'boss': 'SW001',
+        'admin': 'SW001'
+      };
+
+      function sanitizeCode(str) {
+        if (!str) return '';
+        return String(str).trim().replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 32);
+      }
+
+      function resolveTarget() {
+        const fullSearch = window.location.search || '';
+        const rawHash = (window.location.hash || '').replace(/^#/, '');
+        const params = new URLSearchParams(fullSearch);
+
+        // 1. Check pathname first (e.g. /c/SW004 or /c/ton)
+        const pathname = window.location.pathname || '';
+        const pathMatch = pathname.match(/\/c\/([^\/?#]+)/i);
+        let code = '';
+        if (pathMatch && pathMatch[1]) {
+          code = pathMatch[1];
+        }
+
+        // 2. Check explicit query params (?c=, ?code=, ?ref=, ?s=)
+        if (!code) {
+          code = params.get('c') || params.get('code') || params.get('ref') || params.get('s') || '';
+        }
+
+        // 3. Shorthand query check (?SW001 or ?jeab)
+        if (!code && fullSearch.length > 1) {
+          const firstKey = fullSearch.substring(1).split('&')[0].split('=')[0];
+          if (firstKey && !['view', 't', 'prop', 'property', 'ids', 'cat', 'province', 'src'].includes(firstKey)) {
+            code = firstKey;
+          }
+        }
+        if (!code && rawHash) {
+          code = rawHash;
+        }
+
+        // Clean any leading '/c/' or '/'
+        code = code.replace(/^\/?(c\/)?/, '');
+        code = sanitizeCode(code);
+
+        const lowerCode = code.toLowerCase();
+        let finalRef = 'SW001'; // Default Supreme Executive
+
+        if (ALIASES[lowerCode]) {
+          finalRef = ALIASES[lowerCode];
+        } else if (/^(SW|SA|S)\d+$/i.test(code)) {
+          finalRef = code.toUpperCase();
+        } else if (/^[a-zA-Z0-9_\-]{3,16}$/.test(code)) {
+          // If 8-char hex code, it could be a shortlink code
+          if (/^[a-f0-9]{8}$/i.test(code)) {
+            // Shortlink pattern - let catalog or redirect handle or map
+            finalRef = 'SW001';
+          } else {
+            finalRef = code.toUpperCase();
+          }
+        }
+
+        // Build target URL strictly within assets.siwasup.com/catalog.html
+        const target = new URL('https://assets.siwasup.com/catalog.html');
+        target.searchParams.set('view', 'client'); // Fail-Closed Client Default rule!
+        target.searchParams.set('ref', finalRef);
+
+        // Preserve client tracking &t= if present
+        const tParam = params.get('t');
+        if (tParam && /^[a-zA-Z0-9_\-]{4,32}$/.test(tParam)) {
+          target.searchParams.set('t', tParam);
+        }
+
+        // Preserve specific property ID if present (?prop= or ?property=)
+        const propParam = params.get('prop') || params.get('property');
+        if (propParam) {
+          target.searchParams.set('prop', sanitizeCode(propParam));
+        }
+
+        // Preserve multi-property bundle (?ids=)
+        const idsParam = params.get('ids');
+        if (idsParam) {
+          target.searchParams.set('ids', idsParam.replace(/[^a-zA-Z0-9_,\-]/g, '').slice(0, 500));
+        }
+
+        // Preserve category or province filters
+        const cat = params.get('cat');
+        if (cat) target.searchParams.set('cat', cat.slice(0, 50));
+        const prov = params.get('province');
+        if (prov) target.searchParams.set('province', prov.slice(0, 50));
+
+        // Source tag
+        target.searchParams.set('src', params.get('src') || 'shortlink');
+
+        return target.toString();
+      }
+
+      try {
+        const dest = resolveTarget();
+        const btn = document.getElementById('fallbackBtn');
+        if (btn) btn.href = dest;
+
+        // Instant redirect without browser history clogging
+        window.location.replace(dest);
+      } catch (err) {
+        console.error('Redirect error:', err);
+        window.location.replace('https://assets.siwasup.com/catalog.html?view=client');
+      }
+    })();
+  </script>
+</body>
+</html>

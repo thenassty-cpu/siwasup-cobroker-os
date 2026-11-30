@@ -5751,7 +5751,8 @@
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
-      const targetUrl = `${getBaseUrl()}?view=client&property=${safePropId}&ref=${ref}&src=facebook${tParam}`;
+      // Clean vanity shortlink on official domain (siwasup.com/c/...)
+      const targetUrl = `https://siwasup.com/c/${ref}?prop=${safePropId}${tParam}`;
 
       if (window.SiwasupAgents && typeof window.SiwasupAgents.award === 'function' && rawRef) {
         window.SiwasupAgents.award(rawRef, 'smart_share_click', { channel: 'facebook', propId: p.id });
@@ -5777,7 +5778,8 @@
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
-      const targetUrl = `${getBaseUrl()}?view=client&property=${safePropId}&ref=${ref}&src=facebook${tParam}`;
+      // Clean vanity shortlink on official domain (siwasup.com/c/...)
+      const targetUrl = `https://siwasup.com/c/${ref}?prop=${safePropId}${tParam}`;
 
       const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p) : (p.title || `ทรัพย์ NPA #${p.id}`));
       const price = p.price || '';
@@ -6010,15 +6012,11 @@
       const profile = (typeof getAgentProfile === 'function') ? getAgentProfile(code) : null;
       const agentName = profile ? (profile.shortName || profile.name) : code;
 
-      // Always prefer corporate production domain assets.siwasup.com for client sharing
-      const base = (typeof window !== 'undefined' && window.location && window.location.hostname && window.location.hostname.includes('siwasup.com'))
-        ? (typeof getBaseUrl === 'function' ? getBaseUrl() : window.location.href.split('?')[0])
-        : 'https://assets.siwasup.com/catalog.html';
-
-      const targetUrl = `${base}?view=client&ref=${encodeURIComponent(code)}&src=agent_share`;
+      // Official clean shortlink on root domain (siwasup.com/c/...) with automatic client view redirect
+      const targetUrl = `https://siwasup.com/c/${encodeURIComponent(code)}`;
 
       if (typeof copyTextToClipboard === 'function') {
-        copyTextToClipboard(targetUrl, `✅ คัดลอกลิงก์แคตตาล็อกของ [${agentName} (${code})] แล้ว! นำไปส่งใน LINE หรือแชร์ให้ลูกค้าได้เลยครับ`);
+        copyTextToClipboard(targetUrl, `✅ คัดลอกลิงก์แคตตาล็อก [${targetUrl}] ของ [${agentName}] แล้ว! นำไปโพสต์ Facebook หรือส่ง LINE ได้เลยครับ`);
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(targetUrl).then(() => {
           if (typeof showToast === 'function') showToast(`✅ คัดลอกลิงก์แคตตาล็อกของ [${agentName} (${code})] แล้ว!`);
