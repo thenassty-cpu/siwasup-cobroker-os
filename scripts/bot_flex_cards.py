@@ -1,22 +1,35 @@
 """LINE Flex Message builders for Siwasup Co-Broker OS."""
+import re
 from urllib.parse import quote as _url_quote, urlencode as _url_encode
+
+
+def _sanitize_client_title(raw_title: str) -> str:
+    """Sanitize internal bank prefixes and NPA terms for client-facing cards."""
+    t = str(raw_title or "").strip()
+    t = re.sub(r'^(?:ทรัพย์\s*NPA\s*(?:KTB|TTB|SCB|KBANK|SAM|BBL|BAY|GSB|GHB|ALPHA|PAMCO|กสิกร|ไทยพาณิชย์|กรุงไทย|ทหารไทย|ทีทีบี|กรุงศรี|ออมสิน|อาคารสงเคราะห์|บสส\.|ธนาคาร|ทรัพย์หลุดจำนอง)?\s*:\s*)', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'\b(?:KTB|TTB|SCB|KBANK|SAM|BBL|BAY|GSB|GHB|ALPHA|PAMCO)\b', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'(?:กสิกร|ไทยพาณิชย์|กรุงไทย|ทหารไทย|ทีทีบี|กรุงศรี|ออมสิน|อาคารสงเคราะห์|บสส\.|ธนาคาร|ทรัพย์หลุดจำนอง)', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'\s{2,}', ' ', t).strip(' :-')
+    return t or "ทรัพย์คัดสรรพิเศษ ศิวาทรัพย์"
 
 
 def build_property_flex_bubble(prop, client_name="คุณลูกค้า", agent_ref="SW000", mask_fn=None, price_fn=None):
     """Build a single property Flex bubble with masked client-safe code."""
     pid = str(prop.get("id") or prop.get("code") or "")
     masked_pid = mask_fn(pid) if mask_fn else pid
-    title = str(prop.get("title") or "ทรัพย์คัดสรรพิเศษ ศิวาทรัพย์")
+    title = _sanitize_client_title(prop.get("title"))
     price = price_fn(prop.get("price")) if price_fn else str(prop.get("price") or "-")
     category = str(prop.get("category") or "อสังหาริมทรัพย์")
     location = str(prop.get("location") or "กรุงเทพมหานครและปริมณฑล")
     size_str = str(prop.get("size") or prop.get("usable_area") or "")
 
-    img_url = prop.get("main_image") or "https://assets.siwasup.com/fallback_property.jpg"
-    if not img_url.startswith("http"):
+    img_url = str(prop.get("main_image") or "").strip()
+    if not img_url.startswith("https://"):
         img_url = "https://assets.siwasup.com/fallback_property.jpg"
 
-    detail_url = f"https://assets.siwasup.com/catalog.html?id={masked_pid}&property={masked_pid}&ref={agent_ref}&view=client&src=flex_carousel#prop-{masked_pid}"
+    safe_pid_enc = _url_quote(str(masked_pid), safe="")
+    safe_ref_enc = _url_quote(str(agent_ref or "SW000"), safe="")
+    detail_url = f"https://assets.siwasup.com/catalog.html?id={safe_pid_enc}&property={safe_pid_enc}&ref={safe_ref_enc}&view=client&src=flex_carousel#prop-{safe_pid_enc}"
 
     return {
         "type": "bubble",
@@ -44,7 +57,7 @@ def build_property_flex_bubble(prop, client_name="คุณลูกค้า", 
                         {"type": "text", "text": category, "size": "xxs", "color": "#666666", "align": "end"},
                     ],
                 },
-                {"type": "text", "text": title, "weight": "bold", "size": "sm", "wrap": True, "maxLines": 2, "color": "#1D1D1D"},
+                {"type": "text", "text": title[:60], "weight": "bold", "size": "sm", "wrap": True, "maxLines": 2, "color": "#1D1D1D"},
                 {"type": "text", "text": price, "weight": "bold", "size": "md", "color": "#8B0000"},
                 {
                     "type": "box",
@@ -89,8 +102,9 @@ def build_property_flex_carousel(
     mask_fn=None,
     price_fn=None,
     shortlink_fn=None,
+    is_agent=False,
 ):
-    """Build property Flex Carousel with framed minimal AGENT TOOLS card at the end."""
+    """Build property Flex Carousel with framed minimal AGENT TOOLS card at the end (or clean Client card for visitors)."""
     max_items = 9 if view_all_url else 10
     bubbles = [
         build_property_flex_bubble(p, client_name, agent_ref, mask_fn=mask_fn, price_fn=price_fn)
@@ -99,68 +113,110 @@ def build_property_flex_carousel(
     if not bubbles:
         return None
     if view_all_url and len(bubbles) < 10:
-        curated_ids = ",".join(
-            (mask_fn(str(p.get("id") or p.get("code") or "")) if mask_fn else str(p.get("id") or p.get("code") or ""))
-            for p in props[:max_items] if p and (p.get("id") or p.get("code"))
-        )
-        curated_client_url = (
-            "https://assets.siwasup.com/catalog.html?" + _url_encode({
-                "view": "client",
-                "ref": agent_ref or "SW000",
-                "ids": curated_ids,
+        if is_agent:
+            curated_ids = ",".join(
+                (mask_fn(str(p.get("id") or p.get("code") or "")) if mask_fn else str(p.get("id") or p.get("code") or ""))
+                for p in props[:max_items] if p and (p.get("id") or p.get("code"))
+            )
+            curated_client_url = (
+                "https://assets.siwasup.com/catalog.html?" + _url_encode({
+                    "view": "client",
+                    "ref": agent_ref or "SW000",
+                    "ids": curated_ids,
+                })
+                if curated_ids else view_all_url
+            )
+            short_share_url = shortlink_fn(curated_client_url, agent_ref=agent_ref) if shortlink_fn else curated_client_url
+            short_code = short_share_url.rsplit("/g/", 1)[-1] if "/g/" in short_share_url else ""
+            share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_share_url}"
+            share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
+            copy_action = (
+                {"type": "postback", "label": "รับลิงก์ในแชต ❐", "data": f"copy_shortlink:{short_code}"}
+                if short_code
+                else {"type": "message", "label": "รับลิงก์ในแชต ❐", "text": "ขอลิงก์"}
+            )
+            bubbles.append({
+                "type": "bubble",
+                "size": "kilo",
+                "header": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#18181B",
+                    "paddingAll": "14px",
+                    "contents": [
+                        {"type": "text", "text": "AGENT TOOLS", "weight": "bold", "size": "xs", "color": "#D4AF37"},
+                        {"type": "text", "text": f"เครื่องมือตัวแทน • รหัส {agent_ref}", "size": "sm", "weight": "bold", "color": "#FFFFFF", "margin": "xs"},
+                    ],
+                },
+                "body": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#F8FAFC",
+                    "paddingAll": "14px",
+                    "spacing": "sm",
+                    "contents": [
+                        {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#FFFFFF",
+                            "borderColor": "#CBD5E1",
+                            "borderWidth": "1px",
+                            "cornerRadius": "10px",
+                            "paddingAll": "12px",
+                            "spacing": "sm",
+                            "contents": [
+                                {"type": "text", "text": "จัดการลิงก์และส่งต่อลูกค้า", "weight": "bold", "size": "sm", "color": "#0F172A"},
+                                {"type": "text", "text": "เลือกเปิดดูเอง ส่งต่อให้ลูกค้าใน LINE หรือขอลิงก์ไปคัดลอกโพสต์ได้เลยครับ", "size": "xs", "color": "#475569", "wrap": True},
+                                {"type": "separator", "color": "#E2E8F0", "margin": "sm"},
+                                {"type": "button", "style": "primary", "color": "#990000", "height": "sm", "margin": "sm", "action": {"type": "uri", "label": "เปิดดูทั้งหมด ↗", "uri": view_all_url}},
+                                {"type": "button", "style": "primary", "color": "#B45309", "height": "sm", "action": {"type": "uri", "label": "ส่งต่อให้ลูกค้า →", "uri": share_uri}},
+                                {"type": "button", "style": "secondary", "height": "sm", "action": copy_action},
+                            ],
+                        }
+                    ],
+                },
             })
-            if curated_ids else view_all_url
-        )
-        short_share_url = shortlink_fn(curated_client_url, agent_ref=agent_ref) if shortlink_fn else curated_client_url
-        short_code = short_share_url.rsplit("/g/", 1)[-1] if "/g/" in short_share_url else ""
-        share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_share_url}"
-        share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
-        copy_action = (
-            {"type": "postback", "label": "รับลิงก์ในแชต ❐", "data": f"copy_shortlink:{short_code}"}
-            if short_code
-            else {"type": "message", "label": "รับลิงก์ในแชต ❐", "text": "ขอลิงก์"}
-        )
-        bubbles.append({
-            "type": "bubble",
-            "size": "kilo",
-            "header": {
-                "type": "box",
-                "layout": "vertical",
-                "backgroundColor": "#18181B",
-                "paddingAll": "14px",
-                "contents": [
-                    {"type": "text", "text": "AGENT TOOLS", "weight": "bold", "size": "xs", "color": "#D4AF37"},
-                    {"type": "text", "text": f"เครื่องมือตัวแทน • รหัส {agent_ref}", "size": "sm", "weight": "bold", "color": "#FFFFFF", "margin": "xs"},
-                ],
-            },
-            "body": {
-                "type": "box",
-                "layout": "vertical",
-                "backgroundColor": "#F8FAFC",
-                "paddingAll": "14px",
-                "spacing": "sm",
-                "contents": [
-                    {
-                        "type": "box",
-                        "layout": "vertical",
-                        "backgroundColor": "#FFFFFF",
-                        "borderColor": "#CBD5E1",
-                        "borderWidth": "1px",
-                        "cornerRadius": "10px",
-                        "paddingAll": "12px",
-                        "spacing": "sm",
-                        "contents": [
-                            {"type": "text", "text": "จัดการลิงก์และส่งต่อลูกค้า", "weight": "bold", "size": "sm", "color": "#0F172A"},
-                            {"type": "text", "text": "เลือกเปิดดูเอง ส่งต่อให้ลูกค้าใน LINE หรือขอลิงก์ไปคัดลอกโพสต์ได้เลยครับ", "size": "xs", "color": "#475569", "wrap": True},
-                            {"type": "separator", "color": "#E2E8F0", "margin": "sm"},
-                            {"type": "button", "style": "primary", "color": "#990000", "height": "sm", "margin": "sm", "action": {"type": "uri", "label": "เปิดดูทั้งหมด ↗", "uri": view_all_url}},
-                            {"type": "button", "style": "primary", "color": "#B45309", "height": "sm", "action": {"type": "uri", "label": "ส่งต่อให้ลูกค้า →", "uri": share_uri}},
-                            {"type": "button", "style": "secondary", "height": "sm", "action": copy_action},
-                        ],
-                    }
-                ],
-            },
-        })
+        else:
+            # Customer / Prospect view: Clean explore card without agent tools
+            bubbles.append({
+                "type": "bubble",
+                "size": "kilo",
+                "header": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#FAF7F2",
+                    "paddingAll": "14px",
+                    "contents": [
+                        {"type": "text", "text": "SIWASUP ASSET", "weight": "bold", "size": "xs", "color": "#8C734B"},
+                        {"type": "text", "text": "เลือกชมบ้านเพิ่มเติม", "size": "sm", "weight": "bold", "color": "#2C2218", "margin": "xs"},
+                    ],
+                },
+                "body": {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#FFFFFF",
+                    "paddingAll": "14px",
+                    "spacing": "sm",
+                    "contents": [
+                        {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#FFFDF9",
+                            "borderColor": "#E6DFD3",
+                            "borderWidth": "1px",
+                            "cornerRadius": "10px",
+                            "paddingAll": "12px",
+                            "spacing": "sm",
+                            "contents": [
+                                {"type": "text", "text": "ดูรายการทรัพย์ในทำเลนี้", "weight": "bold", "size": "sm", "color": "#2C2218"},
+                                {"type": "text", "text": "กดเพื่อเปิดดูแคตตาล็อกบ้านและที่ดินในโซนนี้เพิ่มเติมได้ทันทีครับ", "size": "xs", "color": "#6B5E4F", "wrap": True},
+                                {"type": "separator", "color": "#E6DFD3", "margin": "sm"},
+                                {"type": "button", "style": "primary", "color": "#990000", "height": "sm", "margin": "sm", "action": {"type": "uri", "label": "เปิดดูทั้งหมด ↗", "uri": view_all_url}},
+                            ],
+                        }
+                    ],
+                },
+            })
     return {
         "type": "flex",
         "altText": f"🏠 คัดสรรทรัพย์พิเศษ {len(props[:max_items])} หลัง สำหรับ {client_name} (ศิวาทรัพย์ Co-Broker)",
@@ -174,8 +230,10 @@ def build_property_gallery_flex_carousel(prop, agent_ref="SW000", mask_fn=None):
         return None
     pid = str(prop.get("id") or prop.get("code") or "")
     masked_pid = mask_fn(pid) if mask_fn else pid
-    detail_url = f"https://assets.siwasup.com/catalog.html?id={masked_pid}&property={masked_pid}&ref={agent_ref}&view=client&src=gallery_carousel#prop-{masked_pid}"
-    title = str(prop.get("title") or f"ทรัพย์รหัส {masked_pid}")[:60]
+    safe_pid_enc = _url_quote(str(masked_pid), safe="")
+    safe_ref_enc = _url_quote(str(agent_ref or "SW000"), safe="")
+    detail_url = f"https://assets.siwasup.com/catalog.html?id={safe_pid_enc}&property={safe_pid_enc}&ref={safe_ref_enc}&view=client&src=gallery_carousel#prop-{safe_pid_enc}"
+    title = _sanitize_client_title(prop.get("title") or f"ทรัพย์รหัส {masked_pid}")[:60]
 
     raw_imgs = []
     if prop.get("main_image"):

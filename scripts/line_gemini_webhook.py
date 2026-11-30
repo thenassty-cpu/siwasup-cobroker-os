@@ -1632,7 +1632,7 @@ SYSTEM_INSTRUCTION = """คุณคือ "น้องศิวา" (Siwasup A
 9. กฎเรื่องลิงก์เว็บไซต์ (ห้ามโกหกและห้ามแต่ง URL ปลอม): ห้ามบอกว่า LINE ส่งลิงก์เว็บไซต์ไม่ได้เด็ดขาด และห้ามแต่งโดเมนหรือ URL ขึ้นมาเอง (เช่น siwasupasset.com) หากต้องส่งลิงก์แคตตาล็อก ให้ใช้เฉพาะ https://assets.siwasup.com/catalog.html?view=client เท่านั้นครับ"""
 
 
-def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
+def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=False):
     matched_props, search_mode = search_properties(user_text, user_id=user_id)
     if str(search_mode).startswith("GEO_CONFLICT_CONFIRM:"):
         zones = search_mode.split(":", 1)[1].split("|")
@@ -1678,10 +1678,22 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
                 f"ห้ามทำเหมือนว่าทรัพย์ที่แสดงเป็นโครงการ {missing_proj} เด็ดขาด ให้แจ้งตรงๆ อย่างสุภาพขึ้นต้นก่อนว่า "
                 f"'ตอนนี้ในระบบยังไม่มีโครงการ {missing_proj} ว่างอยู่โดยตรงครับ น้องศิวาเลยคัดทรัพย์ในโซนใกล้เคียงมาให้พิจารณาแทนดังนี้ครับ'"
             )
+        prompt_props = matched_props
+        if not is_agent:
+            prompt_props = []
+            for p_orig in matched_props:
+                p_copy = dict(p_orig)
+                p_copy["code"] = _mask_client_prop_code(str(p_copy.get("code") or ""))
+                p_copy["bank"] = "ศิวาทรัพย์"
+                if "title" in p_copy:
+                    p_copy["title"] = _sanitize_client_title(p_copy["title"])
+                if "description" in p_copy:
+                    p_copy["description"] = _sanitize_client_title(p_copy["description"])
+                prompt_props.append(p_copy)
         prompt_parts.append(
-            f"\n[ข้อมูลทรัพย์จริงที่ระบบดึงมาให้ตอบ ({search_mode}) ทั้งหมด {len(matched_props)} หลัง]:\n"
-            + json.dumps(matched_props, ensure_ascii=False, indent=2)
-            + f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบทั้ง {len(matched_props)} หลัง อย่าตัดทิ้งหรือสรุปย่อ ระบุรหัสทรัพย์ ราคา และทำเลให้ครบถ้วนทุกแปลง และไม่ต้องวาง URL ยาวๆ ลงในข้อความ (ระบบจะส่งการ์ดปุ่มกด 'เครื่องมือตัวแทน' แนบไปให้ท้าย Carousel โดยอัตโนมัติ){flood_guard}{project_guard}"
+            f"\n[ข้อมูลทรัพย์จริงที่ระบบดึงมาให้ตอบ ({search_mode}) ทั้งหมด {len(prompt_props)} หลัง]:\n"
+            + json.dumps(prompt_props, ensure_ascii=False, indent=2)
+            + f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบทั้ง {len(prompt_props)} หลัง อย่าตัดทิ้งหรือสรุปย่อ ระบุรหัสทรัพย์ ราคา และทำเลให้ครบถ้วนทุกแปลง และไม่ต้องวาง URL ยาวๆ ลงในข้อความ (ระบบจะส่งการ์ดปุ่มกด 'เครื่องมือตัวแทน' แนบไปให้ท้าย Carousel โดยอัตโนมัติ){flood_guard}{project_guard}"
         )
     elif search_mode == "TOO_VAGUE_NEEDS_MORE_INFO":
         ctx_types = USER_SEARCH_CONTEXT.get(user_id, {}).get("types", [])
@@ -1741,7 +1753,8 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2):
                         if matched_props and (len(reply) < 40 or finish_reason == 'MAX_TOKENS'):
                             lines = [f"น้องศิวาคัดทรัพย์ที่ตรงกับเงื่อนไขมาให้ {len(matched_props)} รายการครับ:\n"]
                             for idx_p, mp in enumerate(matched_props, 1):
-                                lines.append(f"{idx_p}. รหัส {mp.get('code')} ({mp.get('type')})\n   • ทำเล: {mp.get('district')} {mp.get('province')}\n   • ราคา: {mp.get('price')}")
+                                prop_code_disp = mp.get('code') if is_agent else _mask_client_prop_code(mp.get('code', ''))
+                                lines.append(f"{idx_p}. รหัส {prop_code_disp} ({mp.get('type')})\n   • ทำเล: {mp.get('district')} {mp.get('province')}\n   • ราคา: {mp.get('price')}")
                             lines.append("\nเลือกดูรายละเอียดหรือส่งต่อจากเมนูการ์ดด้านล่างได้เลยครับ")
                             reply = "\n".join(lines)
                         if reply:
@@ -2253,6 +2266,7 @@ from bot_flex_cards import (
     build_property_flex_bubble as _mod_flex_bubble,
     build_property_flex_carousel as _mod_flex_carousel,
     build_property_gallery_flex_carousel as _mod_gallery_carousel,
+    _sanitize_client_title,
 )
 
 
@@ -2266,7 +2280,7 @@ def build_property_flex_bubble(prop, client_name="คุณลูกค้า", 
     )
 
 
-def build_property_flex_carousel(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url=""):
+def build_property_flex_carousel(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url="", is_agent=False):
     return _mod_flex_carousel(
         props,
         client_name=client_name,
@@ -2275,6 +2289,7 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
         mask_fn=_mask_client_prop_code,
         price_fn=_format_prop_price_text,
         shortlink_fn=create_shortlink,
+        is_agent=is_agent,
     )
 
 
@@ -2606,6 +2621,19 @@ def ensure_super_tech_seat(store, uid, name="", picture=""):
 def is_admin_member(m):
     perms = m.get("permissions") or {}
     return any(perms.get(k) for k in ADMIN_PERM_KEYS)
+
+
+def is_real_agent_member(m):
+    """Check if member is an approved active sales agent/admin (excludes VIP clients and sellers)."""
+    if not isinstance(m, dict):
+        return False
+    perms = m.get("permissions") or {}
+    if perms.get("vipClient") or perms.get("sellerClient"):
+        return False
+    role_str = f"{m.get('role') or ''} {m.get('role_code') or ''}".upper()
+    if any(non in role_str for non in ("VIP", "CLIENT", "SELLER", "CUSTOMER")):
+        return False
+    return True
 
 
 def sanitize_member(m):
@@ -5040,7 +5068,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 if found:
                     props.append(found)
             
-            flex = build_property_flex_carousel(props, client_name=client_name, agent_ref=agent_ref)
+            flex = build_property_flex_carousel(props, client_name=client_name, agent_ref=agent_ref, is_agent=False)
             if flex:
                 self._send_json(200, {"status": "success", "count": len(props), "flex": flex})
             else:
@@ -6801,6 +6829,36 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 )
                                 return
                             elif mtype == 'text':
+                                req_agent_ref = ""
+                                # Extract and strip lead attribution tag [REF:...]
+                                ref_match = re.search(r'\[REF:([A-Za-z0-9_\-|]+)\]', text, re.IGNORECASE)
+                                if ref_match:
+                                    raw_ref_payload = ref_match.group(1).strip()
+                                    text = re.sub(r'\s*\[REF:[A-Za-z0-9_\-|]+\]\s*', ' ', text, flags=re.IGNORECASE).strip()
+                                    try:
+                                        parts = raw_ref_payload.split('|') if '|' in raw_ref_payload else raw_ref_payload.split('_')
+                                        attr_ref = parts[0].upper() if parts[0] else "SW001"
+                                        attr_token = parts[1] if len(parts) > 1 else ""
+                                        attr_src = parts[2] if len(parts) > 2 else "catalog_inquiry"
+                                        req_agent_ref = attr_ref
+                                        print(f"[Lead Attribution] User {uid[-6:]} ({prof.get('displayName')}) tagged ref={attr_ref}, token={attr_token}, src={attr_src}")
+                                        if attr_token or attr_ref:
+                                            try:
+                                                p_match = re.search(r'\b(P\d{3,8}|SW-[0-9A-F]{6}|[0-9A-Z]{6,16})\b', text, re.IGNORECASE)
+                                                record_client_tracking_event({
+                                                    "vid": f"V-LINE-{uid[-6:]}",
+                                                    "t": attr_token,
+                                                    "ref": attr_ref,
+                                                    "event": "property_click",
+                                                    "property_id": p_match.group(1) if p_match else "",
+                                                    "ua_type": "line_chat"
+                                                })
+                                            except Exception as _ct_err:
+                                                print(f"[Tracking Event Warn]: {_ct_err}")
+                                    except Exception as _e_attr:
+                                        print(f"[Lead Attribution Warn]: {_e_attr}")
+
+                                is_agent_user = bool(matched_member and is_real_agent_member(matched_member))
                                 text_clean = text.strip().lower()
                                 text_raw = text.strip()
                                 m_link = re.match(r'^(?:ช่วย|รบกวน)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link)(?:\s+|(?=คุณ))(.+)$', text_raw, re.IGNORECASE)
@@ -6809,12 +6867,12 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 m_unmerge = re.match(r'^(?:แยก|ยกเลิกรวม|unmerge)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 m_confirm = re.match(r'^(?:ยืนยัน|confirm)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 _is_adm_member = bool(matched_member and (is_admin_member(matched_member) or uid in SUPER_ADMIN_LINE_USER_IDS))
-                                catalog_link_res = resolve_catalog_link_request(text_raw, matched_member, is_admin=_is_adm_member)
+                                catalog_link_res = resolve_catalog_link_request(text_raw, matched_member, is_admin=_is_adm_member) if is_agent_user else None
                                 _onboarding_strict_kw = ['สมัคร', 'ลงทะเบียน', 'login', 'เข้าสู่ระบบ', 'ขอนามบัตร', 'นามบัตร', 'โปรไฟล์', 'profile', 'วิธีสมัคร', 'ลิงก์สมัคร']
                                 _onboarding_public_kw = _onboarding_strict_kw + ['เอเจนต์', 'เอเจน', 'ตัวแทน', 'ร่วมงาน', 'ขอเข้ากลุ่ม', 'เข้ากลุ่ม', 'นายหน้า', 'co-broker', 'cobroker', 'ขอลิงก์', 'ขอลิงค์', 'อยากเป็นเอเจนต์']
-                                is_onboarding_link_req = any(k in text_clean for k in (_onboarding_strict_kw if matched_member else _onboarding_public_kw))
+                                is_onboarding_link_req = any(k in text_clean for k in (_onboarding_strict_kw if is_agent_user else _onboarding_public_kw))
                                 _has_agent_code_msg = bool(re.search(r'(?:ตัวแทน|เอเจนต์?|แอดมิน|รหัส)\s*(?:s[wa])?\d{3}\b', text_clean, re.IGNORECASE))
-                                _is_agent_view_req = (not _has_agent_code_msg) and (any(w in text_clean for w in (
+                                _is_agent_view_req = is_agent_user and (not _has_agent_code_msg) and (any(w in text_clean for w in (
                                     "มุม agent", "มุมตัวแทน", "ฝั่งตัวแทน", "ฝั่งเอเจน", "สำหรับ agent", "สำหรับตัวแทน",
                                     "สำหรับเอเจนต์", "สำหรับเอเจน", "ของเอเจนต์", "ของเอเจน", "ของตัวแทน",
                                     "ธนาคารไหน", "ทรัพย์ธนาคาร", "ดูในระบบ", "เข้าสู่ระบบตัวแทน"
@@ -6831,7 +6889,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                         any(kw in _raw_link_lower for kw in ('โพสต์', 'facebook', 'fb', 'tiktok', 'ติ๊กต๊อก', 'ประกาศขาย', 'ลงประกาศ', 'โปรโมท', 'ยิงแอด', 'แชร์เพจ'))
                                         or any(_raw_link_lower.startswith(p) for p in ('ที่จะ', 'เพื่อ', 'สำหรับเอาไป', 'เอาไป'))
                                     )
-                                    if _is_generic_post_link and matched_member and not catalog_link_res:
+                                    if _is_generic_post_link and is_agent_user and not catalog_link_res:
                                         _ag_ref_fb = resolve_agent_ref_for_member(matched_member)
                                         catalog_link_res = (_ag_ref_fb, f"https://assets.siwasup.com/catalog.html?ref={urllib.parse.quote(_ag_ref_fb)}&view=client")
                                     if _is_agent_view_req:
@@ -6979,15 +7037,16 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                             lines.append(f"🏠 ลิงก์แคตตาล็อกโซน {area_label} (มุมมองลูกค้า) พร้อมส่งต่อครับ:")
 
                                         for idx_p, hp in enumerate(show_props, 1):
-                                            lines.append(f"{idx_p}. {hp['code']} | {hp['type']} | {hp['district']} {hp['province']} — {hp['price']} (ห่าง ~{hp['distance_km']} กม.)")
+                                            disp_c = hp['code'] if is_agent_user else _mask_client_prop_code(hp['code'])
+                                            lines.append(f"{idx_p}. {disp_c} | {hp['type']} | {hp['district']} {hp['province']} — {hp['price']} (ห่าง ~{hp['distance_km']} กม.)")
                                         lines.append(f"\n🔗 ลิงก์แคตตาล็อกมุมมองลูกค้า:\n{filtered_url}")
                                         ai_reply = "\n".join(lines)
                                         matched_codes = [p["code"] for p in show_props]
                                         search_mode = "GEO_RADIUS_TIER1_2" if (tier1 or tier2) else "GEO_RADIUS_FALLBACK"
                                         matched_props = show_props
                                         full_flex_props = [fp for fp in (find_property_by_id_or_code(c) for c in matched_codes) if fp]
-                                        flex_carousel = build_property_flex_carousel(full_flex_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=ag_ref) if full_flex_props else None
-                                elif matched_member and m_link and not is_onboarding_link_req and not is_prop_or_cmd_link:
+                                        flex_carousel = build_property_flex_carousel(full_flex_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=ag_ref, is_agent=is_agent_user) if full_flex_props else None
+                                elif is_agent_user and m_link and not is_onboarding_link_req and not is_prop_or_cmd_link:
                                     raw_arg = m_link.group(1).strip()
                                     av_name, ag_note, prop_id = parse_agent_link_input(raw_arg)
                                     if not av_name:
@@ -7010,37 +7069,37 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                             f"🔔 ทันทีที่ลูกค้ากดเปิดดู น้องศิวาจะแจ้งเตือนกลับมาในแชทนี้ทันทีค่ะ{zone_ask_hint}"
                                         )
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_LINK_GEN', [], None
-                                elif matched_member and _is_adm_member and re.match(r'^(?:เช็ก|เช็ค|ตรวจ)\s*รูป\s*(?:เสีย|พัง|ไม่ขึ้น)(?:\s*(\d{1,3})\s*(?:ชม|ชั่วโมง)?\.?)?\s*$', text_clean):
+                                elif is_agent_user and _is_adm_member and re.match(r'^(?:เช็ก|เช็ค|ตรวจ)\s*รูป\s*(?:เสีย|พัง|ไม่ขึ้น)(?:\s*(\d{1,3})\s*(?:ชม|ชั่วโมง)?\.?)?\s*$', text_clean):
                                     _m_img = re.match(r'^(?:เช็ก|เช็ค|ตรวจ)\s*รูป\s*(?:เสีย|พัง|ไม่ขึ้น)(?:\s*(\d{1,3}))?', text_clean)
                                     _hrs = min(max(int(_m_img.group(1)), 1), 168) if (_m_img and _m_img.group(1)) else 24
                                     ai_reply = format_img_error_report(hours=_hrs)
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'IMG_ERROR_REPORT', [], None
-                                elif matched_member and m_check:
+                                elif is_agent_user and m_check:
                                     ag_ref = resolve_agent_ref_for_member(matched_member)
                                     is_adm = _is_adm_member
                                     q_target = (m_check.group(1) or m_check.group(2) or "").strip()
                                     ai_reply = format_client_tracking_report(agent_ref=ag_ref, target_query=q_target, is_admin=is_adm)
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_TRACK_REPORT', [], None
-                                elif matched_member and m_merge:
+                                elif is_agent_user and m_merge:
                                     ag_ref = resolve_agent_ref_for_member(matched_member)
                                     is_adm = _is_adm_member
                                     ok, msg_res = merge_visitor_ids(m_merge.group(1), m_merge.group(2), actor_name=matched_member.get('name', ''), agent_ref=ag_ref, is_admin=is_adm)
                                     ai_reply = ("✅ " if ok else "⚠️ ") + msg_res
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_MERGE', [], None
-                                elif matched_member and m_unmerge:
+                                elif is_agent_user and m_unmerge:
                                     ag_ref = resolve_agent_ref_for_member(matched_member)
                                     is_adm = _is_adm_member
                                     ok, msg_res = unmerge_visitor_id(m_unmerge.group(1), actor_name=matched_member.get('name', ''), agent_ref=ag_ref, is_admin=is_adm)
                                     ai_reply = ("✅ " if ok else "⚠️ ") + msg_res
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_UNMERGE', [], None
-                                elif matched_member and m_confirm:
+                                elif is_agent_user and m_confirm:
                                     ag_ref = resolve_agent_ref_for_member(matched_member)
                                     is_adm = _is_adm_member
                                     ok, msg_res = confirm_visitor_identity(m_confirm.group(1), actor_name=matched_member.get('name', ''), agent_ref=ag_ref, is_admin=is_adm)
                                     ai_reply = ("✅ " if ok else "⚠️ ") + msg_res
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_CONFIRM', [], None
                                 elif is_onboarding_link_req:
-                                    if matched_member:
+                                    if is_agent_user:
                                         ai_reply = (
                                             f"สวัสดีครับคุณ {prof.get('displayName', '')}! ท่านสามารถเข้าสู่ระบบหรือเปิดดูนามบัตรดิจิทัลทางการได้ที่นี่ครับ:\n\n"
                                             "👉 https://assets.siwasup.com/agent_registration.html?mode=login"
@@ -7054,14 +7113,15 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     matched_codes, search_mode, matched_props, flex_carousel = [], "ONBOARDING_REGISTRATION", [], None
                                 else:
                                     is_photo_req = any(w in text_clean for w in ("ขอรูป", "รูปภาพ", "รูปเพิ่ม", "ดูรูป", "ส่งรูป", "ภาพเพิ่ม"))
-                                    ai_reply, matched_codes, search_mode, matched_props = ask_gemini(uid, text, is_continuous=continuous)
+                                    ai_reply, matched_codes, search_mode, matched_props = ask_gemini(uid, text, is_continuous=continuous, is_agent=is_agent_user)
                                     flex_carousel = None
                                     if is_photo_req and not matched_props and search_mode in ("NOT_PROPERTY_SEARCH", "EMPTY_SEARCH_RESULT"):
                                         ai_reply = (
                                             "ขออภัยครับ น้องศิวาไม่พบรหัสทรัพย์ดังกล่าวในระบบ — "
                                             "รบกวนเช็กรหัสอีกครั้ง หรือแจ้ง ชื่อโครงการ / ทำเล / ช่วงราคา ของหลังที่ต้องการ เพื่อให้น้องศิวาช่วยค้นหาและส่งรูปให้ครับ"
                                         )
-                                    req_agent_ref = ""
+                                    if not req_agent_ref:
+                                        req_agent_ref = ""
                                     prefiltered_url = ""
                                     if matched_props:
                                         full_props = []
@@ -7070,7 +7130,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                             if found:
                                                 full_props.append(found)
                                         if full_props:
-                                            req_agent_ref = resolve_agent_ref_for_member(matched_member) if matched_member else "SW000"
+                                            req_agent_ref = resolve_agent_ref_for_member(matched_member) if is_agent_user else (req_agent_ref or "SW001")
                                             if is_photo_req and search_mode in ("EXACT_SIWASUP_CODE", "EXACT_NPA_CODE"):
                                                 flex_carousel = build_property_gallery_flex_carousel(full_props[0], agent_ref=req_agent_ref)
                                                 if not flex_carousel:
@@ -7086,12 +7146,18 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                     })
                                                 else:
                                                     prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
-                                                flex_carousel = build_property_flex_carousel(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url)
+                                                flex_carousel = build_property_flex_carousel(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user)
                             else:
-                                req_agent_ref = ""
+                                if not req_agent_ref:
+                                    req_agent_ref = ""
                                 prefiltered_url = ""
                                 ai_reply = "น้องศิวาได้รับไฟล์/สติกเกอร์เรียบร้อยครับ หากต้องการค้นหาทรัพย์ พิมพ์รหัสทรัพย์หรือทำเล เช่น '1090965' หรือ 'บ้านเดี่ยว นนทบุรี งบ 4 ล้าน' ได้เลยครับ!"
                                 matched_codes, search_mode, matched_props, flex_carousel = [], "NON_TEXT", [], None
+
+                            if not is_agent_user and ai_reply:
+                                if search_mode != "ONBOARDING_REGISTRATION":
+                                    ai_reply = re.sub(r'เครื่องมือตัวแทน', 'รายละเอียดทรัพย์', ai_reply)
+                                    ai_reply = re.sub(r'(?:พี่|คุณ)?ตัวแทน', 'คุณลูกค้า', ai_reply)
 
                             latency_ms = int((time.time() - t0) * 1000)
                             if token:

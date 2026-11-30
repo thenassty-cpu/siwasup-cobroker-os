@@ -248,6 +248,27 @@ flowchart TD
 - **Weekly Auto-Sync:** `.github/workflows/weekly_promo_price_sync.yml` (พุธ & อาทิตย์ 02:00 ICT) + `scripts/ci_upload_r2.py` (ใช้ GitHub Secrets, ไม่ hardcode credentials)
 
 ### 3. LINE Bot Price Fix, Geo Centroids & White-Label Agent Routing
+
+---
+
+## 🛠️ 18. บทเรียน LINE Bot Hardening & 2-Mode Audit Workflow (29 พ.ย. 2569)
+`[Triggers: AGENT TOOLS, shortlink, ดูบ้านเดี่ยว, แขวงสมเด็จเจ้าพระยา, siwasupasset.com, MrX 2-Mode, chatlog siwa]`
+
+### 1. กฎการทำงาน 2 โหมด (ประหยัด Token & Quota)
+- **โหมดปกติ (ไม่เร่งด่วน):** แก้บั๊ก + รัน `python tests/test_bot_intents.py` ในเครื่อง + จดบันทึกไว้ แล้วส่ง **MrX** ตรวจรวม **รอบเดียวก่อนจบวัน / ก่อน Push**
+- **โหมดเร่งด่วน (โจทย์จากคุณกูล / งานหน้างาน):** แก้ + เทส + ส่ง **MrX** ตรวจทันที แล้วรีบ Push ขึ้น `origin/main`
+
+### 2. Pitfalls & Patterns ที่แก้แล้วใน `scripts/line_gemini_webhook.py`
+1. **ห้าม Strip `"ดูบ้าน"` ออกจาก `q_for_type`:** เดิม `"ขอดูบ้านเดี่ยว"` โดนตัด `"ดูบ้าน"` เหลือ `"ขอเดี่ยว"` จนประเภทหลุดเป็นอาคารพาณิชย์ — ใช้ `re.sub(r'(?:เปิดบ้าน|ชมบ้าน|กุญแจบ้าน|เข้าบ้าน|ล็อกบ้าน|หน้าบ้าน)(?!เดี่ยว|แฝด)', '', query)` และใช้ independent `if` เพื่อจับหลายประเภทพร้อมกัน (`"บ้านเดี่ยวหรือคอนโด"` → `['SDH', 'CD']`)
+2. **Subdistrict vs Shorter District Substring (`_extract_thai_geo`):** ก่อนจับชื่ออำเภอ (`สมเด็จ` กาฬสินธุ์) ต้องเช็ก `all_sub_names_for_guard` ว่ามีชื่อตำบล/แขวงที่ยาวกว่า (`สมเด็จเจ้าพระยา` คลองสาน กทม.) อยู่ในข้อความหรือไม่
+3. **Deduplicate ข้ามแหล่ง (`_norm_dedup_code`):** ตัด prefix (`PAMCO_`, `KTB-`, `KBANK-`, `SCB-`, `TTB-`, `GSB-`, `SAM-`, `ALPHA-`) ก่อนเช็กซ้ำ กันทรัพย์เดียวกันโผล่ 2 รหัส (`P00569` + `PAMCO_P00569`)
+4. **Anti-Hallucination Link Guard:** `SYSTEM_INSTRUCTION` ข้อ 9 + regex post-processing ห้าม Gemini แต่งโดเมนปลอม (`siwasupasset.com`) และห้ามบอกว่า LINE ส่งลิงก์ไม่ได้; รองรับคำขอสุภาพ (`ช่วยส่งลิงก์...มาที`, `ของเอเจนต์ฉันที`, `ขอเป็นลิงค์`) ทั้งสมาชิกและผู้ใช้ทั่วไป (fallback `ref=SW001&view=client` + ดึงบริบท `USER_SEARCH_CONTEXT`)
+5. **การตรวจ Chatlog สด:** `data/line_chat_logs.json` ในเครื่องจะไม่อัปเดตอัตโนมัติถ้าบอทรันบน Render — เช็กสถานะสดได้ที่ `https://siwasup-cobroker-os.onrender.com/health` หรือดึงไฟล์ JSON ล่าสุดผ่าน `offline_log_exporter.html` (กด **Download JSON** ลง `Downloads`)
+
+### 3. การ์ด `AGENT TOOLS` ใบสุดท้าย (`scripts/bot_flex_cards.py`)
+- **ปุ่ม 1 (`#990000`):** `เปิดดูทั้งหมด ↗` (เปิดดูชุดทรัพย์ใน Carousel บนหน้าเว็บ)
+- **ปุ่ม 2 (`#B45309`):** `ส่งต่อให้ลูกค้า →` (`line.me/R/share` ส่ง `/g/<code>` มุมมองลูกค้า ซ่อนชื่อแบงก์/ค่าคอม)
+- **ปุ่ม 3 (`secondary`):** `รับลิงก์ในแชต ❐` (`postback` ส่ง URL ล้วนแยกบับเบิลให้กดค้างก๊อปวาง FB/TikTok/LINE)
 - **LINE Bot `.00` Bug (`scripts/line_gemini_webhook.py`):** ห้ามใช้ `re.sub(r'[^0-9]', '', price)` กับสตริงราคาที่มีทศนิยม `.00` (ทำให้ศูนย์เกิน 2 หลัก) → ใช้ `_parse_prop_price_int` + `_format_prop_price_text` (แสดง `"กรุณาสอบถาม"` เมื่อ `<= 0` และกรอง `pr <= 0` ออกจากงบ)
 - **Auto-Geocode (`scripts/auto_geocode_missing.py`):** เติมพิกัด 562 หลังที่ไม่มี `lat/lng` จาก `data/thai_geo_centroids.json` (ระวัง strip `"กรุงเทพมหานคร"` ก่อนจับคู่เขต `"พระนคร"`) พร้อมบันทึก Log ย้อนกลับที่ `data/geocode_audit_log.json` / `.csv`
 - **White-Label & Direct Agent Routing:**
