@@ -3514,9 +3514,9 @@ def find_agent_line_uid(agent_ref: str) -> str:
 
 def build_client_catalog_link(avatar_name: str, agent_note: str = "", agent_ref: str = "SW001", prop_id: str = ""):
     tok = encode_client_tag(avatar_name, agent_note)
-    url = f"https://assets.siwasup.com/catalog.html?ref={urllib.parse.quote(agent_ref)}&view=client&t={tok}"
+    url = f"https://siwasup.com/c/{urllib.parse.quote(agent_ref)}?t={tok}"
     if prop_id:
-        url += f"&id={urllib.parse.quote(str(prop_id).strip())}"
+        url += f"&prop={urllib.parse.quote(str(prop_id).strip())}"
     return (url, tok)
 
 
@@ -3566,7 +3566,7 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
         if m_code:
             raw_code = m_code.group(1).upper()
             ag_ref = raw_code if raw_code.startswith(("SW", "SA")) else f"SW{raw_code}"
-    url = f"https://assets.siwasup.com/catalog.html?ref={urllib.parse.quote(ag_ref)}&view=client"
+    url = f"https://siwasup.com/c/{urllib.parse.quote(ag_ref)}"
     return (ag_ref, url)
 
 
@@ -6891,7 +6891,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     )
                                     if _is_generic_post_link and is_agent_user and not catalog_link_res:
                                         _ag_ref_fb = resolve_agent_ref_for_member(matched_member)
-                                        catalog_link_res = (_ag_ref_fb, f"https://assets.siwasup.com/catalog.html?ref={urllib.parse.quote(_ag_ref_fb)}&view=client")
+                                        catalog_link_res = (_ag_ref_fb, f"https://siwasup.com/c/{urllib.parse.quote(_ag_ref_fb)}")
                                     if _is_agent_view_req:
                                         is_prop_or_cmd_link = True
                                     elif any(_raw_link_lower.startswith(p) for p in ('โฉนด', 'บ้าน', 'ทาวน์โฮม', 'ทาวน์เฮ้าส์', 'คอนโด', 'ที่ดิน', 'อาคาร', 'ข้อมูล', 'ทรัพย์', 'สมัคร', 'ลงทะเบียน', 'นามบัตร', 'สำหรับ', 'ตัวแทน', 'เอเจน')):
