@@ -278,3 +278,23 @@ flowchart TD
 ### 4. Security Hardening (`SW004`) & NASSTY Ops Hub
 - **RBAC Security:** ถอด `SW004` ออกจากสิทธิ์ Founder/Admin ใน `admin_consignment.html`, `gool_executive_dashboard.html`, และ `line_gemini_webhook.py` (ใช้ `SA000` / `app_office_004` / `systemAdmin` เท่านั้น) และแก้ `/api/presence/heartbeat` ให้จับคู่ `lineUserId == sub` ตรงตัว
 - **NASSTY Hub & Team Bug Inbox:** เพิ่มปุ่มลอย `⚙️ NASSTY Hub` (เฉพาะ `SA000`/`systemAdmin` ที่ล็อกอินแล้ว) และ `🐛 แจ้งบั๊ก` (เฉพาะทีมงานที่ล็อกอิน, ซ่อนจากลูกค้า, ย่อรูป Canvas <= 1000px ส่ง `POST /api/bug-report`) พร้อม `Bug Inbox`, `Siwa Chat Monitor`, `Offline Chat Log` (แก้ Contrast 4 ธีม), และ `Daily Active Stats` (Debounced R2 Vault 60s) บน `executive_quick_hub.html`
+
+---
+
+## 🛠️ 19. External AI / Gemini Enterprise Handoff & Architecture Ingestion Standard (30 พ.ย. 2569)
+`[Triggers: AIPASS, Gemini Enterprise, External Code Handoff, Prompt Template, Leak Prevention, Fail-Closed, Audit Fatigue]`
+
+### 1. ทำไมรับโค้ดจาก AI ภายนอกแบบเดิมถึงต้องแก้วนหลายรอบ?
+- **AI ภายนอกไม่เห็นภาพรวมระบบ (Blind Architecture):** เมื่อให้ AI ข้างนอกออกแบบโดยไม่เห็นโค้ดจริง 7,000+ บรรทัด จะเกิดบั๊กตัวแปรโดนเขียนทับ (`req_agent_ref = ""` อยู่คนละบรรทัด), JS Recursive Call (`openLineUrlSafe` เรียกตัวเอง), และขัดแย้งกับ Call Sites ดั้งเดิม
+- **ไม่เข้าใจ Domain Guardrails:** ลืมชื่อธนาคารภาษาไทย (กสิกร, ไทยพาณิชย์, บสส., ทรัพย์หลุดจำนอง) และลืมว่ามี key `bank` ถูกส่งเข้าไปใน Gemini Prompt
+- **Default ไม่เป็น Fail-Closed:** ค่าตั้งต้นกลายเป็นเปิดสิทธิ์ตัวแทน ทำให้ MrX ต้องสั่งแก้ถึง 4 รอบ
+
+### 2. ยุทธศาสตร์การใช้งาน AIPASS (Gemini Enterprise) ประหยัด Token สูงสุด
+- **จุดแข็ง:** Context Window มหาศาล (1M - 2M tokens) ใช้งานได้ไม่จำกัด (Zero Marginal Token Cost) และมี Enterprise Data Protection (ไม่นำข้อมูลไปเทรนโมเดล)
+- **Sanitization กฎเหล็กก่อนโยนโค้ดเข้า AIPASS:** Strip 3 สิ่งเสมอ: 1) Secret/Tokens (LINE, Cloudflare R2), 2) Passwords/PINs, 3) PII บัตร ปชช./เบอร์โทรจริง ส่วน Code Logic โยนทั้งไฟล์ได้ 100%
+- **Ingestion Checklist 5 ข้อ:**
+  1. *Wire Continuity:* ตัวแปรที่แกะได้ (`attr_ref`, `tagToken`) ต้องไม่โดนล้างค่ากลางทาง
+  2. *Fail-Closed Default:* ตั้ง `is_agent=False` หรือ `is_client=True` เสมอ
+  3. *360° Bank NPA Masking:* ปิดทั้งบน Web UI, LINE Flex Card, และ Prompt ที่ส่งเข้า LLM
+  4. *JS Safe Execution:* ไม่มี infinite recursion, ปลอดภัยบน Mobile Browsers
+  5. *Pre-Audit Compile & SW Bump:* รัน `python -m py_compile` และ bump `CACHE_NAME` ใน `sw.js` ทุกครั้งก่อน deploy
