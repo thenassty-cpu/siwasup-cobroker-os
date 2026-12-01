@@ -1232,9 +1232,19 @@
       }
       setSyncBadge('อัปโหลดรูปเสร็จแล้ว (กดบันทึกด้านล่าง)', true);
     }
+    function confirmAgentLiveEdit(p, actionLabel = 'แก้ไขรายการนี้') {
+      if (actualRole !== 'agent' || !p || p.status !== 'available') return true;
+      return confirm(
+        `⚠️ คำเตือน: บ้าน "${p.title}" ขึ้นระบบจริงแล้ว!\n\n` +
+        `หาก${actionLabel} ระบบจะดึงบ้านกลับเข้า Sandbox ชั่วคราว และต้องกดส่งให้คุณกูล (SW001) อนุมัติใหม่อีกครั้ง (พร้อมแจ้งเตือน LINE คุณกูล)\n\n` +
+        `ยืนยันดำเนินการต่อใช่หรือไม่?`
+      );
+    }
+
     async function publishCardWithPhotos() {
       const p = properties.find(x => x.id === activePhotoTargetId);
       if (!p) return;
+      if (!confirmAgentLiveEdit(p, 'บันทึกรูปภาพ')) return;
       if (actualRole === 'agent') {
         p.status = 'pending_photos';
       } else if (p.images && p.images.length > 0) {
@@ -1401,6 +1411,7 @@
     async function saveContractDetails() {
       const p = properties.find(x => x.id === activeContractTargetId);
       if (!p) return;
+      if (!confirmAgentLiveEdit(p, 'บันทึกข้อมูลสัญญา')) return;
       p.consignment_type = document.getElementById('editContractType').value;
       p.contract_expiry = document.getElementById('editContractExpiry').value || '';
       const hasContract = (p.contract_files && p.contract_files.length > 0) || Boolean(p.linked_contract_id);
@@ -1514,6 +1525,7 @@
       if (activeFormEditId) {
         const p = properties.find(x => x.id === activeFormEditId);
         if (!p) return;
+        if (!confirmAgentLiveEdit(p, 'บันทึกการแก้ไขข้อมูล')) return;
         Object.assign(p, fields, { zone: fields.zone || p.zone });
         if (actualRole !== 'agent') {
           p.listing_source = document.getElementById('pfListingSource').value === 'agent' ? 'agent' : 'company';

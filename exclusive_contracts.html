@@ -1511,6 +1511,11 @@
         return;
       }
       const c = Object.assign({}, contracts[idx]);
+      if (c.property_id) {
+        if (!confirm(`⚠️ คำเตือน: สัญญานี้ผูกกับทรัพย์ ${c.property_id}\nหากทรัพย์ขึ้นระบบจริงแล้ว การแก้/ต่ออายุสัญญาจะดึงบ้านกลับเข้า Sandbox เพื่อรอคุณกูลอนุมัติใหม่\n\nยืนยันต่ออายุสัญญาเพิ่มอีก ${addDays} วันใช่หรือไม่?`)) {
+          return;
+        }
+      }
       c.contract_days = parseInt(c.contract_days || 90, 10) + addDays;
       const token = localStorage.getItem('siwasup_session') || '';
       if (token) {
