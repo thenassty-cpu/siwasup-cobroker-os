@@ -528,7 +528,10 @@ LOC_MAP = {
     "สีลม": ["Bang Rak", "สีลม", "Bangrak"],
     "บางรัก": ["Bang Rak", "บางรัก", "สีลม"],
     "ยานนาวา": ["Yannawa", "ยานนาวา", "พระราม 3", "ช่องนนทรี"],
-    "พระราม 3": ["Yannawa", "Bang Kho Laem", "พระราม 3"],
+    "พระราม 3": ["Yannawa", "Bang Kho Laem", "ยานนาวา", "บางคอแหลม", "พระราม 3", "พระราม3"],
+    "พระราม3": ["Yannawa", "Bang Kho Laem", "ยานนาวา", "บางคอแหลม", "พระราม 3", "พระราม3"],
+    "พระราม 4": ["Khlong Toei", "คลองเตย", "พระราม 4", "พระราม4"],
+    "พระราม4": ["Khlong Toei", "คลองเตย", "พระราม 4", "พระราม4"],
     "บางคอแหลม": ["Bang Kho Laem", "บางคอแหลม", "เจริญกรุง"],
     "เจริญกรุง": ["Bang Kho Laem", "Bang Rak", "Khlong San", "เจริญกรุง"],
 
@@ -569,7 +572,8 @@ LOC_MAP = {
     "เพชรเกษม": ["เพชรเกษม", "Phasi Charoen", "Bang Khae", "Nong Khaem", "ภาษีเจริญ", "บางแค", "หนองแขม"],
     "สุขสวัสดิ์": ["สุขสวัสดิ์", "Rat Burana", "Phra Pradaeng", "Thung Khu", "ราษฎร์บูรณะ", "พระประแดง", "ทุ่งครุ"],
     "สุขุมวิท": ["สุขุมวิท", "Sukhumvit", "Watthana", "Khlong Toei", "Phra Khanong", "Bang Na", "วัฒนา", "คลองเตย", "พระโขนง", "บางนา"],
-    "พระราม 9": ["พระราม 9", "Rama 9", "Huai Khwang", "Suan Luang", "ห้วยขวาง", "สวนหลวง"],
+    "พระราม 9": ["พระราม 9", "พระราม9", "Rama 9", "Huai Khwang", "Suan Luang", "ห้วยขวาง", "สวนหลวง"],
+    "พระราม9": ["พระราม 9", "พระราม9", "Rama 9", "Huai Khwang", "Suan Luang", "ห้วยขวาง", "สวนหลวง"],
     "ไทรน้อย": ["ไทรน้อย", "Sai Noi"],
     "ศาลายา": ["ศาลายา", "Phutthamonthon", "Salaya", "พุทธมณฑล"],
     "หทัยราษฎร์": ["หทัยราษฎร์", "Khlong Sam Wa", "Min Buri", "คลองสามวา", "มีนบุรี"],
@@ -584,7 +588,8 @@ LOC_MAP = {
     "หนองแขม": ["Nong Khaem", "Bang Khae", "หนองแขม", "บางแค"],
     "ตลิ่งชัน": ["Taling Chan", "ตลิ่งชัน"],
     "ทวีวัฒนา": ["Thawi Watthana", "ทวีวัฒนา"],
-    "พระราม 2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "ท่าข้าม", "บางขุนเทียน"],
+    "พระราม 2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน"],
+    "พระราม2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน"],
     "ท่าข้าม": ["Bang Khun Thian", "ท่าข้าม", "พระราม 2"],
     "บางขุนเทียน": ["Bang Khun Thian", "บางขุนเทียน", "พระราม 2", "ท่าข้าม"],
     "จอมทอง": ["Chom Thong", "จอมทอง", "ดาวคะนอง"],
@@ -1290,7 +1295,8 @@ def search_properties(query, user_id=None):
             new_locs.append(gval)
 
     # Dynamic regex matcher for terms like โซน..., แถว..., เขต..., ย่าน..., อำเภอ... + fuzzy typo matching
-    zone_matches = re.findall(r'(?:โซน|แถว|เขต|ย่าน|อำเภอ|ทำเล)\s*([ก-๙a-zA-Z0-9\-\.]+)', query)
+    # Skip if exact LOC_MAP / geo_terms already matched (avoids 'แถวพระราม 3' truncating to 'พระราม' and matching พระราม 2/4/9)
+    zone_matches = re.findall(r'(?:โซน|แถว|เขต|ย่าน|อำเภอ|ทำเล)\s*([ก-๙a-zA-Z0-9\-\.]+)', query) if not new_locs else []
     for zm in zone_matches:
         for sub_zm in re.split(r'[\-\s]+', zm.strip()):
             zm_clean = sub_zm.strip()
@@ -1313,7 +1319,7 @@ def search_properties(query, user_id=None):
                         matched_sub = True
                         break
             if not matched_sub:
-                close = difflib.get_close_matches(zm_clean, all_candidates, n=2, cutoff=0.75)
+                close = difflib.get_close_matches(zm_clean, all_candidates, n=1, cutoff=0.75)
                 for c_hit in close:
                     if c_hit in LOC_MAP:
                         new_locs.extend(LOC_MAP[c_hit])
