@@ -2966,6 +2966,7 @@ def _notify_gool_consignment_event(event_kind: str, prop: dict, actor_name: str,
         return
     headers_map = {
         "new_contract_card": "🆕 เซลล์ทำสัญญา & สร้างการ์ดฝากขายใหม่",
+        "ready_for_review": "📤 เซลล์กดยืนยันส่งทรัพย์รออนุมัติขึ้นเว็บ",
         "reapproval_needed": "⚠️ เซลล์แก้ไขทรัพย์ที่เคยอนุมัติแล้ว (ต้องอนุมัติใหม่)",
         "agent_updated": "📝 เซลล์อัปเดตข้อมูล/รูปทรัพย์ฝากขาย",
     }
@@ -6049,9 +6050,6 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             cstore["updated_by"] = actor_name
                             save_consignment_data(cstore)
                             payload["property_id"] = created_pid
-                            if is_agent_role:
-                                notify_kind = "new_contract_card"
-                                notify_prop = dict(tprop)
                         elif role in ("founder", "staff") or _is_consignment_owner(tprop, acting):
                             final_pid = str(tprop.get("id") or "").strip()
                             prev_st = str(tprop.get("status") or "")
@@ -6062,7 +6060,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             elif role == "agent":
                                 tprop["contract_verified"] = False
                                 if prev_st != "expired":
-                                    tprop["status"] = "ready_for_review" if (tprop.get("images") or []) else "pending_photos"
+                                    tprop["status"] = "pending_photos"
                             tprop["linked_contract_id"] = cid
                             for f_key in ("owner_phone", "deed_no", "land_no", "survey_page", "survey_no", "project_name", "house_no", "subdistrict", "district"):
                                 if payload.get(f_key) is not None and str(payload.get(f_key)).strip():
@@ -6075,8 +6073,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             cstore["updated_by"] = actor_name
                             save_consignment_data(cstore)
                             payload["property_id"] = final_pid
-                            if role == "agent":
-                                notify_kind = "reapproval_needed" if prev_st == "available" else "agent_updated"
+                            if role == "agent" and prev_st == "available":
+                                notify_kind = "reapproval_needed"
                                 notify_prop = dict(tprop)
                     if created_pid or (final_pid and final_pid != linked_pid):
                         with CONTRACTS_LOCK:
@@ -6177,8 +6175,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             prop["assigned_agent_name"] = existing.get("assigned_agent_name", "") if existing else actor_name
                             if existing and existing.get("status") == "expired":
                                 prop["status"] = "expired"
+                            elif str(prop.get("status") or "") == "ready_for_review" and (prop.get("images") or []):
+                                prop["status"] = "ready_for_review"
                             else:
-                                prop["status"] = "ready_for_review" if (prop.get("images") or []) else "pending_photos"
+                                prop["status"] = "pending_photos"
                         elif role == "staff":
                             if existing is not None:
                                 prop["listing_source"] = "agent" if _is_agent_consignment(existing) else "company"
@@ -6230,8 +6230,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         if role == "agent":
                             if prev_agent_status == "available":
                                 _notify_gool_consignment_event("reapproval_needed", prop, actor_name, actor_code)
-                            elif is_new or prop.get("status") == "ready_for_review":
-                                _notify_gool_consignment_event("new_contract_card" if is_new else "agent_updated", prop, actor_name, actor_code)
+                            elif prop.get("status") == "ready_for_review" and prev_agent_status != "ready_for_review":
+                                _notify_gool_consignment_event("ready_for_review", prop, actor_name, actor_code)
                         self._send_json(200, {
                             "status": "success",
                             "updated_at": store.get("updated_at", ""),

@@ -1157,10 +1157,24 @@
                   </div>
                 `}
               ` : (!isGoolPending && p.status !== 'available' ? `
-                <div class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-500 font-bold text-center text-[11px] border border-slate-200 flex items-center justify-center gap-1.5">
-                  <i data-lucide="lock" class="w-3.5 h-3.5" stroke-width="1.5"></i>
-                  <span>อยู่ใน Sandbox ส่วนตัว (รอ${approverOwnerText}อนุมัติขึ้นระบบจริง)</span>
-                </div>
+                ${(isRealAgent && p.status === 'pending_photos') ? (
+                  hasImg ? `
+                    <button onclick="submitForReview('${pid}')" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold transition flex items-center justify-center gap-1.5 shadow-sm">
+                      <i data-lucide="send" class="w-4 h-4" stroke-width="1.75"></i>
+                      <span>📤 ยืนยันส่ง${approverOwnerText}อนุมัติ</span>
+                    </button>
+                  ` : `
+                    <div class="w-full py-2 px-3 rounded-xl bg-amber-50 text-amber-800 font-bold text-center text-[11px] border border-amber-200 flex items-center justify-center gap-1.5">
+                      <i data-lucide="image-plus" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                      <span>กำลังเตรียมใน Sandbox (ลงรูปอย่างน้อย 1 รูปเพื่อส่งอนุมัติ)</span>
+                    </div>
+                  `
+                ) : `
+                  <div class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-500 font-bold text-center text-[11px] border border-slate-200 flex items-center justify-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                    <span>${p.status === 'ready_for_review' ? `ส่งตรวจแล้ว • รอ${approverOwnerText}อนุมัติขึ้นเว็บ` : `อยู่ใน Sandbox ส่วนตัว (รอ${approverOwnerText}อนุมัติขึ้นระบบจริง)`}</span>
+                  </div>
+                `}
               ` : '')}
             </div>
           </div>
@@ -1221,7 +1235,9 @@
     async function publishCardWithPhotos() {
       const p = properties.find(x => x.id === activePhotoTargetId);
       if (!p) return;
-      if (p.images && p.images.length > 0) {
+      if (actualRole === 'agent') {
+        p.status = 'pending_photos';
+      } else if (p.images && p.images.length > 0) {
         if (p.status !== 'available') p.status = 'ready_for_review';
       } else {
         p.status = 'pending_photos';
@@ -1229,6 +1245,22 @@
       await saveProperty(p);
       renderCards();
       closePhotoModal();
+    }
+
+    async function submitForReview(id) {
+      const p = properties.find(x => x.id === id);
+      if (!p) return;
+      if (!p.images || p.images.length === 0) {
+        return alert('กรุณาลงรูปอย่างน้อย 1 รูปก่อนกดยืนยันส่งอนุมัติครับ');
+      }
+      const hasContract = (p.contract_files && p.contract_files.length > 0) || Boolean(p.linked_contract_id);
+      if (p.consignment_type !== 'no_contract' && !hasContract) {
+        return alert('บ้านหลังนี้ระบุว่ามีสัญญา แต่ยังไม่ได้แนบไฟล์สัญญาหรือเชื่อมสัญญา\nกรุณากดปุ่ม "สัญญา" เพื่อแนบ/เชื่อมก่อนส่งตรวจครับ');
+      }
+      if (!confirm(`ยืนยันส่ง "${p.title}" ให้คุณกูลตรวจสอบเพื่อปล่อยขึ้นเว็บจริงใช่หรือไม่?`)) return;
+      p.status = 'ready_for_review';
+      await saveProperty(p);
+      renderCards();
     }
 
     async function toggleExpiredStatus(id) {
