@@ -4845,6 +4845,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             acting = self._require("member")
             if not acting:
                 return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
             role = _consignment_role(acting)
             store = load_consignment_data()
             props = store.get("properties", [])
@@ -4907,6 +4910,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             acting = self._require("member")
             if not acting:
                 return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
             store = load_consignment_data()
             out = []
             for p in store.get("properties", []):
@@ -4926,6 +4932,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
         if path == "/api/consignment/contract-file":
             acting = self._require("member")
             if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
                 return
             role = _consignment_role(acting)
             r2_key = str(query.get("key", [""])[0] or "").strip()
@@ -5931,6 +5940,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             acting = self._require("member")
             if not acting:
                 return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
             role = _consignment_role(acting)
             content_length = int(self.headers.get('Content-Length', 0))
             if content_length <= 0 or content_length > 5 * 1024 * 1024:
@@ -5967,10 +5979,13 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             pid = str(prop.get("id")).strip()
                             existing_idx = next((i for i, x in enumerate(props) if str(x.get("id") or "").strip() == pid), None)
                             existing = props[existing_idx] if existing_idx is not None else None
+                            if existing is None:
+                                self._send_json(404, {"error": "Property not found"})
+                                return
                         if not prop.get("office_post_commission"):
                             prop["office_post_commission"] = 1
                         if role == "agent":
-                            if existing is not None and not _is_consignment_owner(existing, acting):
+                            if not _is_consignment_owner(existing, acting) if existing is not None else False:
                                 self._send_json(403, {"error": "ไม่มีสิทธิ์แก้ไขทรัพย์ของผู้อื่น"})
                                 return
                             prop["submitted_by_id"] = existing.get("submitted_by_id") if existing else actor_id
@@ -5978,10 +5993,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             prop["submitted_by_name"] = existing.get("submitted_by_name") if existing else actor_name
                             prop["assigned_agent_code"] = existing.get("assigned_agent_code", "") if existing else actor_code
                             prop["assigned_agent_name"] = existing.get("assigned_agent_name", "") if existing else actor_name
-                            if is_new or (existing and existing.get("status") == "pending_gool_approval"):
-                                prop["status"] = "pending_gool_approval"
-                            elif str(prop.get("status") or "") not in ("pending_photos", "ready_for_review", "pending_gool_approval"):
-                                prop["status"] = "pending_photos" if not (prop.get("images") or []) else "ready_for_review"
+                            if existing and existing.get("status") == "expired":
+                                prop["status"] = "expired"
+                            else:
+                                prop["status"] = "ready_for_review" if (prop.get("images") or []) else "pending_photos"
                         elif role == "staff":
                             if existing and existing.get("status") == "pending_gool_approval" and str(prop.get("status") or "") != "pending_gool_approval":
                                 prop["status"] = "pending_gool_approval"
@@ -5990,11 +6005,12 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         elif role == "founder":
                             prev_status = existing.get("status") if existing else ""
                             next_status = str(prop.get("status") or "")
-                            if prev_status == "pending_gool_approval" and next_status != "pending_gool_approval" and not _is_gool_approver(acting):
-                                self._send_json(403, {"error": "เฉพาะคุณกูล (SW001) เท่านั้นที่อนุมัติบ้านใหม่จากเซลล์ได้"})
+                            can_approve = _is_gool_approver(acting) or _is_bua_publisher(acting)
+                            if prev_status == "pending_gool_approval" and next_status != "pending_gool_approval" and not can_approve:
+                                self._send_json(403, {"error": "เฉพาะคุณกูล (SW001) หรือคุณบัว (SA001) เท่านั้นที่อนุมัติบ้านใหม่จากเซลล์ได้"})
                                 return
-                            if next_status == "available" and prev_status != "available" and not _is_bua_publisher(acting):
-                                self._send_json(403, {"error": "เฉพาะคุณบัว (SA001) เท่านั้นที่กดปล่อยบ้านออก Public ได้"})
+                            if next_status == "available" and prev_status != "available" and not can_approve:
+                                self._send_json(403, {"error": "เฉพาะคุณกูล (SW001) หรือคุณบัว (SA001) เท่านั้นที่กดปล่อยบ้านออก Public ได้"})
                                 return
                         if role != "founder":
                             prop["contract_verified"] = bool(existing.get("contract_verified")) if existing else False
@@ -6047,6 +6063,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
         if path == "/api/consignment/upload":
             acting = self._require("member")
             if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
                 return
             role = _consignment_role(acting)
             content_length = int(self.headers.get('Content-Length', 0))

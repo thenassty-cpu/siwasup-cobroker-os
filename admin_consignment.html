@@ -94,8 +94,8 @@
         <img src="https://assets.siwasup.com/siwasup_logo.svg" alt="ศิวาทรัพย์" class="h-9 w-auto object-contain" onerror="this.style.display='none'">
         <div>
           <h1 class="text-base sm:text-lg font-extrabold text-[#2C2218]">ศูนย์จัดการบ้านฝากขาย (Consignment Hub)</h1>
-          <p class="text-[11px] text-[#6E5A44]">
-            Sandbox เตรียมข้อมูลร่วมกันทั้งทีม • เมื่อรายการไหนพร้อม <strong>คุณบัว</strong> เป็นคนกดปล่อยขึ้นระบบจริง &amp; แจกผู้ดูแล
+          <p id="headerSubtitle" class="text-[11px] text-[#6E5A44]">
+            Sandbox เตรียมข้อมูลร่วมกันทั้งทีม • เมื่อรายการไหนพร้อม <strong>คุณกูล / คุณบัว</strong> เป็นคนกดอนุมัติปล่อยขึ้นระบบจริง
           </p>
         </div>
       </div>
@@ -109,7 +109,7 @@
           <i data-lucide="file-spreadsheet" class="w-4 h-4" stroke-width="1.5"></i>
           <span>โยนตาราง CSV ตั้งต้น</span>
         </button>
-        <button id="btnAddProperty" onclick="openAddPropertyModal()" class="px-3.5 py-2 rounded-xl gold-btn text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition active:scale-95">
+        <button id="btnAddProperty" onclick="openPropertyFormModal()" class="px-3.5 py-2 rounded-xl gold-btn text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition active:scale-95">
           <i data-lucide="plus-circle" class="w-4 h-4" stroke-width="1.5"></i>
           <span>เพิ่มบ้านฝากขาย</span>
         </button>
@@ -139,7 +139,7 @@
       <div onclick="setFilter('ready_for_review')" class="gold-card rounded-2xl p-3 sm:p-3.5 border-blue-300 bg-blue-50/40 shrink-0 min-w-[112px] sm:min-w-0 cursor-pointer hover:border-blue-500 transition">
         <div class="text-[11px] text-blue-800 font-bold flex items-center gap-1.5">
           <i data-lucide="clipboard-list" class="w-3.5 h-3.5" stroke-width="1.5"></i>
-          <span>รอบัวปล่อย</span>
+          <span>รออนุมัติขึ้นเว็บ</span>
         </div>
         <div id="kpiReadyForReview" class="text-xl sm:text-2xl font-black text-blue-700 mt-1">0</div>
       </div>
@@ -191,7 +191,7 @@
           <i data-lucide="image" class="w-3.5 h-3.5" stroke-width="1.5"></i><span>รอลงรูป</span>
         </button>
         <button onclick="setFilter('ready_for_review')" data-filter="ready_for_review" class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 shrink-0 rounded-xl bg-[#FAF5EB] text-blue-800 text-xs font-bold flex items-center gap-1">
-          <i data-lucide="clipboard-list" class="w-3.5 h-3.5" stroke-width="1.5"></i><span>รอบัวปล่อย</span>
+          <i data-lucide="clipboard-list" class="w-3.5 h-3.5" stroke-width="1.5"></i><span>รออนุมัติขึ้นเว็บ</span>
         </button>
         <button onclick="setFilter('available')" data-filter="available" class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 shrink-0 rounded-xl bg-[#FAF5EB] text-emerald-800 text-xs font-bold flex items-center gap-1">
           <i data-lucide="check-check" class="w-3.5 h-3.5" stroke-width="1.5"></i><span>ขึ้นระบบแล้ว</span>
@@ -249,7 +249,7 @@
         <button onclick="closePhotoModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">ปิด</button>
         <button id="btnPhotoSaveSubmit" onclick="publishCardWithPhotos()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
           <i data-lucide="clipboard-list" class="w-4 h-4" stroke-width="1.5"></i>
-          <span>บันทึกรูป (รอคุณบัวปล่อย)</span>
+          <span>บันทึกรูป (รอผู้บริหารอนุมัติ)</span>
         </button>
       </div>
     </div>
@@ -291,32 +291,35 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ADD PROPERTY -->
-  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-[#C2A460] shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto text-xs">
+  <!-- MODAL 3: UNIFIED ADD / EDIT PROPERTY IN SANDBOX -->
+  <div id="propertyFormModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-[#C2A460] shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto text-xs">
       <div class="flex items-center justify-between pb-2 border-b border-[#E5D5B5]">
-        <h3 class="text-base font-extrabold text-[#2C2218] flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-5 h-5 text-[#967332]" stroke-width="1.5"></i>
-          <span>เพิ่มบ้านฝากขายใหม่</span>
-        </h3>
-        <button onclick="closeAddPropertyModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <div>
+          <h3 id="pfModalTitle" class="text-base font-extrabold text-[#2C2218] flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-5 h-5 text-[#967332]" stroke-width="1.5"></i>
+            <span>เพิ่มบ้านฝากขายใหม่</span>
+          </h3>
+          <p id="pfModalSub" class="hidden text-[11px] font-mono text-[#967332] mt-0.5"></p>
+        </div>
+        <button onclick="closePropertyFormModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="space-y-2.5">
         <div>
           <label class="font-bold block mb-1">ชื่อโครงการ / หัวข้อบ้าน *</label>
-          <input id="addTitle" type="text" placeholder="เช่น บ้านเดี่ยว 2 ชั้น มัณฑนา พระราม 2" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+          <input id="pfTitle" type="text" placeholder="เช่น บ้านเดี่ยว 2 ชั้น มัณฑนา พระราม 2" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">ราคาขาย (บาท) *</label>
-            <input id="addPrice" type="number" oninput="updateAddPricePreview()" placeholder="3500000" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-            <p id="addPricePreview" class="text-[11px] font-bold text-[#9E7B36] mt-0.5 h-4"></p>
+            <input id="pfPrice" type="number" oninput="updatePfPricePreview()" placeholder="3500000" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <p id="pfPricePreview" class="text-[11px] font-bold text-[#9E7B36] mt-0.5 h-4"></p>
           </div>
           <div>
             <label class="font-bold block mb-1">ประเภททรัพย์</label>
-            <select id="addPropType" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <select id="pfPropType" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
               <option value="บ้านเดี่ยว">บ้านเดี่ยว</option>
               <option value="บ้านแฝด">บ้านแฝด</option>
               <option value="ทาวน์โฮม">ทาวน์โฮม</option>
@@ -331,7 +334,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">สภาพทรัพย์</label>
-            <select id="addCondition" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <select id="pfCondition" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
               <option value="ตามสภาพ">ตามสภาพ</option>
               <option value="รีโนเวทพร้อมอยู่">รีโนเวทพร้อมอยู่</option>
               <option value="บ้านใหม่">บ้านใหม่</option>
@@ -339,13 +342,13 @@
           </div>
           <div>
             <label class="font-bold block mb-1">ค่าคอมมิชชัน (%)</label>
-            <input id="addCommission" type="number" step="0.5" min="0" max="10" value="3" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <input id="pfCommission" type="number" step="0.5" min="0" max="10" value="3" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div id="pfContractRow" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">ประเภทสัญญาฝากขาย *</label>
-            <select id="addContractType" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <select id="pfContractType" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
               <option value="no_contract">ไม่ติดสัญญา (ลงได้เลย)</option>
               <option value="open_contract">สัญญาเปิด</option>
               <option value="exclusive_contract">สัญญาปิด (Exclusive)</option>
@@ -353,129 +356,54 @@
           </div>
           <div>
             <label class="font-bold block mb-1">วันหมดสัญญา (ถ้ามี)</label>
-            <input id="addExpiry" type="date" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <input id="pfExpiry" type="date" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">โซน / ทำเล</label>
-            <input id="addZone" type="text" placeholder="เช่น โซนพระราม 2-บางขุนเทียน" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <input id="pfZone" type="text" placeholder="เช่น โซนพระราม 2-บางขุนเทียน" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
           <div>
             <label class="font-bold block mb-1">เบอร์โทรศัพท์เจ้าของ (หลังบ้าน)</label>
-            <input id="addOwnerPhone" type="tel" placeholder="08X-XXX-XXXX" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <input id="pfOwnerPhone" type="tel" placeholder="08X-XXX-XXXX" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
         </div>
         <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5D5B5] space-y-2">
           <div class="font-bold text-[#6E5A44]">📍 ที่อยู่แยกส่วน &amp; ข้อมูลโฉนด (กรอกทีหลังได้ใน Sandbox)</div>
           <div class="grid grid-cols-2 gap-2">
-            <input id="addProjectName" type="text" placeholder="ชื่อโครงการ / หมู่บ้าน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="addHouseNo" type="text" placeholder="บ้านเลขที่" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="addSubdistrict" type="text" placeholder="แขวง / ตำบล" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="addDistrict" type="text" placeholder="เขต / อำเภอ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfProjectName" type="text" placeholder="ชื่อโครงการ / หมู่บ้าน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfHouseNo" type="text" placeholder="บ้านเลขที่" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfSubdistrict" type="text" placeholder="แขวง / ตำบล" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfDistrict" type="text" placeholder="เขต / อำเภอ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <input id="addDeedNo" type="text" placeholder="เลขโฉนด" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="addLandNo" type="text" placeholder="เลขที่ดิน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="addSurveyPage" type="text" placeholder="หน้าสำรวจ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfDeedNo" type="text" placeholder="เลขโฉนด" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfLandNo" type="text" placeholder="เลขที่ดิน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfSurveyPage" type="text" placeholder="หน้าสำรวจ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
           </div>
         </div>
-        <div>
-          <label class="font-bold block mb-1">หมายเหตุภายใน (ซ่อนจากลูกค้า)</label>
-          <input id="addNote" type="text" placeholder="เช่น นัดเจ้าของล่วงหน้า 1 วัน" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-        </div>
-      </div>
-      <div class="flex items-center gap-2 pt-2">
-        <button onclick="closeAddPropertyModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-600">ยกเลิก</button>
-        <button onclick="saveNewProperty()" class="flex-1 py-2.5 rounded-xl gold-btn font-extrabold shadow-sm flex items-center justify-center gap-1.5">
-          <i data-lucide="save" class="w-4 h-4" stroke-width="1.5"></i>
-          <span>บันทึกเข้า Sandbox</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3.5: EDIT PROPERTY INFO IN SANDBOX (Admin/Staff/Founder) -->
-  <div id="editInfoModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-[#C2A460] shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto text-xs">
-      <div class="flex items-center justify-between pb-2 border-b border-[#E5D5B5]">
-        <div>
-          <h3 class="text-base font-extrabold text-[#2C2218]">✏️ แก้ไขข้อมูลบ้านฝากขาย (Sandbox)</h3>
-          <p id="editInfoModalId" class="text-[11px] font-mono text-[#967332]"></p>
-        </div>
-        <button onclick="closeEditInfoModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="space-y-2.5">
-        <div>
-          <label class="font-bold block mb-1">ชื่อโครงการ / หัวข้อบ้าน *</label>
-          <input id="eiTitle" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="font-bold block mb-1">ราคาขาย (บาท) *</label>
-            <input id="eiPrice" type="number" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-          <div>
-            <label class="font-bold block mb-1">เบอร์โทรศัพท์เจ้าของ</label>
-            <input id="eiOwnerPhone" type="tel" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="font-bold block mb-1">ชื่อโครงการ</label>
-            <input id="eiProjectName" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-          <div>
-            <label class="font-bold block mb-1">บ้านเลขที่</label>
-            <input id="eiHouseNo" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-          <div>
-            <label class="font-bold block mb-1">แขวง / ตำบล</label>
-            <input id="eiSubdistrict" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-          <div>
-            <label class="font-bold block mb-1">เขต / อำเภอ</label>
-            <input id="eiDistrict" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <div>
-            <label class="font-bold block mb-1">เลขโฉนด</label>
-            <input id="eiDeedNo" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-          <div>
-            <label class="font-bold block mb-1">เลขที่ดิน</label>
-            <input id="eiLandNo" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-          <div>
-            <label class="font-bold block mb-1">หน้าสำรวจ</label>
-            <input id="eiSurveyPage" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div id="pfCaretakerWrap" class="hidden grid grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">รหัสเซลล์ผู้ดูแล (เช่น SW128)</label>
-            <input id="eiCaretakerCode" type="text" placeholder="SWxxx" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-mono">
+            <input id="pfCaretakerCode" type="text" placeholder="SWxxx" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-mono">
           </div>
           <div>
             <label class="font-bold block mb-1">ชื่อเซลล์ผู้ดูแล</label>
-            <input id="eiCaretakerName" type="text" placeholder="ระบุชื่อผู้ดูแล" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <input id="pfCaretakerName" type="text" placeholder="ระบุชื่อผู้ดูแล" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
         </div>
         <div>
-          <label class="font-bold block mb-1">โซน / ทำเล</label>
-          <input id="eiZone" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
-        </div>
-        <div>
           <label class="font-bold block mb-1">หมายเหตุภายใน (ซ่อนจากลูกค้า)</label>
-          <input id="eiNote" type="text" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+          <input id="pfNote" type="text" placeholder="เช่น นัดเจ้าของล่วงหน้า 1 วัน" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
         </div>
       </div>
       <div class="flex items-center gap-2 pt-2">
-        <button onclick="closeEditInfoModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-600">ยกเลิก</button>
-        <button onclick="saveEditInfo()" class="flex-1 py-2.5 rounded-xl gold-btn font-extrabold shadow-sm">💾 บันทึกการแก้ไข</button>
+        <button onclick="closePropertyFormModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-600">ยกเลิก</button>
+        <button onclick="savePropertyForm()" class="flex-1 py-2.5 rounded-xl gold-btn font-extrabold shadow-sm flex items-center justify-center gap-1.5">
+          <i data-lucide="save" class="w-4 h-4" stroke-width="1.5"></i>
+          <span id="pfSaveBtnText">บันทึกเข้า Sandbox</span>
+        </button>
       </div>
     </div>
   </div>
@@ -662,9 +590,20 @@
           return;
         }
 
+        const perms = (m && m.permissions) ? m.permissions : {};
+        const roleCode = String(m.role_code || '').toUpperCase();
+        const isExternalClient = Boolean(perms.vipClient || perms.sellerClient || roleCode === 'VIP_CLIENT' || roleCode === 'SELLER');
+        if (isExternalClient) {
+          if (msgEl) msgEl.innerHTML = 'ระบบนี้สงวนสิทธิ์เฉพาะตัวแทนและทีมงานศิวาทรัพย์เท่านั้น';
+          if (actEl) {
+            const loginBtn = document.getElementById('consignmentGateLoginBtn');
+            if (loginBtn) loginBtn.classList.add('hidden');
+            actEl.classList.remove('hidden');
+          }
+          return;
+        }
         const id = String(m.id || '').toLowerCase();
         const code = String(m.code || '').toUpperCase();
-        const perms = (m && m.permissions) ? m.permissions : {};
         const phone = String(m.phone || '').replace(/\D/g, '');
         const isFounder = (
           id === 'app_office_001' || id === 'app_office_002' || id === 'app_office_004' ||
@@ -700,20 +639,25 @@
           : 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5';
       });
       const isFounderView = (role === 'bua' && actualRole === 'founder');
-      const isAgentView = (role === 'agent');
+      const isRealAgent = (actualRole === 'agent');
+      const isSimAgent = (actualRole === 'founder' && role === 'agent');
       const btnAdd = document.getElementById('btnAddProperty');
       const btnCsv = document.getElementById('btnImportCsv');
       const btnReset = document.getElementById('btnResetSeed');
       const kpiBar = document.getElementById('kpiBarSection');
       const filterPills = document.getElementById('filterPills');
+      const subtitleEl = document.getElementById('headerSubtitle');
+      if (subtitleEl && isRealAgent) {
+        subtitleEl.innerHTML = 'บ้านฝากขายของฉัน (Sandbox ส่วนตัว) • เพิ่มบ้าน แนบสัญญา และทยอยอัปโหลดรูปหน้างานได้ทันที (รอ <strong>คุณกูล / คุณบัว</strong> อนุมัติขึ้นเว็บจริง)';
+      }
       if (btnAdd) btnAdd.classList.remove('hidden');
       if (btnCsv) btnCsv.classList.toggle('hidden', !isFounderView);
       if (btnReset) btnReset.classList.toggle('hidden', !isFounderView);
-      if (kpiBar) kpiBar.classList.toggle('hidden', isAgentView);
-      if (filterPills) filterPills.classList.toggle('hidden', isAgentView);
-      if (isAgentView && actualRole === 'founder') {
+      if (kpiBar) kpiBar.classList.toggle('hidden', isSimAgent);
+      if (filterPills) filterPills.classList.toggle('hidden', isSimAgent);
+      if (isSimAgent) {
         currentFilter = 'available';
-      } else if (currentFilter === 'available' || isAgentView) {
+      } else if (currentFilter === 'available' && !isRealAgent) {
         setFilter('all');
         return;
       }
@@ -740,28 +684,6 @@
         : 'px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-semibold text-[10px]';
     }
 
-    async function syncPropertiesToCloud() {
-      const sess = localStorage.getItem(SESSION_KEY) || '';
-      if (!sess) return;
-      setSyncBadge('กำลังซิงก์ขึ้น R2...', true);
-      try {
-        const res = await fetch(`${API_BASE}/api/consignment/save`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + sess
-          },
-          body: JSON.stringify({ action: 'save_all', properties })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        setSyncBadge(`☁️ ซิงก์แล้ว (${data.updated_at || 'ล่าสุด'})`, true);
-      } catch (e) {
-        console.warn('Cloud consignment sync warn:', e);
-        setSyncBadge('⚠️ ซิงก์ Cloud ไม่สำเร็จ (เก็บในเครื่องแล้ว)', false);
-      }
-    }
-
     function saveLocal() {
       let ok = true;
       try {
@@ -769,7 +691,6 @@
       } catch (e) {
         ok = false;
       }
-      syncPropertiesToCloud();
       return ok;
     }
 
@@ -966,11 +887,11 @@
       if (kpiExp) kpiExp.textContent = properties.filter(p => p.status === 'expired').length;
 
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const isAgentView = (simRole === 'agent');
       const isRealAgent = (actualRole === 'agent');
+      const isSimAgent = (actualRole === 'founder' && simRole === 'agent');
       const SIM_AGENT_CODE = 'SW_HAI';
       const list = properties.filter(p => {
-        if (isAgentView && !isRealAgent && (p.status !== 'available' || p.assigned_agent_code !== SIM_AGENT_CODE)) return false;
+        if (isSimAgent && (p.status !== 'available' || p.assigned_agent_code !== SIM_AGENT_CODE)) return false;
         if (currentFilter === 'pending_gool_approval' && p.status !== 'pending_gool_approval') return false;
         if (currentFilter === 'pending_photos' && p.status !== 'pending_photos') return false;
         if (currentFilter === 'ready_for_review' && p.status !== 'ready_for_review') return false;
@@ -989,14 +910,15 @@
       const canUpload = (simRole === 'bua' || simRole === 'poppy' || isRealAgent);
       const canArchive = (simRole === 'bua' || simRole === 'poppy');
       const canAssign = isFounderView;
+      const canApprovePublish = isFounderView && (window._isGoolApprover || window._isBuaPublisher);
 
       if (!list.length) {
-        const emptyTitle = (isAgentView && !isRealAgent)
+        const emptyTitle = isSimAgent
           ? 'ยังไม่มีทรัพย์ที่ได้รับมอบหมายในมุมมองเซลล์'
-          : (q ? `ไม่พบรายการที่ตรงกับ "${escapeHtml(q)}"` : 'ยังไม่มีรายการทรัพย์ในหมวดนี้');
-        const emptySub = (isAgentView && !isRealAgent)
+          : (q ? `ไม่พบรายการที่ตรงกับ "${escapeHtml(q)}"` : (isRealAgent ? 'ยังไม่มีบ้านฝากขายของคุณใน Sandbox' : 'ยังไม่มีรายการทรัพย์ในหมวดนี้'));
+        const emptySub = isSimAgent
           ? 'ผู้บริหารสามารถกดปุ่ม "แจกผู้ดูแล" บนการ์ดทรัพย์เพื่อมอบหมายให้เซลล์ได้ทันที'
-          : 'ลองล้างคำค้นหาหรือเปลี่ยนตัวกรองเพื่อดูรายการทั้งหมด';
+          : (isRealAgent ? 'กดปุ่ม "+ เพิ่มบ้านฝากขาย" ด้านบน เพื่อบันทึกบ้าน + แนบสัญญา และทยอยเพิ่มรูปหน้างานได้เลยครับ' : 'ลองล้างคำค้นหาหรือเปลี่ยนตัวกรองเพื่อดูรายการทั้งหมด');
         grid.innerHTML = `
           <div class="col-span-full gold-card rounded-2xl p-8 text-center space-y-3">
             <div class="w-12 h-12 mx-auto rounded-2xl bg-[#F3E9D4] text-[#9E7B36] flex items-center justify-center">
@@ -1028,11 +950,11 @@
             : isPending
               ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-500 text-white flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i><span>รอลงรูป (Sandbox)</span></span>`
               : isReview
-                ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-blue-600 text-white flex items-center gap-1"><i data-lucide="clipboard-list" class="w-3 h-3"></i><span>พร้อมรอคุณบัวปล่อย</span></span>`
+                ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-blue-600 text-white flex items-center gap-1"><i data-lucide="clipboard-list" class="w-3 h-3"></i><span>พร้อมรออนุมัติขึ้นเว็บ</span></span>`
                 : `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-emerald-600 text-white flex items-center gap-1"><i data-lucide="check-check" class="w-3 h-3"></i><span>ขึ้นระบบจริงแล้ว</span></span>`;
 
         const caretakerLabel = p.assigned_agent_name
-          ? `<span class="inline-flex items-center gap-1"><i data-lucide="user-check" class="w-3.5 h-3.5 text-[#967332]"></i><span>${escapeHtml(p.assigned_agent_name)}</span><span class="text-[10px] text-[#6E5A44] font-normal">(บัวมอบหมาย)</span></span>`
+          ? `<span class="inline-flex items-center gap-1"><i data-lucide="user-check" class="w-3.5 h-3.5 text-[#967332]"></i><span>${escapeHtml(p.assigned_agent_name)}</span><span class="text-[10px] text-[#6E5A44] font-normal">(ผู้ดูแล)</span></span>`
           : `<span class="inline-flex items-center gap-1"><i data-lucide="crown" class="w-3.5 h-3.5 text-[#967332]"></i><span>คุณบัว (ดูแลหลัก)</span></span>`;
 
         return `
@@ -1048,7 +970,7 @@
               </div>
 
               <div class="p-4 space-y-2.5">
-                ${!isAgentView ? `
+                ${!isSimAgent ? `
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border inline-flex items-center gap-1.5 ${cInfo.cls}">
                     <span class="w-2 h-2 rounded-full ${cInfo.dot}"></span>
@@ -1074,7 +996,7 @@
 
                 <div class="text-lg font-black text-[#967332]">฿${Number(p.price || 0).toLocaleString()}</div>
 
-                ${!isAgentView ? `
+                ${!isSimAgent ? `
                 <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5D5B5] text-xs space-y-1">
                   <div class="flex items-center justify-between gap-2 text-[10px] text-[#6E5A44]">
                     <span>ผู้ดูแลลูกค้า:</span>
@@ -1102,7 +1024,7 @@
 
             <div class="p-3 bg-[#FAF5EB] border-t border-[#E5D5B5] flex flex-wrap items-center gap-2 text-xs">
               ${canUpload ? `
-                <button onclick="openEditInfoModal('${pid}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] border border-[#C2A460] text-[#7A5B22] font-bold transition whitespace-nowrap flex items-center justify-center gap-1" title="แก้ไขข้อมูลบ้าน/ที่อยู่/โฉนด">
+                <button onclick="openPropertyFormModal('${pid}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] border border-[#C2A460] text-[#7A5B22] font-bold transition whitespace-nowrap flex items-center justify-center gap-1" title="แก้ไขข้อมูลบ้าน/ที่อยู่/โฉนด">
                   <span>✏️ แก้ไข</span>
                 </button>
                 <button onclick="openPhotoModal('${pid}')" class="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] border border-[#C2A460] text-[#7A5B22] font-bold transition whitespace-nowrap flex items-center justify-center gap-1.5">
@@ -1120,27 +1042,29 @@
                   <span>${isExpired ? 'กู้คืน' : 'หมดสัญญา'}</span>
                 </button>
               ` : ''}
-              ${(isGoolPending && isFounderView && window._isGoolApprover) ? `
+              ${(isGoolPending && canApprovePublish) ? `
                 <button onclick="approveGoolEntry('${pid}')" class="w-full py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold transition flex items-center justify-center gap-1.5">
                   <i data-lucide="user-check" class="w-4 h-4" stroke-width="1.5"></i>
-                  <span>👑 กูลอนุมัติรับเข้า Sandbox</span>
+                  <span>👑 อนุมัติรับเข้า Sandbox</span>
                 </button>
               ` : ''}
-              ${(canAssign && !isGoolPending && window._isBuaPublisher) ? `
+              ${(canAssign && !isGoolPending) ? `
                 <button onclick="openAssignModal('${pid}')" class="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] border border-[#C2A460] text-[#2C2218] font-bold transition whitespace-nowrap flex items-center justify-center gap-1.5">
                   <i data-lucide="user-check" class="w-4 h-4" stroke-width="1.25"></i>
                   <span>แจกผู้ดูแล</span>
                 </button>
-                <button onclick="togglePublishLive('${pid}')" class="w-full py-2 px-3 rounded-xl ${p.status === 'available' ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} font-extrabold transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="${p.status === 'available' ? 'pause-circle' : 'check-check'}" class="w-4 h-4" stroke-width="1.5"></i>
-                  <span>${p.status === 'available' ? 'ดึงกลับ Sandbox' : 'ปล่อยขึ้นระบบจริง (บัว)'}</span>
-                </button>
-              ` : `
-                <div class="flex-1 py-2 px-3 rounded-xl bg-slate-100 text-slate-500 font-bold text-center text-[11px] border border-slate-200 flex items-center justify-center gap-1.5">
+                ${canApprovePublish ? `
+                  <button onclick="togglePublishLive('${pid}')" class="w-full py-2 px-3 rounded-xl ${p.status === 'available' ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} font-extrabold transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="${p.status === 'available' ? 'pause-circle' : 'check-check'}" class="w-4 h-4" stroke-width="1.5"></i>
+                    <span>${p.status === 'available' ? 'ดึงกลับ Sandbox' : 'อนุมัติปล่อยขึ้นระบบจริง'}</span>
+                  </button>
+                ` : ''}
+              ` : (!isGoolPending && p.status !== 'available' ? `
+                <div class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-500 font-bold text-center text-[11px] border border-slate-200 flex items-center justify-center gap-1.5">
                   <i data-lucide="lock" class="w-3.5 h-3.5" stroke-width="1.5"></i>
-                  <span>${isGoolPending ? 'รอคุณกูลอนุมัติรับบ้านใหม่' : 'ปล่อยขึ้นระบบจริงเฉพาะคุณบัว (SA001)'}</span>
+                  <span>อยู่ใน Sandbox ส่วนตัว (รอกูล / บัวอนุมัติขึ้นระบบจริง)</span>
                 </div>
-              `}
+              ` : '')}
             </div>
           </div>
         `;
@@ -1225,7 +1149,9 @@
     }
 
     async function togglePublishLive(id) {
-      if (simRole !== 'bua' || actualRole !== 'founder') return alert('สิทธิ์ปล่อยขึ้นระบบจริงสงวนไว้เฉพาะผู้บริหารเท่านั้น');
+      if (simRole !== 'bua' || actualRole !== 'founder' || (!window._isGoolApprover && !window._isBuaPublisher)) {
+        return alert('สิทธิ์อนุมัติปล่อยขึ้นระบบจริงสงวนไว้เฉพาะคุณกูล (SW001) และคุณบัว (SA001) เท่านั้น');
+      }
       const p = properties.find(x => x.id === id);
       if (!p) return;
       if (p.status === 'available') {
@@ -1379,120 +1305,118 @@
       closeAssignModal();
     }
 
-    function updateAddPricePreview() {
-      const val = Number(document.getElementById('addPrice').value || 0);
-      const el = document.getElementById('addPricePreview');
+    let activeFormEditId = null;
+    function updatePfPricePreview() {
+      const val = Number(document.getElementById('pfPrice').value || 0);
+      const el = document.getElementById('pfPricePreview');
       if (el) el.textContent = val > 0 ? `= ฿${val.toLocaleString('th-TH')} บาท` : '';
     }
-    function openAddPropertyModal() {
-      document.getElementById('addModal').classList.remove('hidden');
-      updateAddPricePreview();
-      if (window.lucide) lucide.createIcons();
-    }
-    function closeAddPropertyModal() { document.getElementById('addModal').classList.add('hidden'); }
-    async function saveNewProperty() {
-      const title = document.getElementById('addTitle').value.trim();
-      const price = Number(document.getElementById('addPrice').value || 0);
-      if (!title || !price) return alert('กรุณากรอกชื่อโครงการและราคาขาย');
-      const actorCode = String(currentMember.code || '').trim().toUpperCase();
-      const actorName = String(currentMember.nickname || currentMember.name || 'ทีมงาน').trim();
-      const tempId = localStorage.getItem(SESSION_KEY) ? `SWC-TMP-${Date.now()}` : getNextPropertyId();
-      const newProp = {
-        id: tempId,
-        title,
-        property_type: document.getElementById('addPropType').value,
-        condition: document.getElementById('addCondition').value,
-        commission_rate: Number(document.getElementById('addCommission').value || 3),
-        office_post_commission: 1,
-        price,
-        zone: document.getElementById('addZone').value.trim() || 'กรุงเทพฯ-ปริมณฑล',
-        owner_phone: (document.getElementById('addOwnerPhone')?.value || '').trim(),
-        project_name: (document.getElementById('addProjectName')?.value || '').trim(),
-        house_no: (document.getElementById('addHouseNo')?.value || '').trim(),
-        subdistrict: (document.getElementById('addSubdistrict')?.value || '').trim(),
-        district: (document.getElementById('addDistrict')?.value || '').trim(),
-        deed_no: (document.getElementById('addDeedNo')?.value || '').trim(),
-        land_no: (document.getElementById('addLandNo')?.value || '').trim(),
-        survey_page: (document.getElementById('addSurveyPage')?.value || '').trim(),
-        consignment_type: document.getElementById('addContractType').value,
-        contract_expiry: document.getElementById('addExpiry').value || '',
-        status: actualRole === 'agent' ? 'pending_gool_approval' : 'pending_photos',
-        caretaker_name: actualRole === 'agent' ? actorName : 'คุณบัว (ดูแลหลัก)',
-        assigned_agent_code: actualRole === 'agent' ? actorCode : '',
-        assigned_agent_name: actualRole === 'agent' ? actorName : '',
-        submitted_by_id: String(currentMember.id || ''),
-        submitted_by_code: actorCode,
-        submitted_by_name: actorName,
-        internal_note: document.getElementById('addNote').value.trim(),
-        images: [],
-        contract_files: []
-      };
-      properties.unshift(newProp);
-      const ok = await saveProperty(newProp, true);
-      if (!ok) {
-        properties = properties.filter(x => x.id !== tempId);
-        return;
-      }
-      ['addTitle', 'addPrice', 'addZone', 'addNote', 'addExpiry', 'addOwnerPhone', 'addProjectName', 'addHouseNo', 'addSubdistrict', 'addDistrict', 'addDeedNo', 'addLandNo', 'addSurveyPage'].forEach(fid => {
-        const el = document.getElementById(fid);
-        if (el) el.value = '';
-      });
-      renderCards();
-      closeAddPropertyModal();
-    }
+    function openPropertyFormModal(id = null) {
+      const p = id ? properties.find(x => x.id === id) : null;
+      activeFormEditId = p ? p.id : null;
+      const isEdit = Boolean(p);
+      document.getElementById('pfModalTitle').innerHTML = isEdit
+        ? '<i data-lucide="pencil" class="w-5 h-5 text-[#967332]" stroke-width="1.5"></i><span>แก้ไขข้อมูลบ้านฝากขาย (Sandbox)</span>'
+        : '<i data-lucide="plus-circle" class="w-5 h-5 text-[#967332]" stroke-width="1.5"></i><span>เพิ่มบ้านฝากขายใหม่</span>';
+      const subEl = document.getElementById('pfModalSub');
+      subEl.textContent = isEdit ? `${p.id} • ออฟฟิศโพสต์ขายได้ ${Number(p.office_post_commission || 1)}%` : '';
+      subEl.classList.toggle('hidden', !isEdit);
+      document.getElementById('pfContractRow').classList.toggle('hidden', isEdit);
+      document.getElementById('pfCaretakerWrap').classList.toggle('hidden', !isEdit || actualRole === 'agent');
+      document.getElementById('pfSaveBtnText').textContent = isEdit ? 'บันทึกการแก้ไข' : 'บันทึกเข้า Sandbox';
 
-    let activeEditInfoId = null;
-    function openEditInfoModal(id) {
-      const p = properties.find(x => x.id === id);
-      if (!p) return;
-      activeEditInfoId = id;
-      document.getElementById('editInfoModalId').textContent = `${p.id} • ออฟฟิศโพสต์ขายได้ ${Number(p.office_post_commission || 1)}%`;
-      document.getElementById('eiTitle').value = p.title || '';
-      document.getElementById('eiPrice').value = p.price || '';
-      document.getElementById('eiOwnerPhone').value = p.owner_phone || '';
-      document.getElementById('eiProjectName').value = p.project_name || '';
-      document.getElementById('eiHouseNo').value = p.house_no || '';
-      document.getElementById('eiSubdistrict').value = p.subdistrict || '';
-      document.getElementById('eiDistrict').value = p.district || '';
-      document.getElementById('eiDeedNo').value = p.deed_no || '';
-      document.getElementById('eiLandNo').value = p.land_no || '';
-      document.getElementById('eiSurveyPage').value = p.survey_page || p.survey_no || '';
-      document.getElementById('eiCaretakerCode').value = p.assigned_agent_code || '';
-      document.getElementById('eiCaretakerName').value = p.assigned_agent_name || '';
-      document.getElementById('eiZone').value = p.zone || '';
-      document.getElementById('eiNote').value = p.internal_note || '';
-      document.getElementById('editInfoModal').classList.remove('hidden');
+      document.getElementById('pfTitle').value = p ? (p.title || '') : '';
+      document.getElementById('pfPrice').value = p ? (p.price || '') : '';
+      document.getElementById('pfPropType').value = p ? (p.property_type || 'บ้านเดี่ยว') : 'บ้านเดี่ยว';
+      document.getElementById('pfCondition').value = p ? (p.condition || 'ตามสภาพ') : 'ตามสภาพ';
+      document.getElementById('pfCommission').value = p ? (p.commission_rate ?? 3) : 3;
+      document.getElementById('pfContractType').value = p ? (p.consignment_type || 'no_contract') : 'no_contract';
+      document.getElementById('pfExpiry').value = p ? (p.contract_expiry || '') : '';
+      document.getElementById('pfZone').value = p ? (p.zone || '') : '';
+      document.getElementById('pfOwnerPhone').value = p ? (p.owner_phone || '') : '';
+      document.getElementById('pfProjectName').value = p ? (p.project_name || '') : '';
+      document.getElementById('pfHouseNo').value = p ? (p.house_no || '') : '';
+      document.getElementById('pfSubdistrict').value = p ? (p.subdistrict || '') : '';
+      document.getElementById('pfDistrict').value = p ? (p.district || '') : '';
+      document.getElementById('pfDeedNo').value = p ? (p.deed_no || '') : '';
+      document.getElementById('pfLandNo').value = p ? (p.land_no || '') : '';
+      document.getElementById('pfSurveyPage').value = p ? (p.survey_page || p.survey_no || '') : '';
+      document.getElementById('pfCaretakerCode').value = p ? (p.assigned_agent_code || '') : '';
+      document.getElementById('pfCaretakerName').value = p ? (p.assigned_agent_name || '') : '';
+      document.getElementById('pfNote').value = p ? (p.internal_note || '') : '';
+
+      updatePfPricePreview();
+      document.getElementById('propertyFormModal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
-    function closeEditInfoModal() { document.getElementById('editInfoModal').classList.add('hidden'); }
-    async function saveEditInfo() {
-      const p = properties.find(x => x.id === activeEditInfoId);
-      if (!p) return;
-      const title = document.getElementById('eiTitle').value.trim();
-      const price = Number(document.getElementById('eiPrice').value || 0);
+    function closePropertyFormModal() { document.getElementById('propertyFormModal').classList.add('hidden'); }
+    async function savePropertyForm() {
+      const title = document.getElementById('pfTitle').value.trim();
+      const price = Number(document.getElementById('pfPrice').value || 0);
       if (!title || !price) return alert('กรุณากรอกชื่อโครงการและราคาขาย');
-      p.title = title;
-      p.price = price;
-      p.owner_phone = document.getElementById('eiOwnerPhone').value.trim();
-      p.project_name = document.getElementById('eiProjectName').value.trim();
-      p.house_no = document.getElementById('eiHouseNo').value.trim();
-      p.subdistrict = document.getElementById('eiSubdistrict').value.trim();
-      p.district = document.getElementById('eiDistrict').value.trim();
-      p.deed_no = document.getElementById('eiDeedNo').value.trim();
-      p.land_no = document.getElementById('eiLandNo').value.trim();
-      p.survey_page = document.getElementById('eiSurveyPage').value.trim();
-      p.assigned_agent_code = document.getElementById('eiCaretakerCode').value.trim().toUpperCase();
-      p.assigned_agent_name = document.getElementById('eiCaretakerName').value.trim();
-      p.zone = document.getElementById('eiZone').value.trim() || p.zone;
-      p.internal_note = document.getElementById('eiNote').value.trim();
-      if (!p.office_post_commission) p.office_post_commission = 1;
-      await saveProperty(p);
+
+      const fields = {
+        title,
+        price,
+        property_type: document.getElementById('pfPropType').value,
+        condition: document.getElementById('pfCondition').value,
+        commission_rate: Number(document.getElementById('pfCommission').value || 3),
+        zone: document.getElementById('pfZone').value.trim(),
+        owner_phone: document.getElementById('pfOwnerPhone').value.trim(),
+        project_name: document.getElementById('pfProjectName').value.trim(),
+        house_no: document.getElementById('pfHouseNo').value.trim(),
+        subdistrict: document.getElementById('pfSubdistrict').value.trim(),
+        district: document.getElementById('pfDistrict').value.trim(),
+        deed_no: document.getElementById('pfDeedNo').value.trim(),
+        land_no: document.getElementById('pfLandNo').value.trim(),
+        survey_page: document.getElementById('pfSurveyPage').value.trim(),
+        internal_note: document.getElementById('pfNote').value.trim()
+      };
+
+      if (activeFormEditId) {
+        const p = properties.find(x => x.id === activeFormEditId);
+        if (!p) return;
+        Object.assign(p, fields, { zone: fields.zone || p.zone });
+        if (actualRole !== 'agent') {
+          p.assigned_agent_code = document.getElementById('pfCaretakerCode').value.trim().toUpperCase();
+          p.assigned_agent_name = document.getElementById('pfCaretakerName').value.trim();
+        }
+        if (!p.office_post_commission) p.office_post_commission = 1;
+        await saveProperty(p);
+      } else {
+        const actorCode = String(currentMember.code || '').trim().toUpperCase();
+        const actorName = String(currentMember.nickname || currentMember.name || 'ทีมงาน').trim();
+        const tempId = localStorage.getItem(SESSION_KEY) ? `SWC-TMP-${Date.now()}` : getNextPropertyId();
+        const newProp = {
+          id: tempId,
+          ...fields,
+          zone: fields.zone || 'กรุงเทพฯ-ปริมณฑล',
+          office_post_commission: 1,
+          consignment_type: document.getElementById('pfContractType').value,
+          contract_expiry: document.getElementById('pfExpiry').value || '',
+          status: 'pending_photos',
+          caretaker_name: actualRole === 'agent' ? actorName : 'คุณบัว (ดูแลหลัก)',
+          assigned_agent_code: actualRole === 'agent' ? actorCode : '',
+          assigned_agent_name: actualRole === 'agent' ? actorName : '',
+          submitted_by_id: String(currentMember.id || ''),
+          submitted_by_code: actorCode,
+          submitted_by_name: actorName,
+          images: [],
+          contract_files: []
+        };
+        properties.unshift(newProp);
+        const ok = await saveProperty(newProp, true);
+        if (!ok) {
+          properties = properties.filter(x => x.id !== tempId);
+          return;
+        }
+      }
       renderCards();
-      closeEditInfoModal();
+      closePropertyFormModal();
     }
 
     async function approveGoolEntry(id) {
-      if (!window._isGoolApprover) return alert('เฉพาะคุณกูล (SW001) เท่านั้นที่อนุมัติบ้านใหม่จากเซลล์ได้');
+      if (!window._isGoolApprover && !window._isBuaPublisher) return alert('เฉพาะคุณกูล (SW001) หรือคุณบัว (SA001) เท่านั้นที่อนุมัติได้');
       const p = properties.find(x => x.id === id);
       if (!p) return;
       p.status = (p.images && p.images.length > 0) ? 'ready_for_review' : 'pending_photos';

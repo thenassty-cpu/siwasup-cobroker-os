@@ -429,6 +429,12 @@
               <span class="hidden sm:inline">สัญญา</span>
             </button>
 
+            <!-- ปุ่มส่งบ้านฝากขายของฉัน (Sandbox ส่วนตัว — แสดงเฉพาะตัวแทน/ทีมงานที่ล็อกอินแล้ว) -->
+            <a id="btn-header-my-consignment" href="admin_consignment.html" target="_blank" rel="noopener" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-amber-500/35 text-[#E5C985] items-center gap-1 transition cursor-pointer active:scale-95 shrink-0" title="ส่งบ้านฝากขายของฉัน (Sandbox + อัปโหลดรูป/สัญญา)">
+              <span>🏠</span>
+              <span class="hidden sm:inline font-semibold">ฝากขาย</span>
+            </a>
+
             <!-- ปุ่มเข้าหน้า Lobby จัดการตัวแทน (Admin Only) -->
             <a id="btn-header-admin-lobby" href="admin_lobby_manager.html" target="_blank" rel="noopener" class="hidden relative h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-amber-500/40 text-[#E5C985] items-center gap-1 transition cursor-pointer active:scale-95 shrink-0" title="เข้าหน้า Lobby จัดการ & อนุมัติตัวแทน">
               <span>🏛️</span>
@@ -2133,11 +2139,13 @@
       const adminShortcutBtn = document.getElementById('btn-owner-archetype-shortcut');
 
       const myContractsBtn = document.getElementById('btn-header-my-contracts');
+      const myConsignmentBtn = document.getElementById('btn-header-my-consignment');
       if (isGuestPublic) {
         if (modeText) modeText.textContent = "คลังทรัพย์พร้อมขาย ศิวาทรัพย์ แอสเซท";
         if (adminShortcutBtn) { adminShortcutBtn.classList.add('hidden'); adminShortcutBtn.classList.remove('flex'); }
         if (npaKeyBtn) { npaKeyBtn.classList.add('hidden'); npaKeyBtn.classList.remove('flex'); }
         if (myContractsBtn) { myContractsBtn.classList.add('hidden'); myContractsBtn.classList.remove('flex'); }
+        if (myConsignmentBtn) { myConsignmentBtn.classList.add('hidden'); myConsignmentBtn.classList.remove('flex'); }
         const lobbyBtn = document.getElementById('btn-header-admin-lobby');
         if (lobbyBtn) { lobbyBtn.classList.add('hidden'); lobbyBtn.classList.remove('flex'); }
         if (leaderboardBtn) { leaderboardBtn.classList.add('hidden'); leaderboardBtn.classList.remove('flex'); }
@@ -2163,6 +2171,13 @@
         if (myContractsBtn) {
           if (mode !== 'client') { myContractsBtn.classList.remove('hidden'); myContractsBtn.classList.add('flex'); }
           else { myContractsBtn.classList.add('hidden'); myContractsBtn.classList.remove('flex'); }
+        }
+        if (myConsignmentBtn) {
+          const vm = window._siwasupVerifiedMember || {};
+          const rc = String(vm.role_code || '').toUpperCase();
+          const isExternalClient = Boolean((vm.permissions && (vm.permissions.vipClient || vm.permissions.sellerClient)) || rc === 'VIP_CLIENT' || rc === 'SELLER');
+          if (mode !== 'client' && !isExternalClient) { myConsignmentBtn.classList.remove('hidden'); myConsignmentBtn.classList.add('flex'); }
+          else { myConsignmentBtn.classList.add('hidden'); myConsignmentBtn.classList.remove('flex'); }
         }
         if (agentLoginBtn) { agentLoginBtn.classList.add('hidden'); agentLoginBtn.classList.remove('flex'); }
         const showMockDirectory = (mode === 'owner') && (new URLSearchParams(window.location.search).get('dev') === '1');
@@ -8629,7 +8644,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261130-1241').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261201-2008').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
