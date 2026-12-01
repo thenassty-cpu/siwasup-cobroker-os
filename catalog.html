@@ -431,7 +431,7 @@
 
             <!-- ปุ่มส่งบ้านฝากขายของฉัน (Sandbox ส่วนตัว — แสดงเฉพาะตัวแทน/ทีมงานที่ล็อกอินแล้ว) -->
             <a id="btn-header-my-consignment" href="admin_consignment.html" target="_blank" rel="noopener" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-amber-500/35 text-[#E5C985] items-center gap-1 transition cursor-pointer active:scale-95 shrink-0" title="ส่งบ้านฝากขายของฉัน (Sandbox + อัปโหลดรูป/สัญญา)">
-              <span>🏠</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
               <span class="hidden sm:inline font-semibold">ฝากขาย</span>
             </a>
 
@@ -8644,7 +8644,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261201-2050').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261201-2058').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
