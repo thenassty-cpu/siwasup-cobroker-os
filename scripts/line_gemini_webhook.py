@@ -2939,6 +2939,21 @@ def _is_bua_publisher(member: dict) -> bool:
     )
 
 
+def _is_agent_consignment(prop: dict) -> bool:
+    """True when property belongs to a sales agent (Gool SW001 approves by default); False for company pool (Bua SA001 approves)."""
+    if not isinstance(prop, dict):
+        return False
+    src = str(prop.get("listing_source") or "").strip().lower()
+    if src == "agent":
+        return True
+    if src == "company":
+        return False
+    sub_code = str(prop.get("submitted_by_code") or "").strip().upper()
+    if not sub_code or sub_code == "SEED_INIT" or sub_code.startswith("SA") or sub_code in ("SW000", "SW001", "SW002"):
+        return False
+    return True
+
+
 def _consignment_role(member: dict) -> str:
     if _is_consignment_founder(member):
         return "founder"
@@ -4856,6 +4871,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(200, {
                 "status": "success",
                 "role": role,
+                "allow_bua_approve_agent": bool(store.get("allow_bua_approve_agent")),
                 "updated_at": store.get("updated_at", ""),
                 "updated_by": store.get("updated_by", ""),
                 "count": len(props),
@@ -5955,6 +5971,25 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 actor_id = str(acting.get("id") or "").strip()
                 actor_code = str(acting.get("code") or "").strip().upper()
                 with CONSIGNMENT_DEMO_LOCK:
+                    if action == "toggle_bua_agent_approval":
+                        if not _is_gool_approver(acting):
+                            self._send_json(403, {"error": "เฉพาะคุณกูล (SW001) เท่านั้นที่เพิ่มหรือถอดสิทธิ์คุณบัวได้"})
+                            return
+                        store = load_consignment_data()
+                        allow_val = bool(payload.get("allow_bua_approve_agent"))
+                        store["allow_bua_approve_agent"] = allow_val
+                        store["delegation_updated_by"] = actor_name
+                        store["delegation_updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
+                        store["updated_by"] = actor_name
+                        save_consignment_data(store)
+                        self._send_json(200, {
+                            "status": "success",
+                            "allow_bua_approve_agent": allow_val,
+                            "updated_at": store.get("updated_at", ""),
+                            "updated_by": store.get("updated_by", ""),
+                        })
+                        return
+
                     if action == "upsert_property":
                         prop = payload.get("property")
                         is_new = bool(payload.get("is_new"))
@@ -5988,6 +6023,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             if not _is_consignment_owner(existing, acting) if existing is not None else False:
                                 self._send_json(403, {"error": "ไม่มีสิทธิ์แก้ไขทรัพย์ของผู้อื่น"})
                                 return
+                            prop["listing_source"] = "agent"
                             prop["submitted_by_id"] = existing.get("submitted_by_id") if existing else actor_id
                             prop["submitted_by_code"] = existing.get("submitted_by_code") if existing else actor_code
                             prop["submitted_by_name"] = existing.get("submitted_by_name") if existing else actor_name
@@ -5998,6 +6034,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             else:
                                 prop["status"] = "ready_for_review" if (prop.get("images") or []) else "pending_photos"
                         elif role == "staff":
+                            if existing is not None:
+                                prop["listing_source"] = "agent" if _is_agent_consignment(existing) else "company"
+                            else:
+                                prop["listing_source"] = "agent" if str(prop.get("listing_source") or "").strip().lower() == "agent" else "company"
                             if existing and existing.get("status") == "pending_gool_approval" and str(prop.get("status") or "") != "pending_gool_approval":
                                 prop["status"] = "pending_gool_approval"
                             elif str(prop.get("status") or "") == "available" and (not existing or existing.get("status") != "available"):
@@ -6005,12 +6045,28 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         elif role == "founder":
                             prev_status = existing.get("status") if existing else ""
                             next_status = str(prop.get("status") or "")
-                            can_approve = _is_gool_approver(acting) or _is_bua_publisher(acting)
+                            is_sys_admin = bool((acting.get("permissions") or {}).get("systemAdmin"))
+                            if existing is not None and not is_sys_admin:
+                                if _is_agent_consignment(existing) != _is_agent_consignment(prop):
+                                    prop["listing_source"] = "agent" if _is_agent_consignment(existing) else "company"
+                            target_for_perm = prop if prop.get("listing_source") else (existing or prop)
+                            is_agent_prop = _is_agent_consignment(target_for_perm)
+                            allow_bua_agent = bool(store.get("allow_bua_approve_agent"))
+                            can_approve = (
+                                (_is_gool_approver(acting) or (_is_bua_publisher(acting) and allow_bua_agent))
+                                if is_agent_prop
+                                else _is_bua_publisher(acting)
+                            )
+                            deny_msg = (
+                                "ทรัพย์ฝากขายของเซลล์ สงวนสิทธิ์เฉพาะคุณกูล (SW001) อนุมัติเท่านั้น (ไม่สามารถกดแทนกันได้)"
+                                if is_agent_prop
+                                else "ทรัพย์ของศิวาทรัพย์ สงวนสิทธิ์เฉพาะคุณบัว (SA001) อนุมัติเท่านั้น (ไม่สามารถกดแทนกันได้)"
+                            )
                             if prev_status == "pending_gool_approval" and next_status != "pending_gool_approval" and not can_approve:
-                                self._send_json(403, {"error": "เฉพาะคุณกูล (SW001) หรือคุณบัว (SA001) เท่านั้นที่อนุมัติบ้านใหม่จากเซลล์ได้"})
+                                self._send_json(403, {"error": deny_msg})
                                 return
-                            if next_status == "available" and prev_status != "available" and not can_approve:
-                                self._send_json(403, {"error": "เฉพาะคุณกูล (SW001) หรือคุณบัว (SA001) เท่านั้นที่กดปล่อยบ้านออก Public ได้"})
+                            if (next_status == "available" or prev_status == "available") and next_status != prev_status and not can_approve:
+                                self._send_json(403, {"error": deny_msg})
                                 return
                         if role != "founder":
                             prop["contract_verified"] = bool(existing.get("contract_verified")) if existing else False

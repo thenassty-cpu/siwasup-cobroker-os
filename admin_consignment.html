@@ -62,8 +62,8 @@
   <div id="roleSimContainer" class="bg-[#2C2218] text-[#FAF7F2] px-4 py-2 text-xs">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="px-2 py-0.5 rounded-md bg-[#C2A460] text-[#241A0E] font-extrabold text-[10px]">DEMO R2 SYNC</span>
-        <span>ซิงก์ร่วมกันทั้งทีม (ยังไม่ขึ้นหน้าลูกค้า):</span>
+        <span class="px-2 py-0.5 rounded-md bg-[#C2A460] text-[#241A0E] font-extrabold text-[10px]">LIVE R2 SYNC</span>
+        <span>ซิงก์ข้อมูล R2 ร่วมกันทั้งทีม:</span>
         <span id="cloudSyncBadge" class="px-2 py-0.5 rounded-md bg-white/10 text-emerald-300 font-semibold text-[10px]">พร้อมเชื่อมต่อ</span>
         <button id="btnResetSeed" onclick="resetToSeedTest()" class="px-2.5 py-0.5 rounded-md bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-[10px] font-bold flex items-center gap-1 transition" title="รีเซ็ตกลับไปใช้ข้อมูลตั้งต้น (48 หลัง)">
           <i data-lucide="rotate-ccw" class="w-3 h-3" stroke-width="1.5"></i>
@@ -85,6 +85,10 @@
         </button>
       </div>
     </div>
+    <div id="goolDelegationBar" class="hidden max-w-7xl mx-auto mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div id="goolDelegationStatus" class="flex items-center gap-1.5 text-amber-200 font-semibold"></div>
+      <button id="btnToggleBuaDelegation" onclick="toggleBuaAgentApproval()" class="px-3 py-1 rounded-lg font-bold transition flex items-center gap-1.5 cursor-pointer"></button>
+    </div>
   </div>
 
   <!-- HEADER (unsticky on mobile so cards stay visible) -->
@@ -95,7 +99,7 @@
         <div>
           <h1 class="text-base sm:text-lg font-extrabold text-[#2C2218]">ศูนย์จัดการบ้านฝากขาย (Consignment Hub)</h1>
           <p id="headerSubtitle" class="text-[11px] text-[#6E5A44]">
-            Sandbox เตรียมข้อมูลร่วมกันทั้งทีม • เมื่อรายการไหนพร้อม <strong>คุณกูล / คุณบัว</strong> เป็นคนกดอนุมัติปล่อยขึ้นระบบจริง
+            ระบบเตรียมข้อมูลร่วมกันทั้งทีม • 🏢 ทรัพย์ศิวาทรัพย์: <strong>คุณบัว</strong> อนุมัติ | 👤 ทรัพย์เซลล์: <strong>คุณกูล</strong> อนุมัติ
           </p>
         </div>
       </div>
@@ -383,6 +387,13 @@
             <input id="pfSurveyPage" type="text" placeholder="หน้าสำรวจ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
           </div>
         </div>
+        <div id="pfListingSourceWrap" class="hidden">
+          <label class="font-bold block mb-1">ประเภทสิทธิ์อนุมัติ (แยกผู้บริหาร)</label>
+          <select id="pfListingSource" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-semibold">
+            <option value="company">🏢 ทรัพย์ศิวาทรัพย์ (สิทธิ์อนุมัติ: คุณบัว SA001)</option>
+            <option value="agent">👤 ทรัพย์ฝากขายของเซลล์ (สิทธิ์อนุมัติ: คุณกูล SW001)</option>
+          </select>
+        </div>
         <div id="pfCaretakerWrap" class="hidden grid grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">รหัสเซลล์ผู้ดูแล (เช่น SW128)</label>
@@ -506,9 +517,78 @@
     let actualRole = 'founder'; // 'founder' | 'staff' | 'agent'
     let currentMember = {};
     let simRole = 'bua'; // 'bua' | 'poppy' | 'agent'
+    let allowBuaApproveAgent = false;
     let activePhotoTargetId = null;
     let activeAssignTargetId = null;
     let activeContractTargetId = null;
+
+    function isAgentConsignment(p) {
+      if (!p) return false;
+      const src = String(p.listing_source || '').trim().toLowerCase();
+      if (src === 'agent') return true;
+      if (src === 'company') return false;
+      const subCode = String(p.submitted_by_code || '').trim().toUpperCase();
+      if (!subCode || subCode === 'SEED_INIT' || subCode.startsWith('SA') || ['SW000', 'SW001', 'SW002'].includes(subCode)) {
+        return false;
+      }
+      return true;
+    }
+
+    function canApproveProperty(p) {
+      if (isAgentConsignment(p)) {
+        return Boolean(window._isGoolApprover || (window._isBuaPublisher && allowBuaApproveAgent));
+      }
+      return Boolean(window._isBuaPublisher);
+    }
+
+    function renderDelegationBar() {
+      const bar = document.getElementById('goolDelegationBar');
+      const statusEl = document.getElementById('goolDelegationStatus');
+      const btnEl = document.getElementById('btnToggleBuaDelegation');
+      if (!bar || !statusEl || !btnEl) return;
+      const show = (actualRole === 'founder' && Boolean(window._isGoolApprover));
+      bar.classList.toggle('hidden', !show);
+      if (!show) return;
+      if (allowBuaApproveAgent) {
+        statusEl.innerHTML = '🔓 <span>สิทธิ์อนุมัติทรัพย์เซลล์: <strong class="text-emerald-300">เปิดให้คุณบัว (SA001) ช่วยอนุมัติได้</strong></span>';
+        btnEl.className = 'px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 font-bold transition flex items-center gap-1.5 cursor-pointer';
+        btnEl.textContent = 'ถอดสิทธิ์คุณบัว (เฉพาะกูลเท่านั้น)';
+      } else {
+        statusEl.innerHTML = '🔒 <span>สิทธิ์อนุมัติทรัพย์เซลล์: <strong class="text-amber-300">เฉพาะคุณกูล (SW001) เท่านั้น</strong></span>';
+        btnEl.className = 'px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-bold transition flex items-center gap-1.5 cursor-pointer';
+        btnEl.textContent = '+ เพิ่มสิทธิ์ให้คุณบัวช่วยอนุมัติทรัพย์เซลล์';
+      }
+    }
+
+    async function toggleBuaAgentApproval() {
+      if (!window._isGoolApprover) return alert('เฉพาะคุณกูล (SW001) เท่านั้นที่เพิ่ม/ถอดสิทธิ์นี้ได้');
+      const nextVal = !allowBuaApproveAgent;
+      const msg = nextVal
+        ? 'ยืนยันเพิ่มสิทธิ์ให้คุณบัว (SA001) ช่วยกดอนุมัติทรัพย์ฝากขายของเซลล์ได้หรือไม่?'
+        : 'ยืนยันถอดสิทธิ์คุณบัว (SA001) กลับไปให้เฉพาะคุณกูลอนุมัติทรัพย์เซลล์ใช่หรือไม่?';
+      if (!confirm(msg)) return;
+      const sess = localStorage.getItem(SESSION_KEY) || '';
+      if (!sess) return alert('กรุณาเข้าสู่ระบบก่อน');
+      setSyncBadge('กำลังอัปเดตสิทธิ์...', true);
+      try {
+        const res = await fetch(`${API_BASE}/api/consignment/save`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + sess },
+          body: JSON.stringify({ action: 'toggle_bua_agent_approval', allow_bua_approve_agent: nextVal })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          alert(data.error || 'อัปเดตสิทธิ์ไม่สำเร็จ');
+          return;
+        }
+        allowBuaApproveAgent = Boolean(data.allow_bua_approve_agent);
+        renderDelegationBar();
+        renderCards();
+        setSyncBadge(`☁️ R2 Live (${properties.length} หลัง)`, true);
+      } catch (e) {
+        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ: ' + e.message);
+      }
+    }
 
     const CONTRACT_BADGES = {
       no_contract: { label: 'ไม่ติดสัญญา (ลงได้เลย)', dot: 'bg-emerald-500', cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' },
@@ -648,7 +728,7 @@
       const filterPills = document.getElementById('filterPills');
       const subtitleEl = document.getElementById('headerSubtitle');
       if (subtitleEl && isRealAgent) {
-        subtitleEl.innerHTML = 'บ้านฝากขายของฉัน (Sandbox ส่วนตัว) • เพิ่มบ้าน แนบสัญญา และทยอยอัปโหลดรูปหน้างานได้ทันที (รอ <strong>คุณกูล / คุณบัว</strong> อนุมัติขึ้นเว็บจริง)';
+        subtitleEl.innerHTML = 'บ้านฝากขายของฉัน (Sandbox ส่วนตัว) • เพิ่มบ้าน แนบสัญญา และอัปโหลดรูปหน้างานได้ทันที (รอ <strong>คุณกูล</strong> อนุมัติขึ้นเว็บจริง)';
       }
       if (btnAdd) btnAdd.classList.remove('hidden');
       if (btnCsv) btnCsv.classList.toggle('hidden', !isFounderView);
@@ -806,9 +886,11 @@
             const data = await res.json();
             if (data && Array.isArray(data.properties)) {
               properties = data.properties;
+              allowBuaApproveAgent = Boolean(data.allow_bua_approve_agent);
               try { localStorage.setItem(STORAGE_KEY, JSON.stringify(properties)); } catch (_) {}
               const who = data.updated_by ? ` โดย ${data.updated_by}` : '';
-              setSyncBadge(`☁️ R2 Demo (${data.count || properties.length} หลัง${who})`, true);
+              setSyncBadge(`☁️ R2 Live (${data.count || properties.length} หลัง${who})`, true);
+              renderDelegationBar();
               renderCards();
               return;
             }
@@ -834,7 +916,7 @@
     }
 
     async function resetToSeedTest(confirmReset = true) {
-      if (confirmReset && !confirm('รีเซ็ตกลับไปใช้ข้อมูลตั้งต้น (48 หลัง) บนระบบ Demo ใช่หรือไม่?')) return;
+      if (confirmReset && !confirm('รีเซ็ตกลับไปใช้ข้อมูลตั้งต้น (48 หลัง) บนระบบ R2 ใช่หรือไม่?')) return;
       const sess = localStorage.getItem(SESSION_KEY) || '';
       if (confirmReset && sess) {
         setSyncBadge('กำลังรีเซ็ตบน R2...', true);
@@ -942,6 +1024,14 @@
         const isPending = p.status === 'pending_photos';
         const isReview = p.status === 'ready_for_review';
         const isExpired = p.status === 'expired';
+        const isAgentProp = isAgentConsignment(p);
+        const canApproveThis = isFounderView && canApproveProperty(p);
+        const approverOwnerText = isAgentProp
+          ? (allowBuaApproveAgent ? 'คุณกูล / คุณบัว' : 'คุณกูล (SW001)')
+          : 'คุณบัว (SA001)';
+        const sourceTagHtml = isAgentProp
+          ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-50 text-amber-900 border border-amber-300 inline-flex items-center gap-1">👤 ทรัพย์เซลล์${p.submitted_by_name ? ` (${escapeHtml(p.submitted_by_name)})` : ''} • สิทธิ์: ${approverOwnerText}</span>`
+          : `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-indigo-50 text-indigo-900 border border-indigo-200 inline-flex items-center gap-1">🏢 ทรัพย์ศิวาทรัพย์ • สิทธิ์: ${approverOwnerText}</span>`;
 
         const statusBadge = isExpired
           ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-slate-600 text-white flex items-center gap-1"><i data-lucide="archive" class="w-3 h-3"></i><span>หมดสัญญา / พับเก็บ</span></span>`
@@ -960,6 +1050,7 @@
         return `
           <div class="gold-card rounded-3xl overflow-hidden flex flex-col justify-between transition">
             <div>
+              <div class="h-1 w-full ${isAgentProp ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-amber-400' : 'bg-gradient-to-r from-indigo-500 via-[#967332] to-indigo-500'}"></div>
               <div class="aspect-[16/10] bg-[#EFE7D8] relative flex items-center justify-center overflow-hidden">
                 ${hasImg
                   ? `<img src="${imgUrl}" loading="lazy" decoding="async" class="w-full h-full object-cover">`
@@ -972,6 +1063,7 @@
               <div class="p-4 space-y-2.5">
                 ${!isSimAgent ? `
                 <div class="flex flex-wrap items-center gap-1.5">
+                  ${sourceTagHtml}
                   <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border inline-flex items-center gap-1.5 ${cInfo.cls}">
                     <span class="w-2 h-2 rounded-full ${cInfo.dot}"></span>
                     <span>${cInfo.label}</span>
@@ -1042,7 +1134,7 @@
                   <span>${isExpired ? 'กู้คืน' : 'หมดสัญญา'}</span>
                 </button>
               ` : ''}
-              ${(isGoolPending && canApprovePublish) ? `
+              ${(isGoolPending && canApproveThis) ? `
                 <button onclick="approveGoolEntry('${pid}')" class="w-full py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold transition flex items-center justify-center gap-1.5">
                   <i data-lucide="user-check" class="w-4 h-4" stroke-width="1.5"></i>
                   <span>👑 อนุมัติรับเข้า Sandbox</span>
@@ -1053,16 +1145,21 @@
                   <i data-lucide="user-check" class="w-4 h-4" stroke-width="1.25"></i>
                   <span>แจกผู้ดูแล</span>
                 </button>
-                ${canApprovePublish ? `
+                ${canApproveThis ? `
                   <button onclick="togglePublishLive('${pid}')" class="w-full py-2 px-3 rounded-xl ${p.status === 'available' ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} font-extrabold transition flex items-center justify-center gap-1.5">
                     <i data-lucide="${p.status === 'available' ? 'pause-circle' : 'check-check'}" class="w-4 h-4" stroke-width="1.5"></i>
-                    <span>${p.status === 'available' ? 'ดึงกลับ Sandbox' : 'อนุมัติปล่อยขึ้นระบบจริง'}</span>
+                    <span>${p.status === 'available' ? 'ดึงกลับ Sandbox' : `อนุมัติปล่อยขึ้นระบบจริง (${isAgentProp ? 'คุณกูล' : 'คุณบัว'})`}</span>
                   </button>
-                ` : ''}
+                ` : `
+                  <div class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-600 font-bold text-center text-[11px] border border-slate-200 flex items-center justify-center gap-1.5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                    <span>สงวนสิทธิ์เฉพาะ${approverOwnerText}อนุมัติ (กดแทนกันไม่ได้)</span>
+                  </div>
+                `}
               ` : (!isGoolPending && p.status !== 'available' ? `
                 <div class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-500 font-bold text-center text-[11px] border border-slate-200 flex items-center justify-center gap-1.5">
                   <i data-lucide="lock" class="w-3.5 h-3.5" stroke-width="1.5"></i>
-                  <span>อยู่ใน Sandbox ส่วนตัว (รอกูล / บัวอนุมัติขึ้นระบบจริง)</span>
+                  <span>อยู่ใน Sandbox ส่วนตัว (รอ${approverOwnerText}อนุมัติขึ้นระบบจริง)</span>
                 </div>
               ` : '')}
             </div>
@@ -1149,11 +1246,17 @@
     }
 
     async function togglePublishLive(id) {
-      if (simRole !== 'bua' || actualRole !== 'founder' || (!window._isGoolApprover && !window._isBuaPublisher)) {
-        return alert('สิทธิ์อนุมัติปล่อยขึ้นระบบจริงสงวนไว้เฉพาะคุณกูล (SW001) และคุณบัว (SA001) เท่านั้น');
+      if (simRole !== 'bua' || actualRole !== 'founder') {
+        return alert('สิทธิ์อนุมัติปล่อยขึ้นระบบจริงสงวนไว้เฉพาะมุมมองผู้บริหารเท่านั้น');
       }
       const p = properties.find(x => x.id === id);
       if (!p) return;
+      if (!canApproveProperty(p)) {
+        const isAgentProp = isAgentConsignment(p);
+        return alert(isAgentProp
+          ? 'ทรัพย์ฝากขายของเซลล์ สงวนสิทธิ์เฉพาะคุณกูล (SW001) อนุมัติเท่านั้น (ไม่สามารถกดแทนกันได้)'
+          : 'ทรัพย์ของศิวาทรัพย์ สงวนสิทธิ์เฉพาะคุณบัว (SA001) อนุมัติเท่านั้น (ไม่สามารถกดแทนกันได้)');
+      }
       if (p.status === 'available') {
         p.status = (p.images && p.images.length > 0) ? 'ready_for_review' : 'pending_photos';
         p.contract_verified = false;
@@ -1322,8 +1425,11 @@
       subEl.textContent = isEdit ? `${p.id} • ออฟฟิศโพสต์ขายได้ ${Number(p.office_post_commission || 1)}%` : '';
       subEl.classList.toggle('hidden', !isEdit);
       document.getElementById('pfContractRow').classList.toggle('hidden', isEdit);
+      document.getElementById('pfListingSourceWrap').classList.toggle('hidden', actualRole === 'agent');
       document.getElementById('pfCaretakerWrap').classList.toggle('hidden', !isEdit || actualRole === 'agent');
       document.getElementById('pfSaveBtnText').textContent = isEdit ? 'บันทึกการแก้ไข' : 'บันทึกเข้า Sandbox';
+
+      document.getElementById('pfListingSource').value = p ? (isAgentConsignment(p) ? 'agent' : 'company') : 'company';
 
       document.getElementById('pfTitle').value = p ? (p.title || '') : '';
       document.getElementById('pfPrice').value = p ? (p.price || '') : '';
@@ -1378,8 +1484,11 @@
         if (!p) return;
         Object.assign(p, fields, { zone: fields.zone || p.zone });
         if (actualRole !== 'agent') {
+          p.listing_source = document.getElementById('pfListingSource').value === 'agent' ? 'agent' : 'company';
           p.assigned_agent_code = document.getElementById('pfCaretakerCode').value.trim().toUpperCase();
           p.assigned_agent_name = document.getElementById('pfCaretakerName').value.trim();
+        } else {
+          p.listing_source = 'agent';
         }
         if (!p.office_post_commission) p.office_post_commission = 1;
         await saveProperty(p);
@@ -1392,6 +1501,7 @@
           ...fields,
           zone: fields.zone || 'กรุงเทพฯ-ปริมณฑล',
           office_post_commission: 1,
+          listing_source: actualRole === 'agent' ? 'agent' : (document.getElementById('pfListingSource').value === 'agent' ? 'agent' : 'company'),
           consignment_type: document.getElementById('pfContractType').value,
           contract_expiry: document.getElementById('pfExpiry').value || '',
           status: 'pending_photos',
@@ -1416,9 +1526,9 @@
     }
 
     async function approveGoolEntry(id) {
-      if (!window._isGoolApprover && !window._isBuaPublisher) return alert('เฉพาะคุณกูล (SW001) หรือคุณบัว (SA001) เท่านั้นที่อนุมัติได้');
       const p = properties.find(x => x.id === id);
       if (!p) return;
+      if (!canApproveProperty(p)) return alert('เฉพาะคุณกูล (SW001) หรือผู้ได้รับมอบสิทธิ์เท่านั้นที่อนุมัติทรัพย์เซลล์ได้');
       p.status = (p.images && p.images.length > 0) ? 'ready_for_review' : 'pending_photos';
       await saveProperty(p);
       renderCards();
