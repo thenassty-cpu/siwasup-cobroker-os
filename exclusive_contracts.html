@@ -1372,7 +1372,17 @@
         } else if (!resp.ok) {
           showToast(`บันทึกในเครื่องแล้ว แต่ซิงก์ Cloud ไม่สำเร็จ (HTTP ${resp.status})`);
         } else {
-          showToast("🎉 บันทึกสัญญาปิดขึ้นระบบเรียบร้อยแล้ว!");
+          const data = await resp.json().catch(() => ({}));
+          if (data && data.contract) {
+            localList[0] = data.contract;
+            localStorage.setItem('siwasup_my_contracts', JSON.stringify(localList));
+          }
+          const createdPid = (data && (data.created_property_id || data.linked_property_id)) || '';
+          if (data && data.created_property_id) {
+            showToast(`🎉 บันทึกสัญญาและสร้างการ์ด ${createdPid} ใน Sandbox แล้ว! กดเมนู '🏠 ฝากขาย' เพื่อเพิ่มรูปได้เลย`);
+          } else {
+            showToast("🎉 บันทึกสัญญาขึ้นระบบเรียบร้อยแล้ว!");
+          }
         }
       } catch (e) {
         showToast("บันทึกในเครื่องแล้ว (ไม่สามารถเชื่อมต่อ Cloud ได้ชั่วคราว)");

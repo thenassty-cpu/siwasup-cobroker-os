@@ -2954,6 +2954,50 @@ def _is_agent_consignment(prop: dict) -> bool:
     return True
 
 
+def _notify_gool_consignment_event(event_kind: str, prop: dict, actor_name: str, actor_code: str = ""):
+    """Notify Gool (SW001) via LINE Push when an agent creates/edits a consignment or needs re-approval."""
+    if not LINE_ACCESS_TOKEN or not isinstance(prop, dict):
+        return
+    try:
+        gool_uid = find_line_user_id_by_agent_ref("SW001")
+    except Exception:
+        gool_uid = ""
+    if not gool_uid:
+        return
+    headers_map = {
+        "new_contract_card": "🆕 เซลล์ทำสัญญา & สร้างการ์ดฝากขายใหม่",
+        "reapproval_needed": "⚠️ เซลล์แก้ไขทรัพย์ที่เคยอนุมัติแล้ว (ต้องอนุมัติใหม่)",
+        "agent_updated": "📝 เซลล์อัปเดตข้อมูล/รูปทรัพย์ฝากขาย",
+    }
+    head = headers_map.get(event_kind, "🏠 อัปเดตทรัพย์ฝากขายของเซลล์")
+    pid = str(prop.get("id") or "-")
+    title = str(prop.get("title") or "ทรัพย์ฝากขาย")
+    try:
+        price_val = float(prop.get("price") or 0)
+        price_txt = f"฿{price_val:,.0f}" if price_val > 0 else "-"
+    except Exception:
+        price_txt = "-"
+    status_map = {
+        "pending_photos": "รอเซลล์ลงรูป",
+        "ready_for_review": "มีรูปแล้ว • พร้อมรอกูลอนุมัติ",
+        "pending_gool_approval": "รอกูลอนุมัติ",
+        "available": "ขึ้นระบบจริงแล้ว",
+        "expired": "หมดสัญญา",
+    }
+    st_txt = status_map.get(str(prop.get("status") or ""), str(prop.get("status") or "-"))
+    who = f"{actor_name} ({actor_code})" if actor_code else (actor_name or "ตัวแทน")
+    msg = (
+        f"{head}\n"
+        f"• รหัส: {pid}\n"
+        f"• ทรัพย์: {title}\n"
+        f"• ราคา: {price_txt}\n"
+        f"• โดย: {who}\n"
+        f"• สถานะ: {st_txt}\n"
+        f"ตรวจสอบ/อนุมัติ: https://assets.siwasup.com/admin_consignment.html"
+    )
+    threading.Thread(target=_push_line_message, args=(gool_uid, msg), daemon=True).start()
+
+
 def _consignment_role(member: dict) -> str:
     if _is_consignment_founder(member):
         return "founder"
@@ -5921,21 +5965,104 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     store["contracts"] = contracts
                     save_contracts_data(store)
 
-                # Two-way sync back to Consignment Vault (outside CONTRACTS_LOCK to prevent nested locks)
+                # Two-way sync & Auto-Create Sandbox Card (outside CONTRACTS_LOCK to prevent nested locks)
                 linked_pid = str(payload.get("property_id") or "").strip()
-                if linked_pid:
+                created_pid = ""
+                final_pid = linked_pid
+                if is_real_agent_member(acting):
                     role = _consignment_role(acting)
                     actor_name = str(acting.get("nickname") or acting.get("name") or acting.get("code") or "").strip()
+                    actor_code = str(acting.get("code") or "").strip().upper()
+                    notify_kind = ""
+                    notify_prop = None
                     with CONSIGNMENT_DEMO_LOCK:
                         cstore = load_consignment_data()
                         cprops = list(cstore.get("properties", []))
-                        tprop = next((x for x in cprops if str(x.get("id") or "").strip() == linked_pid), None)
-                        if tprop and (role in ("founder", "staff") or _is_consignment_owner(tprop, acting)):
-                            ctype = "exclusive_contract" if str(payload.get("contract_type") or "") == "exclusive" else "open_contract"
+                        tprop = None
+                        if linked_pid:
+                            tprop = next((x for x in cprops if str(x.get("id") or "").strip() == linked_pid), None)
+                        if tprop is None:
+                            tprop = next((x for x in cprops if str(x.get("linked_contract_id") or "").strip() == cid), None)
+
+                        ctype = "exclusive_contract" if str(payload.get("contract_type") or "") == "exclusive" else "open_contract"
+                        if tprop is None:
+                            max_num = 2600
+                            for x in cprops:
+                                m_id = re.match(r"^SWC-(\d+)$", str(x.get("id") or "").strip(), re.IGNORECASE)
+                                if m_id:
+                                    n_val = int(m_id.group(1))
+                                    if n_val > max_num:
+                                        max_num = n_val
+                            created_pid = f"SWC-{max_num + 1}"
+                            final_pid = created_pid
+                            price_digits = re.sub(r"[^\d.]", "", str(payload.get("selling_price") or ""))
+                            try:
+                                price_num = int(float(price_digits)) if price_digits else 0
+                            except Exception:
+                                price_num = 0
+                            try:
+                                comm_num = float(payload.get("commission_rate") or 3)
+                            except Exception:
+                                comm_num = 3
+                            proj_name = str(payload.get("project_name") or "").strip()
+                            proj_summary = str(payload.get("property_project") or "").strip()
+                            subdist = str(payload.get("subdistrict") or "").strip()
+                            dist = str(payload.get("district") or "").strip()
+                            ptype = str(payload.get("property_type") or "บ้านเดี่ยว").strip()
+                            title_val = proj_name or proj_summary or f"{ptype} {subdist or dist}".strip() or "ทรัพย์ฝากขายใหม่"
+                            zone_val = str(payload.get("deed_location") or "").strip() or " • ".join([x for x in (subdist, dist) if x]) or "กรุงเทพฯ-ปริมณฑล"
+                            is_agent_role = (role == "agent")
+                            tprop = {
+                                "id": created_pid,
+                                "title": title_val,
+                                "price": price_num,
+                                "property_type": ptype,
+                                "condition": "ตามสภาพ",
+                                "commission_rate": comm_num,
+                                "office_post_commission": 1,
+                                "zone": zone_val,
+                                "listing_source": "agent" if is_agent_role else "company",
+                                "consignment_type": ctype,
+                                "contract_expiry": payload["expires_at"],
+                                "contract_verified": (role == "founder"),
+                                "linked_contract_id": cid,
+                                "status": "pending_photos",
+                                "caretaker_name": actor_name if is_agent_role else "คุณบัว (ดูแลหลัก)",
+                                "assigned_agent_code": actor_code if is_agent_role else "",
+                                "assigned_agent_name": actor_name if is_agent_role else "",
+                                "submitted_by_id": str(acting.get("id") or "").strip(),
+                                "submitted_by_code": actor_code,
+                                "submitted_by_name": actor_name,
+                                "images": [],
+                                "contract_files": [],
+                                "created_at": bkk_now().strftime("%Y-%m-%d %H:%M:%S"),
+                            }
+                            for f_key in ("owner_phone", "deed_no", "land_no", "survey_page", "survey_no", "project_name", "house_no", "subdistrict", "district"):
+                                if payload.get(f_key) is not None and str(payload.get(f_key)).strip():
+                                    tprop[f_key] = str(payload.get(f_key)).strip()
+                            if payload.get("survey_no") and not tprop.get("survey_page"):
+                                tprop["survey_page"] = str(payload.get("survey_no")).strip()
+                            tprop["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
+                            tprop["updated_by"] = actor_name
+                            cprops.insert(0, tprop)
+                            cstore["properties"] = cprops
+                            cstore["updated_by"] = actor_name
+                            save_consignment_data(cstore)
+                            payload["property_id"] = created_pid
+                            if is_agent_role:
+                                notify_kind = "new_contract_card"
+                                notify_prop = dict(tprop)
+                        elif role in ("founder", "staff") or _is_consignment_owner(tprop, acting):
+                            final_pid = str(tprop.get("id") or "").strip()
+                            prev_st = str(tprop.get("status") or "")
                             tprop["consignment_type"] = ctype
                             tprop["contract_expiry"] = payload["expires_at"]
                             if role == "founder":
                                 tprop["contract_verified"] = True
+                            elif role == "agent":
+                                tprop["contract_verified"] = False
+                                if prev_st != "expired":
+                                    tprop["status"] = "ready_for_review" if (tprop.get("images") or []) else "pending_photos"
                             tprop["linked_contract_id"] = cid
                             for f_key in ("owner_phone", "deed_no", "land_no", "survey_page", "survey_no", "project_name", "house_no", "subdistrict", "district"):
                                 if payload.get(f_key) is not None and str(payload.get(f_key)).strip():
@@ -5947,7 +6074,26 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             cstore["properties"] = cprops
                             cstore["updated_by"] = actor_name
                             save_consignment_data(cstore)
-                self._send_json(200, {"status": "success", "contract": payload})
+                            payload["property_id"] = final_pid
+                            if role == "agent":
+                                notify_kind = "reapproval_needed" if prev_st == "available" else "agent_updated"
+                                notify_prop = dict(tprop)
+                    if created_pid or (final_pid and final_pid != linked_pid):
+                        with CONTRACTS_LOCK:
+                            c_store = load_contracts_data()
+                            for c_item in c_store.get("contracts", []):
+                                if c_item.get("id") == cid:
+                                    c_item["property_id"] = final_pid
+                                    break
+                            save_contracts_data(c_store)
+                    if notify_kind and notify_prop:
+                        _notify_gool_consignment_event(notify_kind, notify_prop, actor_name, actor_code)
+                self._send_json(200, {
+                    "status": "success",
+                    "contract": payload,
+                    "created_property_id": created_pid,
+                    "linked_property_id": final_pid,
+                })
             except Exception as e:
                 self._send_json(500, {"status": "error", "message": str(e)})
             return
@@ -6069,9 +6215,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 self._send_json(403, {"error": deny_msg})
                                 return
                         if role != "founder":
-                            prop["contract_verified"] = bool(existing.get("contract_verified")) if existing else False
+                            prop["contract_verified"] = False if role == "agent" else (bool(existing.get("contract_verified")) if existing else False)
                         prop["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
                         prop["updated_by"] = actor_name
+                        prev_agent_status = existing.get("status") if existing else ""
                         if existing_idx is not None:
                             props[existing_idx] = prop
                         else:
@@ -6080,6 +6227,11 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         store["updated_by"] = actor_name
                         save_consignment_data(store)
                         visible_count = len([p for p in props if _is_consignment_owner(p, acting)]) if role == "agent" else len(props)
+                        if role == "agent":
+                            if prev_agent_status == "available":
+                                _notify_gool_consignment_event("reapproval_needed", prop, actor_name, actor_code)
+                            elif is_new or prop.get("status") == "ready_for_review":
+                                _notify_gool_consignment_event("new_contract_card" if is_new else "agent_updated", prop, actor_name, actor_code)
                         self._send_json(200, {
                             "status": "success",
                             "updated_at": store.get("updated_at", ""),
