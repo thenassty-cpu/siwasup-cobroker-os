@@ -1,0 +1,257 @@
+{
+  "timestamp": "2026-12-03T02:05:18.251667",
+  "retired_count": 31,
+  "ttb_retired": 21,
+  "gsb_retired": 10,
+  "catalog_index_removed": 31,
+  "items": [
+    {
+      "id": "P00641",
+      "code": "P00641",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์โฮม โซนมีนบุรี (กรุงเทพมหานคร) รหัส P00641",
+      "price": "3,850,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00573",
+      "code": "P00573",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: คอนโด โซนเมืองนนทบุรี (นนทบุรี) รหัส P00573",
+      "price": "1,669,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00249",
+      "code": "P00249",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์โฮม โซนหนองแขม (กรุงเทพมหานคร) รหัส P00249",
+      "price": "3,150,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "C10054",
+      "code": "C10054",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: บ้านเดี่ยว โซนจตุจักร (กรุงเทพมหานคร) รหัส C10054",
+      "price": "8,819,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "C10153",
+      "code": "C10153",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: บ้านเดี่ยว โซนบางแค (กรุงเทพมหานคร) รหัส C10153",
+      "price": "2,800,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "C10294",
+      "code": "C10294",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: บ้านเดี่ยว โซนเมืองสมุทรสาคร (สมุทรสาคร) รหัส C10294",
+      "price": "2,640,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "b13151",
+      "code": "b13151",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: คอนโด โซนวัฒนา (กรุงเทพมหานคร) รหัส b13151",
+      "price": "3,864,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "B13417",
+      "code": "B13417",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์โฮม โซนบางบ่อ (สมุทรปราการ) รหัส B13417",
+      "price": "2,530,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK620098",
+      "code": "BKK620098",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK620098",
+      "price": "1,661,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK630052",
+      "code": "BKK630052",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK630052",
+      "price": "1,187,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK630076",
+      "code": "BKK630076",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK630076",
+      "price": "1,230,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK630077",
+      "code": "BKK630077",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK630077",
+      "price": "1,639,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK620044",
+      "code": "BKK620044",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK620044",
+      "price": "1,363,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK-CD-A-650062",
+      "code": "BKK-CD-A-650062",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK-CD-A-650062",
+      "price": "1,597,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK-CD-A-650082",
+      "code": "BKK-CD-A-650082",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK-CD-A-650082",
+      "price": "1,842,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK-CD-A-650032",
+      "code": "BKK-CD-A-650032",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK-CD-A-650032",
+      "price": "1,295,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK-CD-A-650079",
+      "code": "BKK-CD-A-650079",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK-CD-A-650079",
+      "price": "1,663,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "BKK-CD-A-650101",
+      "code": "BKK-CD-A-650101",
+      "bank_source": "GSB",
+      "title": "ทรัพย์ NPA GSB: คอนโด โซนเขตภาษีเจริญ (กรุงเทพมหานคร) รหัส BKK-CD-A-650101",
+      "price": "1,184,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "B13423",
+      "code": "B13423",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: สำนักงาน โซนบางกอกน้อย (กรุงเทพมหานคร) รหัส B13423",
+      "price": "39,000,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "B13714",
+      "code": "B13714",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางบัวทอง (นนทบุรี) รหัส B13714",
+      "price": "2,530,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00958",
+      "code": "P00958",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางกรวย (นนทบุรี) รหัส P00958",
+      "price": "5,700,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00090",
+      "code": "P00090",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: บ้านแฝด โซนหนองแขม (กรุงเทพมหานคร) รหัส P00090",
+      "price": "2,240,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00134",
+      "code": "P00134",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางขุนเทียน (กรุงเทพมหานคร) รหัส P00134",
+      "price": "2,560,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00173",
+      "code": "P00173",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางบัวทอง (นนทบุรี) รหัส P00173",
+      "price": "1,280,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00242",
+      "code": "P00242",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางบัวทอง (นนทบุรี) รหัส P00242",
+      "price": "1,280,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00264",
+      "code": "P00264",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางใหญ่ (นนทบุรี) รหัส P00264",
+      "price": "2,250,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00288",
+      "code": "P00288",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางบัวทอง (นนทบุรี) รหัส P00288",
+      "price": "2,070,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00451",
+      "code": "P00451",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนทุ่งครุ (กรุงเทพมหานคร) รหัส P00451",
+      "price": "2,280,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00455",
+      "code": "P00455",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางบัวทอง (นนทบุรี) รหัส P00455",
+      "price": "1,840,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00569",
+      "code": "P00569",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: คอนโด โซนภาษีเจริญ (กรุงเทพมหานคร) รหัส P00569",
+      "price": "2,655,000 บาท",
+      "previous_status": "available"
+    },
+    {
+      "id": "P00558",
+      "code": "P00558",
+      "bank_source": "TTB",
+      "title": "ทรัพย์ NPA TTB: ทาวน์เฮ้าส์ โซนบางใหญ่ (นนทบุรี) รหัส P00558",
+      "price": "1,300,000 บาท",
+      "previous_status": "available"
+    }
+  ]
+}

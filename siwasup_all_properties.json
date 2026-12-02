@@ -247,8 +247,8 @@
       "https://assets.siwasup.com/ttb/a6116141-ce07-4e35-af75-ae35a62f149f/gallery_1.jpg"
     ],
     "description": "ทาวน์เฮ้าส์ เดอะวิลล่า รามคำแหง-สุวรรณภูมิ\n\nรหัสทรัพย์สิน: P00641\n    \nเลขที่กรรมสิทธิ์: ฉ.73668\nบ้านเลขที่: 48/210\n\nเนื้อที่: 43.60 ตารางวา\nพื้นที่ใช้สอย: 99.60 ตารางเมตร\n\nรายละเอียดที่ตั้งทรัพย์สิน\n48/210 หมู่บ้าน เดอะวิลล่า รามคำแหง-สุวรรณภูมิ ซอย รามคำแหง 174 (ซอยบัวขาว) ถนน รามคำแหง ตำบล มีนบุรี อำเภอ มีนบุรี จังหวัด กรุงเทพมหานคร",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "a6116141-ce07-4e35-af75-ae35a62f149f",
     "ppsqw": 88303,
     "ppsqm": 38655,
@@ -259,7 +259,8 @@
     "project_name": "ทาวน์เฮ้าส์ เดอะวิลล่า รามคำแหง-สุวรรณภูมิ",
     "subdistrict_th": "มีนบุรี",
     "district_th": "มีนบุรี",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "HL0360",
@@ -21991,8 +21992,8 @@
       "https://assets.siwasup.com/ttb/5f89a1a0-bc82-457d-92b8-e9d395163122/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00573 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 42.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "ppsqm": 39597,
     "latitude": 13.866741,
     "longitude": 100.489684,
@@ -22001,7 +22002,8 @@
     "project_name": "คอนโด ลุมพินี คอนโดทาวน์ รัตนาธิเบศร์",
     "subdistrict_th": "บางกระสอ",
     "district_th": "เมืองนนทบุรี",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00549",
@@ -22333,8 +22335,8 @@
       "https://assets.siwasup.com/ttb/dd43db23-2ad0-49a7-834b-b898afba2a61/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00249 | ประเภท: ทาวน์โฮม | ทำเล: Nong Khaem • กรุงเทพมหานคร | ขนาด: 54.3 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: หนองแขม เพชรเกษม บางแค พุทธมณฑลสาย 3 พุทธมณฑลสาย 4 เอกชัย]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "ppsqw": 58011,
     "ppsqm": 13419,
     "latitude": 13.689144,
@@ -22344,7 +22346,8 @@
     "project_name": "ทาวน์เฮ้าส์ ธนาภิรมย์ หนองแขม",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "b12641",
@@ -23208,8 +23211,8 @@
       "https://assets.siwasup.com/ttb/7408e61f-ff32-4138-956c-3e6a6aabccec/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10054 | ประเภท: บ้านเดี่ยว | ทำเล: Chatuchak • กรุงเทพมหานคร | ขนาด: - | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: จตุจักร วิภาวดี รัชโยธิน ลาดพร้าว พหลโยธิน เกษตร]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "latitude": 13.828678,
     "longitude": 100.56851,
     "source_url": "https://property.pamco.co.th/assets/ttb/c10054",
@@ -23217,7 +23220,8 @@
     "project_name": "สิทธิการเช่าสำนักงาน เมเจอร์ รัชโยธิน",
     "subdistrict_th": "ลาดยาว",
     "district_th": "จตุจักร",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "C10153",
@@ -23237,8 +23241,8 @@
       "https://assets.siwasup.com/ttb/c15174e9-dcde-4fc7-84b1-271a40298746/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10153 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Khae • กรุงเทพมหานคร | ขนาด: 35 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "ppsqw": 80000,
     "ppsqm": 16092,
     "latitude": 13.722961,
@@ -23248,7 +23252,8 @@
     "project_name": "บ้านแฝด มณฑล 7 บางแค",
     "subdistrict_th": "บางแคเหนือ",
     "district_th": "บางแค",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "C10239",
@@ -23361,8 +23366,8 @@
       "https://assets.siwasup.com/ttb/c4cfa9b1-2a62-4b19-b8c7-a20a33b5cd8e/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10294 | ประเภท: บ้านเดี่ยว | ทำเล: Mueang Samut Sakhon • สมุทรสาคร | ขนาด: 59.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรสาคร พระราม 2 มหาชัย เอกชัย สมุทรสาคร]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "bedrooms": 3,
     "bathrooms": 3,
     "ppsqw": 44670,
@@ -23374,7 +23379,8 @@
     "project_name": "บ้านเดี่ยว-ศุภาลัย วิลล์ วงแหวนพระราม 2",
     "subdistrict_th": "พันท้ายนรสิงห์",
     "district_th": "เมืองสมุทรสาคร",
-    "province_th": "สมุทรสาคร"
+    "province_th": "สมุทรสาคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "C10304",
@@ -23759,8 +23765,8 @@
       "https://assets.siwasup.com/ttb/2eac932f-00f4-4b52-9980-57eb4db2c452/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13151 | ประเภท: คอนโด | ทำเล: Watthana • กรุงเทพมหานคร | ขนาด: 35.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: วัฒนา สุขุมวิท อโศก ทองหล่อ เอกมัย พระโขนง]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "bedrooms": 1,
     "bathrooms": 1,
     "ppsqm": 109991,
@@ -23771,7 +23777,8 @@
     "project_name": "คอนโด ซีล บาย แสนสิริ เอกมัย",
     "subdistrict_th": "คลองตันเหนือ",
     "district_th": "วัฒนา",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "B13159",
@@ -25595,8 +25602,8 @@
       "https://assets.siwasup.com/ttb/5b9c8ba7-b17c-46e7-8510-d3b77b4a9511/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13417 | ประเภท: ทาวน์โฮม | ทำเล: Bang Bo • สมุทรปราการ | ขนาด: 34.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบ่อ บางนา-ตราด สมุทรปราการ]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "ppsqw": 74194,
     "ppsqm": 15912,
     "latitude": 13.555717,
@@ -25606,7 +25613,8 @@
     "project_name": "ทาวน์เฮ้าส์ ชายคลอง บางบ่อ",
     "subdistrict_th": "บางเพรียง",
     "district_th": "บางบ่อ",
-    "province_th": "สมุทรปราการ"
+    "province_th": "สมุทรปราการ",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "B13418",
@@ -27016,8 +27024,8 @@
       "https://assets.siwasup.com/gsb_images/23537a6890c546401173.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK620098 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 743.4 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 192/89",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100013",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100013",
@@ -27028,7 +27036,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "BKK630006",
@@ -27212,8 +27221,8 @@
       "https://npa-assets.gsb.or.th/apipr/npa/image?id=1030239&asset_type_id=343"
     ],
     "description": "รหัสทรัพย์ GSB: BKK630052 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1246.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 198/10",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100246",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100246",
@@ -27224,7 +27233,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "BKK630058",
@@ -27406,8 +27416,8 @@
       "https://assets.siwasup.com/gsb_images/da6c839903aae3d7754e.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK630076 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1246.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 200/185",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100359",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100359",
@@ -27418,7 +27428,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "BKK630077",
@@ -27437,8 +27448,8 @@
       "https://assets.siwasup.com/gsb_images/99911ae09421ed9ac1e0.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK630077 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1246.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 196/36",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100360",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100360",
@@ -27449,7 +27460,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "BKK630080",
@@ -28184,8 +28196,8 @@
       "https://assets.siwasup.com/gsb_images/e36485a139306fee917a.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK620044 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1215.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 202/54",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100835",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202100835",
@@ -28196,7 +28208,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "BKK620054",
@@ -30389,8 +30402,8 @@
       "https://assets.siwasup.com/gsb_images/a7f0b06a010614e5bd62.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK-CD-A-650062 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 743.4 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 188/65",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107031",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107031",
@@ -30401,7 +30414,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "BKK-CD-A-650034",
@@ -30847,8 +30861,8 @@
       "https://assets.siwasup.com/gsb_images/00d1c8091da53febf771.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK-CD-A-650082 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1052.3 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 170/60",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107109",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107109",
@@ -30859,7 +30873,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "NBI-CD-A-680005",
@@ -31274,8 +31289,8 @@
       "https://assets.siwasup.com/gsb_images/63ba2e8286562c812ca3.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK-CD-A-650032 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1215.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 216/3",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107340",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107340",
@@ -31286,7 +31301,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "BKK-CD-A-650075",
@@ -31336,8 +31352,8 @@
       "https://assets.siwasup.com/gsb_images/f611826c55d371a32f8a.jpg"
     ],
     "description": "รหัสทรัพย์ GSB: BKK-CD-A-650079 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1246.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 200/196",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107365",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107365",
@@ -31348,7 +31364,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "NBI-CD-A-660016",
@@ -31530,8 +31547,8 @@
       "https://npa-assets.gsb.or.th/apipr/npa/image?id=1377243&asset_type_id=343"
     ],
     "description": "รหัสทรัพย์ GSB: BKK-CD-A-650101 | ประเภท: คอนโด | ทำเล: เขตภาษีเจริญ • กรุงเทพมหานคร | ขนาด: 1246.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก GSB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "deed_no": "หนังสือกรรมสิทธิห้องชุด 198/32",
     "source_url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107392",
     "url": "https://npa-assets.gsb.or.th/asset/npa/detail/GSBCD202107392",
@@ -31542,7 +31559,8 @@
     "lng": 100.43776,
     "latitude": 13.71887,
     "longitude": 100.43776,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "SPK-CD-A-660002",
@@ -55918,8 +55936,8 @@
       "https://assets.siwasup.com/ttb/a420eb57-9227-4c96-baef-1c64853a8842/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13423 | ประเภท: สำนักงาน | ทำเล: บางกอกน้อย (Bangkok Noi) • กรุงเทพมหานคร | ขนาดที่ดิน: 110.0 ตร.ว. | พื้นที่ใช้สอย: 1127.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางกอกน้อย ศิริราช พรานนก อิสรภาพ จรัญสนิทวงศ์ ไฟฉาย เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "a420eb57-9227-4c96-baef-1c64853a8842",
     "ppsqw": 354545,
     "ppsqm": 34605,
@@ -55930,7 +55948,8 @@
     "project_name": "สำนักงาน บางขุนนนท์",
     "subdistrict_th": "บางขุนนนท์",
     "district_th": "บางกอกน้อย",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "B13589",
@@ -56180,8 +56199,8 @@
       "https://assets.siwasup.com/ttb/5238682a-9d28-4969-bddc-a2acb4c946b0/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13714 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 20.7 ตร.ว. | พื้นที่ใช้สอย: 108.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "5238682a-9d28-4969-bddc-a2acb4c946b0",
     "ppsqw": 122222,
     "ppsqm": 23383,
@@ -56192,7 +56211,8 @@
     "project_name": "ทาวน์เฮ้าส์ เปี่ยมสุข เอสเกต แจ้งวัฒนะ-กาญจนาภิเษก",
     "subdistrict_th": "ละหาร",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "B13725",
@@ -57036,8 +57056,8 @@
       "https://assets.siwasup.com/ttb/30b00a47-828c-482d-b8f7-4831eeb9dc6b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00958 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางกรวย (Bang Kruai) • นนทบุรี | ขนาดที่ดิน: 30.4 ตร.ว. | พื้นที่ใช้สอย: 138.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางกรวย ราชพฤกษ์ พระราม 5 นครอินทร์ วงเวียนพระราม 5 ชัยพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "30b00a47-828c-482d-b8f7-4831eeb9dc6b",
     "ppsqw": 187500,
     "ppsqm": 41304,
@@ -57048,7 +57068,8 @@
     "project_name": "ทาวน์เฮ้าส์ บ้านกลางเมือง ปิ่นเกล้า-จรัญ",
     "subdistrict_th": "บางกรวย",
     "district_th": "บางกรวย",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00798",
@@ -57644,8 +57665,8 @@
       "https://assets.siwasup.com/ttb/0d072e21-ab9c-4c1d-95bf-ca0a62f77bb9/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00090 | ประเภท: บ้านแฝด | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 31.6 ตร.ว. | พื้นที่ใช้สอย: 136.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "0d072e21-ab9c-4c1d-95bf-ca0a62f77bb9",
     "ppsqw": 70886,
     "ppsqm": 16471,
@@ -57656,7 +57677,8 @@
     "project_name": "บ้านแฝด ชนันธร วินมิลล์ หนองแขม",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "p00112",
@@ -57708,8 +57730,8 @@
       "https://assets.siwasup.com/ttb/39f7bf67-d1dd-43e0-a8fa-7ff2cd2c1e8c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00134 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางขุนเทียน (Bang Khun Thian) • กรุงเทพมหานคร | ขนาดที่ดิน: 21.2 ตร.ว. | พื้นที่ใช้สอย: 186.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางขุนเทียน พระราม 2 ท่าข้าม บางกระดี่ เทียนทะเล สะแกงาม เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "39f7bf67-d1dd-43e0-a8fa-7ff2cd2c1e8c",
     "ppsqw": 120755,
     "ppsqm": 13704,
@@ -57720,7 +57742,8 @@
     "project_name": "ทาวน์เฮ้าส์ คาซ่า ยูเรก้า พระราม 2",
     "subdistrict_th": "ท่าข้าม",
     "district_th": "บางขุนเทียน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00142",
@@ -57803,8 +57826,8 @@
       "https://assets.siwasup.com/ttb/54d5003a-5346-4140-862b-25273c3a60d8/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00173 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 25.2 ตร.ว. | พื้นที่ใช้สอย: 147.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "54d5003a-5346-4140-862b-25273c3a60d8",
     "ppsqw": 50794,
     "ppsqm": 8707,
@@ -57815,7 +57838,8 @@
     "project_name": "ทาวน์เฮ้าส์ บ้านบางบัวทอง",
     "subdistrict_th": "พิมลราช",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00207",
@@ -57896,8 +57920,8 @@
       "https://assets.siwasup.com/ttb/2d5b6db3-1d8d-4eaf-9355-125c9f951e7d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00242 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 24.0 ตร.ว. | พื้นที่ใช้สอย: 132.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "2d5b6db3-1d8d-4eaf-9355-125c9f951e7d",
     "ppsqw": 53333,
     "ppsqm": 9697,
@@ -57908,7 +57932,8 @@
     "project_name": "ทาวน์เฮ้าส์ พฤกษา 3 บางบัวทอง",
     "subdistrict_th": "บางคูรัด",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00263",
@@ -57960,8 +57985,8 @@
       "https://assets.siwasup.com/ttb/b359d3ed-2984-4656-9b41-c25bcc3e02ef/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00264 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 24.3 ตร.ว. | พื้นที่ใช้สอย: 129.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "b359d3ed-2984-4656-9b41-c25bcc3e02ef",
     "ppsqw": 92593,
     "ppsqm": 17442,
@@ -57972,7 +57997,8 @@
     "project_name": "ทาวน์เฮ้าส์ ไลโอ รัตนาธิเบศน์-เวสต์เกต",
     "subdistrict_th": "เสาธงหิน",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00278",
@@ -58025,8 +58051,8 @@
       "https://assets.siwasup.com/ttb/5e5ad8d0-e21e-43f3-8328-29e7e1e76903/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00288 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 18.3 ตร.ว. | พื้นที่ใช้สอย: 85.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "5e5ad8d0-e21e-43f3-8328-29e7e1e76903",
     "bedrooms": 3,
     "bathrooms": 2,
@@ -58039,7 +58065,8 @@
     "project_name": "ทาวน์เฮ้าส์ พลีโน่ รัตนาธิเบศร์-ชัยพฤกษ์",
     "subdistrict_th": "พิมลราช",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00296",
@@ -58130,8 +58157,8 @@
       "https://assets.siwasup.com/ttb/540b98b4-232b-4672-9dd9-956bf478036b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00451 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: ทุ่งครุ (Thung Khu) • กรุงเทพมหานคร | ขนาดที่ดิน: 21.3 ตร.ว. | พื้นที่ใช้สอย: 187.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทุ่งครุ ประชาอุทิศ ครุใน บางมด พุทธบูชา อิสลามวิทยาลัย เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "540b98b4-232b-4672-9dd9-956bf478036b",
     "bedrooms": 3,
     "bathrooms": 3,
@@ -58144,7 +58171,8 @@
     "project_name": "ทาวน์เฮ้าส์ สรัญธร พุทธบูชา 36",
     "subdistrict_th": "บางมด",
     "district_th": "ทุ่งครุ",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00453",
@@ -58198,8 +58226,8 @@
       "https://assets.siwasup.com/ttb/4e417963-7d97-409c-8fc9-79aef964b8d6/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00455 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 26.7 ตร.ว. | พื้นที่ใช้สอย: 99.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "4e417963-7d97-409c-8fc9-79aef964b8d6",
     "bedrooms": 3,
     "bathrooms": 2,
@@ -58212,7 +58240,8 @@
     "project_name": "ทาวน์เฮ้าส์ เดอะวิลล่า บางบัวทอง",
     "subdistrict_th": "บางบัวทอง",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00460",
@@ -58829,8 +58858,8 @@
       "https://assets.siwasup.com/ttb/1af1c7bf-5ba3-427b-b6c5-8975af1c854c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00569 | ประเภท: คอนโด | ทำเล: ภาษีเจริญ (Phasi Charoen) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 30.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ภาษีเจริญ เพชรเกษม บางหว้า บางแค ราชพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "1af1c7bf-5ba3-427b-b6c5-8975af1c854c",
     "ppsqm": 88177,
     "latitude": 13.712721,
@@ -58840,7 +58869,8 @@
     "project_name": "คอนโด โพรดิจี้ เอ็มอาร์ที บางแค",
     "subdistrict_th": "บางหว้า",
     "district_th": "ภาษีเจริญ",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "P00592",
@@ -59125,8 +59155,8 @@
       "https://assets.siwasup.com/ttb/c7cbb459-c24e-499f-ae17-fbfceb9dc902/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00558 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 32.5 ตร.ว. | พื้นที่ใช้สอย: 77.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "c7cbb459-c24e-499f-ae17-fbfceb9dc902",
     "ppsqw": 40000,
     "ppsqm": 16828,
@@ -59137,7 +59167,8 @@
     "project_name": "ทาวน์เฮ้าส์ ตะวันงาม บางใหญ่",
     "subdistrict_th": "บางใหญ่",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "audit_retired_round": "round_2026-12-03_ttb_gsb"
   },
   {
     "id": "B13953",
