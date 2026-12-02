@@ -125,13 +125,20 @@
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
     <!-- KPI BAR (horizontal scroll on mobile, clickable to filter) -->
-    <div id="kpiBarSection" class="flex overflow-x-auto sm:grid sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3 pb-1">
+    <div id="kpiBarSection" class="flex overflow-x-auto sm:grid sm:grid-cols-4 lg:grid-cols-9 gap-2.5 sm:gap-3 pb-1">
       <div onclick="setFilter('all')" class="gold-card rounded-2xl p-3 sm:p-3.5 shrink-0 min-w-[112px] sm:min-w-0 cursor-pointer hover:border-[#967332] transition">
         <div class="text-[11px] text-[#6E5A44] font-semibold flex items-center gap-1.5">
           <i data-lucide="layers" class="w-3.5 h-3.5 text-[#8A6525]" stroke-width="1.5"></i>
           <span>ทั้งหมด</span>
         </div>
         <div id="kpiAll" class="text-xl sm:text-2xl font-black text-[#2C2218] mt-1">0</div>
+      </div>
+      <div onclick="setFilter('hold_draft')" class="gold-card rounded-2xl p-3 sm:p-3.5 border-purple-300 bg-purple-50/40 shrink-0 min-w-[112px] sm:min-w-0 cursor-pointer hover:border-purple-500 transition">
+        <div class="text-[11px] text-purple-800 font-bold flex items-center gap-1.5">
+          <i data-lucide="pause-circle" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+          <span>พักไว้ (Hold)</span>
+        </div>
+        <div id="kpiHoldDraft" class="text-xl sm:text-2xl font-black text-purple-700 mt-1">0</div>
       </div>
       <div onclick="setFilter('pending_photos')" class="gold-card rounded-2xl p-3 sm:p-3.5 border-amber-300 bg-amber-50/40 shrink-0 min-w-[112px] sm:min-w-0 cursor-pointer hover:border-amber-500 transition">
         <div class="text-[11px] text-amber-800 font-bold flex items-center gap-1.5">
@@ -188,6 +195,9 @@
     <div class="gold-card rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <div class="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 w-full sm:w-auto pb-1 sm:pb-0" id="filterPills">
         <button onclick="setFilter('all')" data-filter="all" class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 shrink-0 rounded-xl bg-[#2C2218] text-white text-xs font-bold">ทั้งหมด</button>
+        <button onclick="setFilter('hold_draft')" data-filter="hold_draft" class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 shrink-0 rounded-xl bg-[#FAF5EB] text-purple-800 text-xs font-bold flex items-center gap-1">
+          <i data-lucide="pause-circle" class="w-3.5 h-3.5" stroke-width="1.5"></i><span>พักไว้ (Hold)</span>
+        </button>
         <button onclick="setFilter('pending_gool_approval')" data-filter="pending_gool_approval" class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 shrink-0 rounded-xl bg-[#FAF5EB] text-orange-800 text-xs font-bold flex items-center gap-1">
           <i data-lucide="user-check" class="w-3.5 h-3.5" stroke-width="1.5"></i><span>รอกูลอนุมัติ</span>
         </button>
@@ -387,6 +397,34 @@
             <input id="pfSurveyPage" type="text" placeholder="หน้าสำรวจ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
           </div>
         </div>
+        <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
+          <div>
+            <label class="font-bold block mb-1 text-purple-950">สังกัดผู้ส่งทรัพย์ / กติกา Co-Broker *</label>
+            <select id="pfAffiliation" onchange="toggleExternalCoAgentBox()" class="w-full p-2.5 rounded-xl bg-white border border-purple-200 font-semibold text-purple-950">
+              <option value="affiliated">ตัวแทนในสังกัดศิวาทรัพย์ / ทรัพย์บริษัท</option>
+              <option value="external_co_agent">เซลล์นอกสังกัด / อิสระ (บังคับ Co-Agent หรือสัญญา B2B)</option>
+            </select>
+          </div>
+          <div id="pfExternalCoAgentBox" class="hidden space-y-2 pt-1 border-t border-purple-200/80">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold block mb-1 text-purple-900">รูปแบบการร่วมงาน *</label>
+                <select id="pfCoAgentMode" class="w-full p-2 rounded-lg bg-white border border-purple-200 font-semibold">
+                  <option value="co_agent_5050">Co-Agent เท่านั้น (แบ่งคอมตามกติกา)</option>
+                  <option value="company_b2b_contract">มีสัญญา Co-Broker ระดับบริษัท (B2B)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold block mb-1 text-purple-900">ชื่อบริษัท / สังกัดเดิม</label>
+                <input id="pfExternalAgency" type="text" placeholder="เช่น อิสระ หรือ ชื่อบริษัทต้นสังกัด" class="w-full p-2 rounded-lg bg-white border border-purple-200">
+              </div>
+            </div>
+            <label class="flex items-start gap-2 cursor-pointer text-[11px] text-purple-950 font-semibold">
+              <input id="pfCoAgentConfirmed" type="checkbox" class="mt-0.5 rounded border-purple-300">
+              <span>ยืนยันเงื่อนไข Co-Agent / สัญญา Co-Broker ระดับบริษัทเรียบร้อยแล้ว (หากยังไม่เรียบร้อย สามารถกด "พักไว้ก่อน" ได้)</span>
+            </label>
+          </div>
+        </div>
         <div id="pfListingSourceWrap" class="hidden">
           <label class="font-bold block mb-1">ประเภทสิทธิ์อนุมัติ (แยกผู้บริหาร)</label>
           <select id="pfListingSource" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-semibold">
@@ -409,9 +447,13 @@
           <input id="pfNote" type="text" placeholder="เช่น นัดเจ้าของล่วงหน้า 1 วัน" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
         </div>
       </div>
-      <div class="flex items-center gap-2 pt-2">
-        <button onclick="closePropertyFormModal()" class="flex-1 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-600">ยกเลิก</button>
-        <button onclick="savePropertyForm()" class="flex-1 py-2.5 rounded-xl gold-btn font-extrabold shadow-sm flex items-center justify-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        <button type="button" onclick="closePropertyFormModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-600">ยกเลิก</button>
+        <button type="button" onclick="savePropertyForm('hold_draft')" class="flex-1 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-300 text-purple-900 font-extrabold flex items-center justify-center gap-1.5">
+          <i data-lucide="pause-circle" class="w-4 h-4" stroke-width="1.5"></i>
+          <span>พักไว้ก่อน (Hold)</span>
+        </button>
+        <button type="button" onclick="savePropertyForm('sandbox')" class="flex-1 py-2.5 rounded-xl gold-btn font-extrabold shadow-sm flex items-center justify-center gap-1.5">
           <i data-lucide="save" class="w-4 h-4" stroke-width="1.5"></i>
           <span id="pfSaveBtnText">บันทึกเข้า Sandbox</span>
         </button>
@@ -960,6 +1002,8 @@
 
     function renderCards() {
       document.getElementById('kpiAll').textContent = properties.length;
+      const kpiHold = document.getElementById('kpiHoldDraft');
+      if (kpiHold) kpiHold.textContent = properties.filter(p => p.status === 'hold_draft').length;
       document.getElementById('kpiPendingPhotos').textContent = properties.filter(p => p.status === 'pending_photos').length;
       document.getElementById('kpiReadyForReview').textContent = properties.filter(p => p.status === 'ready_for_review').length;
       document.getElementById('kpiAvailable').textContent = properties.filter(p => p.status === 'available').length;
@@ -975,6 +1019,7 @@
       const SIM_AGENT_CODE = 'SW_HAI';
       const list = properties.filter(p => {
         if (isSimAgent && (p.status !== 'available' || p.assigned_agent_code !== SIM_AGENT_CODE)) return false;
+        if (currentFilter === 'hold_draft' && p.status !== 'hold_draft') return false;
         if (currentFilter === 'pending_gool_approval' && p.status !== 'pending_gool_approval') return false;
         if (currentFilter === 'pending_photos' && p.status !== 'pending_photos') return false;
         if (currentFilter === 'ready_for_review' && p.status !== 'ready_for_review') return false;
@@ -1021,10 +1066,15 @@
         const cInfo = CONTRACT_BADGES[p.consignment_type] || CONTRACT_BADGES.no_contract;
         const imgUrl = (p.images && p.images.length > 0) ? safeUrl(p.images[0]) : '';
         const hasImg = Boolean(imgUrl);
+        const isHold = p.status === 'hold_draft';
         const isGoolPending = p.status === 'pending_gool_approval';
         const isPending = p.status === 'pending_photos';
         const isReview = p.status === 'ready_for_review';
         const isExpired = p.status === 'expired';
+        const isExternalCoAgent = p.agent_affiliation === 'external_co_agent';
+        const coAgentBadge = isExternalCoAgent
+          ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-purple-50 text-purple-900 border border-purple-300 inline-flex items-center gap-1"><i data-lucide="handshake" class="w-3 h-3" stroke-width="1.75"></i><span>${p.co_agent_mode === 'company_b2b_contract' ? 'นอกสังกัด • สัญญา B2B' : 'นอกสังกัด • Co-Agent'}${p.external_agency_name ? ` (${escapeHtml(p.external_agency_name)})` : ''}</span></span>`
+          : '';
         const isAgentProp = isAgentConsignment(p);
         const canApproveThis = isFounderView && canApproveProperty(p);
         const approverOwnerText = isAgentProp
@@ -1036,7 +1086,9 @@
 
         const statusBadge = isExpired
           ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-slate-600 text-white flex items-center gap-1"><i data-lucide="archive" class="w-3 h-3"></i><span>หมดสัญญา / พับเก็บ</span></span>`
-          : isGoolPending
+          : isHold
+            ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-purple-700 text-white flex items-center gap-1"><i data-lucide="pause-circle" class="w-3 h-3"></i><span>พักไว้ (รอเอกสาร/แก้ไข)</span></span>`
+            : isGoolPending
             ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-orange-600 text-white flex items-center gap-1"><i data-lucide="user-check" class="w-3 h-3"></i><span>รอกูลอนุมัติเข้า Sandbox</span></span>`
             : isPending
               ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-500 text-white flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i><span>รอลงรูป (Sandbox)</span></span>`
@@ -1065,6 +1117,7 @@
                 ${!isSimAgent ? `
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${sourceTagHtml}
+                  ${coAgentBadge}
                   <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold border inline-flex items-center gap-1.5 ${cInfo.cls}">
                     <span class="w-2 h-2 rounded-full ${cInfo.dot}"></span>
                     <span>${cInfo.label}</span>
@@ -1129,6 +1182,12 @@
                   <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.25"></i>
                   <span>สัญญา${(p.contract_files && p.contract_files.length) ? ` (${p.contract_files.length})` : ''}</span>
                 </button>
+                ${(isHold || isPending || isReview) ? `
+                  <button onclick="toggleHoldStatus('${pid}')" class="py-2 px-2.5 rounded-xl ${isHold ? 'bg-purple-600 text-white hover:bg-purple-700 border border-purple-700' : 'bg-white hover:bg-purple-50 border border-purple-300 text-purple-800'} font-bold transition whitespace-nowrap flex items-center justify-center gap-1" title="${isHold ? 'นำออกจาก Hold เพื่อเตรียมส่งตรวจ' : 'พักรายการไว้ก่อน (เอกสารยังไม่ครบ)'}">
+                    <i data-lucide="${isHold ? 'play-circle' : 'pause-circle'}" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                    <span>${isHold ? 'เปิดต่อ' : 'พักไว้'}</span>
+                  </button>
+                ` : ''}
               ` : ''}
               ${canArchive ? `
                 <button onclick="toggleExpiredStatus('${pid}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold transition whitespace-nowrap flex items-center justify-center gap-1.5" title="${isExpired ? 'กู้คืนจากหมดสัญญา' : 'พับเก็บเป็นหมดสัญญา'}">
@@ -1159,7 +1218,12 @@
                   </div>
                 `}
               ` : (!isGoolPending && p.status !== 'available' ? `
-                ${(isRealAgent && p.status === 'pending_photos') ? (
+                ${isHold ? `
+                  <div class="w-full py-2 px-3 rounded-xl bg-purple-50 text-purple-900 font-bold text-center text-[11px] border border-purple-200 flex items-center justify-center gap-1.5">
+                    <i data-lucide="pause-circle" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                    <span>พักรายการไว้ชั่วคราว (กด "แก้ไข" หรือ "สัญญา" เพื่อเติมข้อมูลได้ตลอด แล้วกด "เปิดต่อ")</span>
+                  </div>
+                ` : (isRealAgent && p.status === 'pending_photos') ? (
                   hasImg ? `
                     <button onclick="submitForReview('${pid}')" class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold transition flex items-center justify-center gap-1.5 shadow-sm">
                       <i data-lucide="send" class="w-4 h-4" stroke-width="1.75"></i>
@@ -1243,11 +1307,45 @@
       );
     }
 
+    function validateExternalCoAgentGate(p) {
+      if (!p || p.agent_affiliation !== 'external_co_agent') return { ok: true };
+      if (!p.co_agent_confirmed) {
+        return {
+          ok: false,
+          msg: 'ทรัพย์จากเซลล์นอกสังกัด/อิสระ ต้องยืนยันเงื่อนไข Co-Agent หรือสัญญา Co-Broker ระดับบริษัทก่อนส่งตรวจครับ\n(กด "แก้ไข" เพื่อเลือกยืนยัน หรือกด "พักไว้" ก่อนได้)'
+        };
+      }
+      if (p.co_agent_mode === 'company_b2b_contract') {
+        const hasDoc = (p.contract_files && p.contract_files.length > 0) || Boolean(p.linked_contract_id);
+        if (!hasDoc) {
+          return {
+            ok: false,
+            msg: 'ระบุเป็นสัญญา Co-Broker ระดับบริษัท (B2B) แต่ยังไม่ได้แนบไฟล์สัญญา\nกรุณากดปุ่ม "สัญญา" เพื่อแนบเอกสาร B2B ก่อนส่งตรวจครับ'
+          };
+        }
+      }
+      return { ok: true };
+    }
+
+    async function toggleHoldStatus(id) {
+      const p = properties.find(x => x.id === id);
+      if (!p) return;
+      if (p.status === 'hold_draft') {
+        p.status = (p.images && p.images.length > 0 && actualRole !== 'agent') ? 'ready_for_review' : 'pending_photos';
+      } else {
+        p.status = 'hold_draft';
+      }
+      await saveProperty(p);
+      renderCards();
+    }
+
     async function publishCardWithPhotos() {
       const p = properties.find(x => x.id === activePhotoTargetId);
       if (!p) return;
       if (!confirmAgentLiveEdit(p, 'บันทึกรูปภาพ')) return;
-      if (actualRole === 'agent') {
+      if (p.status === 'hold_draft') {
+        // คงสถานะ hold_draft ไว้จนกว่าเจ้าของรายการจะกด "เปิดต่อ" เอง
+      } else if (actualRole === 'agent') {
         p.status = 'pending_photos';
       } else if (p.images && p.images.length > 0) {
         if (p.status !== 'available') p.status = 'ready_for_review';
@@ -1262,6 +1360,8 @@
     async function submitForReview(id) {
       const p = properties.find(x => x.id === id);
       if (!p) return;
+      const coGate = validateExternalCoAgentGate(p);
+      if (!coGate.ok) return alert(coGate.msg);
       if (!p.images || p.images.length === 0) {
         return alert('กรุณาลงรูปอย่างน้อย 1 รูปก่อนกดยืนยันส่งอนุมัติครับ');
       }
@@ -1305,6 +1405,8 @@
         p.status = (p.images && p.images.length > 0) ? 'ready_for_review' : 'pending_photos';
         p.contract_verified = false;
       } else {
+        const coGate = validateExternalCoAgentGate(p);
+        if (!coGate.ok) return alert(coGate.msg);
         if (!p.images || p.images.length === 0) return alert('กรุณาอัปโหลดรูปอย่างน้อย 1 รูปก่อนปล่อยขึ้นระบบจริงครับ');
         const hasContract = (p.contract_files && p.contract_files.length > 0) || Boolean(p.linked_contract_id);
         if (p.consignment_type !== 'no_contract' && !hasContract) {
@@ -1459,6 +1561,12 @@
       const el = document.getElementById('pfPricePreview');
       if (el) el.textContent = val > 0 ? `= ฿${val.toLocaleString('th-TH')} บาท` : '';
     }
+    function toggleExternalCoAgentBox() {
+      const aff = document.getElementById('pfAffiliation')?.value || 'affiliated';
+      const box = document.getElementById('pfExternalCoAgentBox');
+      if (box) box.classList.toggle('hidden', aff !== 'external_co_agent');
+    }
+
     function openPropertyFormModal(id = null) {
       const p = id ? properties.find(x => x.id === id) : null;
       activeFormEditId = p ? p.id : null;
@@ -1469,10 +1577,16 @@
       const subEl = document.getElementById('pfModalSub');
       subEl.textContent = isEdit ? `${p.id} • ออฟฟิศโพสต์ขายได้ ${Number(p.office_post_commission || 1)}%` : '';
       subEl.classList.toggle('hidden', !isEdit);
-      document.getElementById('pfContractRow').classList.toggle('hidden', isEdit);
+      document.getElementById('pfContractRow').classList.remove('hidden');
       document.getElementById('pfListingSourceWrap').classList.toggle('hidden', actualRole === 'agent');
       document.getElementById('pfCaretakerWrap').classList.toggle('hidden', !isEdit || actualRole === 'agent');
       document.getElementById('pfSaveBtnText').textContent = isEdit ? 'บันทึกการแก้ไข' : 'บันทึกเข้า Sandbox';
+
+      document.getElementById('pfAffiliation').value = p ? (p.agent_affiliation || 'affiliated') : 'affiliated';
+      document.getElementById('pfCoAgentMode').value = p ? (p.co_agent_mode || 'co_agent_5050') : 'co_agent_5050';
+      document.getElementById('pfExternalAgency').value = p ? (p.external_agency_name || '') : '';
+      document.getElementById('pfCoAgentConfirmed').checked = p ? Boolean(p.co_agent_confirmed) : false;
+      toggleExternalCoAgentBox();
 
       document.getElementById('pfListingSource').value = p ? (isAgentConsignment(p) ? 'agent' : 'company') : 'company';
 
@@ -1501,10 +1615,16 @@
       if (window.lucide) lucide.createIcons();
     }
     function closePropertyFormModal() { document.getElementById('propertyFormModal').classList.add('hidden'); }
-    async function savePropertyForm() {
+    async function savePropertyForm(saveMode = 'sandbox') {
       const title = document.getElementById('pfTitle').value.trim();
       const price = Number(document.getElementById('pfPrice').value || 0);
       if (!title || !price) return alert('กรุณากรอกชื่อโครงการและราคาขาย');
+
+      const affiliation = document.getElementById('pfAffiliation').value || 'affiliated';
+      const coAgentMode = document.getElementById('pfCoAgentMode').value || 'co_agent_5050';
+      const externalAgency = document.getElementById('pfExternalAgency').value.trim();
+      const coAgentConfirmed = document.getElementById('pfCoAgentConfirmed').checked;
+      const isHoldMode = (saveMode === 'hold_draft');
 
       const fields = {
         title,
@@ -1512,6 +1632,12 @@
         property_type: document.getElementById('pfPropType').value,
         condition: document.getElementById('pfCondition').value,
         commission_rate: Number(document.getElementById('pfCommission').value || 3),
+        consignment_type: document.getElementById('pfContractType').value,
+        contract_expiry: document.getElementById('pfExpiry').value || '',
+        agent_affiliation: affiliation,
+        co_agent_mode: affiliation === 'external_co_agent' ? coAgentMode : '',
+        external_agency_name: affiliation === 'external_co_agent' ? externalAgency : '',
+        co_agent_confirmed: affiliation === 'external_co_agent' ? coAgentConfirmed : false,
         zone: document.getElementById('pfZone').value.trim(),
         owner_phone: document.getElementById('pfOwnerPhone').value.trim(),
         project_name: document.getElementById('pfProjectName').value.trim(),
@@ -1529,6 +1655,11 @@
         if (!p) return;
         if (!confirmAgentLiveEdit(p, 'บันทึกการแก้ไขข้อมูล')) return;
         Object.assign(p, fields, { zone: fields.zone || p.zone });
+        if (isHoldMode) {
+          p.status = 'hold_draft';
+        } else if (p.status === 'hold_draft') {
+          p.status = (p.images && p.images.length > 0 && actualRole !== 'agent') ? 'ready_for_review' : 'pending_photos';
+        }
         if (actualRole !== 'agent') {
           p.listing_source = document.getElementById('pfListingSource').value === 'agent' ? 'agent' : 'company';
           p.assigned_agent_code = document.getElementById('pfCaretakerCode').value.trim().toUpperCase();
@@ -1548,9 +1679,7 @@
           zone: fields.zone || 'กรุงเทพฯ-ปริมณฑล',
           office_post_commission: 1,
           listing_source: actualRole === 'agent' ? 'agent' : (document.getElementById('pfListingSource').value === 'agent' ? 'agent' : 'company'),
-          consignment_type: document.getElementById('pfContractType').value,
-          contract_expiry: document.getElementById('pfExpiry').value || '',
-          status: 'pending_photos',
+          status: isHoldMode ? 'hold_draft' : 'pending_photos',
           caretaker_name: actualRole === 'agent' ? actorName : 'คุณบัว (ดูแลหลัก)',
           assigned_agent_code: actualRole === 'agent' ? actorCode : '',
           assigned_agent_name: actualRole === 'agent' ? actorName : '',

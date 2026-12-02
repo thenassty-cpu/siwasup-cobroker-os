@@ -2986,6 +2986,7 @@ def _notify_gool_consignment_event(event_kind: str, prop: dict, actor_name: str,
     except Exception:
         price_txt = "-"
     status_map = {
+        "hold_draft": "พักไว้ชั่วคราว (เอกสารยังไม่ครบ)",
         "pending_photos": "รอเซลล์ลงรูป",
         "ready_for_review": "มีรูปแล้ว • พร้อมรอกูลอนุมัติ",
         "pending_gool_approval": "รอกูลอนุมัติ",
@@ -6182,6 +6183,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             prop["assigned_agent_name"] = existing.get("assigned_agent_name", "") if existing else actor_name
                             if existing and existing.get("status") == "expired":
                                 prop["status"] = "expired"
+                            elif str(prop.get("status") or "") == "hold_draft":
+                                prop["status"] = "hold_draft"
                             elif str(prop.get("status") or "") == "ready_for_review" and (prop.get("images") or []):
                                 prop["status"] = "ready_for_review"
                             else:
@@ -6223,6 +6226,14 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 return
                         if role != "founder":
                             prop["contract_verified"] = False if role == "agent" else (bool(existing.get("contract_verified")) if existing else False)
+                        if str(prop.get("status") or "") in ("ready_for_review", "available") and str(prop.get("agent_affiliation") or "") == "external_co_agent":
+                            co_mode = str(prop.get("co_agent_mode") or "")
+                            if not bool(prop.get("co_agent_confirmed")) or co_mode not in ("co_agent_5050", "company_b2b_contract"):
+                                self._send_json(400, {"error": "ทรัพย์จากเซลล์นอกสังกัด/อิสระ ต้องยืนยันเงื่อนไข Co-Agent หรือสัญญา B2B ก่อนส่งตรวจหรือขึ้นระบบจริง"})
+                                return
+                            if co_mode == "company_b2b_contract" and not ((prop.get("contract_files") or []) or str(prop.get("linked_contract_id") or "").strip()):
+                                self._send_json(400, {"error": "ระบุเป็นสัญญา Co-Broker ระดับบริษัท (B2B) กรุณาแนบไฟล์สัญญาก่อนส่งตรวจหรือขึ้นระบบจริง"})
+                                return
                         prop["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
                         prop["updated_by"] = actor_name
                         prev_agent_status = existing.get("status") if existing else ""
