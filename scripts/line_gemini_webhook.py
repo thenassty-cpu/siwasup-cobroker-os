@@ -5043,6 +5043,94 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 self._send_json(500, {"error": str(e)})
             return
 
+        if path == "/api/agent/vault-file":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            perms = acting.get("permissions") or {}
+            is_admin = bool(perms.get("standardAdmin") or perms.get("systemAdmin") or perms.get("executiveAuthority"))
+            r2_key = str(query.get("key", [""])[0] or "").strip()
+            m_key = re.match(r"^_vault/agent_docs/([A-Za-z0-9_-]+)_[a-f0-9]+\.(pdf|jpg|png|webp)$", r2_key)
+            if not m_key:
+                self._send_json(400, {"error": "Invalid vault file key"})
+                return
+            member_id_from_key = m_key.group(1)
+            ext_from_key = m_key.group(2)
+            if not is_admin and str(acting.get("id") or "") != member_id_from_key:
+                self._send_json(403, {"error": "ไม่มีสิทธิ์เข้าถึงเอกสารส่วนตัวของตัวแทนผู้อื่น"})
+                return
+            ctype_map = {"pdf": "application/pdf", "jpg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
+            try:
+                print(f"[VAULT_ACCESS] actor={acting.get('code') or acting.get('id')} key={r2_key}")
+                url = f"https://assets.siwasup.com/{r2_key}"
+                req = urllib.request.Request(url, headers={"User-Agent": "SiwasupVaultProxy/1.0"})
+                with urllib.request.urlopen(req, timeout=12) as r:
+                    file_bytes = r.read()
+                self.send_response(200)
+                self.send_header("Content-Type", ctype_map.get(ext_from_key, "application/octet-stream"))
+                self.send_header("Content-Length", str(len(file_bytes)))
+                self.send_header("Cache-Control", "private, no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.end_headers()
+                self.wfile.write(file_bytes)
+            except urllib.error.HTTPError as he:
+                self._send_json(he.code if he.code in (403, 404) else 502, {"error": f"Vault file fetch HTTP {he.code}"})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if path == "/api/agent/profile":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            perms = acting.get("permissions") or {}
+            is_admin = bool(perms.get("standardAdmin") or perms.get("systemAdmin") or perms.get("executiveAuthority"))
+            req_id = str(query.get("id", [""])[0] or "").strip()
+            req_code = str(query.get("code", [""])[0] or "").strip().upper()
+            store = load_lobby_data()
+            approved = store.get("approved", [])
+            target = None
+            if req_id:
+                target = next((x for x in approved if str(x.get("id") or "") == req_id), None)
+            elif req_code:
+                target = next((x for x in approved if str(x.get("code") or "").strip().upper() == req_code), None)
+            else:
+                target = next((x for x in approved if str(x.get("id") or "") == str(acting.get("id") or "")), None) or acting
+            if not target:
+                self._send_json(404, {"error": "ไม่พบข้อมูลโปรไฟล์ตัวแทน"})
+                return
+            if not is_admin and str(target.get("id") or "") != str(acting.get("id") or ""):
+                self._send_json(403, {"error": "ไม่มีสิทธิ์ดูเอกสารส่วนตัวของตัวแทนผู้อื่น"})
+                return
+            self._send_json(200, {
+                "status": "success",
+                "profile": {
+                    "id": target.get("id", ""),
+                    "code": target.get("code", ""),
+                    "legacy_code": target.get("legacy_code", ""),
+                    "name": target.get("name", ""),
+                    "nickname": target.get("nickname", ""),
+                    "phone": target.get("phone", ""),
+                    "line_id": target.get("line_id", ""),
+                    "email": target.get("email", ""),
+                    "id_card_no": target.get("id_card_no", ""),
+                    "address": target.get("address", ""),
+                    "zone": target.get("zone", ""),
+                    "license_no": target.get("license_no", ""),
+                    "agency_name": target.get("agency_name", ""),
+                    "role": target.get("role", ""),
+                    "profile_note": target.get("profile_note", "") if is_admin else "",
+                    "vault_docs": target.get("vault_docs") or [],
+                }
+            })
+            return
+
         if path == "/api/intake/list":
             acting = self._require("member")
             if not acting:
@@ -6939,6 +7027,130 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         break
                 _save_bug_reports(reports)
                 self._send_json(200, {"status": "ok"})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if path == "/api/agent/vault-upload":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            perms = acting.get("permissions") or {}
+            is_admin = bool(perms.get("standardAdmin") or perms.get("systemAdmin") or perms.get("executiveAuthority"))
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                if content_length <= 0 or content_length > 12 * 1024 * 1024:
+                    self._send_json(400, {"error": "ขนาดไฟล์ไม่ถูกต้อง"})
+                    return
+                payload = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                member_id = re.sub(r"[^A-Za-z0-9_-]", "", str(payload.get("member_id") or acting.get("id") or "").strip())
+                doc_type = str(payload.get("doc_type") or "other").strip()[:40]
+                doc_label = str(payload.get("doc_label") or doc_type).strip()[:120]
+                data_url = str(payload.get("data_url") or "")
+                if not member_id or ";base64," not in data_url:
+                    self._send_json(400, {"error": "ข้อมูลไฟล์ไม่ถูกต้อง"})
+                    return
+                if not is_admin and str(acting.get("id") or "") != member_id:
+                    self._send_json(403, {"error": "ไม่มีสิทธิ์อัปโหลดเอกสารเข้าโปรไฟล์ผู้อื่น"})
+                    return
+                raw_b64 = data_url.split(";base64,", 1)[1]
+                file_bytes = base64.b64decode(raw_b64, validate=True)
+                if len(file_bytes) == 0 or len(file_bytes) > 8 * 1024 * 1024:
+                    self._send_json(400, {"error": "ขนาดไฟล์ต้องไม่เกิน 8MB"})
+                    return
+                ext, ctype = None, None
+                if file_bytes.startswith(b"\xff\xd8\xff"):
+                    ext, ctype = "jpg", "image/jpeg"
+                elif file_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+                    ext, ctype = "png", "image/png"
+                elif len(file_bytes) >= 12 and file_bytes[:4] == b"RIFF" and file_bytes[8:12] == b"WEBP":
+                    ext, ctype = "webp", "image/webp"
+                elif file_bytes.startswith(b"%PDF"):
+                    ext, ctype = "pdf", "application/pdf"
+                if not ext:
+                    self._send_json(400, {"error": "รองรับเฉพาะไฟล์ JPG, PNG, WebP หรือ PDF"})
+                    return
+                if not put_object_r2:
+                    self._send_json(503, {"error": "R2 storage not configured"})
+                    return
+                store = load_lobby_data()
+                approved = store.get("approved", [])
+                target = next((x for x in approved if str(x.get("id") or "") == member_id), None)
+                if not target:
+                    self._send_json(404, {"error": "ไม่พบสมาชิกที่ระบุในระบบ"})
+                    return
+                rand_hex = secrets.token_hex(8)
+                r2_key = f"_vault/agent_docs/{member_id}_{rand_hex}.{ext}"
+                st = put_object_r2(r2_key, file_bytes, ctype)
+                if int(st) not in (200, 201):
+                    self._send_json(502, {"error": f"R2 upload failed ({st})"})
+                    return
+                doc_entry = {
+                    "id": f"DOC-{rand_hex[:8].upper()}",
+                    "doc_type": doc_type,
+                    "doc_label": doc_label,
+                    "url": f"{PUBLIC_BASE_URL}/api/agent/vault-file?key={urllib.parse.quote(r2_key)}",
+                    "r2_key": r2_key,
+                    "content_type": ctype,
+                    "size": len(file_bytes),
+                    "uploaded_at": bkk_now().strftime("%Y-%m-%d %H:%M:%S"),
+                    "uploaded_by": acting.get("nickname") or acting.get("name") or acting.get("code") or "User",
+                }
+                vault_docs = list(target.get("vault_docs") or [])
+                vault_docs.append(doc_entry)
+                target["vault_docs"] = vault_docs
+                target["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
+                store.setdefault("audit_log", []).insert(0, f"[{target['updated_at']}] 📁 {doc_entry['uploaded_by']} อัปโหลดเอกสาร '{doc_label}' เข้า Vault ของ {target.get('name')} ({target.get('code') or member_id})")
+                save_lobby_data(store)
+                self._send_json(200, {"status": "success", "doc": doc_entry, "vault_docs": vault_docs})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if path == "/api/lobby/profile-update":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            perms = acting.get("permissions") or {}
+            is_admin = bool(perms.get("standardAdmin") or perms.get("systemAdmin") or perms.get("executiveAuthority"))
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                payload = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                member_id = str(payload.get("member_id") or acting.get("id") or "").strip()
+                if not member_id:
+                    self._send_json(400, {"error": "Missing member_id"})
+                    return
+                if not is_admin and str(acting.get("id") or "") != member_id:
+                    self._send_json(403, {"error": "ไม่มีสิทธิ์แก้ไขโปรไฟล์ของผู้อื่น"})
+                    return
+                store = load_lobby_data()
+                approved = store.get("approved", [])
+                target = next((x for x in approved if str(x.get("id") or "") == member_id), None)
+                if not target:
+                    self._send_json(404, {"error": "ไม่พบสมาชิกในระบบ"})
+                    return
+                editable = ("name", "nickname", "phone", "line_id", "email", "id_card_no", "address", "zone", "license_no", "agency_name")
+                for k in editable:
+                    if k in payload and payload[k] is not None:
+                        target[k] = str(payload[k]).strip()[:300]
+                if is_admin and "profile_note" in payload and payload["profile_note"] is not None:
+                    target["profile_note"] = str(payload["profile_note"]).strip()[:500]
+                del_doc_id = str(payload.get("delete_doc_id") or "").strip()
+                if del_doc_id:
+                    target["vault_docs"] = [d for d in (target.get("vault_docs") or []) if str(d.get("id") or "") != del_doc_id]
+                target["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
+                actor_label = acting.get("nickname") or acting.get("name") or acting.get("code") or "Admin"
+                store.setdefault("audit_log", []).insert(0, f"[{target['updated_at']}] 🪪 {actor_label} อัปเดตโปรไฟล์/คลังเอกสารของ {target.get('name')} ({target.get('code') or member_id})")
+                save_lobby_data(store)
+                safe_member = sanitize_member(target) if "sanitize_member" in globals() else target
+                safe_member["vault_docs"] = target.get("vault_docs") or []
+                self._send_json(200, {"status": "success", "member": safe_member})
             except Exception as e:
                 self._send_json(500, {"error": str(e)})
             return

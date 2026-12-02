@@ -589,6 +589,22 @@
             <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
             <span>ผู้ดูแล พยาน &amp; ลายเซ็นสด (E-Signature)</span>
           </div>
+          <div class="p-3 rounded-xl bg-indigo-950/35 border border-indigo-500/30 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-indigo-300 flex items-center gap-1.5">
+                <i data-lucide="folder-key" class="w-3.5 h-3.5"></i>
+                <span>ดึงข้อมูลจาก Profile &amp; คลังเอกสารตัวแทน (Auto-fill)</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <select id="autofill-agent-select" class="glass-input px-2.5 py-1.5 rounded-lg text-[11px] font-semibold">
+                  <option value="">-- เลือกตัวแทน / ผู้รับมอบอำนาจ --</option>
+                </select>
+                <button type="button" onclick="applySelectedAgentProfile()" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] transition">ดึงข้อมูล</button>
+              </div>
+            </div>
+            <div id="autofill-agent-preview" class="hidden text-[11px] text-slate-300 space-y-1 pt-1 border-t border-indigo-500/20"></div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <label class="block text-slate-400 mb-1">เซลล์ผู้ดูแล (เว้นว่างได้หากไม่มี):</label>
@@ -1341,6 +1357,11 @@
         commission_rate: document.getElementById('commission_rate').value,
         contract_days: document.getElementById('contract_duration').value,
         caretaker_name: _caretakerVal,
+        caretaker_code: (SELECTED_AGENT_PROFILE && SELECTED_AGENT_PROFILE.code) || CURRENT_AGENT_REF || '',
+        caretaker_phone: (SELECTED_AGENT_PROFILE && SELECTED_AGENT_PROFILE.phone) || '',
+        caretaker_id_card: (SELECTED_AGENT_PROFILE && SELECTED_AGENT_PROFILE.id_card_no) || '',
+        caretaker_address: (SELECTED_AGENT_PROFILE && SELECTED_AGENT_PROFILE.address) || '',
+        attached_vault_docs: (SELECTED_AGENT_PROFILE && SELECTED_AGENT_PROFILE.vault_docs) || [],
         witness_name: document.getElementById('witness_name').value.trim(),
         owner_signature: getSignatureDataUrl('owner'),
         agent_signature: getSignatureDataUrl('agent'),
@@ -1851,9 +1872,72 @@
       initSignaturePad('agent');
       if (authed) {
         loadMyContracts();
+        initContractAgentAutofill(qp.get('agent_id'));
       }
       if (window.lucide) { lucide.createIcons(); }
     });
+
+    let SELECTED_AGENT_PROFILE = null;
+    async function initContractAgentAutofill(preselectAgentId) {
+      const sel = document.getElementById('autofill-agent-select');
+      if (!sel) return;
+      try {
+        // Try loading approved roster (Admin) or fallback to own profile (Agent)
+        const res = await fetch(`${BACKEND_URL}/api/lobby/list`, { headers: getAuthHeaders() });
+        if (res.ok) {
+          const data = await res.json();
+          const approved = data.approved || [];
+          approved.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m.id;
+            opt.textContent = `${m.code || m.id} • ${m.name || m.nickname || '-'}`;
+            sel.appendChild(opt);
+          });
+        } else {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = `${CURRENT_AGENT_REF || 'ME'} • ${CURRENT_AGENT_NAME || 'โปรไฟล์ของฉัน'}`;
+          sel.appendChild(opt);
+        }
+        if (preselectAgentId) {
+          sel.value = preselectAgentId;
+          await applySelectedAgentProfile(preselectAgentId);
+        }
+      } catch (e) {}
+    }
+
+    async function applySelectedAgentProfile(explicitId) {
+      const sel = document.getElementById('autofill-agent-select');
+      const targetId = explicitId || (sel ? sel.value : '');
+      try {
+        const q = targetId ? `?id=${encodeURIComponent(targetId)}` : '';
+        const res = await fetch(`${BACKEND_URL}/api/agent/profile${q}`, { headers: getAuthHeaders() });
+        const data = await res.json();
+        if (!res.ok || !data.profile) return alert(data.error || 'ไม่สามารถดึงโปรไฟล์ตัวแทนได้');
+        const p = data.profile;
+        SELECTED_AGENT_PROFILE = p;
+        const caretakerEl = document.getElementById('caretaker_name');
+        if (caretakerEl) {
+          caretakerEl.value = `${p.name || p.nickname || ''}${p.code ? ` (${p.code})` : ''}`.trim();
+        }
+        const prev = document.getElementById('autofill-agent-preview');
+        if (prev) {
+          const esc = s => String(s || '').replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+          const docs = p.vault_docs || [];
+          const docsHtml = docs.length
+            ? docs.map(d => `<a href="${esc(d.url)}" target="_blank" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30">📄 ${esc(d.doc_label || d.doc_type)}</a>`).join(' ')
+            : '<span class="text-slate-500">ยังไม่มีเอกสารใน Vault</span>';
+          prev.innerHTML = `
+            <div><strong>ตัวแทน:</strong> ${esc(p.name)} (${esc(p.code || '-')}) • โทร ${esc(p.phone || '-')}</div>
+            <div><strong>เลขบัตร ปชช.:</strong> ${esc(p.id_card_no || 'ยังไม่ระบุ')} • <strong>ที่อยู่:</strong> ${esc(p.address || 'ยังไม่ระบุ')}</div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1"><strong>เอกสารจาก Vault:</strong> ${docsHtml}</div>
+          `;
+          prev.classList.remove('hidden');
+        }
+      } catch (e) {
+        alert('ดึงข้อมูลโปรไฟล์ไม่สำเร็จ: ' + e.message);
+      }
+    }
   </script>
 </body>
 </html>

@@ -1853,6 +1853,13 @@
                       <span class="text-[10px] font-bold">View Card</span>
                     </a>
 
+                    <button onclick="openAgentProfileVaultModal('${item.id}')" 
+                            class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 hover:bg-black/15 transition active:scale-95"
+                            title="ดู/แก้ไขโปรไฟล์และคลังเอกสารใช้ซ้ำ">
+                      <i data-lucide="folder-key" class="w-4 h-4"></i>
+                      <span class="text-[10px] font-bold">Profile/คลัง${(item.vault_docs && item.vault_docs.length) ? ` (${item.vault_docs.length})` : ''}</span>
+                    </button>
+
                     ${(item.id === 'app_office_004' || item.is_tech || (item.permissions && item.permissions.systemAdmin) || theme.isLocked) ? `
                     <div class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 text-emerald-300 select-none bg-black/25" title="บัญชีสถาปัตยกรรมระบบสูงสุด ได้รับการคุ้มครอง ห้ามผู้อื่นแก้ไขสิทธิ์">
                       <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
@@ -2883,5 +2890,314 @@
       </div>
     </div>
   </div>
+  <!-- AGENT PROFILE & REUSABLE DOCUMENT VAULT MODAL (Phase 2A) -->
+  <div id="agentProfileVaultModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border-2 border-[#C2A460] space-y-4 max-h-[92vh] overflow-y-auto text-xs">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 id="pvModalTitle" class="text-base font-black text-slate-900 flex items-center gap-2">
+            <i data-lucide="folder-key" class="w-5 h-5 text-amber-600"></i>
+            <span>โปรไฟล์ตัวแทน &amp; คลังเอกสารใช้ซ้ำ</span>
+          </h3>
+          <p id="pvModalSub" class="text-[11px] font-mono text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeAgentProfileVaultModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">ชื่อ-นามสกุลจริง:</label>
+          <input id="pvName" type="text" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">ชื่อเล่น:</label>
+          <input id="pvNickname" type="text" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">เบอร์โทรศัพท์:</label>
+          <input id="pvPhone" type="tel" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-mono">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">LINE ID / อีเมล:</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="pvLineId" type="text" placeholder="LINE ID" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <input id="pvEmail" type="email" placeholder="Email" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">เลขบัตรประชาชน (13 หลัก - ใช้เขียนสัญญา):</label>
+          <input id="pvIdCard" type="text" maxlength="13" placeholder="1100000000000" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 font-mono">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">เลขใบอนุญาต / สังกัดเดิม:</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="pvLicenseNo" type="text" placeholder="เลขใบอนุญาต" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <input id="pvAgencyName" type="text" placeholder="สังกัด/บริษัท" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="font-bold text-slate-700 block mb-1">ที่อยู่ตามบัตรประชาชน (Auto-fill สัญญา):</label>
+          <input id="pvAddress" type="text" placeholder="บ้านเลขที่ หมู่ ซอย ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="font-bold text-slate-700 block mb-1">โซนทำเลที่ดูแล:</label>
+          <input id="pvZone" type="text" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="font-bold text-slate-700 block mb-1">หมายเหตุ Admin (ภายใน):</label>
+          <input id="pvAdminNote" type="text" placeholder="บันทึกช่วยจำสำหรับผู้บริหาร/แอดมิน" class="w-full p-2.5 rounded-xl bg-amber-50/50 border border-amber-200">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <a id="pvOpenContractBtn" href="exclusive_contracts.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-bold flex items-center gap-1.5">
+          <i data-lucide="file-signature" class="w-4 h-4"></i>
+          <span>เปิดหน้าเขียนสัญญา (Auto-fill ตัวแทนนี้)</span>
+        </a>
+        <button onclick="saveAgentProfileVault()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold shadow-sm flex items-center gap-1.5">
+          <i data-lucide="save" class="w-4 h-4"></i>
+          <span>บันทึกโปรไฟล์</span>
+        </button>
+      </div>
+
+      <!-- Reusable Document Vault -->
+      <div class="pt-3 border-t border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h4 class="font-black text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+            <span>คลังเอกสารใช้ซ้ำ (PDPA Auth Proxy)</span>
+          </h4>
+          <span class="text-[10px] text-slate-500">รองรับ JPG, PNG, WebP, PDF (ไม่เกิน 8MB)</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <select id="pvDocType" class="p-2 rounded-xl bg-white border border-slate-200 font-semibold">
+            <option value="id_card">สำเนาบัตรประชาชน</option>
+            <option value="house_reg">สำเนาทะเบียนบ้าน</option>
+            <option value="broker_license">บัตร/ใบอนุญาตนายหน้า</option>
+            <option value="company_doc">หนังสือรับรองบริษัท / B2B</option>
+            <option value="other">เอกสารอื่นๆ</option>
+          </select>
+          <input id="pvDocLabel" type="text" placeholder="ชื่อกำกับเอกสาร (เช่น บัตร ปชช. เซ็นสำเนา)" class="p-2 rounded-xl bg-white border border-slate-200">
+          <label class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-center cursor-pointer flex items-center justify-center gap-1.5">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>อัปโหลดเข้าคลัง</span>
+            <input type="file" accept="image/*,.pdf" onchange="uploadAgentVaultDoc(this)" class="hidden">
+          </label>
+        </div>
+
+        <div id="pvDocsList" class="space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeVaultMemberId = null;
+
+    function openAgentProfileVaultModal(id) {
+      const store = (typeof lobbyData !== 'undefined' && lobbyData) ? lobbyData : { approved: [] };
+      const item = (store.approved || []).find(x => x.id === id);
+      if (!item) return alert('ไม่พบข้อมูลสมาชิก');
+      activeVaultMemberId = id;
+      document.getElementById('pvModalSub').textContent = `${item.code || item.id}${item.legacy_code ? ` (เดิม ${item.legacy_code})` : ''} • ${item.role || ''}`;
+      document.getElementById('pvName').value = item.name || '';
+      document.getElementById('pvNickname').value = item.nickname || '';
+      document.getElementById('pvPhone').value = item.phone || '';
+      document.getElementById('pvLineId').value = item.line_id || '';
+      document.getElementById('pvEmail').value = item.email || '';
+      document.getElementById('pvIdCard').value = item.id_card_no || '';
+      document.getElementById('pvLicenseNo').value = item.license_no || '';
+      document.getElementById('pvAgencyName').value = item.agency_name || '';
+      document.getElementById('pvAddress').value = item.address || '';
+      document.getElementById('pvZone').value = item.zone || '';
+      document.getElementById('pvAdminNote').value = item.profile_note || '';
+      const contractBtn = document.getElementById('pvOpenContractBtn');
+      if (contractBtn) contractBtn.href = `exclusive_contracts.html?agent_id=${encodeURIComponent(item.id)}`;
+      renderAgentVaultDocs(item.vault_docs || []);
+      document.getElementById('agentProfileVaultModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAgentProfileVaultModal() {
+      document.getElementById('agentProfileVaultModal').classList.add('hidden');
+      activeVaultMemberId = null;
+    }
+
+    function renderAgentVaultDocs(docs) {
+      const el = document.getElementById('pvDocsList');
+      if (!el) return;
+      if (!docs || !docs.length) {
+        el.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-slate-400">ยังไม่มีเอกสารใช้ซ้ำในคลังของตัวแทนคนนี้</div>`;
+        return;
+      }
+      el.innerHTML = docs.map(d => {
+        const safeId = String(d.id || '').replace(/[^A-Za-z0-9_-]/g, '');
+        const safeLabel = String(d.doc_label || d.doc_type || 'เอกสาร').replace(/[<>&"]/g, s => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[s]));
+        const safeUrl = String(d.url || '#').replace(/"/g, '&quot;');
+        const safeAt = String(d.uploaded_at || '').replace(/[<>&"]/g, '');
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-800 truncate">📄 ${safeLabel}</div>
+              <div class="text-[10px] text-slate-400">อัปโหลดเมื่อ ${safeAt}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a href="${safeUrl}" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px]">เปิดดู</a>
+              <button onclick="deleteAgentVaultDoc('${safeId}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200">ลบ</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveAgentProfileVault() {
+      if (!activeVaultMemberId) return;
+      const body = {
+        member_id: activeVaultMemberId,
+        name: document.getElementById('pvName').value.trim(),
+        nickname: document.getElementById('pvNickname').value.trim(),
+        phone: document.getElementById('pvPhone').value.trim(),
+        line_id: document.getElementById('pvLineId').value.trim(),
+        email: document.getElementById('pvEmail').value.trim(),
+        id_card_no: document.getElementById('pvIdCard').value.trim(),
+        license_no: document.getElementById('pvLicenseNo').value.trim(),
+        agency_name: document.getElementById('pvAgencyName').value.trim(),
+        address: document.getElementById('pvAddress').value.trim(),
+        zone: document.getElementById('pvZone').value.trim(),
+        profile_note: document.getElementById('pvAdminNote').value.trim()
+      };
+      try {
+        const res = await fetch(`${API_BASE}/api/lobby/profile-update`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) return alert(data.error || 'บันทึกโปรไฟล์ไม่สำเร็จ');
+        await fetchCloudLobby();
+        alert('บันทึกโปรไฟล์ตัวแทนขึ้น Cloud เรียบร้อยแล้ว');
+      } catch (e) {
+        alert('เกิดข้อผิดพลาด: ' + e.message);
+      }
+    }
+
+    function watermarkVaultImageFile(file, agentLabel) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('อ่านไฟล์ไม่สำเร็จ'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('ไม่สามารถประมวลผลรูปภาพได้'));
+          img.onload = () => {
+            const maxDim = 1800;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // Diagonal repeating PDPA watermark
+            const today = new Date().toLocaleDateString('th-TH');
+            const wmText = `ใช้เฉพาะธุรกรรม บจก.ศิวาทรัพย์ แอสเซท เท่านั้น • ${agentLabel} • ${today}`;
+            const fontSize = Math.max(16, Math.round(w / 32));
+            ctx.save();
+            ctx.font = `bold ${fontSize}px Tahoma, sans-serif`;
+            ctx.fillStyle = 'rgba(153, 0, 0, 0.24)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.textAlign = 'center';
+            ctx.translate(w / 2, h / 2);
+            ctx.rotate(-Math.PI / 6);
+            const stepX = Math.max(360, fontSize * 20);
+            const stepY = Math.max(120, fontSize * 5.5);
+            for (let y = -h * 1.2; y <= h * 1.2; y += stepY) {
+              for (let x = -w * 1.2; x <= w * 1.2; x += stepX) {
+                ctx.strokeText(wmText, x, y);
+                ctx.fillText(wmText, x, y);
+              }
+            }
+            ctx.restore();
+            resolve(canvas.toDataURL('image/jpeg', 0.88));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadAgentVaultDoc(input) {
+      if (!activeVaultMemberId || !input.files || !input.files[0]) return;
+      const file = input.files[0];
+      if (file.size > 8 * 1024 * 1024) {
+        input.value = '';
+        return alert('ขนาดไฟล์ต้องไม่เกิน 8MB');
+      }
+      try {
+        const docType = document.getElementById('pvDocType').value;
+        const docLabel = document.getElementById('pvDocLabel').value.trim() || document.getElementById('pvDocType').selectedOptions[0].text;
+        let dataUrl = '';
+        if (file.type && file.type.startsWith('image/')) {
+          const agentName = document.getElementById('pvName').value.trim() || activeVaultMemberId;
+          dataUrl = await watermarkVaultImageFile(file, agentName);
+        } else {
+          if (!confirm('ไฟล์ PDF จะไม่สามารถคาดลายน้ำอัตโนมัติบนเบราว์เซอร์ได้ แนะนำให้อัปโหลดเป็นรูปภาพ (JPG/PNG) เพื่อให้ระบบคาดลายน้ำให้อัตโนมัติ\n\nยืนยันอัปโหลด PDF นี้ต่อใช่หรือไม่?')) {
+            input.value = '';
+            return;
+          }
+          dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = e => resolve(e.target.result);
+            reader.onerror = () => reject(new Error('อ่านไฟล์ไม่สำเร็จ'));
+            reader.readAsDataURL(file);
+          });
+        }
+        const res = await fetch(`${API_BASE}/api/agent/vault-upload`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            member_id: activeVaultMemberId,
+            doc_type: docType,
+            doc_label: file.type && file.type.startsWith('image/') ? `${docLabel} (คาดลายน้ำแล้ว)` : docLabel,
+            data_url: dataUrl
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) return alert(data.error || 'อัปโหลดเอกสารไม่สำเร็จ');
+        renderAgentVaultDocs(data.vault_docs || []);
+        document.getElementById('pvDocLabel').value = '';
+        await fetchCloudLobby();
+      } catch (e) {
+        alert('อัปโหลดไม่สำเร็จ: ' + e.message);
+      } finally {
+        input.value = '';
+      }
+    }
+
+    async function deleteAgentVaultDoc(docId) {
+      if (!activeVaultMemberId || !docId) return;
+      if (!confirm('ยืนยันลบเอกสารนี้ออกจากคลังใช้ซ้ำ?')) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/lobby/profile-update`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ member_id: activeVaultMemberId, delete_doc_id: docId })
+        });
+        const data = await res.json();
+        if (!res.ok) return alert(data.error || 'ลบเอกสารไม่สำเร็จ');
+        renderAgentVaultDocs((data.member && data.member.vault_docs) || []);
+        await fetchCloudLobby();
+      } catch (e) {
+        alert('เกิดข้อผิดพลาด: ' + e.message);
+      }
+    }
+  </script>
 </body>
 </html>
