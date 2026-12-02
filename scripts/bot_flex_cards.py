@@ -6,9 +6,9 @@ from urllib.parse import quote as _url_quote, urlencode as _url_encode
 def _sanitize_client_title(raw_title: str) -> str:
     """Sanitize internal bank prefixes and NPA terms for client-facing cards."""
     t = str(raw_title or "").strip()
-    t = re.sub(r'^(?:ทรัพย์\s*NPA\s*(?:KTB|TTB|SCB|KBANK|SAM|BBL|BAY|GSB|GHB|ALPHA|PAMCO|กสิกร|ไทยพาณิชย์|กรุงไทย|ทหารไทย|ทีทีบี|กรุงศรี|ออมสิน|อาคารสงเคราะห์|บสส\.|ธนาคาร|ทรัพย์หลุดจำนอง)?\s*:\s*)', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'\b(?:KTB|TTB|SCB|KBANK|SAM|BBL|BAY|GSB|GHB|ALPHA|PAMCO)\b', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'(?:กสิกร|ไทยพาณิชย์|กรุงไทย|ทหารไทย|ทีทีบี|กรุงศรี|ออมสิน|อาคารสงเคราะห์|บสส\.|ธนาคาร|ทรัพย์หลุดจำนอง)', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'^(?:ทรัพย์\s*NPA\s*(?:KTB|TTB|SCB|KBANK|KKP|SAM|BBL|BAY|GSB|GHB|ALPHA|PAMCO|กสิกร|ไทยพาณิชย์|กรุงไทย|ทหารไทย|ทีทีบี|กรุงศรี|ออมสิน|อาคารสงเคราะห์|เกียรตินาคินภัทร|เกียรตินาคิน|บสส\.|ธนาคาร|ทรัพย์หลุดจำนอง)?\s*:\s*)', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'\b(?:KTB|TTB|SCB|KBANK|KKP|SAM|BBL|BAY|GSB|GHB|ALPHA|PAMCO)\b', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'(?:กสิกร|ไทยพาณิชย์|กรุงไทย|ทหารไทย|ทีทีบี|กรุงศรี|ออมสิน|อาคารสงเคราะห์|เกียรตินาคินภัทร|เกียรตินาคิน|บสส\.|ธนาคาร|ทรัพย์หลุดจำนอง)', '', t, flags=re.IGNORECASE)
     t = re.sub(r'\s{2,}', ' ', t).strip(' :-')
     return t or "ทรัพย์คัดสรรพิเศษ ศิวาทรัพย์"
 

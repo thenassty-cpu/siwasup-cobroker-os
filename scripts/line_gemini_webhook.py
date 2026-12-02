@@ -1358,6 +1358,7 @@ def search_properties(query, user_id=None):
         "KTB": ("แบงค์ฟ้า", "แบงก์ฟ้า", "กรุงไทย", "ktb"),
         "TTB": ("แบงค์น้ำเงิน", "แบงก์น้ำเงิน", "แบงค์ส้ม", "แบงก์ส้ม", "ทหารไทย", "ธนชาต", "ttb"),
         "GSB": ("แบงค์ชมพู", "แบงก์ชมพู", "ออมสิน", "gsb"),
+        "KKP": ("เกียรตินาคินภัทร", "เกียรตินาคิน", "kkp"),
         "GHB": ("ธอส", "อาคารสงเคราะห์", "ghb"),
         "SAM": ("บสส", "บริหารสินทรัพย์สุขุมวิท", "sam"),
         "ALPHA": ("อัลฟ่า", "alpha"),
@@ -1579,7 +1580,7 @@ def search_properties(query, user_id=None):
 
     def _norm_dedup_code(code_str: str) -> str:
         s = str(code_str or "").strip().upper()
-        return re.sub(r'^(?:PAMCO_|KTB-|KBANK-|SCB-|TTB-|GSB-|SAM-|ALPHA-)', '', s)
+        return re.sub(r'^(?:PAMCO_|KTB-|KBANK-|KKP-|SCB-|TTB-|GSB-|SAM-|ALPHA-)', '', s)
 
     seen_codes = set()
     deduped_results = []
