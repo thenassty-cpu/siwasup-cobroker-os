@@ -1015,7 +1015,7 @@ def parse_price(text):
 
 
 def parse_price_range(text):
-    """Parse price ranges like '3 ล้านถึง 5', '3-5 ล้าน', '3 ถึง 5 ล้าน' -> (min_p, max_p)."""
+    """Parse price ranges like '3 ล้านถึง 5', '3-5 ล้าน', 'ราคา 4 ล้านแต่ไม่ต่ำกว่า 3.5 ล้าน' -> (min_p, max_p)."""
     cleaned = re.sub(r'รหัส(?:ทรัพย์)?\s*#?[A-Za-z0-9\-]+', '', text)
     m_range = re.search(
         r'(\d+(?:\.\d+)?)\s*(?:ล้าน|m)?\s*(?:-|–|ถึง|to)\s*(\d+(?:\.\d+)?)\s*(ล้าน|m)?',
@@ -1032,10 +1032,38 @@ def parse_price_range(text):
                 return int(lo * 1000000), int(hi * 1000000)
         except Exception:
             pass
-    return None, parse_price(text)
+
+    # Parse explicit minimum bound (e.g. "ไม่ต่ำกว่า 3.5 ล้านบาท", "ตั้งแต่ 3 ล้าน", "อย่างน้อย 2.5 ล้าน")
+    min_p = None
+    cleaned_for_max = cleaned
+    m_min = re.search(
+        r'(?:ไม่ต่ำกว่า|ตั้งแต่|อย่างน้อย|เริ่มต้นที่?|มากกว่า|เกิน)\s*(\d+(?:\.\d+)?)\s*(ล้าน|แสน|m\b|k\b)?(?:\s*บาท)?',
+        cleaned,
+        re.IGNORECASE,
+    )
+    if m_min:
+        try:
+            val = float(m_min.group(1))
+            unit = (m_min.group(2) or '').lower()
+            if unit in ('ล้าน', 'm') or (not unit and val < 100):
+                min_p = int(val * 1000000)
+            elif unit in ('แสน', 'k'):
+                min_p = int(val * 100000)
+            if min_p:
+                cleaned_for_max = cleaned[:m_min.start()] + ' ' + cleaned[m_min.end():]
+        except Exception:
+            pass
+
+    max_p = parse_price(cleaned_for_max)
+    if min_p and max_p and min_p > max_p:
+        min_p, max_p = max_p, min_p
+    return min_p, max_p
 
 
 def search_properties(query, user_id=None):
+    # Voice-to-text guard: "บ้านโนนไทย" without Korat/district prefix is commonly "บ้านทาวน์โฮม"
+    if "โนนไทย" in query and not any(k in query for k in ("โคราช", "นครราชสีมา", "อ.โนนไทย", "อำเภอโนนไทย")):
+        query = re.sub(r'บ้าน\s*โนนไทย', 'บ้านทาวน์โฮม', query)
     q_low = query.lower().strip()
 
     # Guard: policy / commission / rules / general FAQ queries (e.g. Quick Action "กฎเหล็ก & ค่าคอม") must never attach property cards
