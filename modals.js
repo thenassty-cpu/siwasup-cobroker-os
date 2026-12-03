@@ -1868,6 +1868,12 @@
                 <span>ทดลองเปิดดู</span>
               </button>
             </div>
+            <div class="pt-1.5">
+              <button type="button" onclick="openMyCatalogQrCardModal()" class="w-full bg-white hover:bg-amber-50/90 text-neutral-900 border border-amber-400/70 font-bold text-xs py-2 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-95" title="สร้างรูปการ์ด QR Code สำหรับวางในคอมเมนต์ Facebook แทนการแปะลิงก์">
+                <i data-lucide="qr-code" class="w-4 h-4 text-amber-700"></i>
+                <span>สร้างการ์ด QR ฝากคอมเมนต์ Facebook (แทนลิงก์)</span>
+              </button>
+            </div>
 
             <!-- 🏛️ Admin Only: Lobby Manager & Pending Notification -->
             <div id="profile-admin-lobby-box" class="hidden pt-2 border-t border-amber-200/60">
@@ -2513,6 +2519,56 @@
         </button>
       </div>
       <div id="detail-lightbox-thumbs" class="mt-3 flex gap-2 overflow-x-auto max-w-full px-2 py-1 custom-scrollbar"></div>
+    </div>
+
+    <!-- QR COMMENT CARD MODAL (Facebook Comment QR Card Generator) -->
+    <div id="modal-catalog-qr-card" onclick="if(event.target === this) closeMyCatalogQrCardModal()" class="hidden fixed inset-0 z-[10070] bg-neutral-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+      <div class="bg-white rounded-3xl w-full max-w-md max-h-[90dvh] overflow-y-auto shadow-2xl border border-amber-200/60 my-auto">
+        <div class="bg-gradient-to-r from-[#0B0F19] via-[#131A2C] to-[#0B0F19] px-5 py-3.5 flex items-center justify-between border-b border-amber-500/30">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-[#E5C985] shrink-0">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+            </span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-black text-white truncate">การ์ด QR ฝากคอมเมนต์ Facebook</h3>
+              <p class="text-[10px] text-amber-300/90 truncate">แนบเป็นรูปแทนลิงก์ ไม่โดนกลุ่มบล็อก URL</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeMyCatalogQrCardModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-3.5 bg-neutral-50">
+          <div>
+            <label for="qr-card-headline-select" class="block text-[11px] font-bold text-neutral-700 mb-1">ข้อความพาดหัวบนการ์ด:</label>
+            <select id="qr-card-headline-select" onchange="renderMyCatalogQrCard()" class="w-full px-3 py-2 rounded-xl border border-neutral-300 bg-white text-xs font-bold text-neutral-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="รวมทรัพย์ธนาคารราคาดี พร้อมจัดสินเชื่อ">รวมทรัพย์ธนาคารราคาดี พร้อมจัดสินเชื่อ</option>
+              <option value="บ้านสวยคัดพิเศษ กว่า 5,000+ รายการทั่วไทย">บ้านสวยคัดพิเศษ กว่า 5,000+ รายการทั่วไทย</option>
+              <option value="สแกนชมบ้านมือสองราคาต่ำกว่าตลาด">สแกนชมบ้านมือสองราคาต่ำกว่าตลาด</option>
+            </select>
+          </div>
+
+          <div class="bg-white p-2.5 rounded-2xl border border-neutral-200 shadow-inner flex flex-col items-center">
+            <canvas id="catalog-qr-card-canvas" width="1080" height="1080" class="w-full max-w-[320px] aspect-square rounded-xl shadow-md bg-[#0B0F19]"></canvas>
+            <p id="qr-card-target-caption" class="text-[10px] text-neutral-500 font-mono mt-2 truncate max-w-full"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="downloadMyCatalogQrCard()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#C2A460] via-[#E5CF94] to-[#A98B45] text-neutral-950 font-black text-xs shadow flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-95 transition cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>บันทึกรูป (PNG)</span>
+            </button>
+            <button type="button" onclick="copyMyCatalogQrCardImage()" class="hidden sm:flex w-full py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-[#E5C985] border border-neutral-700 font-bold text-xs shadow items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy รูป (Ctrl+V)</span>
+            </button>
+          </div>
+          <p class="text-[10px] text-neutral-500 text-center leading-relaxed">
+            📱 กด <strong>บันทึกรูป (PNG)</strong> แล้วแนบรูปในช่องคอมเมนต์ Facebook ได้เลย<span class="hidden sm:inline"><br>💻 บนคอมพ์: กด <strong>Copy รูป</strong> แล้วกด <kbd class="px-1 py-0.5 bg-neutral-200 rounded text-[9px] font-mono">Ctrl+V</kbd> ในช่องคอมเมนต์ได้ทันที</span>
+          </p>
+        </div>
+      </div>
     </div>
 
     <!-- Copy Share Toast -->

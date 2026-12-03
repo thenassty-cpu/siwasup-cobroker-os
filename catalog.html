@@ -563,14 +563,14 @@
                   <div id="filter-bank-wrapper" class="px-3 py-0.5 lg:border-l border-neutral-200/80">
                     <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">สถาบัน/เจ้าของ</label>
                     <select id="filter-bank" onchange="syncBankToChips(this.value); applyAllFilters()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
-                      <option value="all">ทุกสถาบัน / เจ้าของ (5,060 หลัง)</option>
+                      <option value="all">ทุกสถาบัน / เจ้าของ (5,052 หลัง)</option>
                       <option value="PAMCO">PAMCO (1,312 หลัง)</option>
                       <option value="SAM">SAM (581 หลัง)</option>
                       <option value="SCB">SCB (568 หลัง)</option>
                       <option value="KKP">KKP เกียรตินาคินภัทร (511 หลัง)</option>
                       <option value="KBANK">KBANK กสิกรไทย (500 หลัง)</option>
-                      <option value="KTB">KTB กรุงไทย (469 หลัง)</option>
-                      <option value="ALPHA">ALPHA อัลฟ่า (419 หลัง)</option>
+                      <option value="KTB">KTB กรุงไทย (464 หลัง)</option>
+                      <option value="ALPHA">ALPHA อัลฟ่า (416 หลัง)</option>
                       <option value="Siwasup">ศิวาทรัพย์ รีโนเวท (280 หลัง)</option>
                       <option value="TTB">TTB (267 หลัง)</option>
                       <option value="GSB">GSB (153 หลัง)</option>
@@ -6047,6 +6047,206 @@
       const targetUrl = `${base}?view=client&ref=${encodeURIComponent(code)}&src=agent_preview`;
       window.open(targetUrl, '_blank');
     }
+
+    // --- FACEBOOK COMMENT QR CARD GENERATOR (1080x1080 PNG) ---
+    function openMyCatalogQrCardModal() {
+      const modal = document.getElementById('modal-catalog-qr-card');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      if (window.lucide) { lucide.createIcons(); }
+      renderMyCatalogQrCard();
+    }
+
+    function closeMyCatalogQrCardModal() {
+      const modal = document.getElementById('modal-catalog-qr-card');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function renderMyCatalogQrCard() {
+      const canvas = document.getElementById('catalog-qr-card-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 1080;
+      const H = 1080;
+      canvas.width = W;
+      canvas.height = H;
+
+      const code = resolveMyProfileShareCode() || 'SW001';
+      const profile = (typeof getAgentProfile === 'function') ? getAgentProfile(code) : null;
+      const agentName = profile ? (profile.shortName || profile.name || code) : code;
+      const agentLine = (profile && (profile.lineId || profile.line))
+        || (window._siwasupVerifiedMember && window._siwasupVerifiedMember.lineId)
+        || '@siwasup';
+      const targetUrl = `https://siwasup.com/c/${encodeURIComponent(code)}`;
+
+      const captionEl = document.getElementById('qr-card-target-caption');
+      if (captionEl) captionEl.textContent = `QR Link: ${targetUrl} (${agentName})`;
+
+      const headlineSelect = document.getElementById('qr-card-headline-select');
+      const headline = headlineSelect ? headlineSelect.value : 'รวมทรัพย์ธนาคารราคาดี พร้อมจัดสินเชื่อ';
+
+      // 1. Luxury Midnight Navy Background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#090D16');
+      bgGrad.addColorStop(0.55, '#11192B');
+      bgGrad.addColorStop(1, '#090D16');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Gold Radial Glow behind QR
+      const glow = ctx.createRadialGradient(W / 2, 540, 60, W / 2, 540, 460);
+      glow.addColorStop(0, 'rgba(229, 201, 133, 0.22)');
+      glow.addColorStop(1, 'rgba(229, 201, 133, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer Gold Border Frame
+      drawRoundedRectPath(ctx, 28, 28, W - 56, H - 56, 40);
+      ctx.strokeStyle = 'rgba(229, 201, 133, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // 2. Top Brand Pill
+      drawRoundedRectPath(ctx, W / 2 - 190, 64, 380, 54, 27);
+      ctx.fillStyle = 'rgba(229, 201, 133, 0.14)';
+      ctx.fill();
+      ctx.strokeStyle = '#E5C985';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#E5C985';
+      ctx.font = '800 26px "Prompt", "Kanit", sans-serif';
+      ctx.fillText('SIWASUP  •  ศิวาทรัพย์', W / 2, 92);
+
+      // 3. Headline & Subheadline
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 44px "Prompt", "Kanit", sans-serif';
+      ctx.fillText(headline, W / 2, 178, W - 120);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 28px "Prompt", "Kanit", sans-serif';
+      ctx.fillText('คลังทรัพย์กว่า 5,000+ รายการทั่วไทย • เช็กวงเงินกู้ฟรี', W / 2, 232, W - 120);
+
+      // 4. White QR Card Container
+      const cardW = 540;
+      const cardH = 560;
+      const cardX = (W - cardW) / 2;
+      const cardY = 278;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 36;
+      ctx.shadowOffsetY = 16;
+      drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.restore();
+
+      // Draw QR Code inside white card
+      const qrSize = 440;
+      const qrX = (W - qrSize) / 2;
+      const qrY = cardY + 28;
+
+      let qrDrawn = false;
+      try {
+        if (window.QRCode && typeof window.QRCode.toCanvas === 'function') {
+          const qrCanvas = document.createElement('canvas');
+          await window.QRCode.toCanvas(qrCanvas, targetUrl, {
+            width: qrSize,
+            margin: 2,
+            color: { dark: '#0B0F19', light: '#FFFFFF' },
+            errorCorrectionLevel: 'M'
+          });
+          ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+          qrDrawn = true;
+        }
+      } catch (err) {
+        console.warn('QR Canvas draw fallback:', err);
+      }
+      if (!qrDrawn) {
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => { ctx.drawImage(img, qrX, qrY, qrSize, qrSize); resolve(); };
+          img.onerror = () => resolve();
+          img.src = `https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=8&data=${encodeURIComponent(targetUrl)}`;
+        });
+      }
+
+      // Caption inside white card below QR
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '800 26px "Prompt", "Kanit", sans-serif';
+      ctx.fillText('📱 แตะค้าง / แคปหน้าจอ เพื่อสแกนชมบ้าน', W / 2, cardY + 498);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '700 21px monospace';
+      ctx.fillText(`siwasup.com/c/${code}`, W / 2, cardY + 534);
+
+      // 5. Bottom Agent Footer Bar
+      const footY = 882;
+      drawRoundedRectPath(ctx, 74, footY, W - 148, 126, 26);
+      const goldBar = ctx.createLinearGradient(74, footY, W - 74, footY);
+      goldBar.addColorStop(0, '#C2A460');
+      goldBar.addColorStop(0.5, '#E5CF94');
+      goldBar.addColorStop(1, '#A98B45');
+      ctx.fillStyle = goldBar;
+      ctx.fill();
+
+      ctx.fillStyle = '#0B0F19';
+      ctx.font = '800 32px "Prompt", "Kanit", sans-serif';
+      ctx.fillText(`ผู้ดูแล: ${agentName}  (${code})`, W / 2, footY + 44, W - 200);
+
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '700 25px "Prompt", "Kanit", sans-serif';
+      ctx.fillText(`สอบถามโดยตรง • LINE: ${agentLine}  |  @siwasup`, W / 2, footY + 88, W - 200);
+    }
+
+    function downloadMyCatalogQrCard() {
+      const canvas = document.getElementById('catalog-qr-card-canvas');
+      if (!canvas) return;
+      const code = resolveMyProfileShareCode() || 'SW001';
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `Siwasup_QR_Comment_${code}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (typeof showToast === 'function') showToast(`📥 บันทึกการ์ด QR (${code}) เรียบร้อย! นำไปแนบคอมเมนต์ Facebook ได้เลย`);
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('⚠️ ไม่สามารถบันทึกรูปได้ กรุณากดค้างที่รูปเพื่อบันทึก');
+      }
+    }
+
+    async function copyMyCatalogQrCardImage() {
+      const canvas = document.getElementById('catalog-qr-card-canvas');
+      if (!canvas) return;
+      if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+        if (typeof showToast === 'function') showToast('💡 เบราว์เซอร์นี้ไม่รองรับ Copy รูปภาพ กรุณากด "บันทึกรูป (PNG)" แทนครับ');
+        return;
+      }
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('no_blob');
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        if (typeof showToast === 'function') showToast('📋 คัดลอกรูปการ์ด QR แล้ว! กด Ctrl+V วางในช่องคอมเมนต์ Facebook ได้เลย');
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('💡 กด "บันทึกรูป (PNG)" เพื่อแนบไฟล์ในคอมเมนต์แทนได้เลยครับ');
+      }
+    }
   
     function openMyProfileModal(targetCode = null) {
       const verified = window._siwasupVerifiedMember;
@@ -8640,7 +8840,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261201-2058').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261203-1307').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
