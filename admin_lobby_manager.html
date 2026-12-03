@@ -2123,44 +2123,57 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    async function executeRevokeMember() {
-      if (!pendingRevokeTarget) return;
-      const targetId = pendingRevokeTarget.id;
-      const targetName = pendingRevokeTarget.name;
-      closeRevokeModal();
-
-      const memberIdx = lobbyData.approved.findIndex(m => m.id === targetId);
+    async function _moveApprovedMember(targetId, mode) {
+      const isSuspend = mode === 'SUSPEND';
+      const memberIdx = (lobbyData.approved || []).findIndex(m => m.id === targetId);
       if (memberIdx === -1) {
         alert('ไม่พบรายชื่อในทำเนียบสมาชิก');
         return;
       }
-      const member = lobbyData.approved.splice(memberIdx, 1)[0];
+      const memberObj = lobbyData.approved[memberIdx];
+      const resolvedName = memberObj.name || targetId;
+      if (isSuspend && !confirm(`⏸️ พักงานชั่วคราว "${resolvedName}" และย้ายกลับไปคิวรอใน Lobby (Pending) ใช่หรือไม่?\n\n(สามารถกดกู้คืนสิทธิ์กลับเข้าทำเนียบได้ภายหลัง)`)) {
+        return;
+      }
 
-      // Add to local rollback history & audit
+      const member = lobbyData.approved.splice(memberIdx, 1)[0];
+      if (isSuspend) {
+        const pendingCopy = Object.assign({}, member, {
+          status: 'pending',
+          suspended_at: new Date().toLocaleString('th-TH'),
+          suspended_reason: 'Suspended via Admin Lobby Manager'
+        });
+        lobbyData.pending = (lobbyData.pending || []).filter(p => p.id !== targetId);
+        lobbyData.pending.unshift(pendingCopy);
+      }
+
       const rollbackId = 'rb_' + Date.now();
       const rollbackRecord = {
         rollback_id: rollbackId,
-        action: 'REVOKE',
+        action: isSuspend ? 'SUSPEND' : 'REVOKE',
         member: member,
         timestamp: new Date().toLocaleString('th-TH')
       };
       lobbyData.rollback_history = lobbyData.rollback_history || [];
       lobbyData.rollback_history.unshift(rollbackRecord);
       lobbyData.audit_log = lobbyData.audit_log || [];
-      lobbyData.audit_log.unshift(`[${rollbackRecord.timestamp}] 🔴 คัดออก/เพิกถอนสิทธิ์: ${member.name} (${member.role || ''})`);
+      const logPrefix = isSuspend ? '⏸️ พักงานชั่วคราว (ย้ายกลับ Pending)' : '🔴 คัดออก/เพิกถอนสิทธิ์';
+      lobbyData.audit_log.unshift(`[${rollbackRecord.timestamp}] ${logPrefix}: ${resolvedName} (${member.role || ''})`);
 
       saveLobbyData();
       renderLobby();
+      showUndoToast(
+        isSuspend ? `พักงาน "${resolvedName}" และย้ายกลับ Pending แล้ว` : `คัดชื่อ "${resolvedName}" ออกเรียบร้อยแล้ว`,
+        rollbackId
+      );
 
-      // Show Undo Toast
-      showUndoToast(`คัดชื่อ "${member.name}" ออกเรียบร้อยแล้ว`, rollbackId);
-
-      // Cloud Sync
+      const endpoint = isSuspend ? '/api/lobby/suspend' : '/api/lobby/revoke';
+      const reason = isSuspend ? 'Suspended via Admin Lobby Manager' : 'Revoked via Admin Lobby Manager';
       try {
-        const res = await fetch(`${API_BASE}/api/lobby/revoke`, {
+        const res = await fetch(`${API_BASE}${endpoint}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ applicantId: targetId, rollbackId: rollbackId, reason: 'Revoked via Admin Lobby Manager' })
+          body: JSON.stringify({ applicantId: targetId, rollbackId: rollbackId, reason: reason })
         });
         if (res.ok) {
           const rData = await res.json();
@@ -2168,10 +2181,21 @@
             rollbackRecord.rollback_id = rData.rollback_id;
             saveLobbyData();
           }
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          alert(errData.error || (isSuspend ? 'ไม่สามารถพักงานบน Cloud ได้' : 'ไม่สามารถคัดออกบน Cloud ได้'));
+          await fetchCloudLobby();
         }
       } catch (e) {
-        console.log('Cloud revoke note:', e);
+        console.log(`Cloud ${mode.toLowerCase()} note:`, e);
       }
+    }
+
+    async function executeRevokeMember() {
+      if (!pendingRevokeTarget) return;
+      const targetId = pendingRevokeTarget.id;
+      closeRevokeModal();
+      await _moveApprovedMember(targetId, 'REVOKE');
     }
 
     function showUndoToast(msg, rollbackId) {
@@ -2185,62 +2209,8 @@
       }, 10000);
     }
 
-    async function suspendMember(targetId, targetName) {
-      const memberObj = (lobbyData.approved || []).find(m => m.id === targetId);
-      if (!memberObj) {
-        alert('ไม่พบรายชื่อในทำเนียบสมาชิก');
-        return;
-      }
-      const resolvedName = memberObj.name || targetName || targetId;
-      if (!confirm(`⏸️ พักงานชั่วคราว "${resolvedName}" และย้ายกลับไปคิวรอใน Lobby (Pending) ใช่หรือไม่?\n\n(สามารถกดกู้คืนสิทธิ์กลับเข้าทำเนียบได้ภายหลัง)`)) {
-        return;
-      }
-      const memberIdx = lobbyData.approved.findIndex(m => m.id === targetId);
-      const member = lobbyData.approved.splice(memberIdx, 1)[0];
-      const pendingCopy = Object.assign({}, member, {
-        status: 'pending',
-        suspended_at: new Date().toLocaleString('th-TH'),
-        suspended_reason: 'Suspended via Admin Lobby Manager'
-      });
-      lobbyData.pending = (lobbyData.pending || []).filter(p => p.id !== targetId);
-      lobbyData.pending.unshift(pendingCopy);
-
-      const rollbackId = 'rb_' + Date.now();
-      const rollbackRecord = {
-        rollback_id: rollbackId,
-        action: 'SUSPEND',
-        member: member,
-        timestamp: new Date().toLocaleString('th-TH')
-      };
-      lobbyData.rollback_history = lobbyData.rollback_history || [];
-      lobbyData.rollback_history.unshift(rollbackRecord);
-      lobbyData.audit_log = lobbyData.audit_log || [];
-      lobbyData.audit_log.unshift(`[${rollbackRecord.timestamp}] ⏸️ พักงานชั่วคราว (ย้ายกลับ Pending): ${resolvedName} (${member.role || ''})`);
-
-      saveLobbyData();
-      renderLobby();
-      showUndoToast(`พักงาน "${resolvedName}" และย้ายกลับ Pending แล้ว`, rollbackId);
-
-      try {
-        const res = await fetch(`${API_BASE}/api/lobby/suspend`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ applicantId: targetId, rollbackId: rollbackId, reason: 'Suspended via Admin Lobby Manager' })
-        });
-        if (res.ok) {
-          const rData = await res.json();
-          if (rData.rollback_id && rollbackRecord) {
-            rollbackRecord.rollback_id = rData.rollback_id;
-            saveLobbyData();
-          }
-        } else {
-          const errData = await res.json().catch(() => ({}));
-          alert(errData.error || 'ไม่สามารถพักงานบน Cloud ได้');
-          await fetchCloudLobby();
-        }
-      } catch (e) {
-        console.log('Cloud suspend note:', e);
-      }
+    async function suspendMember(targetId) {
+      await _moveApprovedMember(targetId, 'SUSPEND');
     }
 
     async function rollbackSpecific(rollbackId) {
