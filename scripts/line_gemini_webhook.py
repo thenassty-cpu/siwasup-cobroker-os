@@ -1061,9 +1061,6 @@ def parse_price_range(text):
 
 
 def search_properties(query, user_id=None):
-    # Voice-to-text guard: "บ้านโนนไทย" without Korat/district prefix is commonly "บ้านทาวน์โฮม"
-    if "โนนไทย" in query and not any(k in query for k in ("โคราช", "นครราชสีมา", "อ.โนนไทย", "อำเภอโนนไทย")):
-        query = re.sub(r'บ้าน\s*โนนไทย', 'บ้านทาวน์โฮม', query)
     q_low = query.lower().strip()
 
     # Guard: policy / commission / rules / general FAQ queries (e.g. Quick Action "กฎเหล็ก & ค่าคอม") must never attach property cards
