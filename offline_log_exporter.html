@@ -377,8 +377,11 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-800 text-xs">
         <!-- Days Filter -->
         <div class="space-y-1.5">
-          <label class="text-[11px] font-medium text-slate-400">ช่วงเวลาย้อนหลัง</label>
-          <div class="grid grid-cols-3 gap-1.5">
+          <label class="text-[11px] font-medium text-slate-400">ช่วงเวลาย้อนหลัง (กรองทั้งตาราง & CSV)</label>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+            <button onclick="setDays('1', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">วันนี้</button>
+            <button onclick="setDays('2', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">2 วัน</button>
+            <button onclick="setDays('3', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">3 วัน</button>
             <button onclick="setDays('7', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">7 วัน</button>
             <button onclick="setDays('30', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">30 วัน</button>
             <button onclick="setDays('all', this)" class="btn-days py-2 rounded-xl bg-amber-500 text-slate-950 font-bold active-day transition shadow-xs cursor-pointer">ทั้งหมด</button>
@@ -590,15 +593,19 @@
 
       let filtered = [...rawFetchedLogs];
 
-      // 1. Time Filter (days)
-      if (selectedDays === '7' || selectedDays === '30') {
+      // 1. Time Filter (calendar days: 1=วันนี้, 2=2 วัน, 3=3 วัน, 7=7 วัน, 30=30 วัน)
+      if (selectedDays !== 'all') {
         const maxDays = parseInt(selectedDays, 10);
-        const cutoff = Date.now() - (maxDays * 86400 * 1000);
-        filtered = filtered.filter(c => {
-          if (!c.timestamp) return true;
-          const t = new Date(c.timestamp.replace(' ', 'T')).getTime();
-          return isNaN(t) || t >= cutoff;
-        });
+        if (!isNaN(maxDays) && maxDays > 0) {
+          const dayStart = new Date();
+          dayStart.setHours(0, 0, 0, 0);
+          const cutoff = dayStart.getTime() - ((maxDays - 1) * 86400 * 1000);
+          filtered = filtered.filter(c => {
+            if (!c.timestamp) return true;
+            const t = new Date(c.timestamp.replace(' ', 'T')).getTime();
+            return isNaN(t) || t >= cutoff;
+          });
+        }
       }
 
       // 2. Category Filter
@@ -926,7 +933,8 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.setAttribute('href', url);
-      a.setAttribute('download', `siwasup_chat_logs_${new Date().toISOString().slice(0, 10)}.csv`);
+      const rangeTag = selectedDays === '1' ? 'today' : (selectedDays === 'all' ? 'all' : `${selectedDays}d`);
+      a.setAttribute('download', `siwasup_chat_logs_${new Date().toISOString().slice(0, 10)}_${rangeTag}.csv`);
       document.body.appendChild(a);
       a.click();
       a.remove();

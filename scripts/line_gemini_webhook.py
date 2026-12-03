@@ -5617,8 +5617,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
         ADMIN_POST_LEVELS = {
             "/api/lobby/approve": "lobby_approver",
             "/api/lobby/reject": "lobby_approver",
-            "/api/lobby/revoke": "admin",
-            "/api/lobby/rollback": "admin",
+            "/api/lobby/revoke": "lobby_approver",
+            "/api/lobby/suspend": "lobby_approver",
+            "/api/lobby/rollback": "lobby_approver",
             "/api/lobby/backup": "admin",
             "/api/lobby/snapshots/restore": "admin",
             "/api/lobby/update-permissions": "exec",
@@ -6842,61 +6843,62 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"error": str(e)}).encode('utf-8'))
             return
 
-        if path == "/api/lobby/revoke":
+        if path in ("/api/lobby/revoke", "/api/lobby/suspend"):
+            is_suspend = (path == "/api/lobby/suspend")
+            action_type = "SUSPEND" if is_suspend else "REVOKE"
             content_length = int(self.headers.get('Content-Length', 0))
             body = self.rfile.read(content_length)
             try:
                 payload = json.loads(body.decode('utf-8'))
                 app_id = payload.get("applicantId")
-                reason = payload.get("reason", "Revoked by admin")
+                reason = str(payload.get("reason") or ("Suspended to pending by admin" if is_suspend else "Revoked by admin"))[:300]
                 if acting_member and acting_member.get("id") == app_id:
-                    self._send_json(400, {"error": "ไม่สามารถคัดตัวเองออกจากระบบได้"})
+                    msg = "ไม่สามารถพักงานตัวเองได้" if is_suspend else "ไม่สามารถคัดตัวเองออกจากระบบได้"
+                    self._send_json(400, {"error": msg})
                     return
-                store = load_lobby_data()
-                target_member = next((a for a in store.get("approved", []) if a.get("id") == app_id), None)
-                if target_member and is_super_tech_root(target_member):
-                    self._send_json(403, {"error": "🔒 บัญชีสถาปัตยกรรมระบบสูงสุด (Super Tech Root) ถูกล็อกถาวร ไม่สามารถคัดออกได้"})
-                    return
-                target_idx = -1
-                for idx, a in enumerate(store.get("approved", [])):
-                    if a.get("id") == app_id:
-                        target_idx = idx
-                        break
-                if target_idx != -1:
-                    revoked_member = store["approved"].pop(target_idx)
-                    rollback_id = payload.get("rollbackId") or f"rb_{int(time.time()*1000)}"
+                raw_rb_id = str(payload.get("rollbackId") or "").strip()
+                rollback_id = raw_rb_id if re.fullmatch(r"[A-Za-z0-9_-]{1,64}", raw_rb_id) else f"rb_{int(time.time()*1000)}"
+                with _LOBBY_OP_LOCK:
+                    store = load_lobby_data()
+                    target_member = next((a for a in store.get("approved", []) if a.get("id") == app_id), None)
+                    if target_member and is_super_tech_root(target_member):
+                        self._send_json(403, {"error": "🔒 บัญชีสถาปัตยกรรมระบบสูงสุด (Super Tech Root) ถูกล็อกถาวร ไม่สามารถพักงานหรือคัดออกได้"})
+                        return
+                    target_idx = next((idx for idx, a in enumerate(store.get("approved", [])) if a.get("id") == app_id), -1)
+                    if target_idx == -1:
+                        self._send_json(404, {"error": "Member not found in approved list"})
+                        return
+                    removed_member = store["approved"].pop(target_idx)
+                    ts_str = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
                     rollback_record = {
                         "rollback_id": rollback_id,
-                        "action": "REVOKE",
-                        "member": revoked_member,
-                        "timestamp": bkk_now().strftime("%Y-%m-%d %H:%M:%S"),
+                        "action": action_type,
+                        "member": dict(removed_member),
+                        "timestamp": ts_str,
                         "reason": reason
                     }
                     store.setdefault("rollback_history", []).insert(0, rollback_record)
                     store["rollback_history"] = store["rollback_history"][:50]
-                    audit_entry = f"[{rollback_record['timestamp']}] คัดออก/เพิกถอนสิทธิ์: {revoked_member.get('name')} ({revoked_member.get('role')})"
+                    if is_suspend:
+                        pending_member = dict(removed_member)
+                        pending_member["status"] = "pending"
+                        pending_member["suspended_at"] = ts_str
+                        pending_member["suspended_reason"] = reason
+                        # Avoid duplicate if somehow already in pending
+                        store["pending"] = [p for p in store.get("pending", []) if p.get("id") != app_id]
+                        store["pending"].insert(0, pending_member)
+                        audit_entry = f"[{ts_str}] ⏸️ พักงานชั่วคราว (ย้ายกลับ Pending): {removed_member.get('name')} ({removed_member.get('role')})"
+                        resp_payload = {"status": "success", "suspended": sanitize_member(pending_member), "rollback_id": rollback_id}
+                    else:
+                        audit_entry = f"[{ts_str}] คัดออก/เพิกถอนสิทธิ์: {removed_member.get('name')} ({removed_member.get('role')})"
+                        resp_payload = {"status": "success", "revoked": sanitize_member(removed_member), "rollback_id": rollback_id}
                     store.setdefault("audit_log", []).insert(0, audit_entry)
                     store["audit_log"] = store["audit_log"][:100]
-                    save_lobby_data(store, allow_truncate=True, create_snapshot=True, snapshot_reason=f"revoke:{revoked_member.get('name', app_id)}")
-                    self.send_response(200)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.send_header('Access-Control-Allow-Origin', '*')
-                    self.end_headers()
-                    self.wfile.write(json.dumps({"status": "success", "revoked": sanitize_member(revoked_member), "rollback_id": rollback_id}, ensure_ascii=False).encode('utf-8'))
-                    return
-                else:
-                    self.send_response(404)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.send_header('Access-Control-Allow-Origin', '*')
-                    self.end_headers()
-                    self.wfile.write(json.dumps({"error": "Member not found in approved list"}).encode('utf-8'))
-                    return
+                    save_lobby_data(store, allow_truncate=True, create_snapshot=True, snapshot_reason=f"{action_type.lower()}:{removed_member.get('name', app_id)}")
+                self._send_json(200, resp_payload)
+                return
             except Exception as e:
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json; charset=utf-8')
-                self.send_header('Access-Control-Allow-Origin', '*')
-                self.end_headers()
-                self.wfile.write(json.dumps({"error": str(e)}).encode('utf-8'))
+                self._send_json(500, {"error": str(e)})
             return
 
         if path == "/api/lobby/rollback":
@@ -6904,44 +6906,46 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             body = self.rfile.read(content_length)
             try:
                 payload = json.loads(body.decode('utf-8'))
-                rollback_id = payload.get("rollbackId")
-                store = load_lobby_data()
-                rb_list = store.get("rollback_history", [])
-                target_idx = -1
-                if rollback_id:
-                    for idx, rb in enumerate(rb_list):
-                        if rb.get("rollback_id") == rollback_id:
-                            target_idx = idx
-                            break
-                elif rb_list:
-                    target_idx = 0
-                
-                if target_idx != -1:
-                    rb_item = rb_list.pop(target_idx)
-                    if rb_item.get("action") == "REVOKE":
-                        restored_member = rb_item.get("member")
-                        store.setdefault("approved", []).insert(0, restored_member)
-                        audit_entry = f"[{bkk_now().strftime('%Y-%m-%d %H:%M:%S')}] ↩️ Rollback คืนสิทธิ์: {restored_member.get('name')}"
-                        store.setdefault("audit_log", []).insert(0, audit_entry)
-                        save_lobby_data(store)
-                        self.send_response(200)
-                        self.send_header('Content-Type', 'application/json; charset=utf-8')
-                        self.send_header('Access-Control-Allow-Origin', '*')
-                        self.end_headers()
-                        self.wfile.write(json.dumps({"status": "success", "restored": sanitize_member(restored_member)}, ensure_ascii=False).encode('utf-8'))
-                        return
-                self.send_response(404)
-                self.send_header('Content-Type', 'application/json; charset=utf-8')
-                self.send_header('Access-Control-Allow-Origin', '*')
-                self.end_headers()
-                self.wfile.write(json.dumps({"error": "No rollback record found"}).encode('utf-8'))
+                raw_rb_id = str(payload.get("rollbackId") or "").strip()
+                if raw_rb_id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", raw_rb_id):
+                    self._send_json(400, {"error": "Invalid rollbackId format"})
+                    return
+                rollback_id = raw_rb_id or None
+                with _LOBBY_OP_LOCK:
+                    store = load_lobby_data()
+                    rb_list = store.get("rollback_history", [])
+                    target_idx = -1
+                    if rollback_id:
+                        for idx, rb in enumerate(rb_list):
+                            if rb.get("rollback_id") == rollback_id:
+                                target_idx = idx
+                                break
+                    elif rb_list:
+                        target_idx = 0
+                    
+                    if target_idx != -1:
+                        rb_item = rb_list.pop(target_idx)
+                        rb_action = rb_item.get("action")
+                        if rb_action in ("REVOKE", "SUSPEND") and isinstance(rb_item.get("member"), dict):
+                            restored_member = dict(rb_item["member"])
+                            restored_member.pop("suspended_at", None)
+                            restored_member.pop("suspended_reason", None)
+                            restored_id = restored_member.get("id")
+                            if rb_action == "SUSPEND" and restored_id:
+                                store["pending"] = [p for p in store.get("pending", []) if p.get("id") != restored_id]
+                            if not any(a.get("id") == restored_id for a in store.get("approved", [])):
+                                store.setdefault("approved", []).insert(0, restored_member)
+                            label = " (จากพักงาน)" if rb_action == "SUSPEND" else ""
+                            audit_entry = f"[{bkk_now().strftime('%Y-%m-%d %H:%M:%S')}] ↩️ Rollback คืนสิทธิ์{label}: {restored_member.get('name')}"
+                            store.setdefault("audit_log", []).insert(0, audit_entry)
+                            store["audit_log"] = store["audit_log"][:100]
+                            save_lobby_data(store)
+                            self._send_json(200, {"status": "success", "restored": sanitize_member(restored_member)})
+                            return
+                self._send_json(404, {"error": "No rollback record found"})
                 return
             except Exception as e:
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json; charset=utf-8')
-                self.send_header('Access-Control-Allow-Origin', '*')
-                self.end_headers()
-                self.wfile.write(json.dumps({"error": str(e)}).encode('utf-8'))
+                self._send_json(500, {"error": str(e)})
             return
 
         if path == "/api/lobby/snapshots/restore":
