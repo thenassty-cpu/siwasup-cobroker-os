@@ -161,6 +161,7 @@ _THAI_SPECIAL_ZONE_COORDS = {
     "เอกมัย": ("กรุงเทพมหานคร", "วัฒนา", 13.7269, 100.5858),
     "อารีย์": ("กรุงเทพมหานคร", "พญาไท", 13.7797, 100.5447),
     "อ่อนนุช": ("กรุงเทพมหานคร", "สวนหลวง", 13.7086, 100.6056),
+    "กรุงเทพกรีฑา": ("กรุงเทพมหานคร", "สะพานสูง", 13.7497, 100.6775),
     "แบริ่ง": ("สมุทรปราการ", "เมืองสมุทรปราการ", 13.6611, 100.6019),
     "ศิริราช": ("กรุงเทพมหานคร", "บางกอกน้อย", 13.7592, 100.4856),
     "ปิ่นเกล้า": ("กรุงเทพมหานคร", "บางพลัด", 13.7764, 100.4783),
@@ -203,6 +204,20 @@ def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 
 
 _SHORT_AMBIGUOUS_PROVS = {"เลย", "ตาก", "ตราด", "น่าน", "ตรัง", "แพร่", "นนท์"}
+_AMBIGUOUS_DIST_NAMES = {"สอง", "ลอง", "สูง", "งาว", "ปัว", "ปาย", "เทิง", "จุน", "พาน", "แม่ใจ", "เมือง", "ท่า"}
+
+
+def _is_ambiguous_district_hit(dn: str, rem: str, has_geo_prefix: bool) -> bool:
+    """Prevent Thai number/common words like 'สองหลัง' from matching อ.สอง จ.แพร่."""
+    if dn not in _AMBIGUOUS_DIST_NAMES:
+        return False
+    if has_geo_prefix:
+        return False
+    if dn == "สอง" and re.search(r'สอง\s*(?:หลัง|ที่|แปลง|ห้อง|แห่ง|รายการ|ชุด|คน|ชั้น|นอน|น้ำ|ล้าน|บาท|ถึง|สาม|พัน)', rem):
+        return True
+    if not re.search(rf'(?:^|\s){re.escape(dn)}(?:\s|$)', rem):
+        return True
+    return False
 
 def _extract_thai_geo(text: str) -> dict | None:
     """
@@ -244,6 +259,8 @@ def _extract_thai_geo(text: str) -> dict | None:
     ]
     for dn in dist_names:
         if dn in rem:
+            if _is_ambiguous_district_hit(dn, rem, has_geo_prefix):
+                continue
             # Guard against shorter district name matching inside a longer subdistrict name
             # e.g. 'สมเด็จ' (Kalasin) inside 'แขวงสมเด็จเจ้าพระยา' (Khlong San, Bangkok)
             if any(sn in rem and len(sn) > len(dn) and dn in sn for sn in all_sub_names_for_guard):
@@ -323,6 +340,8 @@ def _detect_conflicting_zones(text: str, threshold_km: float = 20.0) -> list[str
             dist_by_name.setdefault(dn, []).append(d)
     for dn in sorted(dist_by_name.keys(), key=len, reverse=True):
         if dn in rem and len(dist_by_name[dn]) == 1:
+            if _is_ambiguous_district_hit(dn, rem, has_geo_prefix):
+                continue
             d0 = dist_by_name[dn][0]
             hits.append((dn, d0["lat"], d0["lng"]))
             rem = rem.replace(dn, " ", 1)
@@ -418,6 +437,8 @@ USER_LAST_SEEN = {}
 USER_PROFILE_CACHE = {}
 USER_CHAT_HISTORY = {}  # user_id -> list of {"user": ..., "bot": ...}
 USER_SEARCH_CONTEXT = {}  # user_id -> {"types": [], "locs": [], "max_p": None, "unlimited": False, "updated_at": 0}
+USER_SEEN_PROPS = {}  # user_id -> list of recently sent property codes (cap 50)
+USER_LAST_SEARCH_QUERY = {}  # user_id -> last substantive property search query
 SESSION_TIMEOUT = 15 * 60
 _MSG_DEBOUNCE_LOCK = threading.Lock()
 _MSG_DEBOUNCE_BUF = {}  # uid -> {"texts": [...], "token": ..., "continuous": bool, "timer": Timer}
@@ -1030,6 +1051,17 @@ def search_properties(query, user_id=None):
 
     # Detect requested quantity (e.g. "ขอ 5", "ขอไป 5", "ขอ 5 หลัง", "มี 4 ที่มั้ย")
     target_count = 5  # default 5 results (expandable up to 10)
+    is_next_batch = any(w in q_low for w in ("ไม่ซ้ำ", "ชุดอื่น", "ชุดต่อไป", "ชุดถัดไป", "อีกชุด", "หลังอื่น", "มีอีกไหม", "มีอีกมั้ย", "ดูเพิ่ม", "เพิ่มเติม", "ขอเพิ่ม"))
+    if is_next_batch and user_id and USER_LAST_SEARCH_QUERY.get(user_id):
+        _has_new_filter = bool(
+            _extract_thai_geo(query)
+            or re.search(r'\d+\s*(?:ล้าน|แสน|บาท)', query)
+            or any(bk in q_low for bk in ("ktb", "กรุงไทย", "kbank", "กสิกร", "scb", "ไทยพาณิชย์", "ttb", "ทีทีบี", "gsb", "ออมสิน", "kkp", "เกียรตินาคิน", "sam", "แซม", "alpha", "pamco"))
+        )
+        if not _has_new_filter:
+            query = USER_LAST_SEARCH_QUERY[user_id]
+            q_low = query.lower().strip()
+
     m_count = re.search(r'(?:ขอไป|ขอ|เอา|ดู|สัก|ส่งมา|มี)\s*(\d{1,2})\s*(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|บาท))', query)
     if m_count:
         try:
@@ -1596,6 +1628,16 @@ def search_properties(query, user_id=None):
         deduped_results.append(item)
     results = deduped_results
 
+    if is_next_batch and user_id:
+        _seen_set = set(USER_SEEN_PROPS.get(user_id) or [])
+        if _seen_set:
+            _unseen = [
+                item for item in results
+                if item.get('c') not in _seen_set and _norm_dedup_code(item.get('c')) not in _seen_set
+            ]
+            if _unseen:
+                results = _unseen
+
     if not results:
         return [], "EMPTY_SEARCH_RESULT"
 
@@ -1612,6 +1654,18 @@ def search_properties(query, user_id=None):
             "living_sqm": p.get('sqm'),
             "status": "พร้อมเปิดให้เข้าชม"
         })
+
+    if user_id and out_list:
+        if is_next_batch:
+            prev_seen = USER_SEEN_PROPS.setdefault(user_id, [])
+            for op in out_list:
+                oc = op.get("code")
+                if oc and oc not in prev_seen:
+                    prev_seen.append(oc)
+            USER_SEEN_PROPS[user_id] = prev_seen[-50:]
+        else:
+            USER_LAST_SEARCH_QUERY[user_id] = query
+            USER_SEEN_PROPS[user_id] = [op.get("code") for op in out_list if op.get("code")]
 
     search_mode = "SMART_CONTEXT_MATCH" if (has_trigger and not has_loc) else "FILTER_MATCH"
     return out_list, search_mode
@@ -7421,9 +7475,15 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     _u_ctx = USER_SEARCH_CONTEXT.get(uid) or {}
                                     if not any(w in text_clean for w in ("ทุกโซน", "ทั้งหมด", "ของฉัน", "ส่วนตัว", "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงก์กลุ่ม")) and any(_u_ctx.get(k) for k in ("locs", "types", "max_p")):
                                         catalog_url = _build_prefiltered_catalog_url(_u_ctx, agent_ref=ag_ref)
+                                    _qr_hint = ""
+                                    if any(w in text_clean.lower() for w in ("คิวอาร์", "qr")):
+                                        _qr_hint = (
+                                            "\n\n📱 **วิธีโหลดการ์ด QR Code (1080×1080) สำหรับฝากคอมเมนต์:**\n"
+                                            "เปิดลิงก์ด้านบน → กดเข้า **'โปรไฟล์ของฉัน'** → กดปุ่ม **'สร้างการ์ด QR ฝากคอมเมนต์'** ได้เลยครับ"
+                                        )
                                     ai_reply = (
                                         f"🏠 ลิงก์แคตตาล็อกบ้านของตัวแทน **{ag_ref}** (มุมมองลูกค้า ซ่อนรหัสแบงก์/ค่าคอม) พร้อมส่งต่อแล้วค่ะ:\n\n"
-                                        f"{catalog_url}\n\n"
+                                        f"{catalog_url}{_qr_hint}\n\n"
                                         f"💡 หากต้องการสร้างลิงก์เฉพาะเจาะจงรายลูกค้า (เพื่อแจ้งเตือนชื่อและ Trust Score เมื่อลูกค้าเปิดดู) ให้พิมพ์:\n"
                                         f"`ลิงก์ ชื่อลูกค้า`"
                                     )
@@ -7571,6 +7631,17 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     ok, msg_res = confirm_visitor_identity(m_confirm.group(1), actor_name=matched_member.get('name', ''), agent_ref=ag_ref, is_admin=is_adm)
                                     ai_reply = ("✅ " if ok else "⚠️ ") + msg_res
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_CONFIRM', [], None
+                                elif is_agent_user and re.search(r'(?:คิวอาร์|qr|ลิงก์|ลิ้ง|link).*(?:แคตตาล็อก|catalog|ของฉัน|ฉัน|ส่วนตัว)|(?:แคตตาล็อก|catalog).*(?:คิวอาร์|qr|ของฉัน|ฉัน)', text_clean, re.I):
+                                    ag_ref = resolve_agent_ref_for_member(matched_member) or "SW001"
+                                    personal_url = f"https://siwasup.com/c/{ag_ref}"
+                                    ai_reply = (
+                                        f"🔗 ลิงก์แคตตาล็อกส่วนตัวของคุณ ({ag_ref}) พร้อมใช้งานแล้วครับ:\n"
+                                        f"👉 {personal_url}\n\n"
+                                        f"📱 วิธีโหลดการ์ด QR Code (1080×1080) สำหรับฝากคอมเมนต์:\n"
+                                        f"1. เปิดแคตตาล็อกผ่านลิงก์ด้านบนแล้วกดเข้า 'โปรไฟล์ของฉัน'\n"
+                                        f"2. กดปุ่ม 'สร้างการ์ด QR ฝากคอมเมนต์' เพื่อบันทึกรูปลงเครื่องได้เลยครับ"
+                                    )
+                                    matched_codes, search_mode, matched_props, flex_carousel = [], "AGENT_QR_CATALOG_LINK", [], None
                                 elif is_onboarding_link_req:
                                     if is_agent_user:
                                         ai_reply = (
