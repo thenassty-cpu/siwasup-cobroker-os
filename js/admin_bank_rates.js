@@ -43,6 +43,7 @@ function getToken() {
 
 let draftRules = null;
 let originalRules = null;
+let rateHistory = [];
 let activeBankCode = 'TTB';
 let warningsExpanded = false;
 
@@ -539,6 +540,85 @@ function renderAll() {
   renderActiveBankPanel();
 }
 
+function renderRateHistory() {
+  const listEl = document.getElementById('rate-history-list');
+  if (!listEl) return;
+
+  if (!Array.isArray(rateHistory) || rateHistory.length === 0) {
+    listEl.innerHTML = '<div class="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5 text-slate-500">ยังไม่มีประวัติการปรับเรตหรือสำรองข้อมูล</div>';
+    return;
+  }
+
+  const badgeStyle = {
+    UPDATE: 'bg-blue-50 border-blue-200 text-blue-700',
+    ROLLBACK: 'bg-amber-50 border-amber-200 text-amber-800',
+    BACKUP: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+    INFO: 'bg-slate-100 border-slate-200 text-slate-700',
+  };
+
+  listEl.innerHTML = rateHistory.map((item) => {
+    const act = String(item.action || 'INFO').toUpperCase();
+    const cls = badgeStyle[act] || badgeStyle.INFO;
+    return `
+      <div class="rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold font-mono ${cls}">${esc(act)}</span>
+          <span class="font-mono text-[11px] text-slate-500">${esc(item.timestamp || '')}</span>
+          <span class="font-bold text-slate-800">${esc(item.actor || 'Admin')}</span>
+          <span class="text-slate-600 truncate max-w-md">${esc(item.summary || '')}</span>
+        </div>
+        <button type="button" data-rollback-id="${esc(item.id)}" class="min-h-[32px] px-3 py-1 rounded-full border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold inline-flex items-center gap-1 shrink-0 transition-colors">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>กู้คืนเวอร์ชันนี้</span>
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('button[data-rollback-id]').forEach((btn) => {
+    btn.addEventListener('click', () => triggerRollback(btn.dataset.rollbackId));
+  });
+}
+
+async function fetchRateHistory() {
+  try {
+    const res = await fetch(`${API_BASE}/api/commission/history`, {
+      headers: { Authorization: `Bearer ${getToken()}` },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      rateHistory = data.history || [];
+      renderRateHistory();
+    }
+  } catch (err) {
+    console.warn('[AdminRates] history fetch warning:', err);
+  }
+}
+
+async function triggerRollback(snapshotId = '') {
+  const statusEl = document.getElementById('publish-status');
+  if (statusEl) statusEl.textContent = 'กำลังกู้คืนตารางเรตจาก Snapshot...';
+  try {
+    const res = await fetch(`${API_BASE}/api/commission/rollback`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${getToken()}`,
+      },
+      body: JSON.stringify({ snapshotId }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'กู้คืนไม่สำเร็จ');
+    draftRules = data.rules;
+    originalRules = structuredClone(data.rules);
+    renderAll();
+    await fetchRateHistory();
+    if (statusEl) statusEl.textContent = `กู้คืนเวอร์ชัน ${data.restoredFrom} สำเร็จแล้ว`;
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `ข้อผิดพลาด: ${err.message}`;
+  }
+}
+
 async function init() {
   const gateEl = document.getElementById('auth-gate');
   const mainEl = document.getElementById('admin-main');
@@ -565,8 +645,18 @@ async function init() {
 
     draftRules = data.rules;
     originalRules = structuredClone(data.rules);
+    if (data.actingUser?.name) {
+      const badge = document.getElementById('acting-user-badge');
+      const txt = document.getElementById('acting-user-text');
+      if (txt) txt.textContent = `Admin • ${data.actingUser.name}`;
+      if (badge) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+      }
+    }
     if (mainEl) mainEl.classList.remove('hidden');
     renderAll();
+    fetchRateHistory();
   } catch (err) {
     if (gateEl) {
       gateEl.classList.remove('hidden');
@@ -627,6 +717,12 @@ async function init() {
       renderValidationBanner();
       return;
     }
+    const { diffList } = computeChanges();
+    const summaryText =
+      diffList.length > 0
+        ? diffList.slice(0, 4).map((d) => `${d.partnerCode || d.displayName}: ${d.label} (${d.before} → ${d.after})`).join(' | ') +
+          (diffList.length > 4 ? ` (+${diffList.length - 4} รายการ)` : '')
+        : 'บันทึกอัปเดตตารางเรตขึ้น Cloud';
     if (statusEl) statusEl.textContent = 'กำลังบันทึกข้อมูลทั้ง 9 ธนาคารขึ้น Cloud R2...';
     try {
       const res = await fetch(`${API_BASE}/api/commission/rules`, {
@@ -635,16 +731,51 @@ async function init() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${getToken()}`,
         },
-        body: JSON.stringify({ rules: draftRules }),
+        body: JSON.stringify({ rules: draftRules, summary: summaryText }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
       originalRules = structuredClone(draftRules);
       renderAll();
-      if (statusEl) statusEl.textContent = `✅ บันทึกครบทั้ง 9 ธนาคารและประกาศใช้งานแล้ว (${data.updatedAt} โดย ${data.updatedBy})`;
+      await fetchRateHistory();
+      if (statusEl) statusEl.textContent = `บันทึกครบทั้ง 9 ธนาคารและประกาศใช้งานแล้ว (${data.updatedAt} โดย ${data.updatedBy})`;
     } catch (err) {
-      if (statusEl) statusEl.textContent = `❌ ${err.message}`;
+      if (statusEl) statusEl.textContent = `ข้อผิดพลาด: ${err.message}`;
     }
+  });
+
+  document.getElementById('btn-rollback-latest')?.addEventListener('click', () => {
+    triggerRollback('');
+  });
+
+  document.getElementById('btn-backup-rates')?.addEventListener('click', async () => {
+    const statusEl = document.getElementById('publish-status');
+    if (statusEl) statusEl.textContent = 'กำลังสร้าง Snapshot สำรองข้อมูล...';
+    try {
+      const res = await fetch(`${API_BASE}/api/commission/backup`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${getToken()}` },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'สำรองข้อมูลไม่สำเร็จ');
+      await fetchRateHistory();
+      if (statusEl) statusEl.textContent = `สำรองข้อมูล Snapshot (${data.id}) เรียบร้อยแล้ว`;
+    } catch (err) {
+      if (statusEl) statusEl.textContent = `ข้อผิดพลาด: ${err.message}`;
+    }
+  });
+
+  document.getElementById('btn-export-rates')?.addEventListener('click', () => {
+    if (!draftRules) return;
+    const blob = new Blob([JSON.stringify(draftRules, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `siwasup_bank_commission_rules_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   });
 }
 

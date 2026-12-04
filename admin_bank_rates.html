@@ -182,7 +182,11 @@
         </h1>
         <p class="text-xs text-slate-500">สิทธิ์แก้ไขเฉพาะ คุณกูล (SW001) / ครูเจี๊ยบ / พี่ลิลลี่ / พี่ต้น — มีตัวเช็กช่วงราคาอัตโนมัติก่อนบันทึก</p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="acting-user-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-slate-600 shrink-0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          <span id="acting-user-text">Admin</span>
+        </span>
         <a href="executive_quick_hub.html" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold hover:bg-slate-50 flex items-center">← กลับ Hub</a>
         <a href="catalog.html" class="min-h-[40px] px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 flex items-center">เปิดแคตตาล็อก</a>
       </div>
@@ -225,6 +229,32 @@
         <div id="bank-tabs-bar" class="bank-tabs" role="tablist" aria-label="เลือกธนาคาร"></div>
         <div id="bank-tab-panel" class="p-5 sm:p-6"></div>
       </div>
+
+      <section id="rate-rollback-center" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div class="inline-flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-slate-700 shrink-0"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>
+            <h2 class="text-sm font-extrabold text-slate-900">ประวัติการปรับเรต &amp; กู้คืนเวอร์ชัน (Rate Rollback Center)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-rollback-latest" class="min-h-[36px] px-3.5 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-2xs transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>กู้คืนเรตรอบล่าสุด</span>
+            </button>
+            <button type="button" id="btn-backup-rates" class="min-h-[36px] px-3.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12A9 3 0 0 0 14.59 14.87"/><path d="M3 5v14a9 3 0 0 0 15 2.6"/><path d="M21 5v7"/><path d="M18 19v3"/><path d="M18 19l3 3"/><path d="M18 19l-3 3"/></svg>
+              <span>สำรองข้อมูล (Backup)</span>
+            </button>
+            <button type="button" id="btn-export-rates" class="min-h-[36px] px-3.5 py-1.5 rounded-full border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export Rate (.json)</span>
+            </button>
+          </div>
+        </div>
+        <div id="rate-history-list" class="space-y-2 text-xs text-slate-600">
+          <div class="text-slate-400">กำลังโหลดประวัติการปรับเรต...</div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -250,6 +280,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/admin_bank_rates.js?v=20261205-0310"></script>
+  <script type="module" src="js/admin_bank_rates.js?v=20261205-0320"></script>
 </body>
 </html>

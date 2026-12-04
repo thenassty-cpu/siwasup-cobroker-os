@@ -16,12 +16,15 @@ _COMMISSION_LOCK = threading.Lock()
 _BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _LOCAL_RULES_PATH = os.path.join(_BASE_DIR, "data", "bank_commission_rules.json")
 _LOCAL_OVERRIDES_PATH = os.path.join(_BASE_DIR, "data", "property_commission_overrides.json")
+_LOCAL_HISTORY_PATH = os.path.join(_BASE_DIR, "data", "bank_commission_rules_history.json")
 
 _R2_RULES_VAULT_KEY = "_vault/bank_commission_rules.json"
 _R2_OVERRIDES_VAULT_KEY = "_vault/property_commission_overrides.json"
+_R2_HISTORY_VAULT_KEY = "_vault/bank_commission_rules_history.json"
 
 _R2_RULES_RESTORED = False
 _R2_OVERRIDES_RESTORED = False
+_R2_HISTORY_RESTORED = False
 
 
 def _bkk_iso_now() -> str:
@@ -111,18 +114,78 @@ def load_commission_rules(fetch_r2_json=None) -> dict:
     return {"schemaVersion": "1.0.0", "partners": {}}
 
 
-def save_commission_rules(rules: dict, acting_member: dict, put_object_r2=None) -> tuple:
+def load_commission_history(fetch_r2_json=None) -> list:
+    global _R2_HISTORY_RESTORED
+    with _COMMISSION_LOCK:
+        if not _R2_HISTORY_RESTORED and os.environ.get("PORT") and callable(fetch_r2_json):
+            try:
+                cloud = fetch_r2_json(_R2_HISTORY_VAULT_KEY, timeout=10)
+                if isinstance(cloud, list):
+                    os.makedirs(os.path.dirname(_LOCAL_HISTORY_PATH), exist_ok=True)
+                    with open(_LOCAL_HISTORY_PATH, "w", encoding="utf-8") as f:
+                        json.dump(cloud, f, ensure_ascii=False, indent=2)
+                    _R2_HISTORY_RESTORED = True
+                    return cloud
+            except Exception as e:
+                print(f"[CommissionAPI] R2 history restore note: {e}")
+
+        if os.path.exists(_LOCAL_HISTORY_PATH):
+            try:
+                with open(_LOCAL_HISTORY_PATH, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                if isinstance(data, list):
+                    return data
+            except Exception:
+                pass
+    return []
+
+
+def _append_history_entry(entry: dict, fetch_r2_json=None, put_object_r2=None) -> tuple:
+    hist = load_commission_history(fetch_r2_json)
+    hist.insert(0, entry)
+    hist = hist[:20]
+    raw_bytes = json.dumps(hist, ensure_ascii=False, indent=2).encode("utf-8")
+    with _COMMISSION_LOCK:
+        os.makedirs(os.path.dirname(_LOCAL_HISTORY_PATH), exist_ok=True)
+        with open(_LOCAL_HISTORY_PATH, "wb") as f:
+            f.write(raw_bytes)
+        if callable(put_object_r2):
+            st = put_object_r2(_R2_HISTORY_VAULT_KEY, raw_bytes, "application/json; charset=utf-8")
+            if st not in (200, 201, 204):
+                return False, hist
+    return True, hist
+
+
+def save_commission_rules(rules: dict, acting_member: dict, put_object_r2=None, fetch_r2_json=None, summary: str = "") -> tuple:
     errs = _validate_rules_server_side(rules)
     if errs:
         return False, {"error": "ข้อมูลกติกาไม่ถูกต้อง", "details": errs}
 
+    prev_rules = load_commission_rules(fetch_r2_json)
     actor_label = str(acting_member.get("name") or acting_member.get("code") or "Admin").strip()
+    now_iso = _bkk_iso_now()
+
     ann = rules.get("announcement")
     if not isinstance(ann, dict):
         ann = {}
-    ann["updatedAt"] = _bkk_iso_now()
+    ann["updatedAt"] = now_iso
     ann["updatedBy"] = actor_label
     rules["announcement"] = ann
+
+    if isinstance(prev_rules, dict) and prev_rules.get("partners"):
+        snap_id = f"RATE_{datetime.now(_BKK_TZ).strftime('%Y%m%d_%H%M%S')}"
+        _append_history_entry(
+            {
+                "id": snap_id,
+                "action": "UPDATE",
+                "timestamp": now_iso,
+                "actor": actor_label,
+                "summary": str(summary or "บันทึกประกาศเรตใหม่ขึ้น Cloud")[:300],
+                "snapshot": prev_rules,
+            },
+            fetch_r2_json,
+            put_object_r2,
+        )
 
     raw_bytes = json.dumps(rules, ensure_ascii=False, indent=2).encode("utf-8")
     with _COMMISSION_LOCK:
@@ -134,6 +197,77 @@ def save_commission_rules(rules: dict, acting_member: dict, put_object_r2=None) 
             if st not in (200, 201, 204):
                 return False, {"error": f"อัปโหลดตารางเรตขึ้น Cloud R2 ไม่สำเร็จ (HTTP {st})"}
     return True, {"status": "success", "updatedAt": ann["updatedAt"], "updatedBy": actor_label}
+
+
+def backup_commission_rules(acting_member: dict, fetch_r2_json=None, put_object_r2=None) -> tuple:
+    curr_rules = load_commission_rules(fetch_r2_json)
+    if not isinstance(curr_rules, dict) or not curr_rules.get("partners"):
+        return False, {"error": "ไม่พบข้อมูลเรตปัจจุบันสำหรับสำรอง"}
+    actor_label = str(acting_member.get("name") or acting_member.get("code") or "Admin").strip()
+    now_iso = _bkk_iso_now()
+    snap_id = f"BKP_{datetime.now(_BKK_TZ).strftime('%Y%m%d_%H%M%S')}"
+    ok, hist = _append_history_entry(
+        {
+            "id": snap_id,
+            "action": "BACKUP",
+            "timestamp": now_iso,
+            "actor": actor_label,
+            "summary": f"สำรองข้อมูลเรตทั้ง {len(curr_rules.get('partners', {}))} ธนาคาร (Manual Snapshot)",
+            "snapshot": curr_rules,
+        },
+        fetch_r2_json,
+        put_object_r2,
+    )
+    if not ok:
+        return False, {"error": "อัปโหลด Backup ขึ้น Cloud R2 ไม่สำเร็จ"}
+    return True, {"status": "success", "id": snap_id, "history": hist}
+
+
+def rollback_commission_rules(snapshot_id: str, acting_member: dict, fetch_r2_json=None, put_object_r2=None) -> tuple:
+    hist = load_commission_history(fetch_r2_json)
+    target = None
+    if snapshot_id:
+        target = next((h for h in hist if h.get("id") == snapshot_id and isinstance(h.get("snapshot"), dict)), None)
+    else:
+        target = next((h for h in hist if isinstance(h.get("snapshot"), dict)), None)
+
+    if not target:
+        return False, {"error": "ไม่พบ Snapshot เวอร์ชันที่ต้องการกู้คืน"}
+
+    restored_rules = target["snapshot"]
+    errs = _validate_rules_server_side(restored_rules)
+    if errs:
+        return False, {"error": "Snapshot เสียหาย ไม่สามารถกู้คืนได้", "details": errs}
+
+    curr_rules = load_commission_rules(fetch_r2_json)
+    actor_label = str(acting_member.get("name") or acting_member.get("code") or "Admin").strip()
+    now_iso = _bkk_iso_now()
+
+    snap_id = f"RBK_{datetime.now(_BKK_TZ).strftime('%Y%m%d_%H%M%S')}"
+    _append_history_entry(
+        {
+            "id": snap_id,
+            "action": "ROLLBACK",
+            "timestamp": now_iso,
+            "actor": actor_label,
+            "summary": f"กู้คืนเวอร์ชัน {target.get('id')} ({target.get('timestamp', '')})",
+            "snapshot": curr_rules if isinstance(curr_rules, dict) and curr_rules.get("partners") else restored_rules,
+        },
+        fetch_r2_json,
+        put_object_r2,
+    )
+
+    raw_bytes = json.dumps(restored_rules, ensure_ascii=False, indent=2).encode("utf-8")
+    with _COMMISSION_LOCK:
+        os.makedirs(os.path.dirname(_LOCAL_RULES_PATH), exist_ok=True)
+        with open(_LOCAL_RULES_PATH, "wb") as f:
+            f.write(raw_bytes)
+        if callable(put_object_r2):
+            st = put_object_r2(_R2_RULES_VAULT_KEY, raw_bytes, "application/json; charset=utf-8")
+            if st not in (200, 201, 204):
+                return False, {"error": f"อัปโหลดเรตที่กู้คืนขึ้น Cloud R2 ไม่สำเร็จ (HTTP {st})"}
+
+    return True, {"status": "success", "restoredFrom": target.get("id"), "rules": restored_rules}
 
 
 def load_property_overrides(fetch_r2_json=None) -> dict:

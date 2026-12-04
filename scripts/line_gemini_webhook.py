@@ -42,6 +42,9 @@ from commission_api import (
     is_commission_editor,
     load_commission_rules,
     save_commission_rules,
+    load_commission_history,
+    backup_commission_rules,
+    rollback_commission_rules,
     load_property_overrides,
     save_property_override,
 )
@@ -5006,7 +5009,30 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
                 return
             rules = load_commission_rules(_fetch_r2_json)
-            self._send_json(200, {"status": "success", "canEdit": is_commission_editor(acting), "rules": rules})
+            acting_user = {
+                "name": str(acting.get("name") or acting.get("displayName") or acting.get("code") or "Admin").strip(),
+                "code": str(acting.get("code") or acting.get("agent_ref") or "").strip(),
+            }
+            self._send_json(200, {"status": "success", "canEdit": is_commission_editor(acting), "actingUser": acting_user, "rules": rules})
+            return
+
+        if path == "/api/commission/history":
+            acting = self._require("commission_editor")
+            if not acting:
+                return
+            hist = load_commission_history(_fetch_r2_json)
+            slim = [
+                {
+                    "id": h.get("id"),
+                    "action": h.get("action"),
+                    "timestamp": h.get("timestamp"),
+                    "actor": h.get("actor"),
+                    "summary": h.get("summary"),
+                }
+                for h in hist
+                if isinstance(h, dict)
+            ]
+            self._send_json(200, {"status": "success", "history": slim})
             return
 
         if path == "/api/commission/overrides":
@@ -5735,6 +5761,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             "/api/lobby/snapshots/restore": "admin",
             "/api/lobby/update-permissions": "exec",
             "/api/commission/rules": "commission_editor",
+            "/api/commission/backup": "commission_editor",
+            "/api/commission/rollback": "commission_editor",
             "/api/commission/override": "commission_editor",
         }
         acting_member = None
@@ -5751,7 +5779,24 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     return
                 payload = json.loads(self.rfile.read(clen).decode("utf-8"))
                 rules_obj = payload.get("rules") if isinstance(payload, dict) and "rules" in payload else payload
-                ok, res = save_commission_rules(rules_obj, acting_member, put_object_r2)
+                summary = payload.get("summary", "") if isinstance(payload, dict) else ""
+                ok, res = save_commission_rules(rules_obj, acting_member, put_object_r2, _fetch_r2_json, summary=summary)
+                self._send_json(200 if ok else 400, res)
+            except Exception as e:
+                self._send_json(400, {"error": str(e)})
+            return
+
+        if path == "/api/commission/backup":
+            ok, res = backup_commission_rules(acting_member, _fetch_r2_json, put_object_r2)
+            self._send_json(200 if ok else 400, res)
+            return
+
+        if path == "/api/commission/rollback":
+            try:
+                clen = int(self.headers.get("Content-Length", 0))
+                payload = json.loads(self.rfile.read(clen).decode("utf-8")) if clen > 0 else {}
+                snap_id = str((payload or {}).get("snapshotId") or "").strip()
+                ok, res = rollback_commission_rules(snap_id, acting_member, _fetch_r2_json, put_object_r2)
                 self._send_json(200 if ok else 400, res)
             except Exception as e:
                 self._send_json(400, {"error": str(e)})
