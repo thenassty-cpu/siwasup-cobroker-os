@@ -59,27 +59,68 @@
     }
     .rate-input-wrap {
       display: inline-flex;
-      align-items: baseline;
-      gap: 0.4rem;
+      align-items: center;
+      gap: 0.35rem;
+      max-width: 100%;
+    }
+    .rate-stepper {
+      display: inline-flex;
+      align-items: stretch;
+      border: 2px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .rate-stepper:focus-within {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    .stepper-btn {
+      min-width: 38px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .stepper-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .stepper-btn:active {
+      background: #cbd5e1;
     }
     .rate-num-input {
-      width: 6.5rem;
-      font-size: 1.75rem;
+      width: 5.25rem;
+      font-size: 1.6rem;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
       text-align: center;
-      padding: 0.35rem 0.5rem;
-      border: 2px solid #cbd5e1;
-      border-radius: 0.75rem;
+      padding: 0.3rem 0.25rem;
+      border: none;
+      border-left: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
       background: #ffffff;
       color: #0f172a;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      -moz-appearance: textfield;
     }
     .rate-num-input:focus {
       outline: none;
-      border-color: #f59e0b;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    .rate-num-input::-webkit-inner-spin-button,
+    .rate-num-input::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
     .rate-num-input-sm {
       width: 5.75rem;
@@ -170,6 +211,6 @@
     </div>
   </main>
 
-  <script type="module" src="js/admin_bank_rates.js?v=20261205-0240"></script>
+  <script type="module" src="js/admin_bank_rates.js?v=20261205-0300"></script>
 </body>
 </html>

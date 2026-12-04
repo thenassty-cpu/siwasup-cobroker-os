@@ -157,6 +157,34 @@ function renderTabs(validationRes) {
   });
 }
 
+function renderRateStepper(bindKey, pctNum) {
+  const cleanVal = Number((pctNum * 100).toFixed(4));
+  return `
+    <span class="rate-input-wrap">
+      <span class="rate-stepper">
+        <button type="button" class="stepper-btn" data-step="-0.25" data-target-bind="${esc(bindKey)}" aria-label="ลด 0.25%">−</button>
+        <input type="number" inputmode="decimal" step="0.01" min="0" max="100" data-bind="${esc(bindKey)}" value="${cleanVal}" class="rate-num-input" />
+        <button type="button" class="stepper-btn" data-step="0.25" data-target-bind="${esc(bindKey)}" aria-label="เพิ่ม 0.25%">+</button>
+      </span>
+      <span class="text-xl font-black text-slate-500">%</span>
+    </span>
+  `;
+}
+
+function applyBindRate(bindKey, pctValue) {
+  const [kind, pCode, a, b] = bindKey.split(':');
+  const dec = Number(pctValue) / 100;
+  const partner = draftRules.partners[pCode];
+  if (!partner) return;
+  if (kind === 'flat') partner.commissionRule.rate = dec;
+  if (kind === 'tier') partner.commissionRule.tiers[Number(a)].rate = dec;
+  if (kind === 'slab') partner.commissionRule.brackets[Number(a)].rate = dec;
+  if (kind === 'grade') partner.commissionRule.rows[Number(a)].ratesByGrade[b] = dec;
+  if (kind === 'matrix') partner.commissionRule.rows[Number(a)].columns[Number(b)].rate = dec;
+  const valRes = renderValidationBanner();
+  renderTabs(valRes);
+}
+
 function renderActiveBankPanel() {
   const panel = document.getElementById('bank-tab-panel');
   if (!panel || !draftRules) return;
@@ -185,10 +213,7 @@ function renderActiveBankPanel() {
     rateEditorHtml = `
       <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-2">
         <div class="text-xs font-bold text-slate-600">อัตราค่าคอมมิชชั่นมาตรฐาน (${esc(p.partnerCode)})</div>
-        <div class="rate-input-wrap">
-          <input type="number" step="0.01" min="0.01" max="100" data-bind="flat:${esc(p.partnerCode)}" value="${Number((rule.rate * 100).toFixed(4))}" class="rate-num-input" />
-          <span class="text-2xl font-black text-slate-500">%</span>
-        </div>
+        <div>${renderRateStepper(`flat:${p.partnerCode}`, rule.rate)}</div>
         <div class="text-xs text-slate-500">${esc(baseNote)}</div>
       </div>
     `;
@@ -199,10 +224,7 @@ function renderActiveBankPanel() {
         <div class="tier-grid-3">
           ${rule.tiers.map((t, idx) => `
             <div class="tier-col space-y-1.5" style="border-left-color:${esc(brand.color)}">
-              <div class="rate-input-wrap">
-                <input type="number" step="0.01" min="0.01" max="100" data-bind="tier:${esc(p.partnerCode)}:${idx}" value="${Number((t.rate * 100).toFixed(4))}" class="rate-num-input" />
-                <span class="text-xl font-black text-slate-500">%</span>
-              </div>
+              <div>${renderRateStepper(`tier:${p.partnerCode}:${idx}`, t.rate)}</div>
               <div class="text-sm font-extrabold text-slate-900">${esc(t.label)}</div>
               <div class="text-[11px] text-slate-500">เรตทั้งก้อนเมื่อราคาเข้าช่วงนี้</div>
             </div>
@@ -217,10 +239,7 @@ function renderActiveBankPanel() {
         <div class="tier-grid-3">
           ${rule.brackets.map((b, idx) => `
             <div class="tier-col space-y-1.5" style="border-left-color:${esc(brand.color)}">
-              <div class="rate-input-wrap">
-                <input type="number" step="0.01" min="0.01" max="100" data-bind="slab:${esc(p.partnerCode)}:${idx}" value="${Number((b.rate * 100).toFixed(4))}" class="rate-num-input" />
-                <span class="text-xl font-black text-slate-500">%</span>
-              </div>
+              <div>${renderRateStepper(`slab:${p.partnerCode}:${idx}`, b.rate)}</div>
               <div class="text-sm font-extrabold text-slate-900">${esc(b.label)}</div>
               <div class="text-[11px] text-slate-500">คิดสะสมเฉพาะส่วนเงินต้นในช่วงนี้</div>
             </div>
@@ -236,14 +255,11 @@ function renderActiveBankPanel() {
           ${rule.rows.map((r, rIdx) => `
             <div class="matrix-row-col flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="text-base font-extrabold text-slate-900 min-w-[140px]">${esc(r.label)}</div>
-              <div class="flex flex-wrap items-end gap-5">
+              <div class="flex flex-wrap items-end gap-4">
                 ${rule.allowedGrades.map((g) => `
                   <label class="block space-y-1">
                     <span class="block text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</span>
-                    <span class="rate-input-wrap">
-                      <input type="number" step="0.01" min="0.01" max="100" data-bind="grade:${esc(p.partnerCode)}:${rIdx}:${esc(g)}" value="${Number((r.ratesByGrade[g] * 100).toFixed(4))}" class="rate-num-input" />
-                      <span class="text-xl font-black text-slate-500">%</span>
-                    </span>
+                    ${renderRateStepper(`grade:${p.partnerCode}:${rIdx}:${g}`, r.ratesByGrade[g])}
                   </label>
                 `).join('')}
               </div>
@@ -264,10 +280,7 @@ function renderActiveBankPanel() {
                 ${r.columns.map((c, cIdx) => `
                   <label class="block space-y-1">
                     <span class="block text-xs font-bold text-slate-600">${esc(c.label)}</span>
-                    <span class="rate-input-wrap">
-                      <input type="number" step="0.01" min="0.01" max="100" data-bind="matrix:${esc(p.partnerCode)}:${rIdx}:${cIdx}" value="${Number((c.rate * 100).toFixed(4))}" class="rate-num-input" />
-                      <span class="text-xl font-black text-slate-500">%</span>
-                    </span>
+                    ${renderRateStepper(`matrix:${p.partnerCode}:${rIdx}:${cIdx}`, c.rate)}
                   </label>
                 `).join('')}
               </div>
@@ -324,17 +337,23 @@ function renderActiveBankPanel() {
 
   panel.querySelectorAll('input[data-bind]').forEach((inp) => {
     inp.addEventListener('input', (e) => {
-      const [kind, pCode, a, b] = e.target.dataset.bind.split(':');
-      const dec = Number(e.target.value) / 100;
-      const partner = draftRules.partners[pCode];
-      if (!partner) return;
-      if (kind === 'flat') partner.commissionRule.rate = dec;
-      if (kind === 'tier') partner.commissionRule.tiers[Number(a)].rate = dec;
-      if (kind === 'slab') partner.commissionRule.brackets[Number(a)].rate = dec;
-      if (kind === 'grade') partner.commissionRule.rows[Number(a)].ratesByGrade[b] = dec;
-      if (kind === 'matrix') partner.commissionRule.rows[Number(a)].columns[Number(b)].rate = dec;
-      const valRes = renderValidationBanner();
-      renderTabs(valRes);
+      applyBindRate(e.target.dataset.bind, e.target.value);
+    });
+  });
+
+  panel.querySelectorAll('button[data-target-bind]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const bindKey = btn.dataset.targetBind;
+      const delta = Number(btn.dataset.step) || 0;
+      const inp = Array.from(panel.querySelectorAll('input[data-bind]')).find(
+        (el) => el.dataset.bind === bindKey
+      );
+      if (!inp) return;
+      const current = Number(inp.value) || 0;
+      const next = Math.max(0, Math.round((current + delta) * 100) / 100);
+      inp.value = next;
+      applyBindRate(bindKey, next);
     });
   });
 
