@@ -76,6 +76,14 @@
       border-color: #f59e0b;
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
     }
+    .rate-stepper.is-modified {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    .rate-stepper.is-modified .rate-num-input {
+      background: #eff6ff;
+      color: #1e40af;
+    }
     .stepper-btn {
       min-width: 38px;
       min-height: 38px;
@@ -211,6 +219,20 @@
     </div>
   </main>
 
-  <script type="module" src="js/admin_bank_rates.js?v=20261205-0300"></script>
+  <div id="confirm-publish-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[85dvh]">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-slate-900">📋 ยืนยันการบันทึกเรตขึ้น Cloud</h3>
+        <button type="button" id="btn-cancel-confirm-top" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">✕</button>
+      </div>
+      <div id="confirm-diff-list" class="p-5 overflow-y-auto space-y-2 text-xs text-slate-700"></div>
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
+        <button type="button" id="btn-cancel-confirm" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100">ยกเลิก</button>
+        <button type="button" id="btn-confirm-publish" class="min-h-[40px] px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs">✅ ยืนยันบันทึกขึ้น Cloud</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin_bank_rates.js?v=20261205-0305"></script>
 </body>
 </html>

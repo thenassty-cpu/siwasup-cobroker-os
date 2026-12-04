@@ -42,8 +42,111 @@ function getToken() {
 }
 
 let draftRules = null;
+let originalRules = null;
 let activeBankCode = 'TTB';
 let warningsExpanded = false;
+
+function fmtPctClean(dec) {
+  return `${Number((Number(dec) * 100).toFixed(4))}%`;
+}
+
+function computeChanges() {
+  const modifiedKeys = new Set();
+  const modifiedPartners = new Set();
+  const diffList = [];
+  if (!draftRules || !originalRules) return { modifiedKeys, modifiedPartners, diffList };
+
+  const origAnn = originalRules.announcement?.text || '';
+  const draftAnn = draftRules.announcement?.text || '';
+  if (origAnn !== draftAnn) {
+    diffList.push({
+      partnerCode: null,
+      displayName: 'ประกาศกลาง',
+      label: 'ข้อความแจ้งเตือนทีมขาย',
+      before: origAnn.slice(0, 40) + (origAnn.length > 40 ? '…' : ''),
+      after: draftAnn.slice(0, 40) + (draftAnn.length > 40 ? '…' : ''),
+    });
+  }
+
+  for (const [pCode, dPartner] of Object.entries(draftRules.partners || {})) {
+    const oPartner = originalRules.partners?.[pCode];
+    if (!oPartner) continue;
+
+    const dRule = dPartner.commissionRule || {};
+    const oRule = oPartner.commissionRule || {};
+
+    const checkRate = (bindKey, label, oVal, dVal) => {
+      if (Math.abs(Number(oVal) - Number(dVal)) > 1e-9) {
+        modifiedKeys.add(bindKey);
+        modifiedPartners.add(pCode);
+        diffList.push({
+          partnerCode: pCode,
+          displayName: dPartner.displayName,
+          label,
+          before: fmtPctClean(oVal),
+          after: fmtPctClean(dVal),
+        });
+      }
+    };
+
+    if (dRule.type === 'FLAT') {
+      checkRate(`flat:${pCode}`, 'อัตราคงที่', oRule.rate, dRule.rate);
+    } else if (dRule.type === 'WHOLE_TIER') {
+      (dRule.tiers || []).forEach((t, idx) => {
+        checkRate(`tier:${pCode}:${idx}`, t.label, oRule.tiers?.[idx]?.rate, t.rate);
+      });
+    } else if (dRule.type === 'PROGRESSIVE_SLAB') {
+      (dRule.brackets || []).forEach((b, idx) => {
+        checkRate(`slab:${pCode}:${idx}`, b.label, oRule.brackets?.[idx]?.rate, b.rate);
+      });
+    } else if (dRule.type === 'MATRIX_PRICE_GRADE') {
+      (dRule.rows || []).forEach((r, rIdx) => {
+        (dRule.allowedGrades || []).forEach((g) => {
+          checkRate(
+            `grade:${pCode}:${rIdx}:${g}`,
+            `${r.label} (${g})`,
+            oRule.rows?.[rIdx]?.ratesByGrade?.[g],
+            r.ratesByGrade?.[g]
+          );
+        });
+      });
+    } else if (dRule.type === 'MATRIX_PRICE_METRIC') {
+      (dRule.rows || []).forEach((r, rIdx) => {
+        (r.columns || []).forEach((c, cIdx) => {
+          checkRate(
+            `matrix:${pCode}:${rIdx}:${cIdx}`,
+            `${r.label} | ${c.label}`,
+            oRule.rows?.[rIdx]?.columns?.[cIdx]?.rate,
+            c.rate
+          );
+        });
+      });
+    }
+
+    const policyLabels = {
+      transferFee: 'ค่าโอน/ภาษี',
+      refundPolicy: 'คืนเงินจอง',
+      keyPickupSla: 'เบิกกุญแจ',
+    };
+    for (const [field, fLabel] of Object.entries(policyLabels)) {
+      const oPol = oPartner.dealPolicies?.[field] || '';
+      const dPol = dPartner.dealPolicies?.[field] || '';
+      if (oPol !== dPol) {
+        modifiedKeys.add(`${pCode}:${field}`);
+        modifiedPartners.add(pCode);
+        diffList.push({
+          partnerCode: pCode,
+          displayName: dPartner.displayName,
+          label: fLabel,
+          before: oPol,
+          after: dPol,
+        });
+      }
+    }
+  }
+
+  return { modifiedKeys, modifiedPartners, diffList };
+}
 
 function renderValidationBanner() {
   const pillBox = document.getElementById('validation-banner');
@@ -124,6 +227,7 @@ function renderTabs(validationRes) {
 
   const errPartners = new Set((validationRes?.errors || []).map((e) => e.partnerCode));
   const warnPartners = new Set((validationRes?.warnings || []).map((w) => w.partnerCode));
+  const { modifiedPartners } = computeChanges();
 
   bar.innerHTML = orderedCodes.map((code) => {
     const p = partnersMap[code];
@@ -132,6 +236,7 @@ function renderTabs(validationRes) {
     const isOverrideOnly = p?.commissionRule?.type === 'OVERRIDE_ONLY';
     const hasError = errPartners.has(code);
     const hasNotice = warnPartners.has(code) || isOverrideOnly;
+    const isModified = modifiedPartners.has(code);
 
     let dotHtml = '';
     if (hasError) {
@@ -139,12 +244,15 @@ function renderTabs(validationRes) {
     } else if (hasNotice) {
       dotHtml = `<span class="w-2 h-2 rounded-full bg-amber-500 shrink-0" title="มีคำเตือนหรือโหมดพิเศษ"></span>`;
     }
+    const modHtml = isModified
+      ? `<span class="text-[10px] font-extrabold text-blue-600 shrink-0" title="แก้ไขแล้ว (ยังไม่ได้บันทึก)">✎</span>`
+      : '';
 
     return `
       <button type="button" role="tab" aria-selected="${isActive}" data-tab-code="${esc(code)}" class="bank-tab-btn ${isActive ? 'active' : ''}">
         <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${esc(brand.color)}"></span>
         <span>${esc(brand.tabLabel)}</span>
-        ${dotHtml}
+        ${modHtml}${dotHtml}
       </button>
     `;
   }).join('');
@@ -157,11 +265,11 @@ function renderTabs(validationRes) {
   });
 }
 
-function renderRateStepper(bindKey, pctNum) {
+function renderRateStepper(bindKey, pctNum, isModified = false) {
   const cleanVal = Number((pctNum * 100).toFixed(4));
   return `
     <span class="rate-input-wrap">
-      <span class="rate-stepper">
+      <span class="rate-stepper ${isModified ? 'is-modified' : ''}">
         <button type="button" class="stepper-btn" data-step="-0.25" data-target-bind="${esc(bindKey)}" aria-label="ลด 0.25%">−</button>
         <input type="number" inputmode="decimal" step="0.01" min="0" max="100" data-bind="${esc(bindKey)}" value="${cleanVal}" class="rate-num-input" />
         <button type="button" class="stepper-btn" data-step="0.25" data-target-bind="${esc(bindKey)}" aria-label="เพิ่ม 0.25%">+</button>
@@ -171,7 +279,24 @@ function renderRateStepper(bindKey, pctNum) {
   `;
 }
 
-function applyBindRate(bindKey, pctValue) {
+function syncModifiedVisuals(panel) {
+  const { modifiedKeys, modifiedPartners } = computeChanges();
+  panel.querySelectorAll('input[data-bind]').forEach((inp) => {
+    const stepper = inp.closest('.rate-stepper');
+    if (stepper) stepper.classList.toggle('is-modified', modifiedKeys.has(inp.dataset.bind));
+  });
+  panel.querySelectorAll('input[data-policy]').forEach((inp) => {
+    const isMod = modifiedKeys.has(inp.dataset.policy);
+    inp.classList.toggle('border-blue-500', isMod);
+    inp.classList.toggle('bg-blue-50/40', isMod);
+  });
+  const resetBtn = panel.querySelector('#btn-reset-active-bank');
+  if (resetBtn) {
+    resetBtn.classList.toggle('hidden', !modifiedPartners.has(activeBankCode));
+  }
+}
+
+function applyBindRate(bindKey, pctValue, panel) {
   const [kind, pCode, a, b] = bindKey.split(':');
   const dec = Number(pctValue) / 100;
   const partner = draftRules.partners[pCode];
@@ -183,6 +308,7 @@ function applyBindRate(bindKey, pctValue) {
   if (kind === 'matrix') partner.commissionRule.rows[Number(a)].columns[Number(b)].rate = dec;
   const valRes = renderValidationBanner();
   renderTabs(valRes);
+  if (panel) syncModifiedVisuals(panel);
 }
 
 function renderActiveBankPanel() {
@@ -202,6 +328,8 @@ function renderActiveBankPanel() {
     border: '#e2e8f0',
   };
   panel.style.setProperty('--bank-accent', brand.color);
+  const { modifiedKeys, modifiedPartners } = computeChanges();
+  const isBankModified = modifiedPartners.has(activeBankCode);
   const rule = p.commissionRule || {};
   let rateEditorHtml = '';
 
@@ -210,10 +338,11 @@ function renderActiveBankPanel() {
       rule.base === 'OFFER_MINUS_LAND_TAX'
         ? 'คิดจาก (ราคาขาย - ประมาณการภาษีกรมที่ดิน) แล้วบวก VAT 7%'
         : 'อัตราคงที่จากราคาขาย (รวม VAT 7%)';
+    const bk = `flat:${p.partnerCode}`;
     rateEditorHtml = `
       <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-2">
         <div class="text-xs font-bold text-slate-600">อัตราค่าคอมมิชชั่นมาตรฐาน (${esc(p.partnerCode)})</div>
-        <div>${renderRateStepper(`flat:${p.partnerCode}`, rule.rate)}</div>
+        <div>${renderRateStepper(bk, rule.rate, modifiedKeys.has(bk))}</div>
         <div class="text-xs text-slate-500">${esc(baseNote)}</div>
       </div>
     `;
@@ -222,13 +351,15 @@ function renderActiveBankPanel() {
       <div class="space-y-3">
         <div class="text-xs font-bold text-slate-600">ขั้นบันไดตามราคาขาย (Whole-Price Tiers)</div>
         <div class="tier-grid-3">
-          ${rule.tiers.map((t, idx) => `
+          ${rule.tiers.map((t, idx) => {
+            const bk = `tier:${p.partnerCode}:${idx}`;
+            return `
             <div class="tier-col space-y-1.5" style="border-left-color:${esc(brand.color)}">
-              <div>${renderRateStepper(`tier:${p.partnerCode}:${idx}`, t.rate)}</div>
+              <div>${renderRateStepper(bk, t.rate, modifiedKeys.has(bk))}</div>
               <div class="text-sm font-extrabold text-slate-900">${esc(t.label)}</div>
               <div class="text-[11px] text-slate-500">เรตทั้งก้อนเมื่อราคาเข้าช่วงนี้</div>
             </div>
-          `).join('')}
+          `; }).join('')}
         </div>
       </div>
     `;
@@ -237,13 +368,15 @@ function renderActiveBankPanel() {
       <div class="space-y-3">
         <div class="text-xs font-bold text-slate-600">ขั้นบันไดสะสม (Progressive Slab)</div>
         <div class="tier-grid-3">
-          ${rule.brackets.map((b, idx) => `
+          ${rule.brackets.map((b, idx) => {
+            const bk = `slab:${p.partnerCode}:${idx}`;
+            return `
             <div class="tier-col space-y-1.5" style="border-left-color:${esc(brand.color)}">
-              <div>${renderRateStepper(`slab:${p.partnerCode}:${idx}`, b.rate)}</div>
+              <div>${renderRateStepper(bk, b.rate, modifiedKeys.has(bk))}</div>
               <div class="text-sm font-extrabold text-slate-900">${esc(b.label)}</div>
               <div class="text-[11px] text-slate-500">คิดสะสมเฉพาะส่วนเงินต้นในช่วงนี้</div>
             </div>
-          `).join('')}
+          `; }).join('')}
         </div>
       </div>
     `;
@@ -255,13 +388,15 @@ function renderActiveBankPanel() {
           ${rule.rows.map((r, rIdx) => `
             <div class="matrix-row-col flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="text-base font-extrabold text-slate-900 min-w-[140px]">${esc(r.label)}</div>
-              <div class="flex flex-wrap items-end gap-4">
-                ${rule.allowedGrades.map((g) => `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${rule.allowedGrades.map((g) => {
+                  const bk = `grade:${p.partnerCode}:${rIdx}:${g}`;
+                  return `
                   <label class="block space-y-1">
                     <span class="block text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</span>
-                    ${renderRateStepper(`grade:${p.partnerCode}:${rIdx}:${g}`, r.ratesByGrade[g])}
+                    ${renderRateStepper(bk, r.ratesByGrade[g], modifiedKeys.has(bk))}
                   </label>
-                `).join('')}
+                `; }).join('')}
               </div>
             </div>
           `).join('')}
@@ -276,13 +411,15 @@ function renderActiveBankPanel() {
           ${rule.rows.map((r, rIdx) => `
             <div class="matrix-row-col flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div class="text-base font-extrabold text-slate-900 min-w-[130px]">${esc(r.label)}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
-                ${r.columns.map((c, cIdx) => `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+                ${r.columns.map((c, cIdx) => {
+                  const bk = `matrix:${p.partnerCode}:${rIdx}:${cIdx}`;
+                  return `
                   <label class="block space-y-1">
                     <span class="block text-xs font-bold text-slate-600">${esc(c.label)}</span>
-                    ${renderRateStepper(`matrix:${p.partnerCode}:${rIdx}:${cIdx}`, c.rate)}
+                    ${renderRateStepper(bk, c.rate, modifiedKeys.has(bk))}
                   </label>
-                `).join('')}
+                `; }).join('')}
               </div>
             </div>
           `).join('')}
@@ -310,7 +447,10 @@ function renderActiveBankPanel() {
             <div class="text-xs text-slate-500 mt-0.5">รหัสอ้างอิง: <span class="font-mono font-semibold">${esc(p.partnerCode)}</span></div>
           </div>
         </div>
-        <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 shrink-0">${esc(p.taxMode)}</span>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="btn-reset-active-bank" class="${isBankModified ? '' : 'hidden'} min-h-[34px] px-3 py-1 rounded-full border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 text-[11px] font-bold transition-colors">↺ คืนค่าเดิม (${esc(brand.tabLabel)})</button>
+          <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">${esc(p.taxMode)}</span>
+        </div>
       </div>
 
       ${rateEditorHtml}
@@ -335,9 +475,16 @@ function renderActiveBankPanel() {
     </div>
   `;
 
+  panel.querySelector('#btn-reset-active-bank')?.addEventListener('click', () => {
+    if (originalRules?.partners?.[activeBankCode]) {
+      draftRules.partners[activeBankCode] = structuredClone(originalRules.partners[activeBankCode]);
+      renderAll();
+    }
+  });
+
   panel.querySelectorAll('input[data-bind]').forEach((inp) => {
     inp.addEventListener('input', (e) => {
-      applyBindRate(e.target.dataset.bind, e.target.value);
+      applyBindRate(e.target.dataset.bind, e.target.value, panel);
     });
   });
 
@@ -353,7 +500,7 @@ function renderActiveBankPanel() {
       const current = Number(inp.value) || 0;
       const next = Math.max(0, Math.round((current + delta) * 100) / 100);
       inp.value = next;
-      applyBindRate(bindKey, next);
+      applyBindRate(bindKey, next, panel);
     });
   });
 
@@ -365,8 +512,11 @@ function renderActiveBankPanel() {
       }
       const valRes = renderValidationBanner();
       renderTabs(valRes);
+      syncModifiedVisuals(panel);
     });
   });
+
+  syncModifiedVisuals(panel);
 }
 
 function renderAll() {
@@ -404,6 +554,7 @@ async function init() {
     }
 
     draftRules = data.rules;
+    originalRules = structuredClone(data.rules);
     if (mainEl) mainEl.classList.remove('hidden');
     renderAll();
   } catch (err) {
@@ -420,7 +571,46 @@ async function init() {
     draftRules.announcement.text = e.target.value;
   });
 
-  document.getElementById('btn-publish-rules')?.addEventListener('click', async () => {
+  const confirmModal = document.getElementById('confirm-publish-modal');
+  const diffBox = document.getElementById('confirm-diff-list');
+  const closeConfirm = () => {
+    if (confirmModal) {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    }
+  };
+  document.getElementById('btn-cancel-confirm')?.addEventListener('click', closeConfirm);
+  document.getElementById('btn-cancel-confirm-top')?.addEventListener('click', closeConfirm);
+
+  document.getElementById('btn-publish-rules')?.addEventListener('click', () => {
+    const check = validatePartnerRulesConfig(draftRules);
+    if (!check.valid) {
+      renderValidationBanner();
+      return;
+    }
+    const { diffList } = computeChanges();
+    if (diffBox) {
+      if (diffList.length === 0) {
+        diffBox.innerHTML = '<div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-slate-600">ไม่มีการเปลี่ยนแปลงตัวเลขจากค่าล่าสุดบน Cloud (ต้องการบันทึกซ้ำเพื่ออัปเดตเวลาประกาศหรือไม่?)</div>';
+      } else {
+        diffBox.innerHTML =
+          `<div class="font-bold text-slate-800 mb-2">พบการแก้ไขทั้งหมด ${diffList.length} รายการ:</div>` +
+          diffList.map((d) => `
+            <div class="rounded-xl border border-blue-200 bg-blue-50/50 px-3 py-2 flex flex-col gap-0.5">
+              <div class="font-bold text-slate-900">${esc(d.displayName)} — ${esc(d.label)}</div>
+              <div class="text-[11px] font-mono"><span class="text-rose-600 line-through">${esc(d.before)}</span> <span class="text-slate-400">→</span> <span class="text-emerald-700 font-bold">${esc(d.after)}</span></div>
+            </div>
+          `).join('');
+      }
+    }
+    if (confirmModal) {
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    }
+  });
+
+  document.getElementById('btn-confirm-publish')?.addEventListener('click', async () => {
+    closeConfirm();
     const statusEl = document.getElementById('publish-status');
     const check = validatePartnerRulesConfig(draftRules);
     if (!check.valid) {
@@ -439,6 +629,8 @@ async function init() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
+      originalRules = structuredClone(draftRules);
+      renderAll();
       if (statusEl) statusEl.textContent = `✅ บันทึกครบทั้ง 9 ธนาคารและประกาศใช้งานแล้ว (${data.updatedAt} โดย ${data.updatedBy})`;
     } catch (err) {
       if (statusEl) statusEl.textContent = `❌ ${err.message}`;
