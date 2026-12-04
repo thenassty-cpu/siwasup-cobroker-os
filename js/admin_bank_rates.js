@@ -19,7 +19,7 @@ const BANK_BRAND = {
   GSB: { tabLabel: 'GSB', abbr: 'GSB', color: '#db2777', bg: '#fdf2f8', border: '#fbcfe8' },
   SAM: { tabLabel: 'SAM', abbr: 'SAM', color: '#0d9488', bg: '#f0fdfa', border: '#99f6e4' },
   KBANK: { tabLabel: 'KBANK', abbr: 'KBK', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
-  SCB: { tabLabel: 'SCB', abbr: 'SCB', color: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe' },
+  SCB: { tabLabel: 'SCB', abbr: 'SCB', color: '#7e22ce', bg: '#f5f3ff', border: '#ddd6fe' },
   KTB: { tabLabel: 'KTB', abbr: 'KTB', color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd' },
   KKP: { tabLabel: 'KKP', abbr: 'KKP', color: '#b45309', bg: '#fffbeb', border: '#fde68a' },
 };
@@ -173,6 +173,7 @@ function renderActiveBankPanel() {
     bg: '#f8fafc',
     border: '#e2e8f0',
   };
+  panel.style.setProperty('--bank-accent', brand.color);
   const rule = p.commissionRule || {};
   let rateEditorHtml = '';
 
@@ -229,18 +230,20 @@ function renderActiveBankPanel() {
     `;
   } else if (rule.type === 'MATRIX_PRICE_GRADE') {
     rateEditorHtml = `
-      <div class="space-y-3">
+      <div class="space-y-4">
         <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × เกรดทรัพย์ GOLD / SILVER)</div>
-        <div class="space-y-2.5">
+        <div class="space-y-5">
           ${rule.rows.map((r, rIdx) => `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-sm font-extrabold text-slate-900">${esc(r.label)}</div>
-              <div class="flex flex-wrap items-center gap-4">
+            <div class="matrix-row-col flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="text-base font-extrabold text-slate-900 min-w-[140px]">${esc(r.label)}</div>
+              <div class="flex flex-wrap items-end gap-5">
                 ${rule.allowedGrades.map((g) => `
-                  <label class="flex items-center gap-2">
-                    <span class="text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</span>
-                    <input type="number" step="0.01" min="0.01" max="100" data-bind="grade:${esc(p.partnerCode)}:${rIdx}:${esc(g)}" value="${Number((r.ratesByGrade[g] * 100).toFixed(4))}" class="rate-num-input-sm" />
-                    <span class="text-base font-black text-slate-500">%</span>
+                  <label class="block space-y-1">
+                    <span class="block text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</span>
+                    <span class="rate-input-wrap">
+                      <input type="number" step="0.01" min="0.01" max="100" data-bind="grade:${esc(p.partnerCode)}:${rIdx}:${esc(g)}" value="${Number((r.ratesByGrade[g] * 100).toFixed(4))}" class="rate-num-input" />
+                      <span class="text-xl font-black text-slate-500">%</span>
+                    </span>
                   </label>
                 `).join('')}
               </div>
@@ -251,19 +254,19 @@ function renderActiveBankPanel() {
     `;
   } else if (rule.type === 'MATRIX_PRICE_METRIC') {
     rateEditorHtml = `
-      <div class="space-y-3">
+      <div class="space-y-4">
         <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × สัดส่วน/ส่วนลดจากราคาประกาศ)</div>
-        <div class="space-y-3">
+        <div class="space-y-5">
           ${rule.rows.map((r, rIdx) => `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
-              <div class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-1.5">${esc(r.label)}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="matrix-row-col flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="text-base font-extrabold text-slate-900 min-w-[130px]">${esc(r.label)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
                 ${r.columns.map((c, cIdx) => `
-                  <label class="flex items-center justify-between gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200">
-                    <span class="text-xs font-semibold text-slate-700">${esc(c.label)}</span>
-                    <span class="inline-flex items-baseline gap-1 shrink-0">
-                      <input type="number" step="0.01" min="0.01" max="100" data-bind="matrix:${esc(p.partnerCode)}:${rIdx}:${cIdx}" value="${Number((c.rate * 100).toFixed(4))}" class="rate-num-input-sm" />
-                      <span class="text-sm font-black text-slate-500">%</span>
+                  <label class="block space-y-1">
+                    <span class="block text-xs font-bold text-slate-600">${esc(c.label)}</span>
+                    <span class="rate-input-wrap">
+                      <input type="number" step="0.01" min="0.01" max="100" data-bind="matrix:${esc(p.partnerCode)}:${rIdx}:${cIdx}" value="${Number((c.rate * 100).toFixed(4))}" class="rate-num-input" />
+                      <span class="text-xl font-black text-slate-500">%</span>
                     </span>
                   </label>
                 `).join('')}
@@ -275,12 +278,9 @@ function renderActiveBankPanel() {
     `;
   } else {
     rateEditorHtml = `
-      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 flex items-start gap-3">
-        <span class="text-xl">⚠️</span>
-        <div class="space-y-1">
-          <div class="text-sm font-extrabold text-amber-950">โหมด Case-by-Case Override (รอตัวเลขเรตมาตรฐาน)</div>
-          <p class="text-xs text-amber-800">ยังไม่มีตารางเรตมาตรฐานสำหรับธนาคารนี้ ระบบจะเปิดให้กรอกเรตเฉพาะรายหลังผ่านปุ่ม Override ในหน้าแคตตาล็อก (ติดต่อพี่ลิลลี่)</p>
-        </div>
+      <div class="matrix-row-col rounded-r-xl bg-slate-50 p-4 sm:p-5 space-y-1.5">
+        <div class="text-lg font-extrabold text-slate-900">Case-by-Case Override</div>
+        <p class="text-xs text-slate-600">รอตัวเลขเรตมาตรฐาน / ประสานงานพี่ลิลลี่เป็นรายเคส</p>
       </div>
     `;
   }
