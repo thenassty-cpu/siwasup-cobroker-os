@@ -13,16 +13,75 @@ const API_BASE =
 const TAB_ORDER = ['TTB', 'J_ASSET', 'ALPHA', 'GSB', 'SAM', 'KBANK', 'SCB', 'KTB', 'KKP'];
 
 const BANK_BRAND = {
-  TTB: { tabLabel: 'TTB', abbr: 'TTB', color: '#0050f0', bg: '#eff6ff', border: '#bfdbfe' },
-  J_ASSET: { tabLabel: 'JASSET', abbr: 'JAS', color: '#4f46e5', bg: '#eef2ff', border: '#c7d2fe' },
-  ALPHA: { tabLabel: 'ALPHA', abbr: 'ALP', color: '#e11d48', bg: '#fff1f2', border: '#fecdd3' },
-  GSB: { tabLabel: 'GSB', abbr: 'GSB', color: '#db2777', bg: '#fdf2f8', border: '#fbcfe8' },
-  SAM: { tabLabel: 'SAM', abbr: 'SAM', color: '#0d9488', bg: '#f0fdfa', border: '#99f6e4' },
-  KBANK: { tabLabel: 'KBANK', abbr: 'KBK', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
-  SCB: { tabLabel: 'SCB', abbr: 'SCB', color: '#7e22ce', bg: '#f5f3ff', border: '#ddd6fe' },
-  KTB: { tabLabel: 'KTB', abbr: 'KTB', color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd' },
-  KKP: { tabLabel: 'KKP', abbr: 'KKP', color: '#b45309', bg: '#fffbeb', border: '#fde68a' },
+  TTB: { tabLabel: 'TTB', abbr: 'TTB', cdnIcon: 'ttb', color: '#0050f0', bg: '#eff6ff', border: '#bfdbfe' },
+  J_ASSET: { tabLabel: 'JASSET', abbr: 'JAS', customSvg: 'JASSET', color: '#1e3a8a', bg: '#eff6ff', border: '#bfdbfe' },
+  ALPHA: { tabLabel: 'ALPHA', abbr: 'ALP', customSvg: 'ALPHA', color: '#b45309', bg: '#0f172a', border: '#d4af37' },
+  GSB: { tabLabel: 'GSB', abbr: 'GSB', cdnIcon: 'gsb', color: '#db2777', bg: '#fdf2f8', border: '#fbcfe8' },
+  SAM: { tabLabel: 'SAM', abbr: 'SAM', customSvg: 'SAM', color: '#0369a1', bg: '#f0f9ff', border: '#bae6fd' },
+  KBANK: { tabLabel: 'KBANK', abbr: 'KBK', cdnIcon: 'kbank', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
+  SCB: { tabLabel: 'SCB', abbr: 'SCB', cdnIcon: 'scb', color: '#7e22ce', bg: '#f5f3ff', border: '#ddd6fe' },
+  KTB: { tabLabel: 'KTB', abbr: 'KTB', cdnIcon: 'ktb', color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd' },
+  KKP: { tabLabel: 'KKP', abbr: 'KKP', cdnIcon: 'kkp', color: '#b45309', bg: '#fffbeb', border: '#fde68a' },
 };
+
+function renderBankLogo(code, size = 'sm') {
+  const brand = BANK_BRAND[code] || { abbr: code.slice(0, 3), color: '#0f172a', bg: '#f8fafc', border: '#e2e8f0' };
+  const isLg = size === 'lg';
+  const wrapCls = isLg
+    ? 'w-12 h-12 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center bg-white border border-slate-200 shadow-2xs p-1.5'
+    : 'w-5 h-5 rounded-md overflow-hidden shrink-0 flex items-center justify-center bg-white border border-slate-200/80 p-0.5';
+
+  if (brand.cdnIcon) {
+    const url = `https://cdn.jsdelivr.net/npm/thai-banks-logo@latest/icons/${encodeURIComponent(brand.cdnIcon)}.svg`;
+    const fbFont = isLg ? 'text-sm font-black' : 'text-[8px] font-black';
+    return `
+      <span class="${wrapCls}">
+        <img src="${url}" alt="${esc(brand.abbr)}" class="w-full h-full object-contain"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <span style="display:none;background:${esc(brand.bg)};color:${esc(brand.color)};" class="w-full h-full rounded-lg items-center justify-center ${fbFont}">${esc(brand.abbr)}</span>
+      </span>
+    `;
+  }
+
+  if (brand.customSvg === 'JASSET') {
+    return `
+      <span class="${wrapCls}" style="background:#1e3a8a;border-color:#1e40af;">
+        <svg viewBox="0 0 32 32" class="w-full h-full" fill="none">
+          <path d="M16 4L28 13V27H20V19H12V27H4V13L16 4Z" stroke="#93c5fd" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18.5 11V17.5C18.5 19.2 17.3 20.5 15.5 20.5C14.2 20.5 13.3 19.8 13 18.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+    `;
+  }
+
+  if (brand.customSvg === 'ALPHA') {
+    return `
+      <span class="${wrapCls}" style="background:#0f172a;border-color:#d4af37;">
+        <svg viewBox="0 0 32 32" class="w-full h-full" fill="none">
+          <path d="M16 5L26 26H21.2L19.1 21H12.9L10.8 26H6L16 5Z" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M14 17.5H18L16 12.2L14 17.5Z" fill="#fbbf24"/>
+        </svg>
+      </span>
+    `;
+  }
+
+  if (brand.customSvg === 'SAM') {
+    return `
+      <span class="${wrapCls}" style="background:#0369a1;border-color:#0284c7;">
+        <svg viewBox="0 0 32 32" class="w-full h-full" fill="none">
+          <path d="M16 4L26 8.5V15.5C26 21.5 21.7 26.8 16 28C10.3 26.8 6 21.5 6 15.5V8.5L16 4Z" stroke="#bae6fd" stroke-width="2" stroke-linejoin="round"/>
+          <text x="16" y="19.5" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="900" font-family="sans-serif">SAM</text>
+        </svg>
+      </span>
+    `;
+  }
+
+  return `
+    <span class="${wrapCls} ${isLg ? 'text-sm font-black' : 'text-[8px] font-black'}" style="background:${esc(brand.bg)};color:${esc(brand.color)};border-color:${esc(brand.border)};">
+      ${esc(brand.abbr)}
+    </span>
+  `;
+}
 
 function esc(s) {
   return String(s ?? '')
@@ -255,7 +314,7 @@ function renderTabs(validationRes) {
 
     return `
       <button type="button" role="tab" aria-selected="${isActive}" data-tab-code="${esc(code)}" class="bank-tab-btn ${isActive ? 'active' : ''}">
-        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${esc(brand.color)}"></span>
+        ${renderBankLogo(code, 'sm')}
         <span>${esc(brand.tabLabel)}</span>
         ${modHtml}${dotHtml}
       </button>
@@ -444,9 +503,7 @@ function renderActiveBankPanel() {
     <div class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-sm tracking-tight shrink-0 border" style="background:${esc(brand.bg)}; color:${esc(brand.color)}; border-color:${esc(brand.border)}">
-            ${esc(brand.abbr)}
-          </div>
+          ${renderBankLogo(activeBankCode, 'lg')}
           <div class="min-w-0">
             <h2 class="text-[1.375rem] sm:text-2xl font-extrabold text-slate-900 leading-tight truncate">${esc(p.displayName)}</h2>
             <div class="text-xs text-slate-500 mt-0.5">รหัสอ้างอิง: <span class="font-mono font-semibold">${esc(p.partnerCode)}</span></div>
