@@ -26,6 +26,7 @@
 | **3. Business Synergy** | [`Skill_Siwasup_Business_Synergy.md`](file:///G:/Twin_Brain/Skill_Siwasup_Business_Synergy.md) | **พันธมิตรและสถาบันการเงิน:** KKP Propify Curated Feed & 4-Step SOP, แผนเจาะพอร์ตยักษ์ KBANK K-Property, Remora Protocol (ยุทธการเหาฉลาม), จิตวิทยาผู้บริหาร ต้น & กูล, กลยุทธ์พอร์ต 30/70 |
 | **4. Tech Pipeline** | [`Skill_Siwasup_Tech_Pipeline.md`](file:///G:/Twin_Brain/Skill_Siwasup_Tech_Pipeline.md) | **วิศวกรรมคลาวด์และข้อมูล:** เครื่องจักรดูดทรัพย์ Multi-Bank (KTB, ALPHA, PAMCO, BAM, JAM, GHB), Ingestion Engine, Cloudflare R2, บอทน้องศิวา v2 (LINE OA), Hybrid State Machine |
 | **5. Code QA Guardrails** | [`Skill_Argon_QA_Guardrails.md`](file:///G:/Twin_Brain/Skill_Argon_QA_Guardrails.md) | **กฎเหล็กวิศวกรรมซอฟต์แวร์:** ดักจับจุดบอด JS Scope, Duplicate Declarations, Base64 URI Bloat, Schema Sync, Mobile Executive Cards, Zero-Day Recovery |
+| **6. UI Design System** | [`Skill_Siwasup_UI_Design.md`](file:///G:/Twin_Brain/Skill_Siwasup_UI_Design.md) | **มาตรฐาน UX/UI Siwasup OS:** Single-Card + Tabs, Brand Header `48×48`, Left-Accent 3-Col Grid, Mobile Stepper `±0.25`, Zero-Emoji Minimal SVG, และ Admin Rollback Center |
 
 ---
 
