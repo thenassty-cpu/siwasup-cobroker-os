@@ -1,6 +1,8 @@
 /**
  * @fileoverview Modular Formula Breakdown & NPA Deal Calculator UI for Siwasup Agents & Admins.
  * Loaded dynamically ONLY when currentMode !== 'client' && !isWhiteLabelMode().
+ * Renders a compact summary bar inside #property-detail-modal and opens a dedicated
+ * scrollable modal (#commission-audit-modal) so formula breakdowns scroll effortlessly on all devices.
  */
 
 import {
@@ -81,7 +83,6 @@ async function fetchCommissionContext(forceRefresh = false) {
       }
     }
 
-    // Localhost dev fallback only (never expose static fallback on production client view)
     if (!rules && (location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       try {
         const localRes = await fetch('./data/bank_commission_rules.json');
@@ -105,8 +106,26 @@ function parsePriceNum(val) {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+function ensureAuditModalRoot() {
+  let modal = document.getElementById('commission-audit-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'commission-audit-modal';
+    modal.className = 'fixed inset-0 z-[10060] bg-slate-950/55 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 modal-backdrop';
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.style.display = '';
+      }
+    });
+    document.body.appendChild(modal);
+  }
+  return modal;
+}
+
 /**
- * Mounts the NPA Commission & Deal Rules Audit Card inside a container element.
+ * Mounts the compact NPA Commission trigger bar inside #property-detail-modal
+ * and opens a dedicated scrollable modal for the interactive Audit Card.
  *
  * @param {HTMLElement} containerEl
  * @param {Object} prop
@@ -129,8 +148,8 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
 
   containerEl.classList.remove('hidden');
   containerEl.innerHTML = `
-    <div class="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-900">
-      กำลังโหลดเครื่องคำนวณค่าคอมฯ & กติกาธนาคาร (${esc(partnerCode)})...
+    <div class="mt-2 rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs text-amber-900">
+      กำลังโหลดเครื่องคำนวณค่าคอมฯ &amp; กติกาธนาคาร (${esc(partnerCode)})...
     </div>
   `;
 
@@ -138,7 +157,7 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
   if (!ctx.rules || !ctx.rules.partners || !ctx.rules.partners[partnerCode]) {
     const hasToken = Boolean(getAuthToken());
     containerEl.innerHTML = `
-      <div class="mt-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-600">
+      <div class="mt-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs text-neutral-600">
         ${hasToken
           ? `ยังไม่มีกติกาค่าคอมฯ สำหรับ <strong>${esc(partnerCode)}</strong> (ประสานงานพี่ลิลลี่รายเคส)`
           : 'กรุณาเข้าสู่ระบบ LINE ตัวแทน เพื่อดูตารางคำนวณค่าคอมมิชชั่นและกติกาธนาคาร'}
@@ -164,7 +183,6 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
     overrideRatePct: savedOverride.overrideRate != null ? Number((savedOverride.overrideRate * 100).toFixed(4)) : '',
     overrideGross: savedOverride.overrideGross ?? '',
     note: savedOverride.note ?? '',
-    expanded: false,
   };
 
   function compute() {
@@ -196,11 +214,9 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
     return { deal, deposit, calcError };
   }
 
-  function render() {
-    const { deal, deposit, calcError } = compute();
+  function renderSummaryBar() {
+    const { deal } = compute();
     const partner = ctx.rules.partners[partnerCode];
-    const announcement = ctx.rules.announcement?.text;
-
     const netSalesItem = deal?.payouts?.items?.find((i) => i.role === 'SALES');
     const summaryBadge =
       deal?.status === 'COMPLETE' && netSalesItem
@@ -208,17 +224,53 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
         : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">รอข้อมูลเพิ่มเติม</span>`;
 
     containerEl.innerHTML = `
-      <div class="mt-3 rounded-2xl border border-amber-300/80 bg-gradient-to-br from-amber-50 to-white shadow-xs overflow-hidden">
-        <button type="button" id="comm-toggle-btn" class="w-full min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-amber-100/40 transition-colors">
-          <div class="flex flex-wrap items-center gap-2 min-w-0">
-            <span class="text-xs font-extrabold text-amber-950">🧮 คอมฯ &amp; กติกา ${esc(partner.displayName)}</span>
-            ${summaryBadge}
-          </div>
-          <span class="text-xs font-bold text-amber-800 shrink-0">${state.expanded ? '▲ ซ่อน' : '▼ ดูสูตรคิด'}</span>
-        </button>
+      <button type="button" id="comm-open-modal-btn" class="mt-2 w-full min-h-[44px] rounded-2xl border border-amber-300/90 bg-gradient-to-r from-amber-50 to-white hover:from-amber-100/80 px-3.5 py-2.5 flex items-center justify-between gap-2 text-left shadow-2xs transition-all active:scale-[0.99]">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="text-xs font-extrabold text-amber-950">🧮 คอมฯ &amp; กติกา ${esc(partner.displayName)}</span>
+          ${summaryBadge}
+        </div>
+        <span class="text-xs font-extrabold text-amber-800 shrink-0">เปิดดูสูตรคิด ↗</span>
+      </button>
+    `;
 
-        <div id="comm-panel-body" class="${state.expanded ? '' : 'hidden'} px-3.5 pb-3.5 pt-1 border-t border-amber-200/70 space-y-3 text-xs text-neutral-800">
-          ${announcement ? `<div class="rounded-lg bg-blue-50 border border-blue-200 px-2.5 py-1.5 text-[11px] text-blue-900 leading-relaxed">📢 ${esc(announcement)}</div>` : ''}
+    containerEl.querySelector('#comm-open-modal-btn')?.addEventListener('click', () => {
+      openAuditModal();
+    });
+  }
+
+  function openAuditModal() {
+    const modal = ensureAuditModalRoot();
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    renderAuditModalBody(modal);
+  }
+
+  function closeAuditModal() {
+    const modal = document.getElementById('commission-audit-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.style.display = '';
+    }
+    renderSummaryBar();
+  }
+
+  function renderAuditModalBody(modal) {
+    const { deal, deposit, calcError } = compute();
+    const partner = ctx.rules.partners[partnerCode];
+    const announcement = ctx.rules.announcement?.text;
+
+    modal.innerHTML = `
+      <div class="modal-card relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-neutral-200 p-0 overflow-hidden flex flex-col" style="max-height: 88vh; max-height: 88dvh;">
+        <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-neutral-900 truncate">🧮 ${esc(partner.displayName)}</div>
+            <div class="text-[11px] text-neutral-500 font-mono truncate">รหัสทรัพย์: ${esc(propId || '-')}</div>
+          </div>
+          <button type="button" id="comm-modal-close-top" class="w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 text-xs text-neutral-800 custom-scrollbar" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;">
+          ${announcement ? `<div class="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 text-[11px] text-blue-900 leading-relaxed">📢 ${esc(announcement)}</div>` : ''}
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <label class="block">
@@ -317,68 +369,64 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
             </div>
           ` : ''}
 
-          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-2.5 space-y-1 text-[11px] text-neutral-700">
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-3 space-y-1 text-[11px] text-neutral-700">
             <div class="font-bold text-neutral-900">📌 กติกาดีล ${esc(partner.displayName)}</div>
             <div>• <strong>เงินวางจอง:</strong> ${deposit?.status === 'COMPLETE' ? `${fmtBaht(deposit.depositAmount)} (${esc(deposit.ruleMatched?.label || '')})` : esc(WARNING_LABELS_TH[deposit?.warnings?.[0]] || 'เช็กกับธนาคาร')}</div>
             <div>• <strong>ค่าโอน/ภาษี:</strong> ${esc(partner.dealPolicies.transferFee)}</div>
             <div>• <strong>คืนเงินจอง:</strong> ${esc(partner.dealPolicies.refundPolicy)}</div>
             <div>• <strong>เบิกกุญแจ:</strong> ${esc(partner.dealPolicies.keyPickupSla)}</div>
           </div>
+
+          <button type="button" id="comm-modal-close-bottom" class="w-full min-h-[42px] rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 font-bold text-xs">✕ ปิดหน้าต่างคำนวณ</button>
         </div>
       </div>
     `;
 
-    containerEl.querySelector('#comm-toggle-btn')?.addEventListener('click', () => {
-      state.expanded = !state.expanded;
-      render();
-      if (state.expanded) {
-        setTimeout(() => {
-          containerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 40);
-      }
-    });
-    containerEl.querySelector('#comm-offer')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-modal-close-top')?.addEventListener('click', closeAuditModal);
+    modal.querySelector('#comm-modal-close-bottom')?.addEventListener('click', closeAuditModal);
+
+    modal.querySelector('#comm-offer')?.addEventListener('change', (e) => {
       state.offerPrice = Number(e.target.value) || defaultOffer;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-asking')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-asking')?.addEventListener('change', (e) => {
       state.askingPrice = Number(e.target.value) || defaultAsking;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-landtax')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-landtax')?.addEventListener('change', (e) => {
       state.estimatedLandTax = e.target.value === '' ? null : Number(e.target.value);
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-grade')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-grade')?.addEventListener('change', (e) => {
       state.grade = e.target.value;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-split')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-split')?.addEventListener('change', (e) => {
       state.splitPreset = e.target.value;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-custom-pct')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-custom-pct')?.addEventListener('change', (e) => {
       state.customSalesPct = Number(e.target.value) || 35;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-lead')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-lead')?.addEventListener('change', (e) => {
       state.leadShareMode = e.target.value;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-ovr-rate')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-ovr-rate')?.addEventListener('change', (e) => {
       state.overrideRatePct = e.target.value;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-ovr-gross')?.addEventListener('change', (e) => {
+    modal.querySelector('#comm-ovr-gross')?.addEventListener('change', (e) => {
       state.overrideGross = e.target.value;
-      render();
+      renderAuditModalBody(modal);
     });
-    containerEl.querySelector('#comm-ovr-note')?.addEventListener('input', (e) => {
+    modal.querySelector('#comm-ovr-note')?.addEventListener('input', (e) => {
       state.note = e.target.value;
     });
 
-    containerEl.querySelector('#comm-save-ovr-btn')?.addEventListener('click', async () => {
-      const msgEl = containerEl.querySelector('#comm-save-msg');
+    modal.querySelector('#comm-save-ovr-btn')?.addEventListener('click', async () => {
+      const msgEl = modal.querySelector('#comm-save-msg');
       if (msgEl) msgEl.textContent = 'กำลังบันทึกขึ้น Cloud R2...';
       try {
         const token = getAuthToken();
@@ -401,11 +449,12 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
         if (!res.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
         ctx.overrides[propId] = data.override;
         if (msgEl) msgEl.textContent = `✅ บันทึกสำเร็จ (${data.override.updatedAt})`;
+        renderSummaryBar();
       } catch (err) {
         if (msgEl) msgEl.textContent = `❌ ${err.message}`;
       }
     });
   }
 
-  render();
+  renderSummaryBar();
 }
