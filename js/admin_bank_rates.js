@@ -13,30 +13,30 @@ const API_BASE =
 const TAB_ORDER = ['TTB', 'J_ASSET', 'ALPHA', 'GSB', 'SAM', 'KBANK', 'SCB', 'KTB', 'KKP'];
 
 const BANK_BRAND = {
-  TTB: { tabLabel: 'TTB', abbr: 'TTB', cdnIcon: 'ttb', color: '#0050f0', bg: '#eff6ff', border: '#bfdbfe' },
+  TTB: { tabLabel: 'TTB', abbr: 'TTB', cdnIcon: 'TTB', color: '#0050f0', bg: '#eff6ff', border: '#bfdbfe' },
   J_ASSET: { tabLabel: 'JASSET', abbr: 'JAS', customSvg: 'JASSET', color: '#1e3a8a', bg: '#eff6ff', border: '#bfdbfe' },
   ALPHA: { tabLabel: 'ALPHA', abbr: 'ALP', customSvg: 'ALPHA', color: '#b45309', bg: '#0f172a', border: '#d4af37' },
-  GSB: { tabLabel: 'GSB', abbr: 'GSB', cdnIcon: 'gsb', color: '#db2777', bg: '#fdf2f8', border: '#fbcfe8' },
+  GSB: { tabLabel: 'GSB', abbr: 'GSB', cdnIcon: 'GSB', color: '#db2777', bg: '#fdf2f8', border: '#fbcfe8' },
   SAM: { tabLabel: 'SAM', abbr: 'SAM', customSvg: 'SAM', color: '#0369a1', bg: '#f0f9ff', border: '#bae6fd' },
-  KBANK: { tabLabel: 'KBANK', abbr: 'KBK', cdnIcon: 'kbank', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
-  SCB: { tabLabel: 'SCB', abbr: 'SCB', cdnIcon: 'scb', color: '#7e22ce', bg: '#f5f3ff', border: '#ddd6fe' },
-  KTB: { tabLabel: 'KTB', abbr: 'KTB', cdnIcon: 'ktb', color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd' },
-  KKP: { tabLabel: 'KKP', abbr: 'KKP', cdnIcon: 'kkp', color: '#b45309', bg: '#fffbeb', border: '#fde68a' },
+  KBANK: { tabLabel: 'KBANK', abbr: 'KBK', cdnIcon: 'KBANK', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
+  SCB: { tabLabel: 'SCB', abbr: 'SCB', cdnIcon: 'SCB', color: '#7e22ce', bg: '#f5f3ff', border: '#ddd6fe' },
+  KTB: { tabLabel: 'KTB', abbr: 'KTB', cdnIcon: 'KTB', color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd' },
+  KKP: { tabLabel: 'KKP', abbr: 'KKP', cdnIcon: 'KKP', color: '#b45309', bg: '#fffbeb', border: '#fde68a' },
 };
 
 function renderBankLogo(code, size = 'sm') {
   const brand = BANK_BRAND[code] || { abbr: code.slice(0, 3), color: '#0f172a', bg: '#f8fafc', border: '#e2e8f0' };
   const isLg = size === 'lg';
   const wrapCls = isLg
-    ? 'w-12 h-12 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center bg-white border border-slate-200 shadow-2xs p-1.5'
+    ? 'w-12 h-12 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center bg-white border border-slate-200 shadow-2xs p-1'
     : 'w-5 h-5 rounded-md overflow-hidden shrink-0 flex items-center justify-center bg-white border border-slate-200/80 p-0.5';
 
   if (brand.cdnIcon) {
-    const url = `https://cdn.jsdelivr.net/npm/thai-banks-logo@latest/icons/${encodeURIComponent(brand.cdnIcon)}.svg`;
+    const url = `assets/banks/${encodeURIComponent(brand.cdnIcon)}.png`;
     const fbFont = isLg ? 'text-sm font-black' : 'text-[8px] font-black';
     return `
       <span class="${wrapCls}">
-        <img src="${url}" alt="${esc(brand.abbr)}" class="w-full h-full object-contain"
+        <img src="${url}" alt="${esc(brand.abbr)}" class="w-full h-full object-contain rounded-lg"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
         <span style="display:none;background:${esc(brand.bg)};color:${esc(brand.color)};" class="w-full h-full rounded-lg items-center justify-center ${fbFont}">${esc(brand.abbr)}</span>
       </span>
