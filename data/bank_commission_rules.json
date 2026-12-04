@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "1.0.0",
+  "currency": "THB",
+  "announcement": {
+    "text": "กติกาค่าคอมฯ ล่าสุด (มีผล 1 ธ.ค. 2569) — บัว: โพสต์เอง 3% / น้องในทีมโพสต์ 1% | เคสพิเศษหรือธนาคารที่ต้องโทรเช็ก กรุณาประสานงานพี่ลิลลี่ก่อนยื่นเสนอ",
+    "updatedAt": "2026-12-04T13:12:00+07:00",
+    "updatedBy": "P'Lily / Kru Jeab"
+  },
+  "taxModes": {
+    "VAT_INCLUDED": {
+      "vatRate": 0.07,
+      "corporateWhtRate": 0.03,
+      "description": "Gross commission includes 7% VAT; 3% WHT deducted on pre-VAT base; net distributable deducts WHT and VAT."
+    },
+    "LAND_TAX_DEDUCTED_VAT_ADDED": {
+      "vatRate": 0.07,
+      "corporateWhtRate": 0.03,
+      "description": "Commission calculated on (offerPrice - estimatedLandTax); 7% VAT added on top; 3% WHT deducted on base; net distributable deducts WHT per accounting spec."
+    }
+  },
+  "payoutPolicies": {
+    "recipientWhtRate": 0.03,
+    "splitPresets": {
+      "SALES_35": [
+        { "role": "SALES", "label": "Sales (35%)", "sharePct": 0.35 }
+      ],
+      "SALES_50": [
+        { "role": "SALES", "label": "Sales (50%)", "sharePct": 0.50 }
+      ],
+      "SALES_35_ASSISTANT_5": [
+        { "role": "SALES", "label": "Sales (35%)", "sharePct": 0.35 },
+        { "role": "ASSISTANT", "label": "ผู้ช่วยขาย (5%)", "sharePct": 0.05 }
+      ]
+    },
+    "leadShareModes": {
+      "NONE": { "role": "ROLE_LEAD", "label": "ไม่มีส่วนแบ่ง Lead (0%)", "sharePct": 0 },
+      "TEAM_POSTED": { "role": "ROLE_LEAD", "label": "บัว — น้องในทีมโพสต์ (1%)", "sharePct": 0.01 },
+      "SELF_POSTED": { "role": "ROLE_LEAD", "label": "บัว — โพสต์เองส่งต่อ (3%)", "sharePct": 0.03 }
+    }
+  },
+  "partners": {
+    "TTB": {
+      "partnerCode": "TTB",
+      "displayName": "ทีเอ็มบีธนชาต (TTB)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "FLAT",
+        "base": "OFFER_PRICE",
+        "rate": 0.03
+      },
+      "bookingDeposit": {
+        "type": "TIERED",
+        "tiers": [
+          { "id": "TTB_DEP_1", "label": "<= 1 ล้าน", "min": 0, "minInclusive": false, "max": 1000000, "maxInclusive": true, "mode": "FIXED", "value": 10000 },
+          { "id": "TTB_DEP_2", "label": "> 1 - 10 ล้าน", "min": 1000000, "minInclusive": false, "max": 10000000, "maxInclusive": true, "mode": "FIXED", "value": 50000 },
+          { "id": "TTB_DEP_3", "label": "> 10 ล้าน (5%)", "min": 10000000, "minInclusive": false, "max": null, "maxInclusive": false, "mode": "PERCENT", "value": 0.05 }
+        ]
+      },
+      "dealPolicies": {
+        "transferFee": "ผู้ซื้อจ่ายทั้งหมด (โอน 2% + ธุรกิจเฉพาะ 3.3% + อากร 1%)",
+        "refundPolicy": "ไม่คืนเงินจองทุกกรณี",
+        "keyPickupSla": "ติดต่อประสานงานเบิกกุญแจตามรอบ TTB"
+      }
+    },
+    "J_ASSET": {
+      "partnerCode": "J_ASSET",
+      "displayName": "เจ แอสเซท (J ASSET)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "FLAT",
+        "base": "OFFER_PRICE",
+        "rate": 0.025
+      },
+      "bookingDeposit": {
+        "type": "TIERED",
+        "tiers": [
+          { "id": "JAS_DEP_1", "label": "<= 1 ล้าน", "min": 0, "minInclusive": false, "max": 1000000, "maxInclusive": true, "mode": "FIXED", "value": 10000 },
+          { "id": "JAS_DEP_2", "label": "> 1 - < 5 ล้าน", "min": 1000000, "minInclusive": false, "max": 5000000, "maxInclusive": false, "mode": "FIXED", "value": 20000 },
+          { "id": "JAS_DEP_3", "label": "5 - < 10 ล้าน", "min": 5000000, "minInclusive": true, "max": 10000000, "maxInclusive": false, "mode": "FIXED", "value": 30000 },
+          { "id": "JAS_DEP_4", "label": "10 - < 20 ล้าน", "min": 10000000, "minInclusive": true, "max": 20000000, "maxInclusive": false, "mode": "FIXED", "value": 40000 },
+          { "id": "JAS_DEP_5", "label": ">= 20 ล้าน", "min": 20000000, "minInclusive": true, "max": null, "maxInclusive": false, "mode": "FIXED", "value": 50000 }
+        ]
+      },
+      "dealPolicies": {
+        "transferFee": "ตรวจสอบเงื่อนไขค่าโอนในบันทึกข้อตกลง J ASSET",
+        "refundPolicy": "ตรวจสอบเงื่อนไขคืนเงินจองรายแปลง",
+        "keyPickupSla": "เจ้าหน้าที่ J ASSET ไปเปิดทรัพย์พร้อมกัน"
+      }
+    },
+    "ALPHA": {
+      "partnerCode": "ALPHA",
+      "displayName": "อัลฟา (ALPHA)",
+      "taxMode": "LAND_TAX_DEDUCTED_VAT_ADDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "FLAT",
+        "base": "OFFER_MINUS_LAND_TAX",
+        "deductionField": "estimatedLandTax",
+        "missingDeductionWarning": "PENDING_LAND_TAX",
+        "rate": 0.03
+      },
+      "bookingDeposit": {
+        "type": "UNCONFIGURED",
+        "warning": "DEPOSIT_RULE_VERIFY_WITH_PARTNER"
+      },
+      "dealPolicies": {
+        "transferFee": "หักประมาณการภาษีกรมที่ดินรายหลังก่อนคิดค่าคอมฯ 3% (สอบถามพี่ลิลลี่เป็นหลังๆ)",
+        "refundPolicy": "ตามเงื่อนไขสัญญาจะซื้อจะขาย ALPHA",
+        "keyPickupSla": "บริษัทมี Master Key 5 ชุด (ประสานพี่ลิลลี่)"
+      }
+    },
+    "GSB": {
+      "partnerCode": "GSB",
+      "displayName": "ธนาคารออมสิน (GSB)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [
+        {
+          "condition": "OFFER_LESS_THAN_ASKING",
+          "warning": "DISCOUNT_REQUIRES_BANK_APPROVAL"
+        }
+      ],
+      "commissionRule": {
+        "type": "WHOLE_TIER",
+        "tiers": [
+          { "id": "GSB_TIER_1", "label": "<= 5 ล้าน", "min": 0, "minInclusive": false, "max": 5000000, "maxInclusive": true, "rate": 0.03 },
+          { "id": "GSB_TIER_2", "label": "> 5 - 20 ล้าน", "min": 5000000, "minInclusive": false, "max": 20000000, "maxInclusive": true, "rate": 0.025 },
+          { "id": "GSB_TIER_3", "label": "> 20 - 100 ล้าน", "min": 20000000, "minInclusive": false, "max": 100000000, "maxInclusive": true, "rate": 0.02 },
+          { "id": "GSB_TIER_4", "label": "> 100 ล้าน", "min": 100000000, "minInclusive": false, "max": null, "maxInclusive": false, "rate": 0.015 }
+        ]
+      },
+      "bookingDeposit": {
+        "type": "TIERED",
+        "tiers": [
+          { "id": "GSB_DEP_1", "label": "<= 5 แสน", "min": 0, "minInclusive": false, "max": 500000, "maxInclusive": true, "mode": "FIXED", "value": 5000 },
+          { "id": "GSB_DEP_2", "label": "> 5 แสน - 1 ล้าน", "min": 500000, "minInclusive": false, "max": 1000000, "maxInclusive": true, "mode": "FIXED", "value": 10000 },
+          { "id": "GSB_DEP_3", "label": "> 1 - 3 ล้าน", "min": 1000000, "minInclusive": false, "max": 3000000, "maxInclusive": true, "mode": "FIXED", "value": 20000 },
+          { "id": "GSB_DEP_4", "label": "> 3 - < 10 ล้าน", "min": 3000000, "minInclusive": false, "max": 10000000, "maxInclusive": false, "mode": "FIXED", "value": 50000 },
+          { "id": "GSB_DEP_5", "label": ">= 10 ล้าน (1%)", "min": 10000000, "minInclusive": true, "max": null, "maxInclusive": false, "mode": "PERCENT", "value": 0.01 }
+        ]
+      },
+      "dealPolicies": {
+        "transferFee": "ใช้เรตหน้าเว็บ/โปรโมชั่น (หากต่อรองลดราคาต้องถามธนาคาร)",
+        "refundPolicy": "ตามเงื่อนไขธนาคารออมสิน",
+        "keyPickupSla": "นัดเบิกกุญแจผ่านสาขา/ฝ่าย NPA ออมสิน"
+      }
+    },
+    "SAM": {
+      "partnerCode": "SAM",
+      "displayName": "บสส. (SAM)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "PROGRESSIVE_SLAB",
+        "brackets": [
+          { "id": "SAM_SLAB_1", "label": "ช่วง 0 - 10 ล้าน", "from": 0, "upTo": 10000000, "rate": 0.025 },
+          { "id": "SAM_SLAB_2", "label": "ช่วง > 10 - 20 ล้าน", "from": 10000000, "upTo": 20000000, "rate": 0.02 },
+          { "id": "SAM_SLAB_3", "label": "ส่วนเกิน > 20 ล้าน", "from": 20000000, "upTo": null, "rate": 0.01 }
+        ]
+      },
+      "bookingDeposit": {
+        "type": "UNCONFIGURED",
+        "warning": "DEPOSIT_RULE_VERIFY_WITH_PARTNER"
+      },
+      "dealPolicies": {
+        "transferFee": "ตรวจสอบเงื่อนไขค่าโอนตามประกาศ SAM",
+        "refundPolicy": "ตามเงื่อนไข บสส. (SAM)",
+        "keyPickupSla": "นัดหมายเจ้าหน้าที่ SAM เปิดทรัพย์"
+      }
+    },
+    "KBANK": {
+      "partnerCode": "KBANK",
+      "displayName": "ธนาคารกสิกรไทย (KBANK)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": ["REQUIRES_CALL_VERIFICATION"],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "MATRIX_PRICE_GRADE",
+        "allowedGrades": ["GOLD", "SILVER"],
+        "rows": [
+          {
+            "id": "KBANK_ROW_1",
+            "label": "<= 5 ล้าน",
+            "min": 0,
+            "minInclusive": false,
+            "max": 5000000,
+            "maxInclusive": true,
+            "ratesByGrade": { "GOLD": 0.03, "SILVER": 0.02 }
+          },
+          {
+            "id": "KBANK_ROW_2",
+            "label": "> 5 - 50 ล้าน",
+            "min": 5000000,
+            "minInclusive": false,
+            "max": 50000000,
+            "maxInclusive": true,
+            "ratesByGrade": { "GOLD": 0.02, "SILVER": 0.015 }
+          },
+          {
+            "id": "KBANK_ROW_3",
+            "label": "> 50 ล้าน",
+            "min": 50000000,
+            "minInclusive": false,
+            "max": null,
+            "maxInclusive": false,
+            "ratesByGrade": { "GOLD": 0.01, "SILVER": 0.0075 }
+          }
+        ]
+      },
+      "bookingDeposit": {
+        "type": "FLAT_PERCENT",
+        "id": "KBANK_DEP_1PCT",
+        "label": "วางจอง 1% ของราคาเสนอซื้อ",
+        "value": 0.01
+      },
+      "dealPolicies": {
+        "transferFee": "ผู้ซื้อจ่ายค่าโอน/อากร | ธนาคารจ่ายภาษีเงินได้ + ธุรกิจเฉพาะ",
+        "refundPolicy": "คืนเงินจองเฉพาะกรณีไม่ได้ราคาที่เสนอ",
+        "keyPickupSla": "เบิกกุญแจได้สูงสุด 5 ดอก/บริษัท (โทรเช็ก #150488 ทุกเคส)"
+      }
+    },
+    "SCB": {
+      "partnerCode": "SCB",
+      "displayName": "ธนาคารไทยพาณิชย์ (SCB)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "MATRIX_PRICE_METRIC",
+        "metric": "OFFER_TO_ASKING_RATIO",
+        "rows": [
+          {
+            "id": "SCB_ROW_1",
+            "label": "< 20 ล้าน",
+            "min": 0,
+            "minInclusive": false,
+            "max": 20000000,
+            "maxInclusive": false,
+            "columns": [
+              { "id": "SCB_R1_C1", "label": "ราคาขาย > 90%", "min": 0.90, "minInclusive": false, "max": null, "maxInclusive": false, "rate": 0.03 },
+              { "id": "SCB_R1_C2", "label": "ราคาขาย 80% - 90%", "min": 0.80, "minInclusive": false, "max": 0.90, "maxInclusive": true, "rate": 0.025 },
+              { "id": "SCB_R1_C3", "label": "ราคาขาย <= 80%", "min": null, "minInclusive": false, "max": 0.80, "maxInclusive": true, "rate": 0.02 }
+            ]
+          },
+          {
+            "id": "SCB_ROW_2",
+            "label": "20 - 100 ล้าน",
+            "min": 20000000,
+            "minInclusive": true,
+            "max": 100000000,
+            "maxInclusive": true,
+            "columns": [
+              { "id": "SCB_R2_C1", "label": "ราคาขาย > 90%", "min": 0.90, "minInclusive": false, "max": null, "maxInclusive": false, "rate": 0.02 },
+              { "id": "SCB_R2_C2", "label": "ราคาขาย 80% - 90%", "min": 0.80, "minInclusive": false, "max": 0.90, "maxInclusive": true, "rate": 0.015 },
+              { "id": "SCB_R2_C3", "label": "ราคาขาย <= 80%", "min": null, "minInclusive": false, "max": 0.80, "maxInclusive": true, "rate": 0.01 }
+            ]
+          },
+          {
+            "id": "SCB_ROW_3",
+            "label": "> 100 ล้าน",
+            "min": 100000000,
+            "minInclusive": false,
+            "max": null,
+            "maxInclusive": false,
+            "columns": [
+              { "id": "SCB_R3_ALL", "label": "ทุกระดับราคาขาย", "min": null, "minInclusive": false, "max": null, "maxInclusive": false, "rate": 0.01 }
+            ]
+          }
+        ]
+      },
+      "bookingDeposit": {
+        "type": "TIERED",
+        "tiers": [
+          { "id": "SCB_DEP_1", "label": "< 5 ล้าน", "min": 0, "minInclusive": false, "max": 5000000, "maxInclusive": false, "mode": "FIXED", "value": 10000 },
+          { "id": "SCB_DEP_2", "label": "5 - < 10 ล้าน", "min": 5000000, "minInclusive": true, "max": 10000000, "maxInclusive": false, "mode": "FIXED", "value": 50000 },
+          { "id": "SCB_DEP_3", "label": ">= 10 ล้าน (10%)", "min": 10000000, "minInclusive": true, "max": null, "maxInclusive": false, "mode": "PERCENT", "value": 0.10 }
+        ]
+      },
+      "dealPolicies": {
+        "transferFee": "ผู้ซื้อจ่ายค่าโอน/อากร | ธนาคารจ่ายภาษีเงินได้ + ธุรกิจเฉพาะ",
+        "refundPolicy": "คืนเงินจองกรณีทรัพย์ไม่ตรงปก",
+        "keyPickupSla": "เช้าได้บ่าย - บ่ายได้พรุ่งนี้ (ยืม 3 วันทำการ + ขยาย 3 วัน)"
+      }
+    },
+    "KTB": {
+      "partnerCode": "KTB",
+      "displayName": "ธนาคารกรุงไทย (KTB)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "MATRIX_PRICE_METRIC",
+        "metric": "DISCOUNT_RATIO",
+        "rows": [
+          {
+            "id": "KTB_ROW_1",
+            "label": "<= 50 ล้าน",
+            "min": 0,
+            "minInclusive": false,
+            "max": 50000000,
+            "maxInclusive": true,
+            "columns": [
+              { "id": "KTB_R1_C1", "label": "ลด <= 10%", "min": null, "minInclusive": false, "max": 0.10, "maxInclusive": true, "rate": 0.03 },
+              { "id": "KTB_R1_C2", "label": "ลด > 10% - 20%", "min": 0.10, "minInclusive": false, "max": 0.20, "maxInclusive": true, "rate": 0.025 },
+              { "id": "KTB_R1_C3", "label": "ลด > 20%", "min": 0.20, "minInclusive": false, "max": null, "maxInclusive": false, "rate": 0.02 }
+            ]
+          },
+          {
+            "id": "KTB_ROW_2",
+            "label": "> 50 - 100 ล้าน",
+            "min": 50000000,
+            "minInclusive": false,
+            "max": 100000000,
+            "maxInclusive": true,
+            "columns": [
+              { "id": "KTB_R2_C1", "label": "ลด <= 10%", "min": null, "minInclusive": false, "max": 0.10, "maxInclusive": true, "rate": 0.02 },
+              { "id": "KTB_R2_C2", "label": "ลด > 10% - 20%", "min": 0.10, "minInclusive": false, "max": 0.20, "maxInclusive": true, "rate": 0.015 },
+              { "id": "KTB_R2_C3", "label": "ลด > 20%", "min": 0.20, "minInclusive": false, "max": null, "maxInclusive": false, "rate": 0.01 }
+            ]
+          },
+          {
+            "id": "KTB_ROW_3",
+            "label": "> 100 ล้าน",
+            "min": 100000000,
+            "minInclusive": false,
+            "max": null,
+            "maxInclusive": false,
+            "columns": [
+              { "id": "KTB_R3_C1", "label": "ลด <= 10%", "min": null, "minInclusive": false, "max": 0.10, "maxInclusive": true, "rate": 0.01 },
+              { "id": "KTB_R3_C2", "label": "ลด > 10% - 20%", "min": 0.10, "minInclusive": false, "max": 0.20, "maxInclusive": true, "rate": 0.0075 },
+              { "id": "KTB_R3_C3", "label": "ลด > 20%", "min": 0.20, "minInclusive": false, "max": null, "maxInclusive": false, "rate": 0.005 }
+            ]
+          }
+        ]
+      },
+      "bookingDeposit": {
+        "type": "UNCONFIGURED",
+        "warning": "DEPOSIT_RULE_VERIFY_WITH_PARTNER"
+      },
+      "dealPolicies": {
+        "transferFee": "ตรวจสอบเงื่อนไขค่าโอนในใบเสนอซื้อ KTB",
+        "refundPolicy": "ตามเงื่อนไขธนาคารกรุงไทย",
+        "keyPickupSla": "นัดคุณเล็ก / แมสเซ็นเจอร์ล่วงหน้า"
+      }
+    },
+    "KKP": {
+      "partnerCode": "KKP",
+      "displayName": "เกียรตินาคินภัทร (KKP)",
+      "taxMode": "VAT_INCLUDED",
+      "alwaysEmitWarnings": [],
+      "guardrails": [],
+      "commissionRule": {
+        "type": "OVERRIDE_ONLY",
+        "missingOverrideWarning": "RATE_NOT_CONFIGURED"
+      },
+      "bookingDeposit": {
+        "type": "UNCONFIGURED",
+        "warning": "DEPOSIT_RULE_NOT_CONFIGURED"
+      },
+      "dealPolicies": {
+        "transferFee": "รอตัวเลขเงื่อนไข KKP จากพี่ลิลลี่ (ใช้ Case-by-Case Override)",
+        "refundPolicy": "ตามเงื่อนไขสัญญา KKP",
+        "keyPickupSla": "ประสานเจ้าหน้าที่ KKP ล่วงหน้า"
+      }
+    }
+  }
+}

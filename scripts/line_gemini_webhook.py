@@ -38,6 +38,14 @@ except Exception as e:
     print(f"[Warn] Could not import put_object_r2: {e}")
     put_object_r2 = None
 
+from commission_api import (
+    is_commission_editor,
+    load_commission_rules,
+    save_commission_rules,
+    load_property_overrides,
+    save_property_override,
+)
+
 PORT = int(os.environ.get("PORT", 5005))
 HOST = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
 
@@ -4899,6 +4907,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             ok = True
         elif level == "lobby_approver":
             ok = _is_lobby_approver(m)
+        elif level == "commission_editor":
+            ok = is_commission_editor(m)
         elif level == "exec":
             ok = bool(perms.get("executiveAuthority") or perms.get("systemAdmin"))
         else:
@@ -4988,6 +4998,28 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 contracts = [c for c in contracts if c.get("agent_ref") == agent_ref or c.get("agent_id") == agent_ref or c.get("submitted_by_ref") == agent_ref]
             self._send_json(200, {"status": "success", "count": len(contracts), "contracts": contracts})
             return
+        if path == "/api/commission/rules":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            rules = load_commission_rules(_fetch_r2_json)
+            self._send_json(200, {"status": "success", "canEdit": is_commission_editor(acting), "rules": rules})
+            return
+
+        if path == "/api/commission/overrides":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            overrides = load_property_overrides(_fetch_r2_json)
+            self._send_json(200, {"status": "success", "canEdit": is_commission_editor(acting), "overrides": overrides.get("items", {}), "updatedAt": overrides.get("updatedAt", "")})
+            return
+
         if path == "/api/consignment/list":
             acting = self._require("member")
             if not acting:
@@ -5702,12 +5734,42 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             "/api/lobby/backup": "admin",
             "/api/lobby/snapshots/restore": "admin",
             "/api/lobby/update-permissions": "exec",
+            "/api/commission/rules": "commission_editor",
+            "/api/commission/override": "commission_editor",
         }
         acting_member = None
         if path in ADMIN_POST_LEVELS:
             acting_member = self._require(ADMIN_POST_LEVELS[path])
             if not acting_member:
                 return
+
+        if path == "/api/commission/rules":
+            try:
+                clen = int(self.headers.get("Content-Length", 0))
+                if clen <= 0 or clen > 512000:
+                    self._send_json(400, {"error": "Invalid payload size"})
+                    return
+                payload = json.loads(self.rfile.read(clen).decode("utf-8"))
+                rules_obj = payload.get("rules") if isinstance(payload, dict) and "rules" in payload else payload
+                ok, res = save_commission_rules(rules_obj, acting_member, put_object_r2)
+                self._send_json(200 if ok else 400, res)
+            except Exception as e:
+                self._send_json(400, {"error": str(e)})
+            return
+
+        if path == "/api/commission/override":
+            try:
+                clen = int(self.headers.get("Content-Length", 0))
+                if clen <= 0 or clen > 32768:
+                    self._send_json(400, {"error": "Invalid payload size"})
+                    return
+                payload = json.loads(self.rfile.read(clen).decode("utf-8"))
+                prop_id = (payload or {}).get("propertyId")
+                ok, res = save_property_override(prop_id, payload, acting_member, _fetch_r2_json, put_object_r2)
+                self._send_json(200 if ok else 400, res)
+            except Exception as e:
+                self._send_json(400, {"error": str(e)})
+            return
 
         if path == "/api/track/view":
             try:

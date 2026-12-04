@@ -1,18 +1,21 @@
-# 🎯 Decision Dashboard: แก้ระบบค้นหาทำเลทั่วประเทศ + "ขอลิงก์" + Nearest Fallback
-**สถานะ:** อนุมัติ **Option B** แล้ว (โดยพี่ต้น) — กำลังดำเนินการพัฒนา
+# 🎯 Decision Dashboard: ระบบคำนวณค่าคอมมิชชั่น & กติกาการวางจองทรัพย์ NPA รายธนาคาร
+**สถานะ:** อนุมัติ **Option B** แล้ว (โดยพี่ต้น 2026-12-04) — กำลังดำเนินการพัฒนา
 
 ## 👑 คำสั่งตัดสินใจของแม่ทัพ (Human Approval Gate)
 - [ ] เลือก Option A
 - [x] เลือก Option B
 - [ ] เลือก Option C
+**คำสั่งเพิ่มเติม:** 
 
 ## 📋 สรุปขอบเขตทางเลือก (Options Scope)
-- **Option A: Quick Regex + In-Memory Geo & Province Fallback**
-  - แก้ `resolve_catalog_link_request` ให้ปล่อยผ่านคำขอที่มีทำเล/เงื่อนไขต่อท้าย (กันชน `m_link` & `is_onboarding_link_req`), ใช้ `thai_landmap_geo.js` + ชื่อตำบลที่มีใน `siwasup_all_properties.json` ทำ Greedy Longest-Match แยกคำติดกัน (เช่น `คานหามอยุธยา`), Fallback ใกล้เคียงด้วย Haversine จาก `DISTRICT_CENTROIDS` (68 โซน) หรือระดับจังหวัดเดียวกัน, และเพิ่ม `?q=&province=&cat=` (รวมกลุ่ม `บ้าน`) ใน `catalog.html` + bump `sw.js`
-- **Option B: Static Thai Tambon Centroids (~7,400 ตำบล) + Cross-Province Haversine + Deep-Link (แนะนำ)**
-  - แก้ `resolve_catalog_link_request` เช่นเดียวกับ A, เพิ่มไฟล์ `data/thai_geo_centroids.json` (7,400+ ตำบล / 928 อำเภอ / 77 จังหวัด พร้อม `lat, lng` + Alias จังหวัดเช่น `อยุธยา`) เพื่อแยกคำติดกันทั่วไทยและได้พิกัดศูนย์กลางตำบลทันทีแม้ไม่มีทรัพย์ในตำบลนั้น, คำนวณ Haversine เทียบทรัพย์ที่มีพิกัดทั้งหมด (cast `float()` PAMCO) เพื่อ Fallback **ข้ามจังหวัดที่ใกล้ที่สุด** (เช่น คานหาม → วังน้อย / บางปะอิน / หนองแค สระบุรี พร้อมระยะ กม.), และให้ `catalog.html` รองรับ `?q=&province=&cat=&lat=&lng=` + bump `sw.js`
-- **Option C: Gemini NLU Location Extractor + External Geocoding Fallback**
-  - ใช้ Gemini สกัดเจตนาและทำเลจากทุกประโยคแทน Regex, เรียก External Geocoding API (เช่น Nominatim/Google) หาพิกัดเมื่อไม่พบทรัพย์ตรงทำเลแล้วคำนวณ Haversine, ส่งลิงก์ `catalog.html` แบบ `?ids=` หรือ `?q=&province=&cat=` + bump `sw.js`
+- **Option A: Lightweight Dynamic Modal + Read-Only Static JSON (Minimal Integration)**
+  - สร้าง `js/commission_ui.js` (ES Module) โหลดแบบ Dynamic Import ใน `catalog.html` เฉพาะเมื่อไม่ใช่ `?view=client` (< 30 บรรทัด) เพื่อเปิด Modal Audit Card แสดง `breakdown[]` และกติการายธนาคารสำหรับทรัพย์ NPA, กรอก `estimatedLandTax` (ALPHA) และ `Case-by-Case Override` แบบชั่วคราวในหน้าจอ (ไม่บันทึกลง DB) ส่วน Admin Rate Table ใช้การแก้ `data/bank_commission_rules.json` ผ่าน Git/Deploy แทนหน้าเว็บ + bump `sw.js`
+- **Option B: Zero-Bloat Modular Pages + R2/Config Persistence + Fail-Closed Client Guard (แนะนำ)**
+  - **Fail-Closed Client Privacy:** `catalog.html` เพิ่มเพียง Thin Bridge (< 30 บรรทัด) ที่ทำงาน **เฉพาะ** `role !== 'client'` (ฝั่ง `?view=client` ไม่โหลดทั้ง `commission_engine.js` และ `bank_commission_rules.json`) และเปิดใช้เฉพาะทรัพย์ NPA ธนาคาร
+  - **Audit Card & Bank Rules (`js/commission_audit_ui.js`):** แสดง Formula Breakdown ทีละขั้น, กติกาการวางจอง/ค่าโอน/เบิกกุญแจ, ช่องกรอก `estimatedLandTax` สำหรับ ALPHA (มีป้าย "รอเช็กภาษีที่ดินกับ Alpha" เมื่อยังไม่กรอก), ปุ่ม Sales Presets / กติกาคุณบัว (3%/1%), และปุ่ม `Case-by-Case Override`
+  - **Dedicated Admin Rate Table (`admin_bank_rates.html` + `js/admin_bank_rates.js`):** หน้าเฉพาะสิทธิ์ **SW001 (กูล) / ครูเจี๊ยบ / พี่ลิลลี่** ใช้ `js/config_validator.js` ตรวจช่วงราคาก่อนเซฟ + แบนเนอร์ประกาศแจ้งเตือนก่อนปรับเรต + บันทึกเรตและ `estimatedLandTax` ขึ้น Cloudflare R2 / Config Endpoint (Fallback `data/bank_commission_rules.json`) + bump `sw.js`
+- **Option C: Full Server-Side Python Engine (`line_gemini_webhook.py` / Render API) + Web & LINE Bot**
+  - พอร์ต `commission_engine.js` ไปรันเป็น API ฝั่ง Python บน Render เพื่อคำนวณค่าคอมฯ และจัดการสิทธิ์ Admin/Override ผ่าน Backend เดียวกัน รองรับทั้งหน้าเว็บและ LINE Bot น้องศิวา (`line_gemini_webhook.py`) พร้อมจัดเก็บประวัติลงฐานข้อมูลฝั่ง Server
 
 ---
 
@@ -20,27 +23,20 @@
 
 | ทางเลือก (Options) | Sena (เสธฯ): โครงสร้าง & ตรงโจทย์ | Syb/Hai (ปฏิบัติ): ความเร็ว & ความง่าย | MrX (ตรวจสอบ): ความปลอดภัย & ไร้ Bug | คะแนนรวม (30) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Option A:** Quick Regex + In-Memory Geo & Province Fallback | 6 | 9 | 7 | **22** |
-| **Option B:** Static Thai Tambon Centroids + Cross-Province Haversine | 9 | 7 | 9 | **25** |
-| **Option C:** Gemini NLU + External Geocoding Fallback | 7 | 5 | 4 | **16** |
+| **Option A:** Lightweight Dynamic Modal + Static JSON | 6 | 9 | 7 | **22** |
+| **Option B:** Zero-Bloat Modular Pages + R2 Persistence (แนะนำ) | 9 | 8 | 8 | **25** |
+| **Option C:** Full Server-Side Python Engine + LINE Bot | 7 | 4 | 6 | **17** |
 
 ## 📝 เหตุผลประกอบ (จำกัดคนละ 1 บรรทัดต่อ 1 ทางเลือก)
 * **Option A:**
-  * **Sena:** ทำเร็วและไม่เพิ่มไฟล์ข้อมูลใหม่ แต่ Fallback ข้ามจังหวัดนอก 68 โซนยังไม่ตรงโจทย์ที่พี่ต้นต้องการ
-  * **Syb/Hai:** แก้เฉพาะจุดในโค้ดเดิมได้เลย ไม่ต้องสร้างหรือดูแลไฟล์พิกัด 7,400 ตำบล
-  * **MrX:** ไม่มี External API ที่เสี่ยงล่ม แต่ข้อมูลตำบลจำกัดแค่ที่มีในคลังและ Centroid มีแค่ 68 โซน เสี่ยงจับคู่ตำบลซ้ำชื่อผิดจังหวัดหรือได้ทรัพย์คนละฟากจังหวัดเมื่อ fallback
+  * **Sena:** ทำเร็วและไม่เพิ่มโค้ดใน `catalog.html` แต่ขาดหน้า Admin Rate Table และระบบบันทึกค่าภาษี ALPHA/Override ตามที่ครูเจี๊ยบและพี่ลิลลี่ต้องการ
+  * **Syb/Hai:** ใช้ไฟล์ JS/JSON ที่ Carbon เขียนเสร็จแล้วได้เลย ไม่ต้องสร้างหน้า Admin Rate Table และ Backend Save แค่เพิ่ม Thin Bridge ใน `catalog.html`
+  * **MrX:** ไม่มีช่องโหว่ฝั่ง Admin Endpoint และกัน `?view=client` ด้วย Dynamic Import ได้ดี แต่ขาด Persistence/Audit Log และเสี่ยง Human Error จากการแก้ JSON ผ่าน Git โดยตรง
 * **Option B:**
-  * **Sena:** ตรงโจทย์ระยะยาว 100% ทั้งแยกคำติดกันทั่วไทยและหาทรัพย์ใกล้สุดข้ามจังหวัดแบบ Zero-latency ไม่พึ่ง External API
-  * **Syb/Hai:** โค้ด Haversine + Greedy Match เขียนไม่ยาก แต่ต้องเตรียมชุดข้อมูลพิกัดตำบลทั่วไทยให้ครบและถูกต้อง
-  * **MrX:** Deterministic 100% ทำงานใน Memory ไม่พึ่ง API ภายนอก ลดความเสี่ยง Timeout/Hallucination แต่ต้องตรวจความถูกต้องของไฟล์พิกัดตำบลซ้ำข้ามจังหวัดและการ cast `float()` พิกัด PAMCO ให้รัดกุม
+  * **Sena:** ตรงโจทย์ระยะยาว 100% แยกโมดูลขาดจาก `catalog.html` (Zero-Bloat), กันหลุดฝั่ง `?view=client` แบบ Fail-Closed, และใช้ Pure JS/Validator ของ Carbon ได้ทันที
+  * **Syb/Hai:** นำ Pure JS/Validator จาก Carbon มาใช้ได้ทันที แยกไฟล์สะอาด แต่ต้องสร้างหน้า `admin_bank_rates.html` และเชื่อม Endpoint บันทึกขึ้น R2 เพิ่ม
+  * **MrX:** Fail-Closed ปิดข้อมูลฝั่ง `?view=client` ขาดและมี `config_validator.js` กันค่าเพี้ยน แต่ R2/Config Endpoint ต้องบังคับ Server-side Auth & RBAC จริงจังห้ามเช็กแค่หน้าบ้าน
 * **Option C:**
-  * **Sena:** ยืดหยุ่นด้านภาษาธรรมชาติสูงสุด แต่เพิ่ม Latency และความเสี่ยงจาก External API rate limit ในจุดที่ควรตอบไว
-  * **Syb/Hai:** ต้องผูก External Geocoding API เพิ่มจุดพัง, timeout, และจัดการ rate limit ของ Render/LINE
-  * **MrX:** เสี่ยงสูงสุดจาก Gemini latency/hallucination ชื่อทำเล, External Geocoding rate limit/timeout จน replyToken LINE หมดอายุ, และความเสี่ยง URL `?ids=` ยาวเกินกำหนดครับ
-
----
-## 👑 คำสั่งตัดสินใจของแม่ทัพ (Human Approval Gate)
-- [ ] เลือก Option A
-- [ ] เลือก Option B
-- [ ] เลือก Option C
-**คำสั่งเพิ่มเติม:** 
+  * **Sena:** รวมศูนย์และต่อยอดเข้า LINE Bot ได้ดี แต่ต้องพอร์ตโค้ด JS เป็น Python ซ้ำซ้อนและเพิ่มภาระให้ `line_gemini_webhook.py` (7,848 บรรทัด) เกินความจำเป็นในเฟสนี้
+  * **Syb/Hai:** ต้องพอร์ต Engine + Validator จาก JS เป็น Python ใหม่ทั้งหมด และเพิ่ม Endpoint/RBAC ในฝั่ง Render หลายจุด ทำให้ใช้เวลาและแก้ซ้ำซ้อน
+  * **MrX:** คุม RBAC และซ่อน Logic ฝั่ง Server ได้สมบูรณ์ที่สุด แต่การพอร์ตโค้ดซ้ำซ้อนเข้า `line_gemini_webhook.py` (7,848 บรรทัด) เสี่ยง Logic Drift และ Regression Bug สูง

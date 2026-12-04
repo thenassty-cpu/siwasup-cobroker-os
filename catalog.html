@@ -3106,6 +3106,25 @@
         if (btnNpaKey) btnNpaKey.onclick = () => { closePropertyDetailModal(); openNpaKeyModal(p.id, 'req'); };
       }
 
+      // [Commission Engine Thin Bridge] Fail-Closed: NEVER load or render in client / white-label mode
+      (function mountCommissionBridge() {
+        let host = document.getElementById('detail-commission-bridge');
+        if (!host && adminActionsRow && adminActionsRow.parentNode) {
+          host = document.createElement('div');
+          host.id = 'detail-commission-bridge';
+          adminActionsRow.parentNode.insertBefore(host, adminActionsRow.nextSibling);
+        }
+        if (!host) return;
+        if (currentMode === 'client' || isWhiteLabelMode()) {
+          host.innerHTML = '';
+          host.classList.add('hidden');
+          return;
+        }
+        import('./js/commission_audit_ui.js?v=20261204-2235')
+          .then((mod) => mod.renderPropertyCommissionBridge(host, p, { isClient: false }))
+          .catch((e) => console.warn('[CommissionBridge] load skipped:', e));
+      })();
+
       const btnOffer = document.getElementById('detail-btn-offer');
       const btnOfferLabel = document.getElementById('detail-btn-offer-label');
       const waitlistRow = document.getElementById('detail-waitlist-row');
