@@ -1,6 +1,7 @@
 /**
- * @fileoverview Admin Rate Table controller for admin_bank_rates.html.
- * Enforces LINE Login RBAC (Gool / Kru Jeab / Lily / Ton) & Config Validator before publishing.
+ * @fileoverview Tabbed Admin Rate Table controller for admin_bank_rates.html.
+ * Separates UI state (activeBankCode) from draftRules.partners so edits across tabs persist.
+ * Enforces LINE Login RBAC & Config Validator before publishing all 9 banks together.
  */
 
 import { validatePartnerRulesConfig } from './config_validator.js';
@@ -8,6 +9,20 @@ import { validatePartnerRulesConfig } from './config_validator.js';
 const API_BASE =
   (typeof window !== 'undefined' && window.SIWASUP_API_BASE) ||
   'https://siwasup-cobroker-os.onrender.com';
+
+const TAB_ORDER = ['TTB', 'J_ASSET', 'ALPHA', 'GSB', 'SAM', 'KBANK', 'SCB', 'KTB', 'KKP'];
+
+const BANK_BRAND = {
+  TTB: { tabLabel: 'TTB', abbr: 'TTB', color: '#0050f0', bg: '#eff6ff', border: '#bfdbfe' },
+  J_ASSET: { tabLabel: 'JASSET', abbr: 'JAS', color: '#4f46e5', bg: '#eef2ff', border: '#c7d2fe' },
+  ALPHA: { tabLabel: 'ALPHA', abbr: 'ALP', color: '#e11d48', bg: '#fff1f2', border: '#fecdd3' },
+  GSB: { tabLabel: 'GSB', abbr: 'GSB', color: '#db2777', bg: '#fdf2f8', border: '#fbcfe8' },
+  SAM: { tabLabel: 'SAM', abbr: 'SAM', color: '#0d9488', bg: '#f0fdfa', border: '#99f6e4' },
+  KBANK: { tabLabel: 'KBANK', abbr: 'KBK', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
+  SCB: { tabLabel: 'SCB', abbr: 'SCB', color: '#7c3aed', bg: '#f5f3ff', border: '#ddd6fe' },
+  KTB: { tabLabel: 'KTB', abbr: 'KTB', color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd' },
+  KKP: { tabLabel: 'KKP', abbr: 'KKP', color: '#b45309', bg: '#fffbeb', border: '#fde68a' },
+};
 
 function esc(s) {
   return String(s ?? '')
@@ -27,165 +42,322 @@ function getToken() {
 }
 
 let draftRules = null;
+let activeBankCode = 'TTB';
+let warningsExpanded = false;
 
 function renderValidationBanner() {
-  const box = document.getElementById('validation-banner');
+  const pillBox = document.getElementById('validation-banner');
+  const detailsBox = document.getElementById('validation-details');
   const saveBtn = document.getElementById('btn-publish-rules');
-  if (!box || !draftRules) return;
+  if (!pillBox || !draftRules) return null;
 
   const res = validatePartnerRulesConfig(draftRules);
   if (saveBtn) saveBtn.disabled = !res.valid;
 
-  if (res.valid && res.warnings.length === 0) {
-    box.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900';
-    box.innerHTML = '✅ ตรวจสอบความต่อเนื่องของช่วงราคาและเรตทั้งหมดผ่าน 100% พร้อมบันทึกขึ้น Cloud';
-  } else if (res.valid) {
-    box.className = 'rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1';
-    box.innerHTML = `<div class="font-bold">⚠️ ผ่านเกณฑ์ (มีคำเตือน ${res.warnings.length} จุด):</div>` +
-      res.warnings.map((w) => `<div>• [${esc(w.code)}] ${esc(w.message)}</div>`).join('');
+  if (!res.valid) {
+    pillBox.innerHTML = `
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-xs font-bold">
+        ❌ พบข้อผิดพลาด ${res.errors.length} จุด (ห้ามบันทึก)
+      </span>
+    `;
+    if (detailsBox) {
+      detailsBox.className = 'rounded-2xl border border-rose-300 bg-rose-50 p-3.5 text-xs text-rose-900 space-y-1';
+      detailsBox.innerHTML =
+        `<div class="font-bold">รายการที่ต้องแก้ไขก่อนบันทึก:</div>` +
+        res.errors.map((e) => `<div>• [${esc(e.code)}] ${esc(e.path)}: ${esc(e.message)}</div>`).join('');
+    }
+  } else if (res.warnings.length > 0) {
+    pillBox.innerHTML = `
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
+          ✅ ผ่านเกณฑ์พร้อมบันทึก
+        </span>
+        <button type="button" id="btn-toggle-warn-capsule" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] font-bold transition-colors">
+          <span>⚠️ คำเตือน ${res.warnings.length} จุด</span>
+          <span>${warningsExpanded ? '▲' : '▼'}</span>
+        </button>
+      </div>
+    `;
+    pillBox.querySelector('#btn-toggle-warn-capsule')?.addEventListener('click', () => {
+      warningsExpanded = !warningsExpanded;
+      renderValidationBanner();
+    });
+    if (detailsBox) {
+      if (warningsExpanded) {
+        detailsBox.className = 'rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-1';
+        detailsBox.innerHTML =
+          `<div class="font-bold">คำเตือนเชิงข้อมูล (ไม่มีผลต่อการคำนวณ):</div>` +
+          res.warnings.map((w) => `<div>• [${esc(w.code)}] ${esc(w.message)}</div>`).join('');
+      } else {
+        detailsBox.className = 'hidden';
+        detailsBox.innerHTML = '';
+      }
+    }
   } else {
-    box.className = 'rounded-2xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-900 space-y-1';
-    box.innerHTML = `<div class="font-bold">❌ พบข้อผิดพลาด ${res.errors.length} จุด (ห้ามบันทึกจนกว่าจะแก้ไข):</div>` +
-      res.errors.map((e) => `<div>• [${esc(e.code)}] ${esc(e.path)}: ${esc(e.message)}</div>`).join('');
+    pillBox.innerHTML = `
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
+        ✅ ตรวจสอบช่วงราคาและเรตทั้ง 9 ธนาคารผ่าน 100%
+      </span>
+    `;
+    if (detailsBox) {
+      detailsBox.className = 'hidden';
+      detailsBox.innerHTML = '';
+    }
   }
+
+  return res;
 }
 
-function renderRateTable() {
-  const root = document.getElementById('partners-container');
-  const annInput = document.getElementById('input-announcement');
-  if (!root || !draftRules) return;
+function renderTabs(validationRes) {
+  const bar = document.getElementById('bank-tabs-bar');
+  if (!bar || !draftRules) return;
 
-  if (annInput) annInput.value = draftRules.announcement?.text || '';
+  const partnersMap = draftRules.partners || {};
+  const orderedCodes = [
+    ...TAB_ORDER.filter((c) => partnersMap[c]),
+    ...Object.keys(partnersMap).filter((c) => !TAB_ORDER.includes(c)),
+  ];
 
-  const partners = Object.values(draftRules.partners || {});
-  root.innerHTML = partners.map((p) => {
-    const rule = p.commissionRule || {};
-    let rateEditorHtml = '';
+  if (!partnersMap[activeBankCode] && orderedCodes.length > 0) {
+    activeBankCode = orderedCodes[0];
+  }
 
-    if (rule.type === 'FLAT') {
-      rateEditorHtml = `
-        <label class="block">
-          <span class="text-xs font-semibold text-neutral-600">อัตราคงที่ (% เช่น 3 สำหรับ 3%)</span>
-          <input type="number" step="0.01" min="0.01" max="100" data-bind="flat:${esc(p.partnerCode)}" value="${Number((rule.rate * 100).toFixed(4))}" class="mt-1 w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-neutral-300 bg-white font-bold" />
-        </label>
-      `;
-    } else if (rule.type === 'WHOLE_TIER') {
-      rateEditorHtml = `
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-neutral-600">ขั้นบันไดตามราคาขาย (%)</div>
-          ${rule.tiers.map((t, idx) => `
-            <div class="flex items-center justify-between gap-2 bg-neutral-50 px-3 py-2 rounded-xl border border-neutral-200">
-              <span class="text-xs font-semibold">${esc(t.label)}</span>
-              <input type="number" step="0.01" min="0.01" max="100" data-bind="tier:${esc(p.partnerCode)}:${idx}" value="${Number((t.rate * 100).toFixed(4))}" class="w-24 min-h-[36px] px-2 py-1 rounded-lg border border-neutral-300 bg-white text-right font-bold text-xs" />
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else if (rule.type === 'PROGRESSIVE_SLAB') {
-      rateEditorHtml = `
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-neutral-600">ขั้นบันไดสะสม (Progressive Slab %)</div>
-          ${rule.brackets.map((b, idx) => `
-            <div class="flex items-center justify-between gap-2 bg-neutral-50 px-3 py-2 rounded-xl border border-neutral-200">
-              <span class="text-xs font-semibold">${esc(b.label)}</span>
-              <input type="number" step="0.01" min="0.01" max="100" data-bind="slab:${esc(p.partnerCode)}:${idx}" value="${Number((b.rate * 100).toFixed(4))}" class="w-24 min-h-[36px] px-2 py-1 rounded-lg border border-neutral-300 bg-white text-right font-bold text-xs" />
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else if (rule.type === 'MATRIX_PRICE_GRADE') {
-      rateEditorHtml = `
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-neutral-600">ตาราง 2D (ราคา × เกรด GOLD / SILVER %)</div>
-          ${rule.rows.map((r, rIdx) => `
-            <div class="bg-neutral-50 px-3 py-2 rounded-xl border border-neutral-200 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold">${esc(r.label)}</span>
-              <div class="flex items-center gap-2">
-                ${rule.allowedGrades.map((g) => `
-                  <label class="flex items-center gap-1 text-[11px]">
-                    <span class="font-bold">${esc(g)}</span>
-                    <input type="number" step="0.01" min="0.01" max="100" data-bind="grade:${esc(p.partnerCode)}:${rIdx}:${esc(g)}" value="${Number((r.ratesByGrade[g] * 100).toFixed(4))}" class="w-20 min-h-[34px] px-2 py-1 rounded-lg border border-neutral-300 bg-white text-right font-bold text-xs" />
-                  </label>
-                `).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else if (rule.type === 'MATRIX_PRICE_METRIC') {
-      rateEditorHtml = `
-        <div class="space-y-2">
-          <div class="text-xs font-bold text-neutral-600">ตาราง 2D (ราคา × สัดส่วน/ส่วนลด %)</div>
-          ${rule.rows.map((r, rIdx) => `
-            <div class="bg-neutral-50 p-2.5 rounded-xl border border-neutral-200 space-y-1.5">
-              <div class="text-xs font-bold text-neutral-800">${esc(r.label)}</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                ${r.columns.map((c, cIdx) => `
-                  <label class="flex items-center justify-between gap-1 bg-white px-2 py-1.5 rounded-lg border border-neutral-200 text-[11px]">
-                    <span>${esc(c.label)}</span>
-                    <input type="number" step="0.01" min="0.01" max="100" data-bind="matrix:${esc(p.partnerCode)}:${rIdx}:${cIdx}" value="${Number((c.rate * 100).toFixed(4))}" class="w-16 px-1.5 py-1 rounded border border-neutral-300 text-right font-bold" />
-                  </label>
-                `).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    } else {
-      rateEditorHtml = `<div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5">โหมด Case-by-Case Override (รอตัวเลขเรตมาตรฐาน)</div>`;
+  const errPartners = new Set((validationRes?.errors || []).map((e) => e.partnerCode));
+  const warnPartners = new Set((validationRes?.warnings || []).map((w) => w.partnerCode));
+
+  bar.innerHTML = orderedCodes.map((code) => {
+    const p = partnersMap[code];
+    const brand = BANK_BRAND[code] || { tabLabel: code, abbr: code.slice(0, 3), color: '#334155' };
+    const isActive = code === activeBankCode;
+    const isOverrideOnly = p?.commissionRule?.type === 'OVERRIDE_ONLY';
+    const hasError = errPartners.has(code);
+    const hasNotice = warnPartners.has(code) || isOverrideOnly;
+
+    let dotHtml = '';
+    if (hasError) {
+      dotHtml = `<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0" title="มีข้อผิดพลาดที่ต้องแก้"></span>`;
+    } else if (hasNotice) {
+      dotHtml = `<span class="w-2 h-2 rounded-full bg-amber-500 shrink-0" title="มีคำเตือนหรือโหมดพิเศษ"></span>`;
     }
 
     return `
-      <section class="rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-2">
-          <h2 class="text-sm font-extrabold text-neutral-900">${esc(p.displayName)}</h2>
-          <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">${esc(p.taxMode)}</span>
-        </div>
-        ${rateEditorHtml}
-        <div class="grid grid-cols-1 gap-2 pt-1">
-          <label class="block">
-            <span class="text-[11px] font-semibold text-neutral-500">ค่าโอน/ภาษี</span>
-            <input type="text" data-policy="${esc(p.partnerCode)}:transferFee" value="${esc(p.dealPolicies?.transferFee || '')}" class="mt-0.5 w-full min-h-[36px] px-2.5 py-1 rounded-lg border border-neutral-200 text-xs" />
-          </label>
-          <label class="block">
-            <span class="text-[11px] font-semibold text-neutral-500">เงื่อนไขคืนเงินจอง</span>
-            <input type="text" data-policy="${esc(p.partnerCode)}:refundPolicy" value="${esc(p.dealPolicies?.refundPolicy || '')}" class="mt-0.5 w-full min-h-[36px] px-2.5 py-1 rounded-lg border border-neutral-200 text-xs" />
-          </label>
-          <label class="block">
-            <span class="text-[11px] font-semibold text-neutral-500">การเบิกกุญแจ</span>
-            <input type="text" data-policy="${esc(p.partnerCode)}:keyPickupSla" value="${esc(p.dealPolicies?.keyPickupSla || '')}" class="mt-0.5 w-full min-h-[36px] px-2.5 py-1 rounded-lg border border-neutral-200 text-xs" />
-          </label>
-        </div>
-      </section>
+      <button type="button" role="tab" aria-selected="${isActive}" data-tab-code="${esc(code)}" class="bank-tab-btn ${isActive ? 'active' : ''}">
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${esc(brand.color)}"></span>
+        <span>${esc(brand.tabLabel)}</span>
+        ${dotHtml}
+      </button>
     `;
   }).join('');
 
-  root.querySelectorAll('input[data-bind]').forEach((inp) => {
+  bar.querySelectorAll('.bank-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeBankCode = btn.dataset.tabCode;
+      renderAll();
+    });
+  });
+}
+
+function renderActiveBankPanel() {
+  const panel = document.getElementById('bank-tab-panel');
+  if (!panel || !draftRules) return;
+
+  const p = draftRules.partners?.[activeBankCode];
+  if (!p) {
+    panel.innerHTML = '<div class="text-xs text-slate-500">ไม่พบข้อมูลธนาคาร</div>';
+    return;
+  }
+
+  const brand = BANK_BRAND[activeBankCode] || {
+    abbr: activeBankCode.slice(0, 3),
+    color: '#0f172a',
+    bg: '#f8fafc',
+    border: '#e2e8f0',
+  };
+  const rule = p.commissionRule || {};
+  let rateEditorHtml = '';
+
+  if (rule.type === 'FLAT') {
+    const baseNote =
+      rule.base === 'OFFER_MINUS_LAND_TAX'
+        ? 'คิดจาก (ราคาขาย - ประมาณการภาษีกรมที่ดิน) แล้วบวก VAT 7%'
+        : 'อัตราคงที่จากราคาขาย (รวม VAT 7%)';
+    rateEditorHtml = `
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-2">
+        <div class="text-xs font-bold text-slate-600">อัตราค่าคอมมิชชั่นมาตรฐาน (${esc(p.partnerCode)})</div>
+        <div class="rate-input-wrap">
+          <input type="number" step="0.01" min="0.01" max="100" data-bind="flat:${esc(p.partnerCode)}" value="${Number((rule.rate * 100).toFixed(4))}" class="rate-num-input" />
+          <span class="text-2xl font-black text-slate-500">%</span>
+        </div>
+        <div class="text-xs text-slate-500">${esc(baseNote)}</div>
+      </div>
+    `;
+  } else if (rule.type === 'WHOLE_TIER') {
+    rateEditorHtml = `
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-600">ขั้นบันไดตามราคาขาย (Whole-Price Tiers)</div>
+        <div class="tier-grid-3">
+          ${rule.tiers.map((t, idx) => `
+            <div class="tier-col space-y-1.5" style="border-left-color:${esc(brand.color)}">
+              <div class="rate-input-wrap">
+                <input type="number" step="0.01" min="0.01" max="100" data-bind="tier:${esc(p.partnerCode)}:${idx}" value="${Number((t.rate * 100).toFixed(4))}" class="rate-num-input" />
+                <span class="text-xl font-black text-slate-500">%</span>
+              </div>
+              <div class="text-sm font-extrabold text-slate-900">${esc(t.label)}</div>
+              <div class="text-[11px] text-slate-500">เรตทั้งก้อนเมื่อราคาเข้าช่วงนี้</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else if (rule.type === 'PROGRESSIVE_SLAB') {
+    rateEditorHtml = `
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-600">ขั้นบันไดสะสม (Progressive Slab)</div>
+        <div class="tier-grid-3">
+          ${rule.brackets.map((b, idx) => `
+            <div class="tier-col space-y-1.5" style="border-left-color:${esc(brand.color)}">
+              <div class="rate-input-wrap">
+                <input type="number" step="0.01" min="0.01" max="100" data-bind="slab:${esc(p.partnerCode)}:${idx}" value="${Number((b.rate * 100).toFixed(4))}" class="rate-num-input" />
+                <span class="text-xl font-black text-slate-500">%</span>
+              </div>
+              <div class="text-sm font-extrabold text-slate-900">${esc(b.label)}</div>
+              <div class="text-[11px] text-slate-500">คิดสะสมเฉพาะส่วนเงินต้นในช่วงนี้</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else if (rule.type === 'MATRIX_PRICE_GRADE') {
+    rateEditorHtml = `
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × เกรดทรัพย์ GOLD / SILVER)</div>
+        <div class="space-y-2.5">
+          ${rule.rows.map((r, rIdx) => `
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-sm font-extrabold text-slate-900">${esc(r.label)}</div>
+              <div class="flex flex-wrap items-center gap-4">
+                ${rule.allowedGrades.map((g) => `
+                  <label class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</span>
+                    <input type="number" step="0.01" min="0.01" max="100" data-bind="grade:${esc(p.partnerCode)}:${rIdx}:${esc(g)}" value="${Number((r.ratesByGrade[g] * 100).toFixed(4))}" class="rate-num-input-sm" />
+                    <span class="text-base font-black text-slate-500">%</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else if (rule.type === 'MATRIX_PRICE_METRIC') {
+    rateEditorHtml = `
+      <div class="space-y-3">
+        <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × สัดส่วน/ส่วนลดจากราคาประกาศ)</div>
+        <div class="space-y-3">
+          ${rule.rows.map((r, rIdx) => `
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5">
+              <div class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-1.5">${esc(r.label)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${r.columns.map((c, cIdx) => `
+                  <label class="flex items-center justify-between gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200">
+                    <span class="text-xs font-semibold text-slate-700">${esc(c.label)}</span>
+                    <span class="inline-flex items-baseline gap-1 shrink-0">
+                      <input type="number" step="0.01" min="0.01" max="100" data-bind="matrix:${esc(p.partnerCode)}:${rIdx}:${cIdx}" value="${Number((c.rate * 100).toFixed(4))}" class="rate-num-input-sm" />
+                      <span class="text-sm font-black text-slate-500">%</span>
+                    </span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else {
+    rateEditorHtml = `
+      <div class="rounded-2xl border border-amber-300 bg-amber-50 p-4 flex items-start gap-3">
+        <span class="text-xl">⚠️</span>
+        <div class="space-y-1">
+          <div class="text-sm font-extrabold text-amber-950">โหมด Case-by-Case Override (รอตัวเลขเรตมาตรฐาน)</div>
+          <p class="text-xs text-amber-800">ยังไม่มีตารางเรตมาตรฐานสำหรับธนาคารนี้ ระบบจะเปิดให้กรอกเรตเฉพาะรายหลังผ่านปุ่ม Override ในหน้าแคตตาล็อก (ติดต่อพี่ลิลลี่)</p>
+        </div>
+      </div>
+    `;
+  }
+
+  panel.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-sm tracking-tight shrink-0 border" style="background:${esc(brand.bg)}; color:${esc(brand.color)}; border-color:${esc(brand.border)}">
+            ${esc(brand.abbr)}
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-[1.375rem] sm:text-2xl font-extrabold text-slate-900 leading-tight truncate">${esc(p.displayName)}</h2>
+            <div class="text-xs text-slate-500 mt-0.5">รหัสอ้างอิง: <span class="font-mono font-semibold">${esc(p.partnerCode)}</span></div>
+          </div>
+        </div>
+        <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 shrink-0">${esc(p.taxMode)}</span>
+      </div>
+
+      ${rateEditorHtml}
+
+      <div class="pt-3 border-t border-slate-100 space-y-3">
+        <div class="text-xs font-extrabold text-slate-700">📌 เงื่อนไขดีล &amp; การเบิกกุญแจ (${esc(p.partnerCode)})</div>
+        <div class="grid grid-cols-1 gap-2.5">
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-500">ค่าโอน / ภาษี</span>
+            <input type="text" data-policy="${esc(p.partnerCode)}:transferFee" value="${esc(p.dealPolicies?.transferFee || '')}" class="mt-1 w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-amber-400" />
+          </label>
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-500">เงื่อนไขคืนเงินจอง</span>
+            <input type="text" data-policy="${esc(p.partnerCode)}:refundPolicy" value="${esc(p.dealPolicies?.refundPolicy || '')}" class="mt-1 w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-amber-400" />
+          </label>
+          <label class="block">
+            <span class="text-[11px] font-semibold text-slate-500">การเบิกกุญแจ (SLA)</span>
+            <input type="text" data-policy="${esc(p.partnerCode)}:keyPickupSla" value="${esc(p.dealPolicies?.keyPickupSla || '')}" class="mt-1 w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-amber-400" />
+          </label>
+        </div>
+      </div>
+    </div>
+  `;
+
+  panel.querySelectorAll('input[data-bind]').forEach((inp) => {
     inp.addEventListener('input', (e) => {
       const [kind, pCode, a, b] = e.target.dataset.bind.split(':');
       const dec = Number(e.target.value) / 100;
-      const p = draftRules.partners[pCode];
-      if (!p) return;
-      if (kind === 'flat') p.commissionRule.rate = dec;
-      if (kind === 'tier') p.commissionRule.tiers[Number(a)].rate = dec;
-      if (kind === 'slab') p.commissionRule.brackets[Number(a)].rate = dec;
-      if (kind === 'grade') p.commissionRule.rows[Number(a)].ratesByGrade[b] = dec;
-      if (kind === 'matrix') p.commissionRule.rows[Number(a)].columns[Number(b)].rate = dec;
-      renderValidationBanner();
+      const partner = draftRules.partners[pCode];
+      if (!partner) return;
+      if (kind === 'flat') partner.commissionRule.rate = dec;
+      if (kind === 'tier') partner.commissionRule.tiers[Number(a)].rate = dec;
+      if (kind === 'slab') partner.commissionRule.brackets[Number(a)].rate = dec;
+      if (kind === 'grade') partner.commissionRule.rows[Number(a)].ratesByGrade[b] = dec;
+      if (kind === 'matrix') partner.commissionRule.rows[Number(a)].columns[Number(b)].rate = dec;
+      const valRes = renderValidationBanner();
+      renderTabs(valRes);
     });
   });
 
-  root.querySelectorAll('input[data-policy]').forEach((inp) => {
+  panel.querySelectorAll('input[data-policy]').forEach((inp) => {
     inp.addEventListener('input', (e) => {
       const [pCode, field] = e.target.dataset.policy.split(':');
       if (draftRules.partners[pCode]?.dealPolicies) {
         draftRules.partners[pCode].dealPolicies[field] = e.target.value;
       }
-      renderValidationBanner();
+      const valRes = renderValidationBanner();
+      renderTabs(valRes);
     });
   });
+}
 
-  renderValidationBanner();
+function renderAll() {
+  const annInput = document.getElementById('input-announcement');
+  if (annInput && draftRules) {
+    annInput.value = draftRules.announcement?.text || '';
+  }
+  const valRes = renderValidationBanner();
+  renderTabs(valRes);
+  renderActiveBankPanel();
 }
 
 async function init() {
@@ -214,7 +386,7 @@ async function init() {
 
     draftRules = data.rules;
     if (mainEl) mainEl.classList.remove('hidden');
-    renderRateTable();
+    renderAll();
   } catch (err) {
     if (gateEl) {
       gateEl.classList.remove('hidden');
@@ -224,6 +396,7 @@ async function init() {
   }
 
   document.getElementById('input-announcement')?.addEventListener('input', (e) => {
+    if (!draftRules) return;
     if (!draftRules.announcement) draftRules.announcement = {};
     draftRules.announcement.text = e.target.value;
   });
@@ -235,7 +408,7 @@ async function init() {
       renderValidationBanner();
       return;
     }
-    if (statusEl) statusEl.textContent = 'กำลังบันทึกขึ้น Cloud R2...';
+    if (statusEl) statusEl.textContent = 'กำลังบันทึกข้อมูลทั้ง 9 ธนาคารขึ้น Cloud R2...';
     try {
       const res = await fetch(`${API_BASE}/api/commission/rules`, {
         method: 'POST',
@@ -247,7 +420,7 @@ async function init() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'บันทึกไม่สำเร็จ');
-      if (statusEl) statusEl.textContent = `✅ บันทึกและประกาศใช้งานแล้ว (${data.updatedAt} โดย ${data.updatedBy})`;
+      if (statusEl) statusEl.textContent = `✅ บันทึกครบทั้ง 9 ธนาคารและประกาศใช้งานแล้ว (${data.updatedAt} โดย ${data.updatedBy})`;
     } catch (err) {
       if (statusEl) statusEl.textContent = `❌ ${err.message}`;
     }
