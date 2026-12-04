@@ -168,6 +168,7 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
 
   const propId = String(prop.id || prop.code || '').trim();
   const savedOverride = ctx.overrides?.[propId] || {};
+  const showAdminControls = Boolean(ctx.canEdit && options.isAdminView !== false);
 
   const defaultAsking = parsePriceNum(prop.original_price) || parsePriceNum(prop.price) || 3000000;
   const defaultOffer = parsePriceNum(prop.special_price) || parsePriceNum(prop.price) || defaultAsking;
@@ -197,7 +198,7 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
         state.splitPreset === 'CUSTOM'
           ? [{ role: 'SALES', label: `Sales กำหนดเอง (${state.customSalesPct}%)`, sharePct: Number(state.customSalesPct) / 100 }]
           : null,
-      leadShareMode: state.leadShareMode,
+      leadShareMode: showAdminControls ? state.leadShareMode : 'NONE',
       overrideRate: state.overrideRatePct !== '' && state.overrideRatePct != null ? Number(state.overrideRatePct) / 100 : null,
       overrideGross: state.overrideGross !== '' && state.overrideGross != null ? Number(state.overrideGross) : null,
     };
@@ -309,14 +310,16 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
               </select>
             </label>
 
-            <label class="block">
-              <span class="block text-[11px] font-semibold text-neutral-600 mb-1">ส่วนแบ่งคุณบัว (มีผล 1 ธ.ค. 69)</span>
-              <select id="comm-lead" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white">
-                <option value="NONE" ${state.leadShareMode === 'NONE' ? 'selected' : ''}>ไม่มี (0%)</option>
-                <option value="TEAM_POSTED" ${state.leadShareMode === 'TEAM_POSTED' ? 'selected' : ''}>น้องในทีมโพสต์ (1%)</option>
-                <option value="SELF_POSTED" ${state.leadShareMode === 'SELF_POSTED' ? 'selected' : ''}>บัวโพสต์เองส่งต่อ (3%)</option>
-              </select>
-            </label>
+            ${showAdminControls ? `
+              <label class="block">
+                <span class="block text-[11px] font-semibold text-neutral-600 mb-1">ส่วนแบ่งคุณบัว (มีผล 1 ธ.ค. 69)</span>
+                <select id="comm-lead" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white">
+                  <option value="NONE" ${state.leadShareMode === 'NONE' ? 'selected' : ''}>ไม่มี (0%)</option>
+                  <option value="TEAM_POSTED" ${state.leadShareMode === 'TEAM_POSTED' ? 'selected' : ''}>น้องในทีมโพสต์ (1%)</option>
+                  <option value="SELF_POSTED" ${state.leadShareMode === 'SELF_POSTED' ? 'selected' : ''}>บัวโพสต์เองส่งต่อ (3%)</option>
+                </select>
+              </label>
+            ` : ''}
 
             ${state.splitPreset === 'CUSTOM' ? `
               <label class="block sm:col-span-2">
@@ -326,7 +329,7 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
             ` : ''}
           </div>
 
-          ${ctx.canEdit ? `
+          ${showAdminControls ? `
             <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold text-indigo-900">🛡️ Case-by-Case Override (Admin / พี่ลิลลี่ / ครูเจี๊ยบ)</span>

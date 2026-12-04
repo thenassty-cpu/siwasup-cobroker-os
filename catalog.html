@@ -3120,8 +3120,8 @@
           host.classList.add('hidden');
           return;
         }
-        import('./js/commission_audit_ui.js?v=20261205-0250')
-          .then((mod) => mod.renderPropertyCommissionBridge(host, p, { isClient: false }))
+        import('./js/commission_audit_ui.js?v=20261205-0255')
+          .then((mod) => mod.renderPropertyCommissionBridge(host, p, { isClient: false, isAdminView: currentMode === 'owner' }))
           .catch((e) => console.warn('[CommissionBridge] load skipped:', e));
       })();
 
