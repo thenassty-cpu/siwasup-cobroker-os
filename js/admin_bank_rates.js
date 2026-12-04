@@ -159,12 +159,13 @@ function renderValidationBanner() {
 
   if (!res.valid) {
     pillBox.innerHTML = `
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-xs font-bold">
-        ❌ พบข้อผิดพลาด ${res.errors.length} จุด (ห้ามบันทึก)
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+        <span>พบข้อผิดพลาด ${res.errors.length} จุด (ห้ามบันทึก)</span>
       </span>
     `;
     if (detailsBox) {
-      detailsBox.className = 'rounded-2xl border border-rose-300 bg-rose-50 p-3.5 text-xs text-rose-900 space-y-1';
+      detailsBox.className = 'rounded-2xl border border-rose-200 bg-rose-50/70 p-3.5 text-xs text-rose-900 space-y-1';
       detailsBox.innerHTML =
         `<div class="font-bold">รายการที่ต้องแก้ไขก่อนบันทึก:</div>` +
         res.errors.map((e) => `<div>• [${esc(e.code)}] ${esc(e.path)}: ${esc(e.message)}</div>`).join('');
@@ -172,11 +173,13 @@ function renderValidationBanner() {
   } else if (res.warnings.length > 0) {
     pillBox.innerHTML = `
       <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
-          ✅ ผ่านเกณฑ์พร้อมบันทึก
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>ผ่านเกณฑ์พร้อมบันทึก</span>
         </span>
-        <button type="button" id="btn-toggle-warn-capsule" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] font-bold transition-colors">
-          <span>⚠️ คำเตือน ${res.warnings.length} จุด</span>
+        <button type="button" id="btn-toggle-warn-capsule" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-bold transition-colors">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>คำเตือน ${res.warnings.length} จุด</span>
           <span>${warningsExpanded ? '▲' : '▼'}</span>
         </button>
       </div>
@@ -187,7 +190,7 @@ function renderValidationBanner() {
     });
     if (detailsBox) {
       if (warningsExpanded) {
-        detailsBox.className = 'rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-1';
+        detailsBox.className = 'rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-900 space-y-1';
         detailsBox.innerHTML =
           `<div class="font-bold">คำเตือนเชิงข้อมูล (ไม่มีผลต่อการคำนวณ):</div>` +
           res.warnings.map((w) => `<div>• [${esc(w.code)}] ${esc(w.message)}</div>`).join('');
@@ -198,8 +201,9 @@ function renderValidationBanner() {
     }
   } else {
     pillBox.innerHTML = `
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold">
-        ✅ ตรวจสอบช่วงราคาและเรตทั้ง 9 ธนาคารผ่าน 100%
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>ตรวจสอบช่วงราคาและเรตทั้ง 9 ธนาคารผ่าน 100%</span>
       </span>
     `;
     if (detailsBox) {
@@ -448,7 +452,10 @@ function renderActiveBankPanel() {
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="btn-reset-active-bank" class="${isBankModified ? '' : 'hidden'} min-h-[34px] px-3 py-1 rounded-full border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 text-[11px] font-bold transition-colors">↺ คืนค่าเดิม (${esc(brand.tabLabel)})</button>
+          <button type="button" id="btn-reset-active-bank" class="${isBankModified ? '' : 'hidden'} min-h-[34px] px-3 py-1 rounded-full border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 text-[11px] font-bold transition-colors inline-flex items-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>คืนค่าเดิม (${esc(brand.tabLabel)})</span>
+          </button>
           <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">${esc(p.taxMode)}</span>
         </div>
       </div>
@@ -456,7 +463,10 @@ function renderActiveBankPanel() {
       ${rateEditorHtml}
 
       <div class="pt-3 border-t border-slate-100 space-y-3">
-        <div class="text-xs font-extrabold text-slate-700">📌 เงื่อนไขดีล &amp; การเบิกกุญแจ (${esc(p.partnerCode)})</div>
+        <div class="inline-flex items-center gap-2 text-xs font-extrabold text-slate-700">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-slate-600 shrink-0"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
+          <span>เงื่อนไขดีล &amp; การเบิกกุญแจ (${esc(p.partnerCode)})</span>
+        </div>
         <div class="grid grid-cols-1 gap-2.5">
           <label class="block">
             <span class="text-[11px] font-semibold text-slate-500">ค่าโอน / ภาษี</span>
