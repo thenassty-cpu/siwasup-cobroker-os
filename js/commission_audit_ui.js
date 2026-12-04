@@ -331,6 +331,11 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
     containerEl.querySelector('#comm-toggle-btn')?.addEventListener('click', () => {
       state.expanded = !state.expanded;
       render();
+      if (state.expanded) {
+        setTimeout(() => {
+          containerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 40);
+      }
     });
     containerEl.querySelector('#comm-offer')?.addEventListener('change', (e) => {
       state.offerPrice = Number(e.target.value) || defaultOffer;
