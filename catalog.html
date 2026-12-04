@@ -442,6 +442,12 @@
               <span id="header-lobby-pending-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px] font-black leading-tight">0</span>
             </a>
 
+            <!-- ปุ่มเข้าหน้าตารางเรตค่าคอมฯ ธนาคาร (กูล / ครูเจี๊ยบ / พี่ลิลลี่ / พี่ต้น) -->
+            <a id="btn-header-bank-rates" href="admin_bank_rates.html" target="_blank" rel="noopener" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-amber-500/40 text-[#E5C985] items-center gap-1 transition cursor-pointer active:scale-95 shrink-0" title="ตั้งค่าตารางเรตค่าคอมฯ ธนาคาร (Admin Rate Table)">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              <span class="hidden sm:inline font-bold">เรตแบงก์</span>
+            </a>
+
             <!-- ปุ่มกุญแจ NPA -->
             <button id="btn-header-npa-key" type="button" onclick="openNpaKeyModal()" class="h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 flex items-center gap-1 transition cursor-pointer active:scale-95 shrink-0" title="ระบบเบิกกุญแจ NPA & Messenger">
               <span class="text-[#D4BC8B]">🔑</span>
@@ -1549,12 +1555,18 @@
       const isOwnerView = (typeof currentMode === 'undefined' || currentMode === 'owner');
       const showAdmin = Boolean(isAdm) && !isClient && isOwnerView;
       const hdrBtn = document.getElementById('btn-header-admin-lobby');
+      const bankRatesBtn = document.getElementById('btn-header-bank-rates');
       const hdrBadge = document.getElementById('header-lobby-pending-badge');
       const profBox = document.getElementById('profile-admin-lobby-box');
       const profBadge = document.getElementById('profile-lobby-pending-badge');
       if (hdrBtn) {
         hdrBtn.classList.toggle('hidden', !showAdmin);
         hdrBtn.classList.toggle('flex', showAdmin);
+      }
+      if (bankRatesBtn) {
+        const showRates = (showAdmin || Boolean(window._siwasupCanEditBankRates)) && !isClient && isOwnerView;
+        bankRatesBtn.classList.toggle('hidden', !showRates);
+        bankRatesBtn.classList.toggle('flex', showRates);
       }
       if (hdrBadge) {
         hdrBadge.textContent = String(count);
@@ -1629,6 +1641,14 @@
             me.member.role === 'admin'
           );
           const mPerms = (me.member && me.member.permissions) ? me.member.permissions : {};
+          window._siwasupCanEditBankRates = !isCustomerOnly && (
+            Boolean(window._siwasupVerifiedIsAdmin) ||
+            Boolean(mPerms.commissionEditor) ||
+            Boolean(mPerms.executiveAuthority) ||
+            Boolean(mPerms.systemAdmin) ||
+            code === 'SA002' ||
+            id === 'app_office_003'
+          );
           window._siwasupCanSwitchRoles = !isCustomerOnly && (
             Boolean(window._siwasupVerifiedIsAdmin) ||
             Boolean(mPerms.systemAdmin) ||
