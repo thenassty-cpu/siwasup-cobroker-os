@@ -7560,26 +7560,39 @@
     (function prefetchLiveAgentProfile() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const ref = (params.get('ref') || localStorage.getItem('siwasup_referred_by') || '').trim();
-        if (!ref || ['SW000', 'SW001', 'SA000', 'SA001'].includes(ref.toUpperCase())) return;
-        fetch(`https://siwasup-cobroker-os.onrender.com/api/agent/public-card?ref=${encodeURIComponent(ref)}`)
+        const ref = (params.get('ref') || params.get('agent') || localStorage.getItem('siwasup_referred_by') || '').trim();
+        const upper = ref.toUpperCase();
+        if (!upper || ['SW000', 'SA000'].includes(upper)) return;
+        fetch(`https://siwasup-cobroker-os.onrender.com/api/agent/public-card?ref=${encodeURIComponent(upper)}`)
           .then(r => r.ok ? r.json() : null)
           .then(data => {
             if (data && data.found && data.agent) {
               const ag = data.agent;
-              const cleanName = (ag.name || '').replace(/^(นาย|นางสาว|นาง)\s*/, '');
-              const firstName = cleanName.split(' ')[0] || cleanName;
-              window._liveAgentProfileCache[ref.toUpperCase()] = {
-                agentId: ag.code || ref,
-                name: ag.name || ag.nickname || `ตัวแทน ${ref}`,
-                shortName: ag.nickname ? `คุณ${ag.nickname}` : (firstName ? `คุณ${firstName}` : `ตัวแทน ${ref}`),
-                tier: 'active',
-                publicTitle: 'Verified Property Consultant',
-                badgeClass: 'bg-neutral-900 text-[#C2A460] border border-neutral-700',
-                avatar: ag.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
-                phone: ag.phone || '094-462-9796',
-                lineId: ag.line_id || ''
-              };
+              if (AGENT_PROFILES[upper]) {
+                if (ag.avatar) AGENT_PROFILES[upper].avatar = ag.avatar;
+                if (ag.line_id) AGENT_PROFILES[upper].lineId = ag.line_id;
+                window._liveAgentProfileCache[upper] = AGENT_PROFILES[upper];
+              } else {
+                const cleanName = (ag.name || '').replace(/^(นาย|นางสาว|นาง)\s*/, '');
+                const firstName = cleanName.split(' ')[0] || cleanName;
+                window._liveAgentProfileCache[upper] = {
+                  agentId: ag.code || upper,
+                  name: ag.name || ag.nickname || `ตัวแทน ${upper}`,
+                  shortName: ag.nickname ? `คุณ${ag.nickname}` : (firstName ? `คุณ${firstName}` : `ตัวแทน ${upper}`),
+                  tier: 'active',
+                  publicTitle: 'Verified Property Consultant',
+                  badgeClass: 'bg-neutral-900 text-[#C2A460] border border-neutral-700',
+                  avatar: ag.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
+                  phone: ag.phone || '094-462-9796',
+                  lineId: ag.line_id || ''
+                };
+              }
+              if (ag.avatar) {
+                const sAv = document.getElementById('sticky-agent-avatar');
+                if (sAv && sAv.src.includes('unsplash.com')) sAv.src = ag.avatar;
+                const dAv = document.getElementById('detail-card-agent-avatar');
+                if (dAv && dAv.src.includes('unsplash.com')) dAv.src = ag.avatar;
+              }
             }
           }).catch(() => {});
       } catch (e) {}

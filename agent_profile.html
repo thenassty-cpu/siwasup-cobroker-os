@@ -641,15 +641,17 @@
       }
 
       const code = customName ? customCode : (getParam("code") || getParam("agent") || getParam("ref") || "S98").toUpperCase();
-      const applicantId = getParam("id");
-      if (applicantId || customPhone) {
-        fetch(`https://siwasup-cobroker-os.onrender.com/api/lobby/status?id=${encodeURIComponent(applicantId || '')}&phone=${encodeURIComponent(customPhone || '')}`, { cache: 'no-store' })
+      if (code && !["SW000", "SA000", "STAFF"].includes(code)) {
+        fetch(`https://siwasup-cobroker-os.onrender.com/api/agent/public-card?ref=${encodeURIComponent(code)}`, { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .then(data => {
-            if (data && data.applicant && data.applicant.avatar) {
+            if (data && data.found && data.agent && data.agent.avatar) {
               const av = document.getElementById("agentAvatar");
-              if (av && (!getParam("avatar"))) av.src = data.applicant.avatar;
-              if (AGENTS[code]) AGENTS[code].avatar = data.applicant.avatar;
+              const paramAv = getParam("avatar") || "";
+              if (av && (!paramAv || paramAv.includes("unsplash.com"))) {
+                av.src = data.agent.avatar;
+              }
+              if (AGENTS[code]) AGENTS[code].avatar = data.agent.avatar;
             }
           }).catch(() => {});
       }
