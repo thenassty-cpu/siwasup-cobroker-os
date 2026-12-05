@@ -334,11 +334,11 @@
         <div style="margin-top:6px;">( <span class="sign-name">บริษัท ศิวาทรัพย์ จำกัด</span> )</div>
       </div>
 
-      <!-- พยาน 1 (พยานฝ่ายบริษัท) -->
+      <!-- พยาน 1 -->
       <div class="sign-box">
         <div>ลงชื่อ ................................................................ พยาน</div>
-        <div style="margin-top:6px;">( <span id="witness-1-name" class="sign-name">นางสาว บัว ศิวาทรัพย์</span> )</div>
-        <div class="agent-tag">ตัวแทนผู้มีอำนาจฝ่ายบริหาร ศิวาทรัพย์</div>
+        <div style="margin-top:6px;">( <span id="witness-1-name" class="sign-name">................................................................</span> )</div>
+        <div class="agent-tag">พยาน (ลงชื่อกำกับ ณ วันทำสัญญา)</div>
       </div>
 
       <!-- พยาน 2 / ตัวแทนขาย (Agent) -->
@@ -427,20 +427,22 @@
       if (idcard) document.getElementById('buyer-idcard').textContent = idcard;
       if (phone) document.getElementById('buyer-phone').textContent = phone;
 
-      // 3. Witness 1
-      const witness1 = params.get('witness1') || localStorage.getItem('siwasup_default_witness') || 'นางสาว บัว ศิวาทรัพย์';
-      document.getElementById('witness-1-name').textContent = witness1;
+      // 3. Witness 1 (blank dotted line by default for on-site signing)
+      const witness1 = params.get('witness1') || localStorage.getItem('siwasup_default_witness') || '';
+      if (witness1) {
+        document.getElementById('witness-1-name').textContent = witness1;
+      }
 
       // 4. Agent Info (Witness 2 / Coordinator)
       let agentName = params.get('agent') || '';
-      let agentCode = params.get('agent_code') || localStorage.getItem('siwasup_agent_ref') || 'AG-09';
+      let agentCode = params.get('agent_code') || localStorage.getItem('siwasup_agent_ref') || 'SW000';
       let agentPhone = params.get('agent_phone') || '';
 
       if (!agentName) {
-        // Fallback default lookup
-        if (agentCode === 'AG-09' || agentCode === 'S90') {
-          agentName = 'คุณณัฐ ระวังภัย';
-          agentPhone = '092-456-7890';
+        if (agentCode === 'SA000') {
+          agentName = 'NASSTY';
+        } else if (agentCode === 'SW000') {
+          agentName = 'ศิวาทรัพย์ แอสเซท (สำนักงานใหญ่)';
         } else {
           agentName = `ตัวแทนรหัส ${agentCode}`;
         }
@@ -500,6 +502,17 @@
       }
       if (idcard) document.getElementById('buyer-idcard').textContent = idcard;
       if (phone) document.getElementById('buyer-phone').textContent = phone;
+
+      const curWitness = document.getElementById('witness-1-name').textContent.replace(/\./g, '').trim();
+      const witness = prompt('กรอกชื่อพยาน (ถ้ายังไม่มีปล่อยว่างได้):', curWitness);
+      if (witness !== null) {
+        const cleanW = witness.trim();
+        document.getElementById('witness-1-name').textContent = cleanW || '................................................................';
+        try {
+          if (cleanW) localStorage.setItem('siwasup_default_witness', cleanW);
+          else localStorage.removeItem('siwasup_default_witness');
+        } catch(e) {}
+      }
 
       // Save to localStorage for next contracts
       try {

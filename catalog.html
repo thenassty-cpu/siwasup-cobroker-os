@@ -1317,19 +1317,45 @@
       const depositNum = parsePriceNumber(calcDeposit(p.price));
       
       // Auto-resolve Agent Info from current session / profile
-      let agentCode = (typeof getActiveAgentRef === 'function') ? getActiveAgentRef() : (localStorage.getItem('siwasup_agent_ref') || 'AG-09');
+      let agentCode = (typeof getActiveAgentRef === 'function') ? getActiveAgentRef() : (localStorage.getItem('siwasup_agent_ref') || 'SW000');
       let agentName = '';
       let agentPhone = '';
-      if (window.SiwasupAgents && window.SiwasupAgents.find) {
-        const ag = window.SiwasupAgents.find(agentCode) || window.SiwasupAgents.find('S90');
+
+      // 1. Prefer live verified LINE session (except in client/white-label mode)
+      const verified = (currentMode !== 'client' && !isWhiteLabelMode()) ? window._siwasupVerifiedMember : null;
+      if (verified) {
+        const vId = String(verified.id || '').toLowerCase();
+        if (agentCode === 'SA000' || vId === 'app_office_004') {
+          agentName = 'NASSTY';
+          agentPhone = verified.phone || '';
+        } else {
+          agentName = verified.name || verified.full_name || verified.displayName || '';
+          agentPhone = verified.phone || '';
+        }
+      }
+
+      // 2. Lookup in SiwasupAgents directory (no S90 cross-fallback)
+      if (!agentName && window.SiwasupAgents && window.SiwasupAgents.find) {
+        const ag = window.SiwasupAgents.find(agentCode);
         if (ag) {
           agentName = ag.name || '';
           agentPhone = ag.phone || '';
         }
       }
+
+      // 3. Explicit internal / head-office fallbacks
       if (!agentName) {
-        agentName = (agentCode === 'AG-09' || agentCode === 'S90') ? 'คุณณัฐ ระวังภัย' : `ตัวแทนรหัส ${agentCode}`;
-        agentPhone = '092-456-7890';
+        if (agentCode === 'SA000') {
+          agentName = 'NASSTY';
+        } else if (agentCode === 'SW000') {
+          agentName = 'ศิวาทรัพย์ แอสเซท (สำนักงานใหญ่)';
+        } else if (typeof getAgentProfile === 'function') {
+          const prof = getAgentProfile(agentCode);
+          agentName = (prof && prof.name) ? prof.name : `ตัวแทนรหัส ${agentCode}`;
+          agentPhone = (prof && prof.phone) ? prof.phone : '';
+        } else {
+          agentName = `ตัวแทนรหัส ${agentCode}`;
+        }
       }
 
       // Auto-resolve Pinned Customer Info (if stickied)
@@ -1343,7 +1369,7 @@
         if (stick.phone) buyerPhone = stick.phone;
       } catch(e) {}
 
-      const witness1 = localStorage.getItem('siwasup_default_witness') || 'นางสาว บัว ศิวาทรัพย์';
+      const witness1 = localStorage.getItem('siwasup_default_witness') || '';
 
       const contractCode = (currentMode === 'client' || isWhiteLabelMode()) ? maskClientPropCode(p.id) : p.id;
       return `assets/documents/siwasup_sales_contract.html?code=${encodeURIComponent(contractCode)}&title=${encodeURIComponent(cleanTitle)}&price=${priceNum}&deposit=${depositNum}&size=${encodeURIComponent(p.size || '-')}&loc=${encodeURIComponent(p.location || 'กรุงเทพฯ และปริมณฑล')}&agent=${encodeURIComponent(agentName)}&agent_code=${encodeURIComponent(agentCode)}&agent_phone=${encodeURIComponent(agentPhone)}&buyer=${encodeURIComponent(buyerName)}&idcard=${encodeURIComponent(buyerIdCard)}&phone=${encodeURIComponent(buyerPhone)}&witness1=${encodeURIComponent(witness1)}`;
