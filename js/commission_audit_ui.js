@@ -227,12 +227,13 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
     containerEl.innerHTML = `
       <button type="button" id="comm-open-modal-btn" class="mt-2 w-full min-h-[44px] rounded-2xl border border-amber-300/90 bg-gradient-to-r from-amber-50 to-white hover:from-amber-100/80 px-3.5 py-2.5 flex items-center justify-between gap-2 text-left shadow-2xs transition-all active:scale-[0.99]">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-xs font-extrabold text-amber-950">🧮 คอมฯ &amp; กติกา ${esc(partner.displayName)}</span>
+          <span class="text-xs font-extrabold text-amber-950 inline-flex items-center gap-1.5"><i data-lucide="calculator" class="w-4 h-4 stroke-[1.75] text-current shrink-0"></i><span>คอมฯ &amp; กติกา ${esc(partner.displayName)}</span></span>
           ${summaryBadge}
         </div>
         <span class="text-xs font-extrabold text-amber-800 shrink-0">เปิดดูสูตรคิด ↗</span>
       </button>
     `;
+    if (window.lucide) window.lucide.createIcons();
 
     containerEl.querySelector('#comm-open-modal-btn')?.addEventListener('click', () => {
       openAuditModal();
@@ -264,14 +265,14 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
       <div class="modal-card relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-neutral-200 p-0 overflow-hidden flex flex-col" style="max-height: 88vh; max-height: 88dvh;">
         <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
-            <div class="text-sm font-extrabold text-neutral-900 truncate">🧮 ${esc(partner.displayName)}</div>
+            <div class="text-sm font-extrabold text-neutral-900 truncate flex items-center gap-1.5"><i data-lucide="calculator" class="w-5 h-5 stroke-[1.75] text-current shrink-0"></i><span>${esc(partner.displayName)}</span></div>
             <div class="text-[11px] text-neutral-500 font-mono truncate">รหัสทรัพย์: ${esc(propId || '-')}</div>
           </div>
           <button type="button" id="comm-modal-close-top" class="w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold flex items-center justify-center shrink-0">✕</button>
         </div>
 
         <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 text-xs text-neutral-800 custom-scrollbar" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;">
-          ${announcement ? `<div class="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 text-[11px] text-blue-900 leading-relaxed">📢 ${esc(announcement)}</div>` : ''}
+          ${announcement ? `<div class="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 text-[11px] text-blue-900 leading-relaxed flex items-start gap-1.5"><i data-lucide="megaphone" class="w-4 h-4 stroke-[1.75] text-current shrink-0 mt-0.5"></i><span>${esc(announcement)}</span></div>` : ''}
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <label class="block">
@@ -332,7 +333,7 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
           ${showAdminControls ? `
             <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-indigo-900">🛡️ Case-by-Case Override (Admin / พี่ลิลลี่ / ครูเจี๊ยบ)</span>
+                <span class="text-[11px] font-bold text-indigo-900 inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 stroke-[1.75] text-current shrink-0"></i><span>Case-by-Case Override (Admin / พี่ลิลลี่ / ครูเจี๊ยบ)</span></span>
                 <a href="admin_bank_rates.html" target="_blank" class="text-[11px] font-bold text-indigo-700 underline">ตั้งค่าตารางเรตกลาง ↗</a>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -351,13 +352,13 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
 
           ${deal && deal.warnings.length > 0 ? `
             <div class="space-y-1">
-              ${deal.warnings.map((w) => `<div class="rounded-lg bg-amber-100/80 border border-amber-300 px-2.5 py-1.5 text-[11px] font-semibold text-amber-950">⚠️ ${esc(WARNING_LABELS_TH[w] || w)}</div>`).join('')}
+              ${deal.warnings.map((w) => `<div class="rounded-lg bg-amber-100/80 border border-amber-300 px-2.5 py-1.5 text-[11px] font-semibold text-amber-950 flex items-start gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4 stroke-[1.75] text-current shrink-0 mt-0.5"></i><span>${esc(WARNING_LABELS_TH[w] || w)}</span></div>`).join('')}
             </div>
           ` : ''}
 
           ${deal && deal.breakdown.length > 0 ? `
             <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden">
-              <div class="bg-neutral-100 px-3 py-1.5 text-[11px] font-extrabold text-neutral-700">📋 วิธีคิดทีละบรรทัด (Formula Breakdown Audit Card)</div>
+              <div class="bg-neutral-100 px-3 py-1.5 text-[11px] font-extrabold text-neutral-700 flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4 stroke-[1.75] text-current shrink-0"></i><span>วิธีคิดทีละบรรทัด (Formula Breakdown Audit Card)</span></div>
               <div class="divide-y divide-neutral-100">
                 ${deal.breakdown.map((row) => `
                   <div class="px-3 py-2 flex items-start justify-between gap-2">
@@ -373,7 +374,7 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
           ` : ''}
 
           <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-3 space-y-1 text-[11px] text-neutral-700">
-            <div class="font-bold text-neutral-900">📌 กติกาดีล ${esc(partner.displayName)}</div>
+            <div class="font-bold text-neutral-900 flex items-center gap-1.5"><i data-lucide="pin" class="w-4 h-4 stroke-[1.75] text-current shrink-0"></i><span>กติกาดีล ${esc(partner.displayName)}</span></div>
             <div>• <strong>เงินวางจอง:</strong> ${deposit?.status === 'COMPLETE' ? `${fmtBaht(deposit.depositAmount)} (${esc(deposit.ruleMatched?.label || '')})` : esc(WARNING_LABELS_TH[deposit?.warnings?.[0]] || 'เช็กกับธนาคาร')}</div>
             <div>• <strong>ค่าโอน/ภาษี:</strong> ${esc(partner.dealPolicies.transferFee)}</div>
             <div>• <strong>คืนเงินจอง:</strong> ${esc(partner.dealPolicies.refundPolicy)}</div>
@@ -387,6 +388,7 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
 
     modal.querySelector('#comm-modal-close-top')?.addEventListener('click', closeAuditModal);
     modal.querySelector('#comm-modal-close-bottom')?.addEventListener('click', closeAuditModal);
+    if (window.lucide) window.lucide.createIcons();
 
     modal.querySelector('#comm-offer')?.addEventListener('change', (e) => {
       state.offerPrice = Number(e.target.value) || defaultOffer;

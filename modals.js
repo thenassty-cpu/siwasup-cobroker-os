@@ -1224,312 +1224,343 @@
       </div>
     </div>
 
-    <!-- Homerun-Style Clean Property Detail Modal (Digital Luxury 75-15-5-5 & 3-Tier Layout) -->
+    <!-- Refactored 3-Zone & Tab Property Detail Modal (Digital Luxury) -->
     <div 
       id="property-detail-modal" 
       onclick="if(event.target === this) closePropertyDetailModal()" 
-      class="fixed inset-0 z-[9999] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center px-3 pt-10 pb-6 sm:p-6 hidden modal-backdrop"
+      class="fixed inset-0 z-[9999] bg-slate-950/50 backdrop-blur-sm flex items-center justify-center px-3 pt-8 pb-5 sm:p-6 hidden modal-backdrop"
     >
-      <!-- Modal Container: ล็อกความสูงไม่เกิน 82dvh (มือถือ) / 88dvh (คอม) และใช้ flex-col เพื่อแยกส่วนเลื่อน -->
-      <div class="relative w-full max-w-lg max-h-[82dvh] sm:max-h-[88dvh] bg-white rounded-3xl shadow-2xl border border-neutral-200/80 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div class="relative w-full max-w-2xl max-h-[86dvh] sm:max-h-[90dvh] bg-white rounded-3xl shadow-2xl border border-neutral-200/80 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
-        <!-- 1. Floating Close Button (เกาะติดมุมขวาบนตลอดเวลา ไม่เลื่อนหายตามเนื้อหา) -->
-        <button 
-          type="button"
-          onclick="closePropertyDetailModal()" 
-          aria-label="ปิดหน้าต่าง"
-          class="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-neutral-900/75 hover:bg-neutral-900 text-white backdrop-blur-md flex items-center justify-center transition-all shadow-md active:scale-90"
-        >
-          <i data-lucide="x" class="w-5 h-5 stroke-[2.5]"></i>
-        </button>
-
-        <!-- 2. Scrollable Body: ส่วนเนื้อหาที่เลื่อนได้อย่างเดียว -->
-        <div class="flex-1 min-h-0 max-h-[82dvh] sm:max-h-[88dvh] overflow-y-auto p-4 sm:p-5 space-y-4 custom-scrollbar" style="touch-action: pan-y !important; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
-          
-          <!-- Top Badges & Meta -->
-          <div class="flex items-center gap-2 pr-10">
-            <span id="detail-category-badge" class="capsule-bokeh text-[11px] font-medium px-3 py-0.5">ทาวน์โฮม</span>
-            <span id="detail-bank-badge"></span>
-            <span id="detail-code" class="text-xs text-neutral-400 font-mono">รหัส: -</span>
-          </div>
-
-          <!-- Detail Image Carousel / Hero + Thumbnail Strip -->
-          <section id="detail-carousel-region" aria-roledescription="carousel" aria-label="ภาพถ่ายทรัพย์สิน" class="space-y-2">
-            <div class="relative aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden shadow-inner group">
-              
-              <!-- Previous / Next Controls (before track in DOM order per accessibility guide) -->
-              <div id="detail-carousel-controls" class="absolute inset-0 z-20 flex items-center justify-between px-2.5 pointer-events-none hidden">
-                <button 
-                  type="button" 
-                  id="detail-prev-btn"
-                  onclick="stepDetailCarousel(-1)" 
-                  aria-label="ภาพก่อนหน้า"
-                  style="pointer-events: auto; touch-action: manipulation;"
-                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md flex items-center justify-center shadow-md border border-white/25 transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
-                >
-                  <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5]"></i>
-                </button>
-                <button 
-                  type="button" 
-                  id="detail-next-btn"
-                  onclick="stepDetailCarousel(1)" 
-                  aria-label="ภาพถัดไป"
-                  style="pointer-events: auto; touch-action: manipulation;"
-                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md flex items-center justify-center shadow-md border border-white/25 transition-all active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
-                >
-                  <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5]"></i>
-                </button>
-              </div>
-
-              <!-- Scroll-Snap Track -->
-              <div 
-                id="detail-carousel-track" 
-                tabindex="0" 
-                role="group" 
-                aria-label="รายการภาพถ่าย" 
-                class="w-full h-full flex overflow-x-auto snap-x snap-mandatory"
-                style="scroll-snap-type: x mandatory; touch-action: manipulation; scrollbar-width: none; -ms-overflow-style: none;"
-              >
-                <div role="group" aria-roledescription="slide" aria-label="1 of 1" class="w-full h-full shrink-0 snap-center relative" style="flex: 0 0 100%; scroll-snap-align: center;">
-                  <img id="detail-main-img" src="" alt="" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600';" class="w-full h-full object-cover">
-                </div>
-              </div>
-
-              <!-- Bottom-Left: Status Pill -->
-              <div class="absolute bottom-2.5 left-2.5 z-20 pointer-events-none">
-                <span id="detail-status-pill" class="bg-[#8B0000] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">New</span>
-              </div>
-
-              <!-- Bottom-Right: Photo Counter Pill -->
-              <div class="absolute bottom-2.5 right-2.5 z-20 pointer-events-none">
-                <span id="detail-photo-counter" class="bg-neutral-900/75 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm border border-white/20">📷 1 / 1 ภาพ</span>
-              </div>
-            </div>
-
-            <!-- Visually hidden polite status region for screen readers -->
-            <p id="detail-carousel-status" class="sr-only" role="status" aria-live="polite"></p>
-
-            <!-- Thumbnail Strip -->
-            <nav id="detail-thumbs-row" aria-label="เลือกรูปภาพทรัพย์สิน" class="flex gap-2 overflow-x-auto py-1 px-0.5 custom-scrollbar" style="scroll-snap-type: x mandatory; touch-action: manipulation;"></nav>
-          </section>
-
-          <!-- Title & Location -->
-          <div class="space-y-1">
-            <div id="detail-project-pill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 border border-[#C2A460]/40 text-[#8A6A1F] text-[11px] font-bold">
-              <i data-lucide="building-2" class="w-3 h-3"></i>
-              <span id="detail-project-name">-</span>
-            </div>
-            <h2 id="detail-title" class="font-bold text-neutral-900 text-base md:text-lg leading-snug"></h2>
-            <div class="flex items-center gap-1.5 text-xs text-neutral-500">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-neutral-400 shrink-0"></i>
-              <span id="detail-location">กรุงเทพฯ และปริมณฑล</span>
-            </div>
-          </div>
-
-          <!-- Homerun 4-Box Specs Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#FAF8F5] p-3 rounded-2xl border border-neutral-200/70 text-xs">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-white shadow-xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
-                <i data-lucide="grid" class="w-3.5 h-3.5"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[10px] text-neutral-400">เนื้อที่ดิน</div>
-                <div id="detail-size" class="font-bold text-neutral-800 truncate">22.0 ตร.ว.</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-white shadow-xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
-                <i data-lucide="home" class="w-3.5 h-3.5"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[10px] text-neutral-400">พื้นที่/อาคาร</div>
-                <div id="detail-usable" class="font-bold text-neutral-800 truncate">3 ชั้น</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-white shadow-xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
-                <i data-lucide="bed-double" class="w-3.5 h-3.5"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[10px] text-neutral-400">ห้องนอน</div>
-                <div id="detail-bedrooms" class="font-bold text-neutral-800 truncate">-</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-white shadow-xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
-                <i data-lucide="bath" class="w-3.5 h-3.5"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-[10px] text-neutral-400">ห้องน้ำ</div>
-                <div id="detail-bathrooms" class="font-bold text-neutral-800 truncate">-</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Deep Property Spec Highlights Box (Project, House No, Deed, Dimensions, Common Fee) -->
-          <div id="detail-deep-specs-box" class="hidden bg-white border border-neutral-200/80 rounded-2xl p-3 space-y-2 shadow-2xs">
-            <div class="flex items-center justify-between border-b border-neutral-100 pb-1.5">
-              <span class="text-[11px] font-bold text-neutral-800 flex items-center gap-1.5">
-                <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-[#8B0000]"></i>
-                <span>ข้อมูลจำเพาะ & เอกสารสิทธิ์ (Property Specs)</span>
-              </span>
-<span class="text-[10px] font-semibold text-[#8A6A1F] bg-amber-50 px-2 py-0.5 rounded-full border border-[#C2A460]/30">✓ ข้อมูลตรวจสอบแล้ว</span>
-            </div>
-            <div id="detail-deep-specs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs"></div>
-          </div>
-
-          <!-- Description -->
-          <div class="bg-[#FAF8F5]/60 border border-neutral-200/70 p-3.5 rounded-2xl space-y-1.5">
-            <div class="text-[11px] font-bold text-neutral-700 flex items-center gap-1.5">
-              <i data-lucide="file-text" class="w-3.5 h-3.5 text-neutral-400"></i>
-              <span>รายละเอียดทรัพย์สิน & ทำเลใกล้เคียง</span>
-            </div>
-            <p id="detail-desc" class="text-xs text-neutral-600 leading-relaxed whitespace-pre-line"></p>
-          </div>
-
-          <!-- 👤 POINT 2: INLINE AGENT PROFILE CARD (Shown in Client Mode) -->
-          <div id="detail-agent-card" class="hidden rounded-2xl bg-[#FAF9F6] border border-[#C2A460]/40 p-3.5 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-semibold text-neutral-500 uppercase tracking-wider text-[10px]">ผู้ดูแลการเข้าชม & เสนอราคา</span>
-              <span id="detail-card-cert-id" class="font-mono font-bold text-neutral-800 bg-white px-2 py-0.5 rounded border border-neutral-200 text-[10px]">ID: SW000</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="relative shrink-0">
-                <img id="detail-card-agent-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-12 h-12 rounded-full object-cover border-2 border-[#C2A460] shadow-sm">
-                <div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#C2A460] text-neutral-900 flex items-center justify-center border border-white" title="Verified Partner">
-                  <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
-                </div>
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 id="detail-card-agent-name" class="text-sm font-bold text-neutral-900 truncate">ทีมผู้ดูแลทรัพย์ ศิวาทรัพย์</h3>
-                <div id="detail-card-title-badge" class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-neutral-900 text-[#C2A460]">
-                  <i data-lucide="award" class="w-3 h-3"></i>
-                  <span id="detail-card-agent-title">Siwasup Official Asset Desk</span>
-                </div>
-                <p class="text-[10px] text-neutral-500 mt-1 leading-snug">ตัวแทนรับรองโดย ศิวาทรัพย์ แอสเซท • ประสานงานเปิดบ้านและยื่นสินเชื่อครบวงจร</p>
-              </div>
-            </div>
-            <button type="button" onclick="contactViaLine('booking', document.getElementById('detail-title').textContent)" class="w-full py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
-              <i data-lucide="calendar-check" class="w-4 h-4 text-[#C2A460]"></i>
-              <span id="detail-card-btn-text">นัดหมายเข้าชมบ้านหลังนี้กับ ทีมศิวาทรัพย์</span>
+        <!-- Fixed Top Bar: Badges + Copy Code + Close -->
+        <div class="px-4 py-3 border-b border-neutral-100 bg-[#FAF8F5]/90 backdrop-blur-md flex items-center justify-between gap-2 shrink-0 z-30">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
+            <span id="detail-category-badge" class="capsule-bokeh text-[11px] font-semibold px-2.5 py-0.5 shrink-0">ทาวน์โฮม</span>
+            <span id="detail-bank-badge" class="shrink-0"></span>
+            <button 
+              type="button" 
+              id="detail-code-btn"
+              onclick="copyDetailAssetCode()" 
+              title="คลิกเพื่อคัดลอกรหัสทรัพย์"
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-neutral-200 hover:border-[#C2A460] text-[11px] text-neutral-600 font-mono transition cursor-pointer active:scale-95 min-h-[28px]"
+            >
+              <span id="detail-code">รหัส: -</span>
+              <i data-lucide="copy" class="w-3 h-3 text-neutral-400"></i>
             </button>
           </div>
-
-          <!-- 🔑 NPA Key & Messenger Banner (Dynamic for Agent vs Admin) -->
-          <div id="detail-npa-key-banner" class="bg-[#FAF8F5] border border-[#E8DFD1] rounded-2xl p-3 flex items-center justify-between gap-2 shadow-2xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div id="detail-npa-key-icon-box" class="w-9 h-9 rounded-xl bg-neutral-900 text-white flex items-center justify-center shrink-0 shadow-xs">
-                <i data-lucide="key" class="w-4 h-4 text-[#E5C985]"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="font-bold text-xs text-neutral-900 flex items-center gap-1.5">
-                  <span id="detail-npa-key-title">บริการเบิกกุญแจ NPA & Messenger</span>
-                  <span id="detail-npa-key-tag" class="text-[9px] bg-[#C2A460]/15 text-[#8C6D23] px-1.5 py-0.2 rounded font-bold border border-[#C2A460]/30">พี่ลิลลี่</span>
-                </div>
-                <div id="detail-npa-key-desc" class="text-[10.5px] text-neutral-600 truncate">มี Messenger วิ่งรับกุญแจจากแบงก์ส่งมอบหน้างาน</div>
-              </div>
-            </div>
-            <button type="button" id="detail-btn-banner-npa-key" class="shrink-0 bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-2xs flex items-center gap-1 transition-all active:scale-95 cursor-pointer">
-              <span id="detail-btn-banner-npa-key-text">ขอนัดชม</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-
-          <!-- Financial Breakdown (Homerun Style) -->
-          <div class="bg-[#FAF8F5] p-3.5 rounded-2xl border border-neutral-200/70 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-neutral-600 flex items-center gap-1.5">
-                <span class="w-4 h-4 rounded-full border border-neutral-300 text-neutral-600 font-bold text-[10px] inline-flex items-center justify-center leading-none select-none">฿</span>
-                <span>ราคาก่อนต่อรอง</span>
-              </span>
-              <span id="detail-price" class="text-lg font-black text-neutral-900 tracking-tight">฿3,410,000</span>
-            </div>
-            <div class="flex items-center justify-between text-xs pt-1 border-t border-neutral-200/60">
-              <span class="text-neutral-500 flex items-center gap-1.5">
-                <span class="w-4 h-4 rounded-full border border-neutral-300 text-neutral-500 font-bold text-[11px] inline-flex items-center justify-center leading-none select-none">฿</span>
-                <span>หลักประกันเพื่อต่อรองราคา</span>
-              </span>
-              <span id="detail-deposit" class="font-bold text-neutral-800">฿50,000</span>
-            </div>
-            <div class="flex items-center justify-between text-xs pt-1 border-t border-neutral-200/60">
-              <span class="text-neutral-500 flex items-center gap-1.5">
-                <i data-lucide="calculator" class="w-3.5 h-3.5 text-neutral-500"></i>
-                <span>ประมาณการผ่อนต่อเดือน</span>
-              </span>
-              <span id="detail-installment" class="font-bold text-neutral-800">~ 12,000 บ./เดือน</span>
-            </div>
-          </div>
-
-          <!-- 📄 Role-Based Document Downloads -->
-          <div id="detail-documents-section" class="bg-white border border-neutral-200/70 p-3.5 rounded-2xl space-y-2 text-xs">
-            <!-- Populated dynamically by renderPropertyDocumentDownloads(prop) based on currentMode -->
-          </div>
-
-        </div>
-
-        <!-- 3. Sticky Bottom Action Bar (ล็อกติดล่างตลอดเวลา) -->
-        <div class="p-3.5 bg-white/95 backdrop-blur-md border-t border-neutral-200/80 space-y-2 z-20">
-          
-          <!-- Primary Action Bar -->
-          <div id="detail-actions-footer-bar" class="space-y-2">
-            <!-- Agent Action Row (สำหรับตัวแทนขาย) -->
-            <div id="detail-agent-actions-row" class="space-y-1.5">
-              <div class="grid grid-cols-2 gap-2">
-                <button id="detail-btn-vinyl" type="button" class="w-full bg-[#FAF8F5] hover:bg-[#F2EDE4] text-[#8C6D23] font-bold py-2 rounded-xl border border-[#E8DFD1] text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-                  <i data-lucide="printer" class="w-3.5 h-3.5 text-[#C2A460]"></i>
-                  <span>พิมพ์ป้ายไวนิล (Auto PDF)</span>
-                </button>
-                <button id="detail-btn-share" type="button" class="w-full bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-2 rounded-xl shadow-2xs text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                  <span>แชร์ล็อกสิทธิ์ (3-5%)</span>
-                </button>
-              </div>
-              <button id="detail-btn-npa-key" type="button" class="w-full bg-white hover:bg-neutral-50 text-neutral-800 font-bold py-1.5 rounded-xl border border-neutral-200 text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-                <i data-lucide="key" class="w-3.5 h-3.5 text-neutral-600"></i>
-                <span>เบิกกุญแจ NPA & Messenger (พี่ลิลลี่)</span>
-              </button>
-            </div>
-
-            <!-- Admin Dedicated Operational Console (สำหรับบอร์ดบริหาร: บัว, กูล, พี่ลิลลี่) -->
-            <div id="detail-admin-actions-row" class="hidden space-y-2">
-              <div class="grid grid-cols-2 gap-2">
-                <button id="detail-admin-btn-key" type="button" class="w-full bg-neutral-900 hover:bg-neutral-800 text-[#E5C985] font-bold py-2.5 rounded-xl border border-[#C2A460]/50 text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-                  <i data-lucide="key" class="w-4 h-4 text-[#C2A460]"></i>
-                  <span>ติดตามสถานะกุญแจ</span>
-                </button>
-                <button id="detail-admin-btn-appointments" type="button" class="w-full bg-white hover:bg-neutral-50 text-neutral-900 font-bold py-2.5 rounded-xl border border-neutral-300 text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-                  <i data-lucide="calendar" class="w-4 h-4 text-neutral-700"></i>
-                  <span>คิวนัดชมเคสนี้ (<span id="detail-admin-app-count" class="text-[#8B0000] font-black">0</span>)</span>
-                </button>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button id="detail-admin-btn-price" type="button" class="w-full bg-[#FAF8F5] hover:bg-[#F2EDE4] text-neutral-800 font-bold py-2 rounded-xl border border-[#E8DFD1] text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-                  <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#8C6D23]"></i>
-                  <span>แก้ราคา & Floor Cost</span>
-                </button>
-                <button id="detail-admin-btn-share" type="button" class="w-full bg-white hover:bg-neutral-50 text-neutral-700 font-bold py-2 rounded-xl border border-neutral-200 text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-                  <i data-lucide="share-2" class="w-3.5 h-3.5 text-neutral-500"></i>
-                  <span>แชร์ลิงก์ทรัพย์ (กลาง)</span>
-                </button>
-              </div>
-            </div>
-            
-            <button id="detail-btn-offer" type="button" class="w-full bg-[#C2A460] hover:bg-[#A98B45] text-neutral-900 font-bold py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-2 text-sm active:scale-95 transition-all">
-              <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
-              <span id="detail-btn-offer-label">เสนอราคา</span>
-            </button>
-            <div id="detail-waitlist-row" class="hidden"></div>
-          </div>
-
-          <!-- 4. Bottom Dismiss Button (กดปิดจากด้านล่างได้ ไม่ต้องเลื่อนกลับขึ้นไปบนสุด) -->
           <button 
             type="button"
             onclick="closePropertyDetailModal()" 
-            class="w-full py-1.5 text-xs font-medium text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 rounded-xl transition-all flex items-center justify-center gap-1"
+            aria-label="ปิดหน้าต่าง"
+            class="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-900 text-white flex items-center justify-center transition-all shadow-sm active:scale-90 shrink-0 cursor-pointer"
           >
-            <span>✕ ปิดหน้าต่างนี้</span>
+            <i data-lucide="x" class="w-5 h-5 stroke-[2.5]"></i>
           </button>
+        </div>
 
+        <!-- Scrollable Body -->
+        <div class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4 custom-scrollbar" style="touch-action: pan-y !important; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;">
+          
+          <!-- ZONE 1: PUBLIC / HEADER LAYER (All Roles) -->
+          <div id="detail-zone-public-header" class="space-y-3.5">
+            <!-- Image Carousel + Thumbnail Strip -->
+            <section id="detail-carousel-region" aria-roledescription="carousel" aria-label="ภาพถ่ายทรัพย์สิน" class="space-y-2">
+              <div class="relative aspect-[16/10] bg-neutral-100 rounded-2xl overflow-hidden shadow-inner group">
+                <div id="detail-carousel-controls" class="absolute inset-0 z-20 flex items-center justify-between px-2.5 pointer-events-none hidden">
+                  <button 
+                    type="button" 
+                    id="detail-prev-btn"
+                    onclick="stepDetailCarousel(-1)" 
+                    aria-label="ภาพก่อนหน้า"
+                    style="pointer-events: auto; touch-action: manipulation;"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md flex items-center justify-center shadow-md border border-white/25 transition-all active:scale-95 cursor-pointer"
+                  >
+                    <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5]"></i>
+                  </button>
+                  <button 
+                    type="button" 
+                    id="detail-next-btn"
+                    onclick="stepDetailCarousel(1)" 
+                    aria-label="ภาพถัดไป"
+                    style="pointer-events: auto; touch-action: manipulation;"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-neutral-900/70 hover:bg-neutral-900 text-white backdrop-blur-md flex items-center justify-center shadow-md border border-white/25 transition-all active:scale-95 cursor-pointer"
+                  >
+                    <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5]"></i>
+                  </button>
+                </div>
+
+                <div 
+                  id="detail-carousel-track" 
+                  tabindex="0" 
+                  role="group" 
+                  aria-label="รายการภาพถ่าย" 
+                  class="w-full h-full flex overflow-x-auto snap-x snap-mandatory"
+                  style="scroll-snap-type: x mandatory; touch-action: manipulation; scrollbar-width: none; -ms-overflow-style: none;"
+                >
+                  <div role="group" aria-roledescription="slide" aria-label="1 of 1" class="w-full h-full shrink-0 snap-center relative" style="flex: 0 0 100%; scroll-snap-align: center;">
+                    <img id="detail-main-img" src="" alt="" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600';" class="w-full h-full object-cover">
+                  </div>
+                </div>
+
+                <div class="absolute bottom-2.5 left-2.5 z-20 pointer-events-none">
+                  <span id="detail-status-pill" class="bg-[#8B0000] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm">New</span>
+                </div>
+                <div class="absolute bottom-2.5 right-2.5 z-20 pointer-events-none">
+                  <span id="detail-photo-counter" class="bg-neutral-900/75 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full shadow-sm border border-white/20 inline-flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 stroke-[2] text-current shrink-0"></i><span>1 / 1 ภาพ</span></span>
+                </div>
+              </div>
+
+              <p id="detail-carousel-status" class="sr-only" role="status" aria-live="polite"></p>
+              <nav id="detail-thumbs-row" aria-label="เลือกรูปภาพทรัพย์สิน" class="flex gap-2 overflow-x-auto py-1 px-0.5 custom-scrollbar" style="scroll-snap-type: x mandatory; touch-action: manipulation;"></nav>
+            </section>
+
+            <!-- Title & Location -->
+            <div class="space-y-1">
+              <div id="detail-project-pill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-50 border border-[#C2A460]/40 text-[#8A6A1F] text-[11px] font-bold">
+                <i data-lucide="building-2" class="w-3 h-3"></i>
+                <span id="detail-project-name">-</span>
+              </div>
+              <h2 id="detail-title" class="font-bold text-neutral-900 text-base sm:text-lg leading-snug"></h2>
+              <div class="flex items-center gap-1.5 text-xs text-neutral-500">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#8B0000] shrink-0"></i>
+                <span id="detail-location">กรุงเทพฯ และปริมณฑล</span>
+              </div>
+            </div>
+
+            <!-- Hero Price Card (2-Row Clean Layout) -->
+            <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#FAF8F5] to-amber-50/60 border border-[#C2A460]/40 space-y-2.5">
+              <!-- Row 1: Main Price + Promo Badge + End Date -->
+              <div id="detail-price-wrapper" class="space-y-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-medium text-neutral-500">ราคาก่อนต่อรอง</span>
+                    <span id="detail-promo-badge" class="hidden px-1.5 py-0.5 rounded bg-[#990000] text-white text-[10px] font-extrabold leading-none">ราคาพิเศษ</span>
+                  </div>
+                  <span id="detail-promo-end" class="hidden text-[10px] font-semibold text-amber-800"></span>
+                </div>
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span id="detail-price" class="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight leading-none whitespace-nowrap">฿3,410,000</span>
+                  <span id="detail-original-price" class="hidden text-xs font-medium text-neutral-400 line-through whitespace-nowrap"></span>
+                </div>
+              </div>
+              <!-- Row 2: Deposit (Left) & Monthly Installment (Right) -->
+              <div class="pt-2 border-t border-[#C2A460]/30 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+                <div class="flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="text-neutral-500">หลักประกันต่อรอง:</span>
+                  <span id="detail-deposit" class="font-bold text-[#8A6A1F]">฿50,000</span>
+                </div>
+                <div class="flex items-center gap-1 text-neutral-600 whitespace-nowrap">
+                  <i data-lucide="calculator" class="w-3.5 h-3.5 text-neutral-400 shrink-0"></i>
+                  <span>ผ่อนประมาณ:</span>
+                  <span id="detail-installment" class="font-bold text-neutral-900">~12,000 บ./ด.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Clean Quick Specs Grid (ซ่อนช่องที่ว่าง/0/ตามมาตรฐานอัตโนมัติ) -->
+            <div id="detail-quick-specs-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div id="detail-spec-box-size" class="flex items-center gap-2 bg-[#FAF8F5] p-2.5 rounded-xl border border-neutral-200/70">
+                <div class="w-7 h-7 rounded-full bg-white shadow-2xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
+                  <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[10px] text-neutral-400">เนื้อที่ดิน</div>
+                  <div id="detail-size" class="font-bold text-neutral-800 truncate">-</div>
+                </div>
+              </div>
+              <div id="detail-spec-box-usable" class="flex items-center gap-2 bg-[#FAF8F5] p-2.5 rounded-xl border border-neutral-200/70">
+                <div class="w-7 h-7 rounded-full bg-white shadow-2xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
+                  <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[10px] text-neutral-400">พื้นที่/อาคาร</div>
+                  <div id="detail-usable" class="font-bold text-neutral-800 truncate">-</div>
+                </div>
+              </div>
+              <div id="detail-spec-box-bedrooms" class="flex items-center gap-2 bg-[#FAF8F5] p-2.5 rounded-xl border border-neutral-200/70">
+                <div class="w-7 h-7 rounded-full bg-white shadow-2xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
+                  <i data-lucide="bed-double" class="w-3.5 h-3.5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[10px] text-neutral-400">ห้องนอน</div>
+                  <div id="detail-bedrooms" class="font-bold text-neutral-800 truncate">-</div>
+                </div>
+              </div>
+              <div id="detail-spec-box-bathrooms" class="flex items-center gap-2 bg-[#FAF8F5] p-2.5 rounded-xl border border-neutral-200/70">
+                <div class="w-7 h-7 rounded-full bg-white shadow-2xs flex items-center justify-center text-neutral-500 border border-neutral-200/50 shrink-0">
+                  <i data-lucide="bath" class="w-3.5 h-3.5"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[10px] text-neutral-400">ห้องน้ำ</div>
+                  <div id="detail-bathrooms" class="font-bold text-neutral-800 truncate">-</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB SWITCHER (แสดงเฉพาะ Agent / Admin; โหมดลูกค้าซ่อนแถบนี้แล้วแสดง Tab 1 ทันที) -->
+          <div id="detail-modal-tab-bar" class="hidden p-1 bg-neutral-100 rounded-xl border border-neutral-200/70 gap-1">
+            <button 
+              type="button" 
+              id="detail-tab-btn-info" 
+              onclick="switchDetailModalTab('info')" 
+              class="flex-1 min-h-[40px] px-3 py-2 text-xs sm:text-sm font-bold rounded-lg bg-white text-neutral-900 shadow-xs transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="map-pin" class="w-4 h-4 stroke-[1.75] text-current shrink-0"></i>
+              <span>ข้อมูลทรัพย์ & ทำเล</span>
+            </button>
+            <button 
+              type="button" 
+              id="detail-tab-btn-workspace" 
+              onclick="switchDetailModalTab('workspace')" 
+              class="flex-1 min-h-[40px] px-3 py-2 text-xs sm:text-sm font-bold rounded-lg text-neutral-500 hover:text-neutral-800 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+            >
+              <i data-lucide="wrench" class="w-4 h-4 stroke-[1.75] text-current shrink-0"></i>
+              <span>เครื่องมือ Agent & Admin</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: ข้อมูลทรัพย์ & ทำเล (Public / All Roles) -->
+          <div id="detail-tab-info" class="space-y-3">
+            <!-- Deep Property Specs -->
+            <div id="detail-deep-specs-box" class="hidden bg-white border border-neutral-200/80 rounded-2xl p-3.5 space-y-2 shadow-2xs">
+              <div class="flex items-center justify-between border-b border-neutral-100 pb-1.5">
+                <span class="text-[11px] font-bold text-neutral-800 flex items-center gap-1.5">
+                  <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-[#8B0000]"></i>
+                  <span>ข้อมูลจำเพาะ & เอกสารสิทธิ์</span>
+                </span>
+                <span class="text-[10px] font-semibold text-[#8A6A1F] bg-amber-50 px-2 py-0.5 rounded-full border border-[#C2A460]/30">✓ ข้อมูลตรวจสอบแล้ว</span>
+              </div>
+              <div id="detail-deep-specs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs"></div>
+            </div>
+
+            <!-- Description -->
+            <div class="bg-[#FAF8F5]/70 border border-neutral-200/70 p-3.5 rounded-2xl space-y-1.5">
+              <div class="text-[11px] font-bold text-neutral-700 flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-neutral-400"></i>
+                <span>รายละเอียดทรัพย์สิน & ทำเลใกล้เคียง</span>
+              </div>
+              <p id="detail-desc" class="text-xs text-neutral-600 leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <!-- สัญญาจะซื้อจะขาย (Public / All Roles) -->
+            <div id="detail-contract-box" class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#C2A460]/35 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-neutral-900 flex items-center gap-1.5">
+                  <i data-lucide="file-check-2" class="w-4 h-4 text-[#8B0000] shrink-0"></i>
+                  <span class="truncate">สัญญาจะซื้อจะขายอสังหาริมทรัพย์</span>
+                </div>
+                <div class="text-[11px] text-neutral-500 mt-0.5">ดึงราคาและข้อมูลอัตโนมัติ สั่งพิมพ์หรือบันทึก PDF ได้ทันที</div>
+              </div>
+              <a id="detail-contract-link" href="#" target="_blank" class="shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
+                <i data-lucide="printer" class="w-3.5 h-3.5 text-[#E5C985]"></i>
+                <span>เปิดสัญญา</span>
+              </a>
+            </div>
+
+            <!-- Inline Agent Profile Card (Shown in Client Mode) -->
+            <div id="detail-agent-card" class="hidden rounded-2xl bg-[#FAF9F6] border border-[#C2A460]/40 p-3.5 shadow-sm space-y-2.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold text-neutral-500 uppercase tracking-wider text-[10px]">ผู้ดูแลการเข้าชม & เสนอราคา</span>
+                <span id="detail-card-cert-id" class="font-mono font-bold text-neutral-800 bg-white px-2 py-0.5 rounded border border-neutral-200 text-[10px]">ID: SW000</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="relative shrink-0">
+                  <img id="detail-card-agent-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-12 h-12 rounded-full object-cover border-2 border-[#C2A460] shadow-sm">
+                  <div class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#C2A460] text-neutral-900 flex items-center justify-center border border-white" title="Verified Partner">
+                    <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
+                  </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 id="detail-card-agent-name" class="text-sm font-bold text-neutral-900 truncate">ทีมผู้ดูแลทรัพย์ ศิวาทรัพย์</h3>
+                  <div id="detail-card-title-badge" class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-neutral-900 text-[#C2A460]">
+                    <i data-lucide="award" class="w-3 h-3"></i>
+                    <span id="detail-card-agent-title">Siwasup Official Asset Desk</span>
+                  </div>
+                  <p class="text-[10px] text-neutral-500 mt-1 leading-snug">ตัวแทนรับรองโดย ศิวาทรัพย์ แอสเซท • ประสานงานเปิดบ้านและยื่นสินเชื่อครบวงจร</p>
+                </div>
+              </div>
+              <button type="button" onclick="contactViaLine('booking', document.getElementById('detail-title').textContent)" class="w-full min-h-[40px] py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-[#C2A460]"></i>
+                <span id="detail-card-btn-text">นัดหมายเข้าชมบ้านหลังนี้กับ ทีมศิวาทรัพย์</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 2: เครื่องมือ Agent & Admin (ซ่อนจาก Client Mode) -->
+          <div id="detail-tab-workspace" class="hidden space-y-3.5">
+            
+            <!-- ZONE 2: AGENT LAYER -->
+            <div id="detail-workspace-agent-zone" class="space-y-3">
+              <!-- Commission Engine Bridge (Mounted dynamically by commission_audit_ui.js) -->
+              <div id="detail-commission-bridge" class="hidden"></div>
+
+              <!-- Role-Based Bank Offer Documents (Primary + Collapsed Others) -->
+              <div id="detail-documents-section" class="bg-white border border-neutral-200/80 p-3.5 rounded-2xl space-y-2.5 text-xs">
+                <!-- Populated dynamically by renderPropertyDocumentDownloads(prop) -->
+              </div>
+
+              <!-- Agent Quick Tools -->
+              <div id="detail-agent-actions-row" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="detail-btn-vinyl" type="button" class="w-full min-h-[40px] bg-[#FAF8F5] hover:bg-[#F2EDE4] text-[#8C6D23] font-bold py-2 px-3 rounded-xl border border-[#E8DFD1] text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
+                  <i data-lucide="printer" class="w-3.5 h-3.5 text-[#C2A460]"></i>
+                  <span>พิมพ์ป้ายไวนิล (Auto PDF)</span>
+                </button>
+                <button id="detail-btn-npa-key" type="button" class="w-full min-h-[40px] bg-white hover:bg-neutral-50 text-neutral-800 font-bold py-2 px-3 rounded-xl border border-neutral-200 text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
+                  <i data-lucide="key" class="w-3.5 h-3.5 text-neutral-600"></i>
+                  <span>เบิกกุญแจ NPA & Messenger (พี่ลิลลี่)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ZONE 3: ADMIN ONLY LAYER -->
+            <div id="detail-admin-actions-row" class="hidden p-3.5 rounded-2xl bg-neutral-900 text-white space-y-3 border border-[#C2A460]/40 shadow-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#E5C985] flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 stroke-[1.75] text-current shrink-0"></i>
+                  <span>Admin Console</span>
+                </span>
+                <span class="text-[11px] text-neutral-300">ผู้ดูแลคลังกุญแจ: <strong class="text-white">พี่ลิลลี่</strong></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button id="detail-admin-btn-key" type="button" class="w-full min-h-[40px] py-2 px-3 rounded-xl bg-[#C2A460] hover:bg-[#b5954f] text-neutral-950 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+                  <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                  <span>ติดตามสถานะกุญแจ</span>
+                </button>
+                <button id="detail-admin-btn-appointments" type="button" class="w-full min-h-[40px] py-2 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#E5C985]"></i>
+                  <span>คิวนัดชม (<span id="detail-admin-app-count" class="text-[#E5C985] font-black">0</span>)</span>
+                </button>
+                <button id="detail-admin-btn-price" type="button" class="w-full min-h-[40px] py-2 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+                  <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#E5C985]"></i>
+                  <span>แก้ราคา & Floor Cost</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3. Sticky Bottom Action Bar (Clean & Compact) -->
+        <div id="detail-actions-footer-bar" class="px-4 py-3 bg-white/95 backdrop-blur-md border-t border-neutral-200/80 space-y-2 z-20 shrink-0">
+          <div class="flex items-center gap-2">
+            <button id="detail-btn-offer" type="button" class="flex-1 min-h-[42px] bg-[#C2A460] hover:bg-[#A98B45] text-neutral-900 font-bold py-2.5 px-3 rounded-xl shadow-xs flex items-center justify-center gap-1.5 text-xs sm:text-sm active:scale-95 transition-all cursor-pointer">
+              <i data-lucide="badge-dollar-sign" class="w-4 h-4 shrink-0"></i>
+              <span id="detail-btn-offer-label" class="truncate">เสนอราคา</span>
+            </button>
+            <button id="detail-btn-share" type="button" class="hidden flex-1 min-h-[42px] bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-2.5 px-3 rounded-xl shadow-xs flex items-center justify-center gap-1.5 text-xs sm:text-sm active:scale-95 transition-all cursor-pointer">
+              <i data-lucide="share-2" class="w-4 h-4 shrink-0"></i>
+              <span class="truncate">แชร์ล็อกสิทธิ์ (3-5%)</span>
+            </button>
+            <button id="detail-admin-btn-share" type="button" class="hidden flex-1 min-h-[42px] bg-white hover:bg-neutral-100 text-neutral-800 font-bold py-2.5 px-3 rounded-xl border border-neutral-300 shadow-2xs flex items-center justify-center gap-1.5 text-xs sm:text-sm active:scale-95 transition-all cursor-pointer">
+              <i data-lucide="share-2" class="w-4 h-4 text-neutral-500 shrink-0"></i>
+              <span class="truncate">แชร์ลิงก์ทรัพย์ (กลาง)</span>
+            </button>
+            <button type="button" onclick="closePropertyDetailModal()" class="shrink-0 min-h-[42px] px-4 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs sm:text-sm font-bold transition cursor-pointer">
+              ปิดหน้าต่าง
+            </button>
+          </div>
+          <div id="detail-waitlist-row" class="hidden"></div>
         </div>
       </div>
     </div>
