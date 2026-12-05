@@ -608,7 +608,15 @@
       const customZone = getParam("zone");
       const customTitle = getParam("title");
       const customNickname = getParam("nickname");
-      const customCode = (getParam("code") || getParam("agent") || getParam("ref") || "STAFF").toUpperCase();
+      let customCode = (getParam("code") || getParam("agent") || getParam("ref") || "").toUpperCase();
+      if (!customCode && customName) {
+        if (customName.includes("ภมรมาศ") || customName.includes("บัว")) customCode = "SA001";
+        else if (customName.includes("วรินทร") || customName.includes("กูล") || customName.includes("เจี๊ยบ")) customCode = "SW001";
+        else if (customName.includes("ลิลลี่")) customCode = "SA002";
+        else customCode = "STAFF";
+      } else if (!customCode) {
+        customCode = "STAFF";
+      }
 
       if (customName) {
         AGENTS[customCode] = {
@@ -729,7 +737,11 @@
       const txtLine = document.getElementById("txtLine"); if (txtLine) txtLine.innerText = `LINE OA`;
 
       const btnBrowseCatalog = document.getElementById("btnBrowseCatalog");
-      if (btnBrowseCatalog) btnBrowseCatalog.href = `https://assets.siwasup.com/catalog.html?agent=${a.code}`;
+      if (btnBrowseCatalog) {
+        btnBrowseCatalog.href = (a.code && a.code !== "STAFF")
+          ? `https://assets.siwasup.com/catalog.html?agent=${encodeURIComponent(a.code)}`
+          : `https://assets.siwasup.com/catalog.html`;
+      }
 
       resetConfirm();
     }
@@ -791,8 +803,8 @@
         const valColor = m.isHighlight ? "text-emerald-600" : "text-slate-900";
         html += `
           <div class="p-2 sm:p-2.5 rounded-2xl bg-slate-50/90 border border-slate-200/60 flex flex-col justify-center min-w-0 shadow-2xs">
-            <span class="text-[10px] sm:text-[11px] text-slate-500 font-semibold leading-tight truncate px-0.5">${m.label}</span>
-            <span class="text-base sm:text-lg font-black ${valColor} mt-0.5 tracking-tight truncate">${m.value}</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-500 font-semibold leading-snug break-words px-0.5">${m.label}</span>
+            <span class="text-xs sm:text-sm font-black ${valColor} mt-0.5 tracking-tight leading-snug break-words">${m.value}</span>
           </div>
         `;
       });
