@@ -298,11 +298,11 @@
     <div class="clause">
       <span class="clause-title">ข้อ 2. ราคาซื้อขายและการชำระเงิน</span><br>
       คู่สัญญาตกลงราคาซื้อขายอสังหาริมทรัพย์ตามข้อ 1 เป็นจำนวนเงินทั้งสิ้น
-      <span id="prop-price" class="fill-blank fill-blank-editable" contenteditable="true">........................................</span> บาท
+      <span id="prop-price" class="fill-blank fill-blank-editable" contenteditable="true" style="min-width:0;">........................................</span> บาท <span id="prop-price-text" style="font-weight:600; color:#0f172a;"></span>
       โดยมีรายละเอียดการวางเงินมัดจำ/หลักประกันการซื้อขาย ดังนี้:<br>
-      2.1 ในวันทำสัญญานี้ ผู้จะซื้อได้วางเงินมัดจำ/หลักประกันจำนวน <span id="prop-deposit" class="fill-blank fill-blank-editable" contenteditable="true">................................</span> บาท
+      2.1 ในวันทำสัญญานี้ ผู้จะซื้อได้วางเงินมัดจำ/หลักประกันจำนวน <span id="prop-deposit" class="fill-blank fill-blank-editable" contenteditable="true" style="min-width:0;">................................</span> บาท <span id="prop-deposit-text" style="font-weight:600; color:#0f172a;"></span>
       (โดยโอนเข้าบัญชีนิติบุคคล <strong>บจก. ศิวาทรัพย์</strong>)<br>
-      2.2 ส่วนที่เหลือจำนวน <span id="prop-balance" class="fill-blank fill-blank-editable" contenteditable="true">........................................</span> บาท ผู้จะซื้อตกลงชำระให้ครบถ้วนในวันจดทะเบียนโอนกรรมสิทธิ์ ณ สำนักงานที่ดิน
+      2.2 ส่วนที่เหลือจำนวน <span id="prop-balance" class="fill-blank fill-blank-editable" contenteditable="true" style="min-width:0;">........................................</span> บาท <span id="prop-balance-text" style="font-weight:600; color:#0f172a;"></span> ผู้จะซื้อตกลงชำระให้ครบถ้วนในวันจดทะเบียนโอนกรรมสิทธิ์ ณ สำนักงานที่ดิน
     </div>
 
     <div class="clause">
@@ -324,28 +324,28 @@
     <div class="sign-grid">
       <!-- ผู้จะซื้อ -->
       <div class="sign-box">
-        <div>ลงชื่อ ................................................................ ผู้จะซื้อ</div>
-        <div style="margin-top:6px;">( <span id="buyer-sign-name" class="sign-name">................................................................</span> )</div>
+        <div style="white-space:nowrap;">ลงชื่อ ............................................. ผู้จะซื้อ</div>
+        <div style="margin-top:10px;">( <span id="buyer-sign-name" class="sign-name">.............................................</span> )</div>
       </div>
 
       <!-- ผู้จะขาย -->
       <div class="sign-box">
-        <div>ลงชื่อ ................................................................ ผู้จะขาย/ผู้รับมอบอำนาจ</div>
-        <div style="margin-top:6px;">( <span class="sign-name">บริษัท ศิวาทรัพย์ จำกัด</span> )</div>
+        <div style="white-space:nowrap;">ลงชื่อ ................................ ผู้จะขาย/ผู้รับมอบอำนาจ</div>
+        <div style="margin-top:10px;">( <span class="sign-name">บริษัท ศิวาทรัพย์ จำกัด</span> )</div>
       </div>
 
       <!-- พยาน 1 -->
       <div class="sign-box">
-        <div>ลงชื่อ ................................................................ พยาน</div>
-        <div style="margin-top:6px;">( <span id="witness-1-name" class="sign-name">................................................................</span> )</div>
-        <div class="agent-tag">พยาน (ลงชื่อกำกับ ณ วันทำสัญญา)</div>
+        <div style="white-space:nowrap;">ลงชื่อ ................................................ พยาน</div>
+        <div style="margin-top:10px;">( <span id="witness-1-name" class="sign-name">.............................................</span> )</div>
+        <div class="agent-tag" style="margin-top:4px;">พยาน (ลงชื่อกำกับ ณ วันทำสัญญา)</div>
       </div>
 
       <!-- พยาน 2 / ตัวแทนขาย (Agent) -->
       <div class="sign-box">
-        <div>ลงชื่อ ................................................................ พยาน/ตัวแทนผู้ประสานงาน</div>
-        <div style="margin-top:6px;">( <span id="agent-sign-name" class="sign-name">................................................................</span> )</div>
-        <div id="agent-sign-tag" class="agent-tag">ที่ปรึกษาการขายอสังหาริมทรัพย์</div>
+        <div style="white-space:nowrap;">ลงชื่อ ............................. พยาน/ตัวแทนผู้ประสานงาน</div>
+        <div style="margin-top:10px;">( <span id="agent-sign-name" class="sign-name">.............................................</span> )</div>
+        <div id="agent-sign-tag" class="agent-tag" style="margin-top:4px;">ที่ปรึกษาการขายอสังหาริมทรัพย์</div>
       </div>
     </div>
   </div>
@@ -397,13 +397,66 @@
       if (params.get('size')) document.getElementById('prop-size').textContent = params.get('size');
       if (params.get('loc')) document.getElementById('prop-loc').textContent = params.get('loc');
 
+      function toThaiBahtText(num) {
+        const n = Math.floor(Number(num));
+        if (!Number.isFinite(n) || n < 0) return '';
+        if (n === 0) return '(ศูนย์บาทถ้วน)';
+        const digits = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
+        const units = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+        const readGroup = (val) => {
+          let s = '';
+          const str = String(val);
+          const len = str.length;
+          for (let i = 0; i < len; i++) {
+            const d = Number(str[i]);
+            const pos = len - 1 - i;
+            if (d === 0) continue;
+            if (pos === 1 && d === 1) s += 'สิบ';
+            else if (pos === 1 && d === 2) s += 'ยี่สิบ';
+            else if (pos === 0 && d === 1 && len > 1) s += 'เอ็ด';
+            else s += digits[d] + units[pos];
+          }
+          return s;
+        };
+        let result = '';
+        let rem = n;
+        const groups = [];
+        while (rem > 0) {
+          groups.unshift(rem % 1000000);
+          rem = Math.floor(rem / 1000000);
+        }
+        groups.forEach((g, idx) => {
+          if (g > 0) result += readGroup(g);
+          if (idx < groups.length - 1) result += 'ล้าน';
+        });
+        return `(${result}บาทถ้วน)`;
+      }
+
+      function syncAmountTexts() {
+        const parseClean = (id) => Number(String(document.getElementById(id)?.textContent || '').replace(/[^\d]/g, ''));
+        const pVal = parseClean('prop-price');
+        const dVal = parseClean('prop-deposit');
+        const bVal = parseClean('prop-balance');
+        const pTxt = document.getElementById('prop-price-text');
+        const dTxt = document.getElementById('prop-deposit-text');
+        const bTxt = document.getElementById('prop-balance-text');
+        if (pTxt) pTxt.textContent = pVal > 0 ? toThaiBahtText(pVal) : '';
+        if (dTxt) dTxt.textContent = dVal > 0 ? toThaiBahtText(dVal) : '';
+        if (bTxt) bTxt.textContent = bVal > 0 ? toThaiBahtText(bVal) : '';
+      }
+
       if (params.get('price')) {
         const p = Number(params.get('price'));
         const d = Number(params.get('deposit')) || Math.max(20000, Math.round((p * 0.05) / 10000) * 10000);
+        const b = Math.max(0, p - d);
         document.getElementById('prop-price').textContent = p.toLocaleString('th-TH');
         document.getElementById('prop-deposit').textContent = d.toLocaleString('th-TH');
-        document.getElementById('prop-balance').textContent = Math.max(0, p - d).toLocaleString('th-TH');
+        document.getElementById('prop-balance').textContent = b.toLocaleString('th-TH');
+        syncAmountTexts();
       }
+      ['prop-price', 'prop-deposit', 'prop-balance'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('input', syncAmountTexts);
+      });
 
       // 2. Buyer Info (Auto-fill from URL params or localStorage)
       let buyer = params.get('buyer') || '';

@@ -83,6 +83,78 @@ function renderBankLogo(code, size = 'sm') {
   `;
 }
 
+function renderPriceRangeBadge(label, brandColor) {
+  const raw = String(label || '').trim();
+  const color = esc(brandColor || '#0284c7');
+  const bar = `<span class="w-1 h-12 rounded-full shrink-0" style="background:${color};"></span>`;
+
+  // Match <= N (e.g. "<= 5 ล้าน", "<= 50 ล้าน", "≤ 50 ล้านบาท")
+  const lteMatch = raw.match(/^(?:<=|≤)\s*([\d,.]+)\s*(.*)$/);
+  if (lteMatch) {
+    return `
+      <div class="flex items-center gap-3.5">
+        ${bar}
+        <div class="grid grid-cols-[auto_1fr] items-center gap-x-2.5">
+          <div class="flex justify-center" style="color:${color};">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 5-7 5 7 5"/>
+              <path d="M8 19h7"/>
+            </svg>
+          </div>
+          <span class="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">${esc(lteMatch[1])}</span>
+          <span class="text-xs font-semibold text-slate-600 text-center mt-1">ไม่เกิน</span>
+          <span class="text-xs font-medium text-slate-500 mt-1">ล้านบาท</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // Match > A - B or A - B (e.g. "> 5 - 50 ล้าน", "> 50 - 100 ล้าน", "50-100 ล้าน")
+  const rangeMatch = raw.match(/^(?:>\s*)?([\d,.]+)\s*[-–]\s*([\d,.]+)\s*(.*)$/);
+  if (rangeMatch) {
+    return `
+      <div class="flex items-center gap-3.5">
+        ${bar}
+        <div class="flex flex-col">
+          <span class="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">${esc(rangeMatch[1])}–${esc(rangeMatch[2])}</span>
+          <div class="flex items-center gap-3 mt-1 text-xs">
+            <span class="font-semibold text-slate-600">มากกว่า</span>
+            <span class="font-medium text-slate-500">ล้านบาท</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Match > N (e.g. "> 50 ล้าน", "> 100 ล้าน")
+  const gtMatch = raw.match(/^>\s*([\d,.]+)\s*(.*)$/);
+  if (gtMatch) {
+    return `
+      <div class="flex items-center gap-3.5">
+        ${bar}
+        <div class="grid grid-cols-[auto_1fr] items-center gap-x-2.5">
+          <div class="flex justify-center" style="color:${color};">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </div>
+          <span class="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">${esc(gtMatch[1])}</span>
+          <span class="text-xs font-semibold text-slate-600 text-center mt-1">มากกว่า</span>
+          <span class="text-xs font-medium text-slate-500 mt-1">ล้านบาท</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // Fallback
+  return `
+    <div class="flex items-center gap-3.5">
+      ${bar}
+      <div class="text-base font-extrabold text-slate-900">${esc(raw)}</div>
+    </div>
+  `;
+}
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -448,11 +520,13 @@ function renderActiveBankPanel() {
     rateEditorHtml = `
       <div class="space-y-4">
         <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × เกรดทรัพย์ GOLD / SILVER)</div>
-        <div class="space-y-5">
+        <div class="divide-y divide-slate-100 rounded-xl border border-slate-200/80 bg-white overflow-hidden">
           ${rule.rows.map((r, rIdx) => `
-            <div class="matrix-row-col flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="text-base font-extrabold text-slate-900 min-w-[140px]">${esc(r.label)}</div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 p-5 hover:bg-slate-50/50 transition-colors">
+              <div class="lg:col-span-3">
+                ${renderPriceRangeBadge(r.label, brand.color)}
+              </div>
+              <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
                 ${rule.allowedGrades.map((g) => {
                   const bk = `grade:${p.partnerCode}:${rIdx}:${g}`;
                   return `
@@ -471,11 +545,13 @@ function renderActiveBankPanel() {
     rateEditorHtml = `
       <div class="space-y-4">
         <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × สัดส่วน/ส่วนลดจากราคาประกาศ)</div>
-        <div class="space-y-5">
+        <div class="divide-y divide-slate-100 rounded-xl border border-slate-200/80 bg-white overflow-hidden">
           ${rule.rows.map((r, rIdx) => `
-            <div class="matrix-row-col flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div class="text-base font-extrabold text-slate-900 min-w-[130px]">${esc(r.label)}</div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 p-5 hover:bg-slate-50/50 transition-colors">
+              <div class="lg:col-span-3">
+                ${renderPriceRangeBadge(r.label, brand.color)}
+              </div>
+              <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 ${r.columns.map((c, cIdx) => {
                   const bk = `matrix:${p.partnerCode}:${rIdx}:${cIdx}`;
                   return `
