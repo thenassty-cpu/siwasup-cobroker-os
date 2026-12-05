@@ -109,6 +109,26 @@ function renderPriceRangeBadge(label, brandColor) {
     `;
   }
 
+  // Match < N (e.g. "< 20 ล้าน")
+  const ltMatch = raw.match(/^<\s*([\d,.]+)\s*(.*)$/);
+  if (ltMatch) {
+    return `
+      <div class="flex items-center gap-3.5">
+        ${bar}
+        <div class="grid grid-cols-[auto_1fr] items-center gap-x-2.5">
+          <div class="flex justify-center" style="color:${color};">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </div>
+          <span class="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">${esc(ltMatch[1])}</span>
+          <span class="text-xs font-semibold text-slate-600 text-center mt-1">น้อยกว่า</span>
+          <span class="text-xs font-medium text-slate-500 mt-1">ล้านบาท</span>
+        </div>
+      </div>
+    `;
+  }
+
   // Match > A - B or A - B (e.g. "> 5 - 50 ล้าน", "> 50 - 100 ล้าน", "50-100 ล้าน")
   const rangeMatch = raw.match(/^(?:>\s*)?([\d,.]+)\s*[-–]\s*([\d,.]+)\s*(.*)$/);
   if (rangeMatch) {
