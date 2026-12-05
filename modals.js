@@ -1480,10 +1480,16 @@
                   <p class="text-[10px] text-neutral-500 mt-1 leading-snug">ตัวแทนรับรองโดย ศิวาทรัพย์ แอสเซท • ประสานงานเปิดบ้านและยื่นสินเชื่อครบวงจร</p>
                 </div>
               </div>
-              <button type="button" onclick="contactViaLine('booking', document.getElementById('detail-title').textContent)" class="w-full min-h-[40px] py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
-                <i data-lucide="calendar-check" class="w-4 h-4 text-[#C2A460]"></i>
-                <span id="detail-card-btn-text">นัดหมายเข้าชมบ้านหลังนี้กับ ทีมศิวาทรัพย์</span>
-              </button>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="contactViaLine('booking', document.getElementById('detail-title').textContent)" class="w-full min-h-[40px] py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
+                  <i data-lucide="calendar-check" class="w-4 h-4 text-[#C2A460] shrink-0"></i>
+                  <span id="detail-card-btn-text" class="truncate">นัดหมายเข้าชมบ้านหลังนี้กับ ทีมศิวาทรัพย์</span>
+                </button>
+                <a id="detail-card-btn-profile" href="agent_profile.html?code=SW000&mode=client" target="_blank" rel="noopener noreferrer" class="w-full min-h-[40px] py-2.5 px-3 rounded-xl bg-white hover:bg-[#FAF8F5] text-neutral-800 border border-[#C2A460]/60 text-xs font-semibold flex items-center justify-center gap-2 transition shadow-2xs cursor-pointer">
+                  <i data-lucide="id-card" class="w-4 h-4 text-[#8C6D23] shrink-0"></i>
+                  <span>เปิดดูนามบัตรตัวแทนทางการ</span>
+                </a>
+              </div>
             </div>
           </div>
 

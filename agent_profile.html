@@ -96,7 +96,7 @@
                alt="Agent Profile" 
                class="w-[86px] h-[86px] sm:w-24 sm:h-24 squircle-37 object-cover bg-slate-100 border-2 border-amber-400 shadow-md transition group-hover:scale-105 group-hover:brightness-95" />
           <!-- Camera Overlay Badge on Avatar -->
-          <span class="absolute -bottom-1 -left-1 w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full bg-slate-900 text-white flex items-center justify-center border-2 border-white shadow-md transition group-hover:scale-110 group-hover:bg-amber-500">
+          <span id="avatarCameraBadge" class="absolute -bottom-1 -left-1 w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-full bg-slate-900 text-white flex items-center justify-center border-2 border-white shadow-md transition group-hover:scale-110 group-hover:bg-amber-500">
             <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
               <circle cx="12" cy="13" r="4"></circle>
@@ -122,7 +122,7 @@
 
           <!-- Position directly under name without capsule -->
           <p id="agentTitle" class="text-[11.5px] sm:text-xs text-slate-500 font-normal leading-relaxed truncate">ที่ปรึกษาด้านการซื้อ-ขายอสังหาริมทรัพย์มืออาชีพ</p>
-          <button type="button" onclick="document.getElementById('customPhotoInput').click()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[10.5px] font-bold transition shadow-sm mt-1 active:scale-95">
+          <button id="btnChangeAvatar" type="button" onclick="document.getElementById('customPhotoInput').click()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[10.5px] font-bold transition shadow-sm mt-1 active:scale-95">
             <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
             <span>📷 แตะเปลี่ยนรูปโปรไฟล์</span>
           </button>
@@ -448,6 +448,30 @@
 
     // 6 Alpha Agents Data with Golden Emblems from Golden__001_Folder
     const AGENTS = {
+      SW000: {
+        code: "SW000",
+        name: "ทีมผู้ดูแลทรัพย์ ศิวาทรัพย์",
+        nickname: "ทีมศิวาทรัพย์",
+        phoneRaw: "0944629796",
+        phoneFormatted: "094 462 9796",
+        lineId: "@siwasup",
+        zone: "📍 ศูนย์กลางศิวาทรัพย์ (ทั่วไทย)",
+        clientTitle: "Siwasup Official Asset Desk",
+        goldBadge: "assets/badges/Golden__001_lion_web.png",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+      },
+      SW001: {
+        code: "SW001",
+        name: "คุณวรินทร (คุณกูล / ครูเจี๊ยบ)",
+        nickname: "คุณกูล",
+        phoneRaw: "0944629796",
+        phoneFormatted: "094 462 9796",
+        lineId: "@siwasup",
+        zone: "📍 ศูนย์กลางศิวาทรัพย์ (CEO)",
+        clientTitle: "Executive Managing Partner",
+        goldBadge: "assets/badges/Golden__001_lion_web.png",
+        avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80"
+      },
       S98: {
         code: "S98",
         name: "คุณนภชกร วรพัทธ์ภูดิท",
@@ -584,7 +608,7 @@
       const customZone = getParam("zone");
       const customTitle = getParam("title");
       const customNickname = getParam("nickname");
-      const customCode = (getParam("code") || "STAFF").toUpperCase();
+      const customCode = (getParam("code") || getParam("agent") || getParam("ref") || "STAFF").toUpperCase();
 
       if (customName) {
         AGENTS[customCode] = {
@@ -608,7 +632,7 @@
         }
       }
 
-      const code = customName ? customCode : (getParam("code") || getParam("agent") || "S98").toUpperCase();
+      const code = customName ? customCode : (getParam("code") || getParam("agent") || getParam("ref") || "S98").toUpperCase();
       const applicantId = getParam("id");
       if (applicantId || customPhone) {
         fetch(`https://siwasup-cobroker-os.onrender.com/api/lobby/status?id=${encodeURIComponent(applicantId || '')}&phone=${encodeURIComponent(customPhone || '')}`, { cache: 'no-store' })
@@ -624,6 +648,7 @@
       const mode = (getParam("mode") || "").toLowerCase();
       const metric = (getParam("metric") || "opt1").toLowerCase();
 
+      currentMode = (mode === "client") ? "client" : "agent";
       changeAgent(code);
       if (METRIC_OPTIONS[metric]) {
         selectMetricOption(metric);
@@ -640,11 +665,32 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function buildLineContactUrl(lineId) {
+      const lid = String(lineId || "").trim();
+      if (!lid) return "https://line.me/R/ti/p/@siwasup";
+      if (lid.startsWith("@")) return `https://line.me/R/ti/p/@${encodeURIComponent(lid.slice(1))}`;
+      return `https://line.me/ti/p/~${encodeURIComponent(lid)}`;
+    }
+
     function changeAgent(code) {
-      const a = AGENTS[code] || AGENTS["S98"];
+      const normCode = String(code || "SW000").trim().toUpperCase();
+      const a = AGENTS[normCode] || {
+        code: normCode,
+        name: `ตัวแทนศิวาทรัพย์ (${normCode})`,
+        nickname: normCode,
+        phoneRaw: "0944629796",
+        phoneFormatted: "094 462 9796",
+        lineId: "@siwasup",
+        zone: "📍 เครือข่ายศิวาทรัพย์",
+        clientTitle: "Verified Property Consultant",
+        goldBadge: "assets/badges/Golden__001_wolf_web.png",
+        avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80"
+      };
+      if (!AGENTS[normCode]) AGENTS[normCode] = a;
       currentAgent = a.code;
 
-      document.getElementById("agentSelect").value = a.code;
+      const sel = document.getElementById("agentSelect");
+      if (sel) sel.value = a.code;
       document.getElementById("agentCode").innerText = a.code;
       document.getElementById("agentName").innerText = a.name;
       document.getElementById("zoneBadge").innerText = a.zone;
@@ -654,7 +700,9 @@
       if (emblemEl) emblemEl.src = a.goldBadge;
 
       const avatarEl = document.getElementById("agentAvatar");
-      const savedCustomAvatar = localStorage.getItem("siwasup_avatar_" + a.name) || localStorage.getItem("siwasup_current_avatar");
+      const savedCustomAvatar = (currentMode !== "client")
+        ? (localStorage.getItem("siwasup_avatar_" + a.name) || localStorage.getItem("siwasup_current_avatar"))
+        : "";
       if (getParam("avatar")) {
         avatarEl.src = getParam("avatar");
       } else if (savedCustomAvatar) {
@@ -671,7 +719,7 @@
       const btnClientCallText = document.getElementById("btnClientCallText");
       if (btnClientCallText) btnClientCallText.innerText = `${a.phoneFormatted}`;
 
-      const lineUrl = a.lineId ? `https://line.me/ti/p/~${a.lineId}` : `https://line.me/R/ti/p/@813nyyia`;
+      const lineUrl = buildLineContactUrl(a.lineId);
       const btnClientLine = document.getElementById("btnClientLine");
       if (btnClientLine) btnClientLine.href = lineUrl;
 
@@ -783,10 +831,16 @@
         const clientContactGrid = document.getElementById("clientContactGrid");
         if (clientContactGrid) clientContactGrid.classList.remove("hidden");
 
-        // Hide animal emblem on client view, show clean prestige star
+        // Hide animal emblem on client view, show clean prestige star; hide avatar edit controls
         if (tierEmblemImg) tierEmblemImg.classList.add("hidden");
         const star = document.getElementById("tierStarClient");
         if (star) star.classList.remove("hidden");
+        const camBadge = document.getElementById("avatarCameraBadge");
+        if (camBadge) camBadge.classList.add("hidden");
+        const btnChangeAv = document.getElementById("btnChangeAvatar");
+        if (btnChangeAv) btnChangeAv.classList.add("hidden");
+        const photoInput = document.getElementById("customPhotoInput");
+        if (photoInput) photoInput.disabled = true;
       } else {
         // AGENT VIEW: Show consent box, show share button, hide client call
         if (ctrlBar) ctrlBar.classList.remove("hidden");
@@ -796,10 +850,16 @@
         const clientContactGrid = document.getElementById("clientContactGrid");
         if (clientContactGrid) clientContactGrid.classList.add("hidden");
 
-        // Show Golden Emblem for agent view
+        // Show Golden Emblem for agent view; show avatar edit controls
         if (tierEmblemImg) tierEmblemImg.classList.remove("hidden");
         const star = document.getElementById("tierStarClient");
         if (star) star.classList.add("hidden");
+        const camBadge = document.getElementById("avatarCameraBadge");
+        if (camBadge) camBadge.classList.remove("hidden");
+        const btnChangeAv = document.getElementById("btnChangeAvatar");
+        if (btnChangeAv) btnChangeAv.classList.remove("hidden");
+        const photoInput = document.getElementById("customPhotoInput");
+        if (photoInput) photoInput.disabled = false;
       }
     }
 
@@ -875,7 +935,7 @@
       const modalBottomCall = document.getElementById("modalBottomCall");
       if (modalBottomCall) modalBottomCall.href = `tel:${a.phoneRaw}`;
       
-      const lineUrl = a.lineId ? `https://line.me/ti/p/~${a.lineId}` : `https://line.me/R/ti/p/@813nyyia`;
+      const lineUrl = buildLineContactUrl(a.lineId);
       const modalLineLink = document.getElementById("modalLineLink");
       if (modalLineLink) modalLineLink.href = lineUrl;
       
@@ -902,8 +962,10 @@
       const a = AGENTS[currentAgent] || AGENTS["S98"];
       if (currentAgent === "STAFF" || getParam("name")) {
         const params = new URLSearchParams();
+        if (a.code) params.set("code", a.code);
         params.set("name", a.name);
         params.set("phone", a.phoneFormatted);
+        if (a.lineId) params.set("line", a.lineId);
         params.set("zone", a.zone.replace(/^📍\s*/, ""));
         params.set("title", a.clientTitle);
         if (getParam("id")) params.set("id", getParam("id"));

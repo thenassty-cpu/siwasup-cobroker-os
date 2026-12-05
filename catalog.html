@@ -3248,6 +3248,7 @@
             const titleEl = document.getElementById('detail-card-agent-title');
             const badgeEl = document.getElementById('detail-card-title-badge');
             const btnTextEl = document.getElementById('detail-card-btn-text');
+            const btnProfileEl = document.getElementById('detail-card-btn-profile');
 
             if (certIdEl) certIdEl.textContent = `Certified ID: ${agentProfile.agentId}`;
             if (avatarEl) avatarEl.src = agentProfile.avatar;
@@ -3255,6 +3256,18 @@
             if (titleEl) titleEl.textContent = agentProfile.publicTitle;
             if (badgeEl) badgeEl.className = `inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded text-[10px] font-semibold ${agentProfile.badgeClass}`;
             if (btnTextEl) btnTextEl.textContent = `นัดหมายเข้าชมบ้านหลังนี้กับ ${agentProfile.shortName}`;
+            if (btnProfileEl) {
+              const cardParams = new URLSearchParams({
+                code: agentProfile.agentId || 'SW000',
+                name: agentProfile.name || 'ทีมผู้ดูแลทรัพย์ ศิวาทรัพย์',
+                title: agentProfile.publicTitle || 'Siwasup Official Asset Desk',
+                mode: 'client'
+              });
+              if (agentProfile.phone) cardParams.set('phone', agentProfile.phone);
+              if (agentProfile.lineId) cardParams.set('line', agentProfile.lineId);
+              if (agentProfile.avatar) cardParams.set('avatar', agentProfile.avatar);
+              btnProfileEl.href = `agent_profile.html?${cardParams.toString()}`;
+            }
           }
           detailAgentCard.classList.remove('hidden');
         } else {

@@ -13,6 +13,7 @@ import threading
 import time
 import re
 import difflib
+import io
 from datetime import datetime, timezone, timedelta
 
 TH_TZ = timezone(timedelta(hours=7))
@@ -2397,22 +2398,159 @@ def build_property_gallery_flex_carousel(prop, agent_ref="SW000"):
         mask_fn=_mask_client_prop_code,
     )
 
-def reply_line(reply_token, reply_text, flex_message=None):
+def _load_rsu_font(size: int, bold: bool = True):
+    """Load RSU Thai font from assets/fonts with safe fallback."""
+    try:
+        from PIL import ImageFont
+        fname = "RSU_BOLD.ttf" if bold else "RSU_Regular.ttf"
+        fpath = os.path.join(BASE_DIR, "assets", "fonts", fname)
+        if os.path.exists(fpath):
+            return ImageFont.truetype(fpath, size=size)
+        try:
+            return ImageFont.load_default(size=size)
+        except TypeError:
+            return ImageFont.load_default()
+    except Exception:
+        return None
+
+
+def _draw_centered_text(draw, xy, text: str, font, fill):
+    """Draw centered text with safe fallback if bitmap font lacks anchor/Thai support."""
+    try:
+        draw.text(xy, text, font=font, fill=fill, anchor="mm")
+    except (ValueError, UnicodeEncodeError):
+        safe_txt = text.encode("ascii", "ignore").decode("ascii").strip() or "SIWASUP"
+        draw.text((xy[0] - len(safe_txt) * 3, xy[1] - 6), safe_txt, fill=fill)
+
+
+def _resolve_agent_card_info(agent_code: str) -> tuple:
+    """Resolve display name and LINE ID for an agent code from real Lobby agents."""
+    code_u = str(agent_code or "SW000").strip().upper()
+    default_names = {
+        "SW001": ("คุณกูล (ศิวาทรัพย์)", "@siwasup"),
+        "SA000": ("ทีมศิวาทรัพย์ (Admin)", "@siwasup"),
+        "SA001": ("คุณบัว (ศิวาทรัพย์)", "@siwasup"),
+        "SA002": ("พี่ลิลลี่ (ศิวาทรัพย์)", "@siwasup"),
+        "SW000": ("ทีมศิวาทรัพย์", "@siwasup"),
+    }
+    if code_u == "SW000":
+        return default_names["SW000"]
+    try:
+        store = load_lobby_data()
+        for m in (store.get("approved") or []):
+            if not isinstance(m, dict) or not is_real_agent_member(m):
+                continue
+            if resolve_agent_ref_for_member(m).upper() == code_u:
+                raw_name = str(m.get("nickname") or m.get("name") or "").strip()
+                raw_name = re.sub(r"^(?:SW\d+|SA\d+)\s*", "", raw_name, flags=re.I).strip()
+                disp_name = raw_name if raw_name else default_names.get(code_u, (f"ตัวแทน {code_u}", "@siwasup"))[0]
+                line_id = str(m.get("lineId") or m.get("line_id") or "").strip() or "@siwasup"
+                return disp_name, line_id
+    except Exception:
+        pass
+    return default_names.get(code_u, (f"ตัวแทน {code_u}", "@siwasup"))
+
+
+def generate_agent_qr_card_png(agent_code: str, agent_name: str = "", agent_line: str = "") -> bytes:
+    """Generate a 1080x1080 Luxury Midnight Navy + Gold QR Comment Card PNG."""
+    from PIL import Image, ImageDraw
+    import qrcode
+
+    code_u = str(agent_code or "").strip().upper()
+    if not re.fullmatch(r"[A-Z0-9_-]{2,24}", code_u):
+        raise ValueError("Invalid agent code")
+
+    resolved_name, resolved_line = _resolve_agent_card_info(code_u)
+    disp_name = (agent_name or resolved_name).strip()
+    disp_line = (agent_line or resolved_line).strip()
+    target_url = f"https://siwasup.com/c/{urllib.parse.quote(code_u)}"
+
+    W, H = 1080, 1080
+    img = Image.new("RGB", (W, H), (9, 13, 22))
+    draw = ImageDraw.Draw(img)
+
+    # Subtle vertical navy gradient
+    for y in range(H):
+        t = 1.0 - abs(y - H * 0.52) / (H * 0.52)
+        r = int(9 + 8 * t)
+        g = int(13 + 12 * t)
+        b = int(22 + 21 * t)
+        draw.line([(0, y), (W, y)], fill=(r, g, b))
+
+    # Outer Gold Border Frame
+    draw.rounded_rectangle([28, 28, W - 28, H - 28], radius=40, outline=(180, 152, 92), width=4)
+
+    # Top Brand Pill
+    draw.rounded_rectangle([W // 2 - 190, 64, W // 2 + 190, 118], radius=27, fill=(28, 33, 44), outline=(229, 201, 133), width=2)
+    f_pill = _load_rsu_font(28, bold=True)
+    _draw_centered_text(draw, (W // 2, 91), "SIWASUP  •  ศิวาทรัพย์", font=f_pill, fill=(229, 201, 133))
+
+    # Headline & Subheadline
+    f_head = _load_rsu_font(48, bold=True)
+    f_sub = _load_rsu_font(30, bold=False)
+    _draw_centered_text(draw, (W // 2, 178), "รวมทรัพย์ธนาคารราคาดี พร้อมจัดสินเชื่อ", font=f_head, fill=(255, 255, 255))
+    _draw_centered_text(draw, (W // 2, 232), "คลังทรัพย์กว่า 5,000+ รายการทั่วไทย • เช็กวงเงินกู้ฟรี", font=f_sub, fill=(203, 213, 225))
+
+    # White QR Card Container
+    card_w, card_h = 540, 560
+    card_x = (W - card_w) // 2
+    card_y = 278
+    draw.rounded_rectangle([card_x, card_y, card_x + card_w, card_y + card_h], radius=36, fill=(255, 255, 255))
+
+    # QR Code
+    qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=12, border=2)
+    qr.add_data(target_url)
+    qr.make(fit=True)
+    qr_img = qr.make_image(fill_color="#0B0F19", back_color="#FFFFFF").convert("RGB").resize((430, 430), Image.Resampling.NEAREST)
+    img.paste(qr_img, ((W - 430) // 2, card_y + 26))
+
+    # Caption inside white card below QR
+    f_cap = _load_rsu_font(28, bold=True)
+    f_url = _load_rsu_font(24, bold=True)
+    _draw_centered_text(draw, (W // 2, card_y + 492), "แตะค้าง / แคปหน้าจอ เพื่อสแกนชมบ้าน", font=f_cap, fill=(15, 23, 42))
+    _draw_centered_text(draw, (W // 2, card_y + 530), f"siwasup.com/c/{code_u}", font=f_url, fill=(100, 116, 139))
+
+    # Bottom Gold Agent Footer Bar
+    foot_y = 882
+    draw.rounded_rectangle([74, foot_y, W - 74, foot_y + 126], radius=26, fill=(212, 184, 114), outline=(229, 207, 148), width=2)
+    f_ag = _load_rsu_font(34, bold=True)
+    f_ag_sub = _load_rsu_font(26, bold=False)
+    _draw_centered_text(draw, (W // 2, foot_y + 42), f"ผู้ดูแล: {disp_name}  ({code_u})", font=f_ag, fill=(11, 15, 25))
+    _draw_centered_text(draw, (W // 2, foot_y + 88), f"สอบถามโดยตรง • LINE: {disp_line}  |  @siwasup", font=f_ag_sub, fill=(30, 41, 59))
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def reply_line(reply_token, reply_text, flex_message=None, image_url=None):
     url = "https://api.line.me/v2/bot/message/reply"
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {LINE_ACCESS_TOKEN}"
     }
     text_list = reply_text if isinstance(reply_text, (list, tuple)) else [reply_text]
+    extra_msgs = []
+    if image_url and isinstance(image_url, str) and image_url.startswith("https://"):
+        extra_msgs.append({
+            "type": "image",
+            "originalContentUrl": image_url,
+            "previewImageUrl": image_url
+        })
+    if flex_message and isinstance(flex_message, dict) and flex_message.get("type") == "flex":
+        extra_msgs.append(flex_message)
+
+    max_text_slots = max(0, 5 - len(extra_msgs))
     messages = [
         {
             "type": "text",
             "text": strip_line_markdown(t)
         }
         for t in text_list if t
-    ]
-    if flex_message and isinstance(flex_message, dict) and flex_message.get("type") == "flex":
-        messages.append(flex_message)
+    ][:max_text_slots]
+    messages.extend(extra_msgs)
+    if not messages:
+        return False
 
     payload = {
         "replyToken": reply_token,
@@ -4948,6 +5086,30 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(404, {"error": "Shortlink not found or expired"})
             return
 
+        # Agent QR Comment Card PNG Endpoint (/api/qr-card/<agent_code>.png)
+        if path.startswith("/api/qr-card/"):
+            m_qr_card = re.fullmatch(r'/api/qr-card/([A-Za-z0-9_-]{2,24})\.png', path)
+            if not m_qr_card:
+                self._send_json(400, {"error": "Invalid QR card agent code"})
+                return
+            ag_code = m_qr_card.group(1).upper()
+            try:
+                png_bytes = generate_agent_qr_card_png(ag_code)
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(png_bytes)))
+                self.send_header("Cache-Control", "public, max-age=3600")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.end_headers()
+                self.wfile.write(png_bytes)
+            except ImportError:
+                self._send_json(503, {"error": "QR card renderer unavailable"})
+            except ValueError as ve:
+                self._send_json(400, {"error": str(ve)})
+            except Exception as qe:
+                self._send_json(500, {"error": str(qe)})
+            return
+
         # Health & Keep-Alive Heartbeat Endpoint (Wake up Nong Siwa)
         if path in ("/health", "/api/health", "/ping"):
             store = load_lobby_data()
@@ -7478,6 +7640,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 lobby_s = load_lobby_data()
                                 ensure_super_tech_seat(lobby_s, uid, prof.get("displayName", ""), prof.get("pictureUrl", ""))
                                 matched_member = next((a for a in lobby_s.get("approved", []) if a.get("lineUserId") == uid), None)
+                            image_reply_url = None
                             if mtype == 'image':
                                 # ---- รูปโฉนด: OCR + LandsMaps Flex Card ----
                                 handle_deed_image(
@@ -7609,9 +7772,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                         catalog_url = _build_prefiltered_catalog_url(_u_ctx, agent_ref=ag_ref)
                                     _qr_hint = ""
                                     if any(w in text_clean.lower() for w in ("คิวอาร์", "qr")):
+                                        image_reply_url = f"{PUBLIC_BASE_URL}/api/qr-card/{urllib.parse.quote(ag_ref)}.png"
                                         _qr_hint = (
-                                            "\n\n📱 **วิธีโหลดการ์ด QR Code (1080×1080) สำหรับฝากคอมเมนต์:**\n"
-                                            "เปิดลิงก์ด้านบน → กดเข้า **'โปรไฟล์ของฉัน'** → กดปุ่ม **'สร้างการ์ด QR ฝากคอมเมนต์'** ได้เลยครับ"
+                                            "\n\n🖼️ น้องศิวาส่งรูปการ์ด QR (1080×1080) สำหรับฝากคอมเมนต์ Facebook มาให้ด้านล่างแล้ว กดบันทึกรูปใช้งานได้เลยครับ!"
                                         )
                                     ai_reply = (
                                         f"🏠 ลิงก์แคตตาล็อกบ้านของตัวแทน **{ag_ref}** (มุมมองลูกค้า ซ่อนรหัสแบงก์/ค่าคอม) พร้อมส่งต่อแล้วค่ะ:\n\n"
@@ -7763,16 +7926,16 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     ok, msg_res = confirm_visitor_identity(m_confirm.group(1), actor_name=matched_member.get('name', ''), agent_ref=ag_ref, is_admin=is_adm)
                                     ai_reply = ("✅ " if ok else "⚠️ ") + msg_res
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_CONFIRM', [], None
-                                elif is_agent_user and re.search(r'(?:คิวอาร์|qr|ลิงก์|ลิ้ง|link).*(?:แคตตาล็อก|catalog|ของฉัน|ฉัน|ส่วนตัว)|(?:แคตตาล็อก|catalog).*(?:คิวอาร์|qr|ของฉัน|ฉัน)', text_clean, re.I):
+                                elif is_agent_user and re.search(r'(?:คิวอาร์|qr|ลิงก์|ลิ้ง|link).*(?:แคตตาล็อก|catalog|ของฉัน|ฉัน|ส่วนตัว)|(?:แคตตาล็อก|catalog).*(?:คิวอาร์|qr|ของฉัน|ฉัน)|^(?:ขอ\s*)?(?:การ์ด\s*)?(?:คิวอาร์|qr)(?:\s*โค้ด)?$', text_clean, re.I):
                                     ag_ref = resolve_agent_ref_for_member(matched_member) or "SW001"
                                     personal_url = f"https://siwasup.com/c/{ag_ref}"
+                                    qr_img_url = f"{PUBLIC_BASE_URL}/api/qr-card/{urllib.parse.quote(ag_ref)}.png"
                                     ai_reply = (
                                         f"🔗 ลิงก์แคตตาล็อกส่วนตัวของคุณ ({ag_ref}) พร้อมใช้งานแล้วครับ:\n"
                                         f"👉 {personal_url}\n\n"
-                                        f"📱 วิธีโหลดการ์ด QR Code (1080×1080) สำหรับฝากคอมเมนต์:\n"
-                                        f"1. เปิดแคตตาล็อกผ่านลิงก์ด้านบนแล้วกดเข้า 'โปรไฟล์ของฉัน'\n"
-                                        f"2. กดปุ่ม 'สร้างการ์ด QR ฝากคอมเมนต์' เพื่อบันทึกรูปลงเครื่องได้เลยครับ"
+                                        f"🖼️ น้องศิวาส่งรูปการ์ด QR (1080×1080) สำหรับฝากคอมเมนต์ Facebook มาให้ด้านล่างแล้ว กดบันทึกรูปใช้งานได้เลยครับ!"
                                     )
+                                    image_reply_url = qr_img_url
                                     matched_codes, search_mode, matched_props, flex_carousel = [], "AGENT_QR_CATALOG_LINK", [], None
                                 elif is_onboarding_link_req:
                                     if is_agent_user:
@@ -7837,7 +8000,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
 
                             latency_ms = int((time.time() - t0) * 1000)
                             if token:
-                                reply_line(token, ai_reply, flex_message=flex_carousel)
+                                reply_line(token, ai_reply, flex_message=flex_carousel, image_url=image_reply_url)
 
                             append_chat_log({
                                 "id": f"LOG_{int(time.time()*1000)}",
