@@ -542,6 +542,12 @@ function renderActiveBankPanel() {
       <div class="space-y-4">
         <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × เกรดทรัพย์ GOLD / SILVER)</div>
         <div class="divide-y divide-slate-100 rounded-xl border border-slate-200/80 bg-white overflow-hidden">
+          <div class="hidden lg:grid grid-cols-12 items-center gap-4 px-5 py-3 bg-slate-50/90">
+            <div class="lg:col-span-3 text-xs font-bold text-slate-500">ช่วงราคาขาย</div>
+            <div class="lg:col-span-9 grid grid-cols-2 gap-4 max-w-xl">
+              ${rule.allowedGrades.map((g) => `<div class="text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</div>`).join('')}
+            </div>
+          </div>
           ${rule.rows.map((r, rIdx) => `
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 p-5 hover:bg-slate-50/50 transition-colors">
               <div class="lg:col-span-3">
@@ -552,7 +558,7 @@ function renderActiveBankPanel() {
                   const bk = `grade:${p.partnerCode}:${rIdx}:${g}`;
                   return `
                   <label class="block space-y-1">
-                    <span class="block text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</span>
+                    <span class="block lg:hidden text-xs font-extrabold ${g === 'GOLD' ? 'text-amber-700' : 'text-slate-600'}">${esc(g)}</span>
                     ${renderRateStepper(bk, r.ratesByGrade[g], modifiedKeys.has(bk))}
                   </label>
                 `; }).join('')}
@@ -563,27 +569,41 @@ function renderActiveBankPanel() {
       </div>
     `;
   } else if (rule.type === 'MATRIX_PRICE_METRIC') {
+    const headerCols = (rule.rows[0] && Array.isArray(rule.rows[0].columns)) ? rule.rows[0].columns : [];
+    const desktopHeaderColsCls = headerCols.length === 2 ? 'grid-cols-2 max-w-xl' : headerCols.length === 1 ? 'grid-cols-1 max-w-xs' : 'grid-cols-3';
+    const rowColsMap = { 1: 'sm:grid-cols-1 max-w-xs', 2: 'sm:grid-cols-2 max-w-xl', 3: 'sm:grid-cols-3' };
     rateEditorHtml = `
       <div class="space-y-4">
         <div class="text-xs font-bold text-slate-600">ตาราง 2D (ช่วงราคาขาย × สัดส่วน/ส่วนลดจากราคาประกาศ)</div>
         <div class="divide-y divide-slate-100 rounded-xl border border-slate-200/80 bg-white overflow-hidden">
-          ${rule.rows.map((r, rIdx) => `
+          ${headerCols.length > 0 ? `
+          <div class="hidden lg:grid grid-cols-12 items-center gap-4 px-5 py-3 bg-slate-50/90">
+            <div class="lg:col-span-3 text-xs font-bold text-slate-500">ช่วงราคาขาย</div>
+            <div class="lg:col-span-9 grid ${desktopHeaderColsCls} gap-4">
+              ${headerCols.map((c) => `<div class="text-xs font-bold text-slate-600">${esc(c.label)}</div>`).join('')}
+            </div>
+          </div>
+          ` : ''}
+          ${rule.rows.map((r, rIdx) => {
+            const matchesHeader = headerCols.length > 0 && r.columns.length === headerCols.length;
+            const rowGridCls = rowColsMap[r.columns.length] || 'sm:grid-cols-3';
+            return `
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 p-5 hover:bg-slate-50/50 transition-colors">
               <div class="lg:col-span-3">
                 ${renderPriceRangeBadge(r.label, brand.color)}
               </div>
-              <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="lg:col-span-9 grid grid-cols-1 ${rowGridCls} gap-4">
                 ${r.columns.map((c, cIdx) => {
                   const bk = `matrix:${p.partnerCode}:${rIdx}:${cIdx}`;
                   return `
                   <label class="block space-y-1">
-                    <span class="block text-xs font-bold text-slate-600">${esc(c.label)}</span>
+                    <span class="block ${matchesHeader ? 'lg:hidden ' : ''}text-xs font-bold text-slate-600">${esc(c.label)}</span>
                     ${renderRateStepper(bk, c.rate, modifiedKeys.has(bk))}
                   </label>
                 `; }).join('')}
               </div>
             </div>
-          `).join('')}
+          `; }).join('')}
         </div>
       </div>
     `;
