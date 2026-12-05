@@ -129,16 +129,17 @@ function renderPriceRangeBadge(label, brandColor) {
     `;
   }
 
-  // Match > A - B or A - B (e.g. "> 5 - 50 ล้าน", "> 50 - 100 ล้าน", "50-100 ล้าน")
-  const rangeMatch = raw.match(/^(?:>\s*)?([\d,.]+)\s*[-–]\s*([\d,.]+)\s*(.*)$/);
+  // Match > A - B or A - B (e.g. "> 5 - 50 ล้าน", "> 50 - 100 ล้าน", "20 - 100 ล้าน")
+  const rangeMatch = raw.match(/^(>\s*)?([\d,.]+)\s*[-–]\s*([\d,.]+)\s*(.*)$/);
   if (rangeMatch) {
+    const prefixWord = rangeMatch[1] ? 'มากกว่า' : 'ตั้งแต่';
     return `
       <div class="flex items-center gap-3.5">
         ${bar}
         <div class="flex flex-col">
-          <span class="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">${esc(rangeMatch[1])}–${esc(rangeMatch[2])}</span>
+          <span class="text-3xl font-extrabold tracking-tight text-slate-900 leading-none">${esc(rangeMatch[2])}–${esc(rangeMatch[3])}</span>
           <div class="flex items-center gap-3 mt-1 text-xs">
-            <span class="font-semibold text-slate-600">มากกว่า</span>
+            <span class="font-semibold text-slate-600">${prefixWord}</span>
             <span class="font-medium text-slate-500">ล้านบาท</span>
           </div>
         </div>
