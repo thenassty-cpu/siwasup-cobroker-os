@@ -1,0 +1,91 @@
+{
+  "audit_date": "2026-12-06",
+  "source": "https://www.sam.or.th/site/npa/detail.php",
+  "total_sam_checked": 581,
+  "sold_archived_count": 10,
+  "auction_hidden_count": 3,
+  "active_db_before": 4953,
+  "active_db_after": 4940,
+  "catalog_index_before": 30200,
+  "catalog_index_after": 30187,
+  "records": [
+    {
+      "id": "LL0015",
+      "code": "LL0015",
+      "action": "auction_hidden",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=21509"
+    },
+    {
+      "id": "CL0141",
+      "code": "CL0141",
+      "action": "auction_hidden",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=22810"
+    },
+    {
+      "id": "8Z5640",
+      "code": "8Z5640",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=14339"
+    },
+    {
+      "id": "4T0183",
+      "code": "4T0183",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=18726"
+    },
+    {
+      "id": "3A1991",
+      "code": "3A1991",
+      "action": "auction_hidden",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=20947"
+    },
+    {
+      "id": "3A0447",
+      "code": "3A0447",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=18896"
+    },
+    {
+      "id": "TL0355",
+      "code": "TL0355",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=22275"
+    },
+    {
+      "id": "TL0769",
+      "code": "TL0769",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=23060"
+    },
+    {
+      "id": "8Z5690",
+      "code": "8Z5690",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=12870"
+    },
+    {
+      "id": "8z7317",
+      "code": "8z7317",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=18347"
+    },
+    {
+      "id": "8z6643",
+      "code": "8z6643",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=15753"
+    },
+    {
+      "id": "8Z1110",
+      "code": "8Z1110",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=2169"
+    },
+    {
+      "id": "8Z3696",
+      "code": "8Z3696",
+      "action": "sold_archive",
+      "source_url": "https://www.sam.or.th/site/npa/detail.php?id=10993"
+    }
+  ]
+}

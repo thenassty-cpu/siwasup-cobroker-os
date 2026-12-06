@@ -1087,7 +1087,7 @@
   <script src="siwasup_agents.js?v=20261203-0115"></script>
   <script src="modals.js?v=20261205-1220"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
-  <script src="siwasup_all_properties.js?v=20261203-0205"></script>
+  <script src="siwasup_all_properties.js?v=20261206-1715"></script>
   <script>
     let currentMode = 'free_agent';
     let currentCategory = 'all';
@@ -1110,7 +1110,7 @@
         allProperties = window.SIWASUP_PROPERTIES;
       } else {
         try {
-          const resp = await fetch('siwasup_all_properties.json?v=20261203-0205');
+          const resp = await fetch('siwasup_all_properties.json?v=20261206-1715');
           if (resp.ok) {
             allProperties = await resp.json();
           }

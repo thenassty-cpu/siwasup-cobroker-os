@@ -8610,8 +8610,8 @@ var ALL_PROPERTIES_DATA = [
       "https://yzfhgvrxfsdyomsvetvd.storage.supabase.co/storage/v1/object/public/media-assets-public/5c850efd-21aa-4920-932a-fc6b429d134a/sam-LL0015-4.jpg"
     ],
     "description": "ประเภททรัพย์สิน: ที่ดินเปล่า\nประเภทเอกสารสิทธิ์ / เลขที่: โฉนดที่ดิน : 72574\nจำนวนเอกสารสิทธิ์: 1\nเนื้อที่: 1 ไร่ 2 งาน\nที่ตั้ง: ถนน เพชรเกษม (ทล.4) ตำบล อ้อมน้อย อำเภอ กระทุ่มแบน จังหวัด สมุทรสาคร\nหน้ากว้างติดถนน: 40 เมตร ยาว(ลึก)สุด : 60 เมตร\nราคาประกาศขาย: 14,502,000\n\nรายละเอียดทรัพย์สิน\n\nที่ดินเป็นรูปสี่เหลี่ยมผืนผ้า ขนาดแปลงที่ดินด้านทิศเหนือติดถนน กว้างประมาณ 40 ม. ลึกสุดประมาณ 60 ม. ระดับที่ดินเสมอถนน ถนนผ่านหน้าทรัพย์สิน ได้แก่ ถนนเพชรเกษม 124 ซอย 3 เป็นทางสาธารณประโยชน์ ผิวจราจรคอนกรีต กว้างประมาณ 5 ม. เขตทางกว้างประมาณ 6 ม.\n\nหมายเหตุ : -ทรัพย์สินตั้งอยู่ในย่านที่อาศัย และอุตสาหกรรม -สถานที่สำคัญบริเวณใกล้เคียง ได้แก่ แขวงทางหลวงสมุทรสาคร โรงพยาบาลมหาขัย 2 เป็นต้น\n\nผู้สนใจควรจะต้องตรวจสอบความถูกต้องความครบถ้วนสมบูรณ์ของเอกสารสิทธิ์ หรือสิ่งปลูกสร้าง หรือประเด็นอื่นใดที่เกี่ยวข้องเพื่อให้ตรงตามความประสงค์ และเป็นที่พึงพอใจก่อนการตัดสินใจ",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "auction_hidden",
+    "is_image_soldout": true,
     "ppsqw": 24170,
     "latitude": 13.711251,
     "longitude": 100.308097,
@@ -8623,7 +8623,9 @@ var ALL_PROPERTIES_DATA = [
     "deed_no": "โฉนดที่ดิน : 72574",
     "address_full": "ถนน เพชรเกษม (ทล.4) ตำบล อ้อมน้อย อำเภอ กระทุ่มแบน จังหวัด สมุทรสาคร",
     "street": "เพชรเกษม",
-    "dimensions": "40 เมตร ยาว(ลึก)สุด : 60 เมตร"
+    "dimensions": "40 เมตร ยาว(ลึก)สุด : 60 เมตร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_auction_hidden_20261206"
   },
   {
     "id": "8z3824",
@@ -10015,8 +10017,8 @@ var ALL_PROPERTIES_DATA = [
       "https://yzfhgvrxfsdyomsvetvd.storage.supabase.co/storage/v1/object/public/media-assets-public/b82d3a88-cf40-457d-a699-fe29dd95605e/sam-CL0141-4.jpg"
     ],
     "description": "ประเภททรัพย์สิน: ห้องชุดพักอาศัย\nประเภทเอกสารสิทธิ์ / เลขที่: หนังสือกรรมสิทธิ์ห้องชุด : 28/327\nจำนวนเอกสารสิทธิ์: 1\nที่ตั้ง: หมู่บ้าน/โครงการ ศุภาลัย เวลลิงตัน เลขที่ 28/327 ถนน เทียมร่วมมิตร แขวง ห้วยขวาง เขต ห้วยขวาง จังหวัด กรุงเทพมหานคร\nพื้นที่: 135.44 ตร.ม.\nราคาประกาศขาย: 10,990,000\n\nรายละเอียดทรัพย์สิน\n\nห้องชุดพักอาศัย เลขที่ 28/327 ชั้นที่ 14 อาคารเลขที่ 28 ชื่ออาคารชุดศุภาลัย เวลลิงตัน ทะเบียนอาคารชุดเลขที่ 14/2557 อัตราส่วนแห่งกรรมสิทธิ์ในทรัพย์ส่วนกลาง : 135.44 ส่วน ใน 77,746.11 ส่วน ข้อมูลอาคารชุด : อาคารสูง 17 ชั้น มีจำนวนห้องชุดรวม 1,002 ห้อง โดยโครงการฯ มีทั้งหมด 9 อาคาร สิ่งอำนวยความสะดวกภายในอาคาร : ที่จอดรถ, ลิฟท์โดยสาร 2 ชุด/อาคาร, สระว่ายน้ำ, รปภ. 24 ชม., กล้องวงจรปิด และบัตรเข้า-ออก เป็นต้น\n\nหมายเหตุ : - โครงการตั้งอยู่ในย่านที่อยู่อาศัย และพาณิชยกรรม การคมนาคมสะดวก - สถานที่สำคัญบริเวณใกล้เคียง ได้แก่ สถานเอกอัครราชทูตสาธารณรัฐเกาหลี, กระทรวงวัฒนธรรม, เดอะ สตรีท รัชดา และบิ๊กซี เพลส รัชดาภิเษก เป็นต้น - ห่างจากสถานีรถไฟฟ้าใต้ดินศูนย์วัฒนธรรม ประมาณ 800 ม.\n\nผู้สนใจควรจะต้องตรวจสอบความถูกต้องความครบถ้วนสมบูรณ์ของเอกสารสิทธิ์ หรือสิ่งปลูกสร้าง หรือประเด็นอื่นใดที่เกี่ยวข้องเพื่อให้ตรงตามความประสงค์และเป็นที่พึงพอใจก่อนการตัดสินใจ",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "auction_hidden",
+    "is_image_soldout": true,
     "bedrooms": 3,
     "bathrooms": 3,
     "ppsqm": 81143,
@@ -10031,7 +10033,9 @@ var ALL_PROPERTIES_DATA = [
     "address_full": "หมู่บ้าน/โครงการ ศุภาลัย เวลลิงตัน เลขที่ 28/327 ถนน เทียมร่วมมิตร แขวง ห้วยขวาง เขต ห้วยขวาง จังหวัด กรุงเทพมหานคร",
     "project_name": "ศุภาลัย เวลลิงตัน",
     "house_no": "28/327",
-    "street": "เทียมร่วมมิตร"
+    "street": "เทียมร่วมมิตร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_auction_hidden_20261206"
   },
   {
     "id": "1T2490",
@@ -12849,8 +12853,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/065a2d1b-ae50-4af5-8f23-296e55efdc07/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 8Z5640 | ประเภท: บ้านเดี่ยว | ทำเล: Sai Mai • กรุงเทพมหานคร | ขนาด: 84.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก SAM พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: สายไหม รามอินทรา พหลโยธิน วัชรพล หทัยราษฎร์ ลำลูกกา สะพานใหม่]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "bedrooms": 3,
     "bathrooms": 3,
     "ppsqw": 89941,
@@ -12860,7 +12864,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=14339",
     "subdistrict_th": "ออเงิน",
     "district_th": "สายไหม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "3A2128",
@@ -13229,8 +13235,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/d8c4a056-469c-4e21-9afb-84b8e32ae0f7/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 4T0183 | ประเภท: คอนโด | ทำเล: Phaya Thai • กรุงเทพมหานคร | ขนาด: 140.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก SAM พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พญาไท อารีย์ พหลโยธิน สะพานควาย อนุสาวรีย์]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "bedrooms": 2,
     "bathrooms": 2,
     "ppsqm": 51495,
@@ -13240,7 +13246,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=18726",
     "subdistrict_th": "สามเสนใน",
     "district_th": "พญาไท",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "3A1983",
@@ -13390,8 +13398,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/a1d65313-4a2d-4862-a6cc-60d26e83c0e7/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 3A1991 | ประเภท: อาคารพาณิชย์ | ทำเล: Khlong Luang • ปทุมธานี | ขนาด: 46 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก SAM พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คลองหลวง รังสิต ปทุมธานี นวนคร มธ. พหลโยธิน]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "auction_hidden",
+    "is_image_soldout": true,
     "ppsqw": 156043,
     "latitude": 14.066563,
     "longitude": 100.693904,
@@ -13399,7 +13407,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=20947",
     "subdistrict_th": "คลองสี่",
     "district_th": "คลองหลวง",
-    "province_th": "ปทุมธานี"
+    "province_th": "ปทุมธานี",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_auction_hidden_20261206"
   },
   {
     "id": "3A1052",
@@ -35559,8 +35569,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/ba960cca-fcdb-4138-8511-88a014de0496/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 3A0447 | ประเภท: บ้านเดี่ยว | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 65.0 ตร.ว. | พื้นที่ใช้สอย: - ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "ba960cca-fcdb-4138-8511-88a014de0496",
     "bedrooms": 5,
     "bathrooms": 3,
@@ -35571,7 +35581,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=18896",
     "subdistrict_th": "บางบัวทอง",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "tl0468",
@@ -37560,8 +37572,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/f60016c9-314c-4c91-b260-bdd9dbe67caa/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: TL0355 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 22.8 ตร.ว. | พื้นที่ใช้สอย: - ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "f60016c9-314c-4c91-b260-bdd9dbe67caa",
     "ppsqw": 98421,
     "latitude": 13.842103,
@@ -37570,7 +37582,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=22275",
     "subdistrict_th": "บางม่วง",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "TL0197",
@@ -37624,8 +37638,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/6fba8134-46c8-4510-83f3-7789e1c4084e/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: TL0769 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 18.8 ตร.ว. | พื้นที่ใช้สอย: - ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "6fba8134-46c8-4510-83f3-7789e1c4084e",
     "bedrooms": 3,
     "bathrooms": 2,
@@ -37636,7 +37650,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=23060",
     "subdistrict_th": "บางม่วง",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "3A0608",
@@ -38960,8 +38976,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/95fee4f9-8da8-46d2-9225-07ffffefe260/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 8Z5690 | ประเภท: คอนโด | ทำเล: บางพลัด (Bang Phlat) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 62.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางพลัด จรัญสนิทวงศ์ สะพานกรุงธน สิรินธร พระราม 7 เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "95fee4f9-8da8-46d2-9225-07ffffefe260",
     "ppsqm": 28702,
     "latitude": 13.784396,
@@ -38970,7 +38986,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=12870",
     "subdistrict_th": "บางบำหรุ",
     "district_th": "บางพลัด",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "8Z4461",
@@ -40570,8 +40588,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/c1276fc3-069c-4e49-8471-a2cf04085185/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 8z7317 | ประเภท: คอนโด | ทำเล: บางขุนเทียน (Bang Khun Thian) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 28.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางขุนเทียน พระราม 2 ท่าข้าม บางกระดี่ เทียนทะเล สะแกงาม เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "c1276fc3-069c-4e49-8471-a2cf04085185",
     "ppsqm": 29579,
     "latitude": 13.660002,
@@ -40580,7 +40598,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=18347",
     "subdistrict_th": "แสมดำ",
     "district_th": "บางขุนเทียน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "3A0356",
@@ -40632,8 +40652,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/7bff9173-44ab-444d-bc51-cec18fbd9b29/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 8z6643 | ประเภท: คอนโด | ทำเล: บางขุนเทียน (Bang Khun Thian) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 28.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางขุนเทียน พระราม 2 ท่าข้าม บางกระดี่ เทียนทะเล สะแกงาม เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "7bff9173-44ab-444d-bc51-cec18fbd9b29",
     "ppsqm": 30982,
     "latitude": 13.66018,
@@ -40642,7 +40662,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=15753",
     "subdistrict_th": "แสมดำ",
     "district_th": "บางขุนเทียน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "3A0662",
@@ -41254,8 +41276,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/700d5abe-f6d2-4f8a-8a7d-255e47deaf34/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 8Z1110 | ประเภท: คอนโด | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 28.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "700d5abe-f6d2-4f8a-8a7d-255e47deaf34",
     "ppsqm": 8274,
     "latitude": 13.6894,
@@ -41264,7 +41286,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=2169",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "8Z1791",
@@ -41440,8 +41464,8 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/sam/e60fd5cb-2593-485c-94ee-627af0556f75/gallery_3.jpg"
     ],
     "description": "รหัสทรัพย์ SAM: 8Z3696 | ประเภท: คอนโด | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 28.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก SAM ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
-    "is_image_soldout": false,
+    "status": "sold_archive",
+    "is_image_soldout": true,
     "homerun_id": "e60fd5cb-2593-485c-94ee-627af0556f75",
     "ppsqm": 7963,
     "latitude": 13.6894,
@@ -41450,7 +41474,9 @@ var ALL_PROPERTIES_DATA = [
     "url": "https://www.sam.or.th/site/npa/detail.php?id=10993",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "retired_at": "2026-12-06T17:15:00+07:00",
+    "retired_reason": "sam_web_sold_20261206"
   },
   {
     "id": "8Z2601",
@@ -172513,11 +172539,3 @@ var ALL_PROPERTIES_DATA = [
     "longitude": 100.223588
   }
 ];
-
-if (typeof window !== "undefined") {
-  window.SIWASUP_PROPERTIES = ALL_PROPERTIES_DATA;
-  window.ALL_PROPERTIES_DATA = ALL_PROPERTIES_DATA;
-}
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = ALL_PROPERTIES_DATA;
-}
