@@ -674,7 +674,7 @@
 
       if (!document.getElementById('saved-drawer')) {
         const drawerHtml = `
-          <div id="saved-drawer" class="fixed inset-0 z-40 hidden" role="dialog" aria-modal="true" aria-labelledby="saved-drawer-title">
+          <div id="saved-drawer" class="fixed inset-0 z-[95] hidden" role="dialog" aria-modal="true" aria-labelledby="saved-drawer-title">
             <div id="saved-drawer-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-[1px] opacity-0 transition-opacity duration-200"></div>
             <div id="saved-drawer-panel"
                  class="absolute inset-x-0 bottom-0 mx-auto max-w-xl flex max-h-[88dvh] translate-y-full flex-col rounded-t-2xl bg-slate-50 shadow-2xl transition-transform duration-200 ease-out">
@@ -1031,9 +1031,12 @@
     }
 
     function setBottomBarsTemporarilyHidden(hidden) {
-      ['client-sticky-bottom-bar', 'bundle-bar', 'saved-floating-fab'].forEach(barId => {
+      ['client-sticky-bottom-bar', 'bundle-bar', 'saved-floating-fab', 'nassty-hub-fab', 'team-bug-fab'].forEach(barId => {
         const el = document.getElementById(barId);
-        if (el) el.classList.toggle('pointer-events-none', hidden);
+        if (el) {
+          el.classList.toggle('pointer-events-none', hidden);
+          el.classList.toggle('opacity-0', hidden);
+        }
       });
     }
 
