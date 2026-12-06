@@ -1117,6 +1117,17 @@ def search_properties(query, user_id=None):
             except Exception:
                 pass
 
+    def _resolve_siwasup_location(sp: dict) -> str:
+        loc = str(sp.get("location") or "").strip()
+        if loc:
+            return loc
+        parts = [
+            str(sp.get(f) or "").strip()
+            for f in ("subdistrict_th", "district_th", "province_th")
+            if str(sp.get(f) or "").strip()
+        ]
+        return " • ".join(parts) if parts else "ไม่ระบุทำเล (ดูรายละเอียดในลิงก์)"
+
     # 1. Exact Property Code Search in Siwasup Portfolio (e.g., 1090965 or 68BK010300034 -> KTB-68BK010300034) AND NPA Catalog
     for sp in SIWASUP_PROPS:
         sid = str(sp.get("id") or "").strip()
@@ -1126,7 +1137,7 @@ def search_properties(query, user_id=None):
                 "bank": sp.get("bank_source") or "Siwasup",
                 "title": sp.get("title"),
                 "type": sp.get("category") or "บ้าน",
-                "location": sp.get("location") or "กรุงเทพฯ และปริมณฑล",
+                "location": _resolve_siwasup_location(sp),
                 "price": _format_prop_price_text(sp.get("price")),
                 "status": "ขายแล้ว/ตัดสต๊อก" if (sp.get("status") == "sold_archive" or sp.get("is_image_soldout")) else "พร้อมเปิดให้เข้าชม",
                 "description": (sp.get("description") or "")[:300]
@@ -1144,7 +1155,7 @@ def search_properties(query, user_id=None):
                 "bank": _sp_hit.get("bank_source") or "Siwasup",
                 "title": _sp_hit.get("title"),
                 "type": _sp_hit.get("category") or "บ้าน",
-                "location": _sp_hit.get("location") or "กรุงเทพฯ และปริมณฑล",
+                "location": _resolve_siwasup_location(_sp_hit),
                 "price": _format_prop_price_text(_sp_hit.get("price")),
                 "status": "ขายแล้ว/ตัดสต๊อก" if (_sp_hit.get("status") == "sold_archive" or _sp_hit.get("is_image_soldout")) else "พร้อมเปิดให้เข้าชม",
                 "description": (_sp_hit.get("description") or "")[:300]
@@ -1209,7 +1220,8 @@ def search_properties(query, user_id=None):
     detected_brand_aliases = list(dict.fromkeys(detected_brand_aliases))
 
     stop_words = {
-        "เป๊ะนะครับ", "เป็น", "ทวาน์โฮม", "ทาวน์โฮม", "บ้านเดี่ยว", "คอนโด",
+        "เป๊ะนะครับ", "เป็น", "ทวาน์โฮม", "ทาวน์โฮม", "ทาวน์เฮาส์", "ทาวน์เฮ้าส์",
+        "บ้านเดี่ยว", "บ้านแฝด", "คอนโด", "ที่ดิน", "อาคารพาณิชย์", "ตึกแถว", "หมู่บ้าน", "โครงการ",
         "ช่วยตรวจสอบให้หน่อย", "อยากนัดเปิดบ้าน", "ใกล้สถานีรถไฟฟ้า",
         "แถว", "โซน", "ใกล้", "ช่วยหา", "ขอดู", "มี", "ไหม", "มั้ย", "หน่อย",
         "ครับ", "ค่ะ", "นะ", "ราคา", "ไม่เกิน", "ล้าน", "บาท", "บ้าน", "หา",
@@ -1220,7 +1232,27 @@ def search_properties(query, user_id=None):
     raw_split = [w for w in re.split(r'\s+', query) if len(w) >= 2 and w not in stop_words and w.lower() not in brand_set_low and not w.startswith("ช่วย") and not w.startswith("อยาก")]
 
     req_condo_only = any(w in q_low for w in ("คอนโด", "ห้องชุด", "condo"))
-    req_house_only = any(w in q_low for w in ("บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม", "ทาวน์เฮ้าส์", "หมู่บ้าน"))
+    req_house_only = any(w in q_low for w in ("บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "หมู่บ้าน"))
+
+    _broad_provinces = {
+        "กรุงเทพมหานคร", "bangkok", "นนทบุรี", "nonthaburi", "ปทุมธานี", "pathum thani",
+        "สมุทรปราการ", "samut prakan", "สมุทรสาคร", "samut sakhon", "นครปฐม", "nakhon pathom",
+        "ชลบุรี", "chonburi", "เชียงใหม่", "chiang mai", "ภูเก็ต", "phuket"
+    }
+    proj_loc_terms = []
+    _matched_loc_keys = []
+    for _lk in _LOC_KEYS_SORTED:
+        if _lk in query and not any(_lk in _prev for _prev in _matched_loc_keys):
+            _matched_loc_keys.append(_lk)
+            _lk_low = _lk.lower()
+            if _lk_low not in proj_loc_terms:
+                proj_loc_terms.append(_lk_low)
+            for _lv in LOC_MAP[_lk]:
+                _lv_low = _lv.lower()
+                if _lv_low in _broad_provinces and _lk_low not in _broad_provinces:
+                    continue
+                if _lv_low not in proj_loc_terms:
+                    proj_loc_terms.append(_lv_low)
 
     if detected_brand_aliases:
         matched_siwa = []
@@ -1232,8 +1264,11 @@ def search_properties(query, user_id=None):
             if req_house_only and ("คอนโด" in cat_str or "ที่ดิน" in cat_str):
                 continue
             title_only = (sp.get("title") or "").lower()
-            title_desc = (title_only + " " + (sp.get("description") or "") + " " + (sp.get("location") or "")).lower()
+            _sp_geo_extra = " ".join(str(sp.get(f) or "") for f in ("subdistrict_th", "district_th", "province_th"))
+            title_desc = (title_only + " " + (sp.get("description") or "") + " " + (sp.get("location") or "") + " " + _sp_geo_extra).lower()
             if not any(_brand_in_query(dk.lower(), title_desc) for dk in detected_brand_aliases):
+                continue
+            if proj_loc_terms and not any(lt in title_desc for lt in proj_loc_terms):
                 continue
             brand_in_title = 3 if any(_brand_in_query(dk.lower(), title_only) for dk in detected_brand_aliases) else 1
             extra_score = sum(1 for kw in raw_split if kw.lower() in title_desc)
@@ -1250,7 +1285,7 @@ def search_properties(query, user_id=None):
                     "bank": sp.get("bank_source") or "Siwasup",
                     "title": sp.get("title"),
                     "type": sp.get("category") or "คอนโด",
-                    "location": sp.get("location") or "กรุงเทพฯ",
+                    "location": _resolve_siwasup_location(sp),
                     "price": _format_prop_price_text(sp.get("price")),
                     "status": "ขายแล้ว/ตัดสต็อก" if (sp.get("status") == "sold_archive" or sp.get("is_image_soldout")) else "พร้อมเปิดให้เข้าชม"
                 })
@@ -1261,12 +1296,12 @@ def search_properties(query, user_id=None):
                 u_ctx["last_matched"] = out
                 u_ctx["types"] = ["CD"] if req_condo_only else (["SDH", "TH"] if req_house_only else [])
                 u_ctx["sub_kws"] = [detected_brand_label] if detected_brand_label else []
-                u_ctx["locs"] = []
+                u_ctx["locs"] = list(proj_loc_terms) if proj_loc_terms else []
                 u_ctx["max_p"] = None
                 u_ctx["updated_at"] = time.time()
                 u_ctx.pop("missing_project_name", None)
             return out, "PROJECT_NAME_MATCH"
-        elif user_id and detected_brand_label:
+        elif user_id and detected_brand_label and not proj_loc_terms:
             u_ctx = USER_SEARCH_CONTEXT.setdefault(user_id, {
                 "types": [], "sub_kws": [], "locs": [], "max_p": None, "unlimited": False, "updated_at": time.time()
             })
