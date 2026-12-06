@@ -1088,6 +1088,7 @@
   <script src="modals.js?v=20261205-1220"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261206-1715"></script>
+  <script src="js/saved_cart.js?v=20261206-1745"></script>
   <script>
     let currentMode = 'free_agent';
     let currentCategory = 'all';
@@ -1183,6 +1184,10 @@
 
       window.allProperties = allProperties;
       window.currentMode = currentMode;
+      if (window.CartStore) {
+        window.CartStore.importShortlistFromUrl();
+        window.CartStore.refreshUI();
+      }
 
       updateConsignBadge();
       renderProperties();
@@ -1859,6 +1864,7 @@
       }
       currentMode = mode;
       window.currentMode = mode;
+      if (window.CartStore) window.CartStore.refreshUI();
 
       const topUtilityBar = document.getElementById('top-role-utility-bar');
       const mobileRoleSelect = document.getElementById('mobile-role-selector');
@@ -2316,7 +2322,7 @@
     });
 
     // Filter states
-    let selectedBundleIds = new Set();
+    let selectedBundleIds = (window.selectedBundleIds instanceof Set) ? window.selectedBundleIds : (window.selectedBundleIds = new Set());
     let activeBundleFilter = null;
     let activeClientName = null;
 
@@ -2390,8 +2396,15 @@
       return 'home';
     }
 
-    let savedFavorites = new Set(JSON.parse(localStorage.getItem('siwasup_favorites') || '[]'));
+    let savedFavorites = (window.savedFavorites instanceof Set) ? window.savedFavorites : (window.savedFavorites = new Set(JSON.parse(localStorage.getItem('siwasup_favorites') || '[]')));
     function toggleFavorite(id) {
+      if (window.CartStore) {
+        const added = window.CartStore.toggle(id);
+        if (added && typeof window.showSavedMicroToast === 'function') {
+          window.showSavedMicroToast(id);
+        }
+        return;
+      }
       if (savedFavorites.has(id)) {
         savedFavorites.delete(id);
         showToast("นำออกจากรายการโปรดแล้ว");
@@ -3489,7 +3502,9 @@
     }
 
     function toggleBundleItem(id) {
-      if (selectedBundleIds.has(id)) {
+      if (window.CartStore) {
+        window.CartStore.toggleBundleId(id);
+      } else if (selectedBundleIds.has(id)) {
         selectedBundleIds.delete(id);
       } else {
         selectedBundleIds.add(id);
@@ -3511,7 +3526,11 @@
     }
 
     function clearBundleSelection() {
-      selectedBundleIds.clear();
+      if (window.CartStore) {
+        window.CartStore.saveBundleIds([]);
+      } else {
+        selectedBundleIds.clear();
+      }
       updateBundleBar();
       renderProperties();
     }
@@ -3890,8 +3909,9 @@
                 <button onclick="openSmartShare('${p.id}', '${safeTitleAttr}')" class="w-8 h-8 rounded-full capsule-bokeh hover:bg-slate-900/60 flex items-center justify-center transition-all shadow-sm active:scale-90" title="แชร์">
                   <i data-lucide="share-2" class="w-3.5 h-3.5 stroke-[1.5]"></i>
                 </button>
-                <button onclick="toggleFavorite('${p.id}')" class="w-8 h-8 rounded-full ${isFav ? 'bg-rose-600 text-white border border-rose-400' : 'capsule-bokeh hover:bg-slate-900/60'} flex items-center justify-center transition-all shadow-sm active:scale-90" title="บันทึกที่ชอบ">
+                <button onclick="toggleFavorite('${p.id}')" data-fav-btn="${p.id}" aria-pressed="${isFav}" class="relative w-8 h-8 rounded-full ${isFav ? 'is-saved bg-rose-600 text-white border border-rose-400' : 'capsule-bokeh hover:bg-slate-900/60'} flex items-center justify-center transition-all shadow-sm active:scale-90" title="บันทึกที่ชอบ">
                   <i data-lucide="heart" class="w-3.5 h-3.5 ${isFav ? 'fill-white stroke-none' : 'stroke-[1.5]'}"></i>
+                  <span data-fav-rating-badge class="${(window.CartStore?.getItem?.(p.id)?.rating || 0) > 1 ? '' : 'hidden'} absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-neutral-950 border border-white/80 text-[9px] font-extrabold text-white">${window.CartStore?.getItem?.(p.id)?.rating || ''}</span>
                 </button>
               </div>
 
@@ -7894,6 +7914,7 @@
 
     function removeBundleItemFromModal(id) {
       selectedBundleIds.delete(id);
+      if (window.CartStore) window.CartStore.saveBundleIds(Array.from(selectedBundleIds));
       updateBundleBar();
       renderProperties();
       if (selectedBundleIds.size === 0) {
@@ -7905,9 +7926,17 @@
       }
     }
 
+    function getOrderedSelectedBundleProperties() {
+      if (window.CartStore && typeof window.CartStore.getOrderedBundleProperties === 'function') {
+        return window.CartStore.getOrderedBundleProperties();
+      }
+      const propMap = new Map(allProperties.map(p => [String(p.id), p]));
+      return Array.from(selectedBundleIds).map(id => propMap.get(String(id))).filter(Boolean);
+    }
+
     function renderBundleSelectedList() {
       const listEl = document.getElementById('bundle-selected-list');
-      const items = allProperties.filter(p => selectedBundleIds.has(String(p.id)));
+      const items = getOrderedSelectedBundleProperties();
       listEl.innerHTML = items.map(p => {
         const img = p.main_image || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=120";
         return `
@@ -7930,7 +7959,7 @@
     function getBundleMessageText() {
       const clientName = (document.getElementById('bundle-client-name').value || 'คุณลูกค้า').trim();
       const savedRef = (typeof resolveVerifiedMemberRef === 'function' ? resolveVerifiedMemberRef(window._siwasupVerifiedMember) : '') || localStorage.getItem('siwasup_my_agent_ref') || 'SW000';
-      const items = allProperties.filter(p => selectedBundleIds.has(String(p.id)));
+      const items = getOrderedSelectedBundleProperties();
       const maskedIds = items.map(p => maskClientPropCode(p.id)).join(',');
       const tParam = (typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '';
       const bundleUrl = `${getBaseUrl()}?ids=${encodeURIComponent(maskedIds)}&view=client&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}&src=bundle_line${tParam}`;
@@ -7980,7 +8009,7 @@
       const msg = getBundleMessageText();
       const clientName = (document.getElementById('bundle-client-name').value || 'คุณลูกค้า').trim();
       const savedRef = (typeof resolveVerifiedMemberRef === 'function' ? resolveVerifiedMemberRef(window._siwasupVerifiedMember) : '') || localStorage.getItem('siwasup_my_agent_ref') || 'SW000';
-      const items = allProperties.filter(p => selectedBundleIds.has(String(p.id)));
+      const items = getOrderedSelectedBundleProperties();
       const maskedIds = items.map(p => maskClientPropCode(p.id)).join(',');
       const tParam = (typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '';
       const bundleUrl = getBaseUrl() + '?ids=' + encodeURIComponent(maskedIds) + '&view=client&for=' + encodeURIComponent(clientName) + '&ref=' + encodeURIComponent(savedRef) + '&src=bundle_line' + tParam;
@@ -8998,7 +9027,7 @@
       const carouselEl = document.getElementById('bundle-cards-carousel');
       if (!carouselEl) return;
 
-      const items = allProperties.filter(p => selectedBundleIds.has(String(p.id)) || selectedBundleIds.has(p.id));
+      const items = getOrderedSelectedBundleProperties();
       if (items.length === 0) {
         carouselEl.innerHTML = '<div class="text-xs text-gray-400 py-4 text-center w-full">ยังไม่ได้เลือกทรัพย์</div>';
         return;
@@ -9042,7 +9071,7 @@
     async function getBundleFlexPayload() {
       const clientName = (document.getElementById('bundle-client-name').value || 'คุณลูกค้า').trim();
       const savedRef = (typeof resolveVerifiedMemberRef === 'function' ? resolveVerifiedMemberRef(window._siwasupVerifiedMember) : '') || localStorage.getItem('siwasup_my_agent_ref') || 'SW000';
-      const items = allProperties.filter(p => selectedBundleIds.has(String(p.id)) || selectedBundleIds.has(p.id));
+      const items = getOrderedSelectedBundleProperties();
 
       const tParam = (typeof ensureActiveBundleTrackParam === 'function')
         ? await ensureActiveBundleTrackParam()
@@ -9123,8 +9152,8 @@
     async function sendBundleAsFlexCarousel() {
       const clientName = (document.getElementById('bundle-client-name').value || 'คุณลูกค้า').trim();
       const savedRef = (typeof resolveVerifiedMemberRef === 'function' ? resolveVerifiedMemberRef(window._siwasupVerifiedMember) : '') || localStorage.getItem('siwasup_my_agent_ref') || 'SW000';
-      const items = allProperties.filter(p => selectedBundleIds.has(String(p.id)) || selectedBundleIds.has(p.id));
-      const bundleIds = Array.from(selectedBundleIds).join(',');
+      const items = getOrderedSelectedBundleProperties();
+      const bundleIds = items.map(p => String(p.id)).join(',');
       const tParam = (typeof ensureActiveBundleTrackParam === 'function')
         ? await ensureActiveBundleTrackParam()
         : ((typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '');
@@ -9137,7 +9166,8 @@
           if (res) {
             showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
             closeBundleModal();
-            clearBundleSelection();
+            if (window.CartStore) window.CartStore.markBundleSentAndClear();
+            else clearBundleSelection();
           }
         }).catch((err) => {
           console.log("LIFF Picker Error, fallback to direct share:", err);
@@ -9158,7 +9188,8 @@
       openLineUrlSafe(lineUrl);
       showToast('🚀 เปิดแชร์การ์ดเข้า LINE เรียบร้อย! (รีเซ็ตถาดมัดรวมแล้ว)');
       closeBundleModal();
-      clearBundleSelection();
+      if (window.CartStore) window.CartStore.markBundleSentAndClear();
+      else clearBundleSelection();
     }
 
   </script>
@@ -9187,6 +9218,10 @@
       </div>
       <!-- Direct Agent CTA Buttons -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openSavedDrawer()" class="relative px-2.5 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white border border-neutral-700 font-semibold text-xs flex items-center gap-1 transition cursor-pointer active:scale-95" title="ตะกร้าบ้านที่คัดไว้">
+          <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i>
+          <span data-saved-count class="text-[11px] font-bold">0</span>
+        </button>
         <button type="button" onclick="triggerClientCall()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#C2A460] via-[#E5CF94] to-[#A98B45] text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow hover:opacity-95 transition cursor-pointer active:scale-95">
           <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
           <span id="sticky-call-text">โทรติดต่อ</span>

@@ -927,6 +927,10 @@
         <div class="text-[10px] text-gray-500">สร้างหน้าเว็บ VIP + แคปชั่นส่งในไลน์</div>
       </div>
       <div class="flex items-center gap-1.5">
+        <button type="button" onclick="openSavedDrawer()" class="text-[11px] font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg border border-rose-200 flex items-center gap-1">
+          <span>ตะกร้า</span>
+          <span data-saved-count class="font-bold">0</span>
+        </button>
         <button onclick="clearBundleSelection()" class="text-[11px] text-gray-400 hover:text-gray-700 px-2 py-1">
           ล้าง
         </button>
