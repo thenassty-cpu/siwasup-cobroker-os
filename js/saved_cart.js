@@ -533,13 +533,29 @@
       },
 
       transferFilteredToBundle(filters = {}, maxItems = MAX_FLEX_ITEMS) {
-        if (!isAgentMode()) return { addedIds: [], skippedSoldCount: 0, truncatedCount: 0 };
+        if (!isAgentMode()) return { addedIds: [], newlyAddedCount: 0, totalBundleCount: 0, skippedSoldCount: 0, truncatedCount: 0 };
         const allMatched = this.queryEnrichedItems({ ...filters, excludeSold: false });
         const available = allMatched.filter(item => !item.isSold && item.property !== null);
         const skippedSoldCount = allMatched.length - available.length;
 
-        const selected = available.slice(0, maxItems).map(item => item.id);
-        const truncatedCount = Math.max(0, available.length - selected.length);
+        const propMap = new Map(getPropsList().map(p => [normalizeId(p.id), p]));
+        const existingValid = state.selectedBundleIds.filter(id => {
+          const p = propMap.get(id);
+          return p && !isPropertySold(p);
+        });
+        const existingSet = new Set(existingValid);
+        const newlyAddedIds = available.map(i => i.id).filter(id => !existingSet.has(id));
+        const merged = [...existingValid, ...newlyAddedIds];
+
+        // Sort merged list by rating (3 -> 2 -> 1 -> 0 for non-favorited) while keeping order
+        merged.sort((a, b) => {
+          const ra = state.items[a]?.rating || 0;
+          const rb = state.items[b]?.rating || 0;
+          return rb - ra;
+        });
+
+        const selected = merged.slice(0, maxItems);
+        const truncatedCount = Math.max(0, merged.length - selected.length);
 
         state.selectedBundleIds = selected;
 
@@ -552,7 +568,13 @@
         }
 
         persist('bundle-transfer');
-        return { addedIds: selected, skippedSoldCount, truncatedCount };
+        return {
+          addedIds: selected,
+          newlyAddedCount: newlyAddedIds.length,
+          totalBundleCount: selected.length,
+          skippedSoldCount,
+          truncatedCount
+        };
       },
 
       markBundleSentAndClear() {
@@ -645,15 +667,19 @@
       if (!document.getElementById('saved-micro-toast')) {
         const toastHtml = `
           <div id="saved-micro-toast"
-               class="pointer-events-none fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[35] flex justify-center opacity-0 translate-y-2 transition-all duration-200">
-            <div class="pointer-events-auto flex items-center gap-2 rounded-full bg-slate-900/95 px-3.5 py-2 text-xs text-white shadow-lg border border-white/10">
-              <span>บันทึกเข้าตะกร้าแล้ว</span>
+               class="pointer-events-none fixed inset-x-3 bottom-[calc(8.25rem+env(safe-area-inset-bottom))] z-[92] flex justify-center opacity-0 translate-y-2 transition-all duration-200">
+            <div class="pointer-events-auto flex items-center gap-1.5 rounded-full bg-slate-900/95 px-3 py-2 text-xs text-white shadow-xl border border-white/15 backdrop-blur-md">
+              <span class="pl-0.5">บันทึกแล้ว</span>
+              <button type="button" id="toast-btn-pick-2"
+                      class="rounded-full bg-rose-500/80 hover:bg-rose-500 px-2 py-0.5 font-semibold text-white active:scale-95 cursor-pointer">
+                2❤️
+              </button>
               <button type="button" id="toast-btn-top-pick"
-                      class="rounded-full bg-rose-500 px-2.5 py-0.5 font-semibold text-white active:scale-95 cursor-pointer">
-                ตั้งเป็น 3❤️
+                      class="rounded-full bg-rose-600 hover:bg-rose-500 px-2.5 py-0.5 font-bold text-white active:scale-95 cursor-pointer">
+                3❤️
               </button>
               <button type="button" id="toast-btn-open-drawer"
-                      class="font-medium text-sky-300 underline underline-offset-2 cursor-pointer">
+                      class="pl-0.5 font-semibold text-sky-300 underline underline-offset-2 cursor-pointer">
                 เปิดตะกร้า
               </button>
             </div>
@@ -848,6 +874,10 @@
         ? `<span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">ลดราคาลง!</span>`
         : '';
 
+      const inBundleBadge = (agent && !item.isSold && CartStore.getBundleIds().includes(id))
+        ? `<span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-200">อยู่ในถาดส่ง</span>`
+        : '';
+
       const ratingButtons = [1, 2, 3].map(r => {
         const active = item.rating === r;
         const label = r === 3 ? '3❤️' : (active ? `${r}❤️` : `${r}`);
@@ -923,11 +953,12 @@
                 </div>
               </div>
               <div class="mt-1.5 flex items-center justify-between gap-1">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-sm font-extrabold ${item.isSold ? 'text-slate-500 line-through' : 'text-emerald-700'}">
                     ${escapeHtml(formatPriceShort(item.currentPrice ?? item.savedPrice))}
                   </span>
                   ${priceDropBadge}
+                  ${inBundleBadge}
                 </div>
                 <button type="button" data-drawer-action="remove-item" data-prop-id="${safeId}"
                         class="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
@@ -976,16 +1007,26 @@
       }
 
       if (agent) {
-        const sendCount = Math.min(availableFiltered.length, CartStore.MAX_FLEX_ITEMS);
-        const overLimit = availableFiltered.length > CartStore.MAX_FLEX_ITEMS;
+        const existingBundleIds = CartStore.getBundleIds();
+        const existingSet = new Set(existingBundleIds);
+        const newlyAddedCount = availableFiltered.filter(i => !existingSet.has(i.id)).length;
+        const mergedCount = Math.min(existingBundleIds.length + newlyAddedCount, CartStore.MAX_FLEX_ITEMS);
+        const overLimit = (existingBundleIds.length + newlyAddedCount) > CartStore.MAX_FLEX_ITEMS;
 
-        let helperNotice = 'เรียงทรัพย์ตัวเต็ง 3❤️ ขึ้นเป็นการ์ดใบแรกอัตโนมัติ';
+        let helperNotice = 'เรียงทรัพย์ตัวเต็ง 3❤️ ขึ้นเป็นการ์ดใบแรกอัตโนมัติ (ไม่ทับถาดเดิม)';
         if (soldInFilterCount > 0 && overLimit) {
-          helperNotice = `ตัดทรัพย์ขายแล้ว ${soldInFilterCount} หลัง • เลือก ${CartStore.MAX_FLEX_ITEMS} อันดับแรกเข้า Flex`;
+          helperNotice = `ตัดทรัพย์ขายแล้ว ${soldInFilterCount} หลัง • รวมสูงสุด ${CartStore.MAX_FLEX_ITEMS} ใบเข้า Flex`;
         } else if (soldInFilterCount > 0) {
           helperNotice = `ตัดทรัพย์ที่ขายแล้วออกอัตโนมัติ ${soldInFilterCount} รายการ`;
         } else if (overLimit) {
           helperNotice = `LINE Flex รองรับสูงสุดชุดละ ${CartStore.MAX_FLEX_ITEMS} ใบ (คัดตัวเต็งขึ้นก่อนให้แล้ว)`;
+        }
+
+        let ctaText = `โยนเข้ามัดรวมส่งลูกค้า (${mergedCount} รายการ)`;
+        if (existingBundleIds.length > 0 && newlyAddedCount > 0) {
+          ctaText = `เพิ่มเข้ามัดรวม (+${newlyAddedCount} หลัง • รวมเป็น ${mergedCount})`;
+        } else if (existingBundleIds.length > 0 && newlyAddedCount === 0) {
+          ctaText = `เปิดถาดมัดรวมส่งลูกค้า (${existingBundleIds.length} รายการ)`;
         }
 
         footerEl.innerHTML = `
@@ -993,9 +1034,9 @@
             <span class="truncate">${escapeHtml(helperNotice)}</span>
           </div>
           <button type="button" data-drawer-action="transfer-to-bundle"
-                  ${sendCount === 0 ? 'disabled' : ''}
+                  ${mergedCount === 0 ? 'disabled' : ''}
                   class="w-full rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.99] disabled:bg-slate-300 disabled:text-slate-500 cursor-pointer">
-            โยนเข้ามัดรวมส่งลูกค้า (${sendCount} รายการ)
+            ${escapeHtml(ctaText)}
           </button>`;
       } else {
         const validCount = availableFiltered.length;
@@ -1288,6 +1329,13 @@
         }
       });
 
+      document.getElementById('toast-btn-pick-2')?.addEventListener('click', () => {
+        if (lastToastPropId) {
+          CartStore.setRating(lastToastPropId, 2);
+          notifyToast('ตั้งเป็น 2❤️ แล้ว');
+        }
+        hideMicroToast();
+      });
       document.getElementById('toast-btn-top-pick')?.addEventListener('click', () => {
         if (lastToastPropId) {
           CartStore.setRating(lastToastPropId, 3);
