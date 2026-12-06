@@ -122,7 +122,18 @@ def run_tests():
     assert len(res_jj) > 0 and all("SCB" in str(p.get("bank", "")).upper() for p in res_jj), (m_jj, res_jj)
     assert all("ลำลูกกา" not in str(p.get("district", "")) for p in res_jj), res_jj
 
-    print("ALL 14 REGRESSION TEST SUITES PASSED!")
+    # 15. QR Card Natural Language Intent & Matched-Props Fallback Formatting
+    assert w.is_qr_card_request("การ์ด qr") is True
+    assert w.is_qr_card_request("สวัสดีศิวา ขอ qr ตัวแทน หน่อยสิ") is True
+    assert w.is_qr_card_request("ขอ qr ของฉัน") is True
+    assert w.is_qr_card_request("โฉนด qr 12345") is False
+    assert w.is_qr_card_request("qr โอนเงินค่ามัดจำของฉัน") is False
+    fb_agent = w._format_matched_props_fallback(res_jj[:2], is_agent=True)
+    assert "คัดทรัพย์ที่ตรงกับเงื่อนไขมาให้ 2 รายการ" in fb_agent and str(res_jj[0]["code"]) in fb_agent, fb_agent
+    fb_loc = w._format_matched_props_fallback([{"code": "1334412", "type": "คอนโด", "location": "ห้วยขวาง • กทม.", "price": "2.5 ล้าน"}], is_agent=False)
+    assert "None" not in fb_loc and "ห้วยขวาง • กทม." in fb_loc and "1334412" not in fb_loc, fb_loc
+
+    print("ALL 15 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":

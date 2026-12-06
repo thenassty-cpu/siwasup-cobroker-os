@@ -65,8 +65,8 @@ if os.path.exists(CONFIG_FILE):
 
 LINE_CHANNEL_SECRET = os.environ.get("LINE_CHANNEL_SECRET") or _cfg.get("line_oa", {}).get("channel_secret", "")
 LINE_ACCESS_TOKEN = os.environ.get("LINE_ACCESS_TOKEN") or _cfg.get("line_oa", {}).get("channel_access_token", "")
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or _cfg.get("gemini_api", {}).get("api_key", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_API_KEY = (os.environ.get("GEMINI_API_KEY") or _cfg.get("gemini_api", {}).get("api_key", "")).strip()
+GEMINI_MODEL = (os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite") or "gemini-3.5-flash-lite").strip()
 ADMIN_EXPORT_SECRET = os.environ.get("ADMIN_EXPORT_SECRET", "SiwasupAdmin2026_SecureKey_99")
 _R2_CHAT_VAULT_KEY = "_vault/chat_logs_" + hmac.new(ADMIN_EXPORT_SECRET.encode("utf-8"), b"siwasup_chat_logs_vault_v2", hashlib.sha256).hexdigest()[:32] + ".json"
 
@@ -1730,6 +1730,42 @@ SYSTEM_INSTRUCTION = """คุณคือ "น้องศิวา" (Siwasup A
 9. กฎเรื่องลิงก์เว็บไซต์ (ห้ามโกหกและห้ามแต่ง URL ปลอม): ห้ามบอกว่า LINE ส่งลิงก์เว็บไซต์ไม่ได้เด็ดขาด และห้ามแต่งโดเมนหรือ URL ขึ้นมาเอง (เช่น siwasupasset.com) หากต้องส่งลิงก์แคตตาล็อก ให้ใช้เฉพาะ https://siwasup.com/c/SW001 (หรือ https://siwasup.com/c/{รหัสตัวแทน}) เท่านั้นครับ"""
 
 
+def _format_matched_props_fallback(matched_props: list, is_agent: bool = False) -> str:
+    lines = [f"น้องศิวาคัดทรัพย์ที่ตรงกับเงื่อนไขมาให้ {len(matched_props)} รายการครับ:\n"]
+    for idx_p, mp in enumerate(matched_props, 1):
+        prop_code_disp = mp.get('code') if is_agent else _mask_client_prop_code(mp.get('code', ''))
+        loc_parts = " ".join(x for x in (mp.get('district'), mp.get('province')) if x).strip()
+        loc_str = loc_parts or (mp.get('location') or "-")
+        lines.append(
+            f"{idx_p}. รหัส {prop_code_disp} ({mp.get('type') or mp.get('category') or 'บ้าน'})\n"
+            f"   • ทำเล: {loc_str}\n"
+            f"   • ราคา: {mp.get('price') or '-'}"
+        )
+    lines.append("\nเลือกดูรายละเอียดหรือส่งต่อจากเมนูการ์ดด้านล่างได้เลยครับ")
+    return "\n".join(lines)
+
+
+def is_qr_card_request(text_clean: str) -> bool:
+    tl = str(text_clean or "").strip().lower()
+    if not tl or any(w in tl for w in ("โฉนด", "landsmaps", "ปักหมุด", "โอน", "มัดจำ", "สลิป", "พร้อมเพย์", "promptpay")):
+        return False
+    if not re.search(r'(?:คิวอาร์|\bqr\b)', tl, re.IGNORECASE):
+        return False
+    if re.search(
+        r'(?:แคตตาล็อก|catalog|ของฉัน|ฉัน|ส่วนตัว|การ์ด|ตัวแทน|เอเจนต์?|agent|คอมเมนต์|เฟส|facebook|\bfb\b)',
+        tl,
+        re.IGNORECASE,
+    ):
+        return True
+    stripped = re.sub(
+        r'(?:สวัสดี|น้องศิวา|ศิวา|ช่วย|รบกวน|ขอ|ส่ง|เอา|หน่อย|สิ|ที|ด้วย|ครับ|ค่ะ|นะ|โค้ด|คิวอาร์|\bqr\b|\bcard\b)',
+        '',
+        tl,
+        flags=re.IGNORECASE,
+    ).strip()
+    return len(stripped) <= 2
+
+
 def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=False):
     matched_props, search_mode = search_properties(user_text, user_id=user_id)
     if str(search_mode).startswith("GEO_CONFLICT_CONFIRM:"):
@@ -1849,23 +1885,35 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                             reply = f"🔗 สามารถกดเปิดดูแคตตาล็อกและรูปภาพทรัพย์เพิ่มเติมได้ที่ลิงก์นี้เลยครับ:\n{fallback_url}"
                         reply = re.sub(r'(นะครับ|ครับ|ค่ะ|นะคะ)\s+(?:ครับ|ค่ะ)\s*$', r'\1', reply)
                         if matched_props and (len(reply) < 40 or finish_reason == 'MAX_TOKENS'):
-                            lines = [f"น้องศิวาคัดทรัพย์ที่ตรงกับเงื่อนไขมาให้ {len(matched_props)} รายการครับ:\n"]
-                            for idx_p, mp in enumerate(matched_props, 1):
-                                prop_code_disp = mp.get('code') if is_agent else _mask_client_prop_code(mp.get('code', ''))
-                                lines.append(f"{idx_p}. รหัส {prop_code_disp} ({mp.get('type')})\n   • ทำเล: {mp.get('district')} {mp.get('province')}\n   • ราคา: {mp.get('price')}")
-                            lines.append("\nเลือกดูรายละเอียดหรือส่งต่อจากเมนูการ์ดด้านล่างได้เลยครับ")
-                            reply = "\n".join(lines)
+                            reply = _format_matched_props_fallback(matched_props, is_agent=is_agent)
                         if reply:
                             # Save to user memory
                             history.append({"user": user_text, "bot": reply})
                             USER_CHAT_HISTORY[user_id] = history[-8:]
                             return reply, [p.get('code') for p in matched_props], search_mode, matched_props
+        except urllib.error.HTTPError as he:
+            err_detail = ""
+            try:
+                err_detail = he.read().decode("utf-8", errors="replace")[:300]
+            except Exception:
+                pass
+            print(f"[Gemini Error Attempt {attempt+1}]: HTTP {he.code} {he.reason} | {err_detail}")
+            time.sleep(1)
         except Exception as e:
             print(f"[Gemini Error Attempt {attempt+1}]: {e}")
             time.sleep(1)
 
+    if matched_props:
+        fallback_reply = _format_matched_props_fallback(matched_props, is_agent=is_agent)
+    else:
+        fallback_reply = (
+            "ขออภัยครับ ระบบ AI ตอบกลับขัดข้องชั่วคราว\n"
+            "คุณสามารถค้นหาทรัพย์ทั้งหมดได้ทันทีที่ Web Catalog:\n"
+            "👉 https://assets.siwasup.com/catalog.html\n\n"
+            "หรือพิมพ์ระบุ ทำเล + ประเภทบ้าน + งบประมาณ (เช่น 'บ้านเดี่ยว บางใหญ่ งบ 2 ล้าน') เพื่อให้น้องศิวาคัดรายการให้ครับ"
+        )
     return (
-        "รับทราบครับ! สามารถตรวจสอบรูปจริงและรายละเอียดแปลงทั้งหมดได้ที่ Web Catalog https://assets.siwasup.com/catalog.html ได้เลยครับ",
+        fallback_reply,
         [p.get('code') for p in matched_props],
         search_mode,
         matched_props
@@ -1951,7 +1999,7 @@ def ocr_deed_with_gemini(image_bytes: bytes) -> dict:
         return {}
 
     img_b64 = base64.b64encode(image_bytes).decode("utf-8")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{
             "parts": [
@@ -7926,7 +7974,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     ok, msg_res = confirm_visitor_identity(m_confirm.group(1), actor_name=matched_member.get('name', ''), agent_ref=ag_ref, is_admin=is_adm)
                                     ai_reply = ("✅ " if ok else "⚠️ ") + msg_res
                                     matched_codes, search_mode, matched_props, flex_carousel = [], 'CLIENT_CONFIRM', [], None
-                                elif is_agent_user and re.search(r'(?:คิวอาร์|qr|ลิงก์|ลิ้ง|link).*(?:แคตตาล็อก|catalog|ของฉัน|ฉัน|ส่วนตัว)|(?:แคตตาล็อก|catalog).*(?:คิวอาร์|qr|ของฉัน|ฉัน)|^(?:ขอ\s*)?(?:การ์ด\s*)?(?:คิวอาร์|qr)(?:\s*โค้ด)?$', text_clean, re.I):
+                                elif is_agent_user and is_qr_card_request(text_clean):
                                     ag_ref = resolve_agent_ref_for_member(matched_member) or "SW001"
                                     personal_url = f"https://siwasup.com/c/{ag_ref}"
                                     qr_img_url = f"{PUBLIC_BASE_URL}/api/qr-card/{urllib.parse.quote(ag_ref)}.png"
@@ -7937,6 +7985,34 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     )
                                     image_reply_url = qr_img_url
                                     matched_codes, search_mode, matched_props, flex_carousel = [], "AGENT_QR_CATALOG_LINK", [], None
+                                elif is_agent_user and (text_clean in ("กฎเหล็ก & ค่าคอม", "กฎเหล็กและค่าคอม", "กฎเหล็ก", "ค่าคอม", "ค่าคอมมิชชัน") or re.match(r'^กฎเหล็ก\s*[&และ]\s*ค่าคอม', text_clean)):
+                                    ag_ref = resolve_agent_ref_for_member(matched_member) or "SW001"
+                                    ai_reply = (
+                                        "📌 กฎเหล็ก & ค่าคอมมิชชัน (Siwasup Co-Broker OS)\n\n"
+                                        "1️⃣ การจองคิวเปิดบ้าน (Viewing):\n"
+                                        "• เปิดรับชมวันละ 2 รอบ: เช้า 09:00–12:30 น. และ บ่าย 13:30–17:00 น.\n"
+                                        "• ห้ามจองกั๊กคิวโดยไม่มีชื่อลูกค้าผู้ซื้อจริง และห้ามจอง 2 หลังในรอบเวลาเดียวกัน\n\n"
+                                        "2️⃣ การรับ-คืนกุญแจ:\n"
+                                        "• จันทร์–เสาร์ (เวลาทำการ): รับ-คืนที่ออฟฟิศท่าข้าม 12 (พี่ลิลลี่) หรือเรียก Messenger\n"
+                                        "• นอกเวลาทำการ / วันอาทิตย์: ใช้ Smart Keybox (รหัส OTP จากพี่ลิลลี่)\n\n"
+                                        "3️⃣ ความลับทรัพย์ & ลิงก์ลูกค้า:\n"
+                                        f"• แชร์ลูกค้าให้ใช้ลิงก์ส่วนตัว https://siwasup.com/c/{ag_ref} เสมอ (ซ่อนชื่อ/รหัสแบงก์อัตโนมัติ)\n\n"
+                                        "4️⃣ ค่าคอมมิชชัน & เรตธนาคาร:\n"
+                                        "• ตรวจสอบเรตแต่ละธนาคารและรายละเอียดสัญญาได้ที่หน้า Catalog มุมมองตัวแทน (LINE Login): https://assets.siwasup.com/catalog.html"
+                                    )
+                                    matched_codes, search_mode, matched_props, flex_carousel = [], "AGENT_RULES_AND_COMMISSION", [], None
+                                elif text_clean in ("ค้นหาทรัพย์พร้อมขาย", "ค้นหาทรัพย์"):
+                                    ag_ref = resolve_agent_ref_for_member(matched_member) if is_agent_user else "SW001"
+                                    cat_link = f"https://siwasup.com/c/{ag_ref}" if is_agent_user else "https://assets.siwasup.com/catalog.html?view=client&ref=SW001"
+                                    ai_reply = (
+                                        "🔍 วิธีค้นหาทรัพย์พร้อมขายกับน้องศิวา:\n\n"
+                                        "พิมพ์บอก ประเภท + ทำเล + งบประมาณ ได้เลยครับ เช่น:\n"
+                                        "• บ้านเดี่ยว บางใหญ่ งบ 2 ล้าน\n"
+                                        "• ทาวน์โฮม รามอินทรา ไม่เกิน 3 ล้าน\n"
+                                        "• คอนโด ไอดีโอ สาทร\n\n"
+                                        f"หรือเปิดดูทรัพย์ทั้งหมดบน Web Catalog ได้ที่:\n👉 {cat_link}"
+                                    )
+                                    matched_codes, search_mode, matched_props, flex_carousel = [], "RICH_MENU_SEARCH_GUIDE", [], None
                                 elif is_onboarding_link_req:
                                     if is_agent_user:
                                         ai_reply = (
