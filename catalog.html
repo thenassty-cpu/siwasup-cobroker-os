@@ -1225,21 +1225,21 @@
       return !isAdm && !hasAuth;
     }
 
-    function sanitizeForClientMode(text) {
+    function sanitizeForClientMode(text, forceClient = false) {
       if (!text) return '';
-      if (!isWhiteLabelMode()) return text;
+      if (!forceClient && !isWhiteLabelMode()) return text;
       return String(text)
         .replace(/รหัสทรัพย์(?:สิน)?\s*(?:PAMCO|GSB|SCB|TTB|SAM|KTB|KBank|KBANK|KKP|GHB|BBL|ALPHA)?\s*[:：]?\s*[A-Za-z0-9_-]+\s*\|?\s*/gi, '')
         .replace(/(?:SCB\s*)?project_id\s*[:：]\s*[A-Za-z0-9_-]+\s*/gi, '')
         .replace(/(?:ประเภท)?เอกสารสิทธิ์(?:\s*\/\s*เลขที่)?\s*[:：]\s*[^\n\r|]+/gi, 'เอกสารสิทธิ์: โฉนดพร้อมโอน (ตรวจสอบแล้ว)')
         .replace(/เลขที่กรรมสิทธิ์\s*[:：]\s*[^\n\r|]+/gi, 'เอกสารสิทธิ์: โฉนดพร้อมโอน (ตรวจสอบแล้ว)')
         .replace(/บ้านเลขที่\s*[:：]?\s*[\d\/-]+(?:\s*\(เดิม[^)]*\))?\s*/gi, '')
-        .replace(/ทรัพย์\s*NPA\s*(ธนาคาร|กสิกรไทย|กสิกร|ไทยพาณิชย์|กรุงไทย|ออมสิน|ทีเอ็มบีธนชาต|ทหารไทยธนชาต|เกียรตินาคินภัทร|เกียรตินาคิน|บสส\.?|SAM|SCB|KBank|KBANK|KKP|KTB|TTB|GSB|GHB|BBL|PAMCO)?\s*:\s*/gi, '')
-        .replace(/ทรัพย์หลุดจำนอง\s*(บสส\.?\s*\(?SAM\)?|ธนาคาร|SCB|KBank|KBANK|KKP|KTB|TTB|GSB|PAMCO)?/gi, 'ทรัพย์คัดพิเศษ')
-        .replace(/\bNPA\s*(KBank|KBANK|KKP|SCB|SAM|KTB|TTB|GSB|GHB|BBL|PAMCO)?\b/gi, 'ทรัพย์คัดพิเศษ')
-        .replace(/ทรัพย์\s*(SCB|KBank|KBANK|KKP|SAM|KTB|TTB|GSB|GHB|BBL|PAMCO)\b/gi, 'ทรัพย์สภาพดี')
+        .replace(/ทรัพย์\s*NPA\s*(ธนาคาร|กสิกรไทย|กสิกร|ไทยพาณิชย์|กรุงไทย|ออมสิน|ทีเอ็มบีธนชาต|ทหารไทยธนชาต|เกียรตินาคินภัทร|เกียรตินาคิน|บสส\.?|SAM|SCB|KBank|KBANK|KKP|KTB|TTB|GSB|GHB|BBL|PAMCO|ALPHA)?\s*:\s*/gi, '')
+        .replace(/ทรัพย์หลุดจำนอง\s*(บสส\.?\s*\(?SAM\)?|ธนาคาร|SCB|KBank|KBANK|KKP|KTB|TTB|GSB|PAMCO|ALPHA)?/gi, 'ทรัพย์คัดพิเศษ')
+        .replace(/\bNPA\s*(KBank|KBANK|KKP|SCB|SAM|KTB|TTB|GSB|GHB|BBL|PAMCO|ALPHA)?\b/gi, 'ทรัพย์คัดพิเศษ')
+        .replace(/ทรัพย์\s*(SCB|KBank|KBANK|KKP|SAM|KTB|TTB|GSB|GHB|BBL|PAMCO|ALPHA)\b/gi, 'ทรัพย์สภาพดี')
         .replace(/(จาก|โดย)\s*(SCB|KBank|KBANK|KKP|SAM|KTB|TTB|GSB|GHB|BBL|PAMCO|ALPHA|เกียรตินาคินภัทร|เกียรตินาคิน)\b/gi, '$1 ศิวาทรัพย์')
-        .replace(/\(\s*(SAM|SCB|KBank|KBANK|KKP|KTB|TTB|GSB|GHB|BBL|PAMCO)\s*\)/gi, '')
+        .replace(/\(\s*(SAM|SCB|KBank|KBANK|KKP|KTB|TTB|GSB|GHB|BBL|PAMCO|ALPHA)\s*\)/gi, '')
         .replace(/บัวตรวจสถานะพร้อมขาย/gi, 'ฝ่ายตรวจสอบทรัพย์ยืนยันสถานะพร้อมขาย')
         .replace(/บสส\.?|บริหารสินทรัพย์\s*สุขุมวิท|บริหารสินทรัพย์\s*พรอสเพอริตี้/gi, 'ศิวาทรัพย์')
         .replace(/โฉนดที่ดิน\s*[:：]?\s*[\d,\s-]+/gi, 'โฉนดพร้อมโอน')
@@ -1250,9 +1250,9 @@
         .trim();
     }
 
-    function getDisplayTitle(p) {
+    function getDisplayTitle(p, forceClient = false) {
       if (!p) return '';
-      return sanitizeForClientMode(p.title || '');
+      return sanitizeForClientMode(p.title || '', forceClient);
     }
 
     function getDisplayDesc(p) {
@@ -3206,7 +3206,7 @@
           host.classList.add('hidden');
           return;
         }
-        import('./js/commission_audit_ui.js?v=20261205-1220')
+        import('./js/commission_audit_ui.js?v=20261207-1240')
           .then((mod) => mod.renderPropertyCommissionBridge(host, p, { isClient: false, isAdminView: currentMode === 'owner' }))
           .catch((e) => console.warn('[CommissionBridge] load skipped:', e));
       })();
@@ -5726,9 +5726,10 @@
         const activeRef = urlParams.get('ref') || urlParams.get('agent') || (currentMode === 'client' ? localStorage.getItem('siwasup_referred_by') : '');
         const activeT = urlParams.get('t') || (typeof _siwasupSafeStorage === 'function' ? _siwasupSafeStorage('session', 'get', 'siwasup_track_t') : '') || '';
         const tSuffix = activeT ? `&t=${encodeURIComponent(activeT)}` : '';
+        const maskedId = (typeof maskClientPropCode === 'function') ? maskClientPropCode(id) : id;
         const shareUrl = activeRef
-          ? `${getBaseUrl()}?view=client&property=${encodeURIComponent(id)}&ref=${encodeURIComponent(activeRef)}${tSuffix}`
-          : `${getBaseUrl()}?property=${encodeURIComponent(id)}${tSuffix}`;
+          ? `${getBaseUrl()}?view=client&property=${encodeURIComponent(maskedId)}&ref=${encodeURIComponent(activeRef)}${tSuffix}`
+          : `${getBaseUrl()}?property=${encodeURIComponent(maskedId)}${tSuffix}`;
         if (navigator.share) {
           navigator.share({ title: cleanTitle || 'ศิวาทรัพย์ แอสเซท', url: shareUrl }).catch(() => {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -5796,7 +5797,7 @@
       const ref = encodeURIComponent(rawRef || 'SW000');
       localStorage.setItem('siwasup_my_agent_ref', rawRef || 'SW000');
       
-      const safePropId = encodeURIComponent(currentShareProp.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(currentShareProp.id));
       const tParam = (typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '';
       const qrUrl = `${getBaseUrl()}?view=client&prop=${safePropId}&ref=${ref}&src=qr_sign${tParam}`;
       const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrUrl)}`;
@@ -5827,13 +5828,13 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'S90';
       const ref = encodeURIComponent(rawRef || 'S90');
-      const safePropId = encodeURIComponent(p.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(p.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
       const targetUrl = `${getBaseUrl()}?view=client&property=${safePropId}&ref=${ref}&src=line${tParam}`;
 
-      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p) : (p.title || `ทรัพย์ NPA รหัส #${p.id}`));
+      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || `ทรัพย์คัดพิเศษ`));
       const price = p.price || '';
       const loc = p.location || '';
       const size = p.size ? `ขนาด: ${p.size}` : '';
@@ -5862,11 +5863,11 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'S90';
       const ref = encodeURIComponent(rawRef || 'S90');
-      const safePropId = encodeURIComponent(p.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(p.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function') ? await ensureActiveShareTrackParam() : '';
       const targetUrl = `${getBaseUrl()}?view=client&property=${safePropId}&ref=${ref}&src=line${tParam}`;
 
-      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p) : (p.title || `ทรัพย์ NPA รหัส #${p.id}`));
+      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || `ทรัพย์คัดพิเศษ`));
       const price = p.price || '';
       const loc = p.location || '';
       const size = p.size ? `ขนาด: ${p.size}` : '';
@@ -5883,7 +5884,7 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'S90';
       const ref = encodeURIComponent(rawRef || 'S90');
-      const safePropId = encodeURIComponent(p.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(p.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
@@ -5910,20 +5911,20 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'S90';
       const ref = encodeURIComponent(rawRef || 'S90');
-      const safePropId = encodeURIComponent(p.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(p.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
       // Clean vanity shortlink on official domain (siwasup.com/c/...)
       const targetUrl = `https://siwasup.com/c/${ref}?prop=${safePropId}${tParam}`;
 
-      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p) : (p.title || `ทรัพย์ NPA #${p.id}`));
+      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || `ทรัพย์คัดพิเศษ`));
       const price = p.price || '';
       const loc = p.location || '';
       const size = p.size ? `ขนาดที่ดิน: ${p.size}` : '';
       const usable = p.usable_area ? `พื้นที่ใช้สอย: ${p.usable_area}` : '';
 
-      const postText = `🔥 [เปิดจองทรัพย์คัดพิเศษ NPA] ${title}\n` +
+      const postText = `🔥 [เปิดจองทรัพย์คัดพิเศษ] ${title}\n` +
         `💵 ราคาพิเศษ: ${price}\n` +
         `📍 ทำเลที่ตั้ง: ${loc}\n` +
         `📐 ${size} ${usable ? `| ${usable}` : ''}\n\n` +
@@ -5932,7 +5933,7 @@
         `✅ นัดหมายเข้าชมบ้านจริงได้ทุกวัน\n\n` +
         `🔎 ดูรูปภาพจริงและสเปกเต็มคลิกที่นี่:\n` +
         `👉 ${targetUrl}\n\n` +
-        `#บ้านมือสอง #ทรัพย์NPA #ขายบ้าน #ศิวาทรัพย์ #สินเชื่อบ้าน`;
+        `#บ้านมือสอง #ทรัพย์คัดพิเศษ #ขายบ้าน #ศิวาทรัพย์ #สินเชื่อบ้าน`;
 
       copyTextToClipboard(postText, '📋 คัดลอกโพสต์ขาย Facebook Marketplace สำเร็จ!');
       closeShareModal();
@@ -5944,13 +5945,13 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'S90';
       const ref = encodeURIComponent(rawRef || 'S90');
-      const safePropId = encodeURIComponent(p.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(p.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
       const targetUrl = `${getBaseUrl()}?view=client&property=${safePropId}&ref=${ref}&src=tiktok${tParam}`;
 
-      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p) : (p.title || `ทรัพย์ NPA #${p.id}`));
+      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || `ทรัพย์คัดพิเศษ`));
       const price = p.price || '';
       const loc = p.location || '';
 
@@ -5966,13 +5967,13 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'S90';
       const ref = encodeURIComponent(rawRef || 'S90');
-      const safePropId = encodeURIComponent(p.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(p.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
       const targetUrl = `${getBaseUrl()}?view=client&property=${safePropId}&ref=${ref}&src=native_share${tParam}`;
 
-      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p) : (p.title || `ทรัพย์ NPA #${p.id}`));
+      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || `ทรัพย์คัดพิเศษ`));
       const price = p.price || '';
 
       if (navigator.share) {
@@ -6005,7 +6006,7 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'S90';
       const ref = encodeURIComponent(rawRef || 'S90');
-      const safePropId = encodeURIComponent(currentShareProp.id);
+      const safePropId = encodeURIComponent(maskClientPropCode(currentShareProp.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function') ? await ensureActiveShareTrackParam() : '';
       const targetUrl = `${getBaseUrl()}?view=client&prop=${safePropId}&ref=${ref}&src=${channel}${tParam}`;
       
@@ -6094,8 +6095,9 @@
       const refInput = document.getElementById('agent-ref-input');
       const rawRef = refInput ? refInput.value.trim() : 'SW000';
       const ref = encodeURIComponent(rawRef || 'SW000');
+      const safePropId = encodeURIComponent(maskClientPropCode(currentShareProp.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function') ? await ensureActiveShareTrackParam() : '';
-      const qrUrl = `${getBaseUrl()}?view=client&prop=${currentShareProp.id}&ref=${ref}&src=qr_sign${tParam}`;
+      const qrUrl = `${getBaseUrl()}?view=client&prop=${safePropId}&ref=${ref}&src=qr_sign${tParam}`;
       const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrUrl)}`;
       
       showToast('⏳ กำลังเตรียมไฟล์รูป QR Code...');
@@ -6105,7 +6107,7 @@
           const blobUrl = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = blobUrl;
-          a.download = `QR_${currentShareProp.id}_${rawRef}.png`;
+          a.download = `QR_${maskClientPropCode(currentShareProp.id)}_${rawRef}.png`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -7984,7 +7986,7 @@
       text += `ตามที่ได้คุยกันเรื่องมองหาบ้าน/อสังหาฯ วันนี้คัดสรรทรัพย์พิเศษที่คุ้มค่า น่าอยู่ และตรงโจทย์มาให้ชม ${items.length} รายการครับ:\n\n`;
 
       items.forEach((p, idx) => {
-        const safeTitle = (typeof sanitizeForClientMode === 'function') ? sanitizeForClientMode(p.title || '') : (p.title || '');
+        const safeTitle = (typeof sanitizeForClientMode === 'function') ? sanitizeForClientMode(p.title || '', true) : (p.title || '');
         const publicId = maskClientPropCode(p.id);
         text += `${idx + 1}. 🏠 ${safeTitle}\n`;
         text += `   🔖 รหัส: ${publicId}\n`;
@@ -9407,7 +9409,7 @@
       if (coords && coords.isExact) {
         window.open(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${coords.lat},${coords.lng}`, '_blank');
       } else {
-        const safeTitle = (typeof sanitizeForClientMode === 'function') ? sanitizeForClientMode(p.title || '') : (p.title || '');
+        const safeTitle = (typeof sanitizeForClientMode === 'function') ? sanitizeForClientMode(p.title || '', true) : (p.title || '');
         const q = encodeURIComponent(`${safeTitle} ${p.location || ''} ${coords ? (coords.district || '') : ''}`);
         window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank');
       }
@@ -9420,7 +9422,7 @@
       if (coords && coords.isExact) {
         window.open(`https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lng}`, '_blank');
       } else {
-        const safeTitle = (typeof sanitizeForClientMode === 'function') ? sanitizeForClientMode(p.title || '') : (p.title || '');
+        const safeTitle = (typeof sanitizeForClientMode === 'function') ? sanitizeForClientMode(p.title || '', true) : (p.title || '');
         const q = encodeURIComponent(`${safeTitle} ${p.location || ''} ${coords ? (coords.district || '') : ''}`);
         window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank');
       }

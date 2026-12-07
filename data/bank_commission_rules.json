@@ -20,15 +20,22 @@
   },
   "payoutPolicies": {
     "recipientWhtRate": 0.03,
+    "leadExemptPresets": ["INVESTOR_50"],
     "splitPresets": {
       "SALES_35": [
-        { "role": "SALES", "label": "Sales (35%)", "sharePct": 0.35 }
+        { "role": "SALES", "label": "เซลอิสระ — ทีมโพสต์ส่งลูกค้า (35%)", "sharePct": 0.35 }
       ],
       "SALES_50": [
-        { "role": "SALES", "label": "Sales (50%)", "sharePct": 0.50 }
+        { "role": "SALES", "label": "เซลอิสระ — โพสต์ขายเอง (50%)", "sharePct": 0.50 }
+      ],
+      "INVESTOR_50": [
+        { "role": "SALES", "label": "นักลงทุนซื้อเอง (50%)", "sharePct": 0.50 }
+      ],
+      "SALES_10": [
+        { "role": "SALES", "label": "เซลประจำออฟฟิศ — คุณเขมิสรา (10%)", "sharePct": 0.10 }
       ],
       "SALES_35_ASSISTANT_5": [
-        { "role": "SALES", "label": "Sales (35%)", "sharePct": 0.35 },
+        { "role": "SALES", "label": "เซลอิสระ (35%)", "sharePct": 0.35 },
         { "role": "ASSISTANT", "label": "ผู้ช่วยขาย (5%)", "sharePct": 0.05 }
       ]
     },

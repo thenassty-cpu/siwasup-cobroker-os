@@ -599,9 +599,15 @@ function evaluatePayoutSplits(netDistributableBase, payoutPolicies, input, break
     activeSplits = [...preset];
   }
 
-  const leadPolicy = payoutPolicies.leadShareModes[leadShareMode];
+  const leadExemptPresets = Array.isArray(payoutPolicies.leadExemptPresets)
+    ? payoutPolicies.leadExemptPresets
+    : ['INVESTOR_50'];
+  const isLeadExempt = !customSplits && leadExemptPresets.includes(splitPreset);
+  const effectiveLeadMode = isLeadExempt ? 'NONE' : leadShareMode;
+
+  const leadPolicy = payoutPolicies.leadShareModes[effectiveLeadMode];
   if (!leadPolicy) {
-    throw new Error(`Unknown leadShareMode: ${leadShareMode}`);
+    throw new Error(`Unknown leadShareMode: ${effectiveLeadMode}`);
   }
   if (leadPolicy.sharePct > 0) {
     activeSplits.push(leadPolicy);
@@ -652,7 +658,7 @@ function evaluatePayoutSplits(netDistributableBase, payoutPolicies, input, break
 
   return {
     splitPresetUsed: customSplits ? 'CUSTOM' : splitPreset,
-    leadShareModeUsed: leadShareMode,
+    leadShareModeUsed: effectiveLeadMode,
     items,
     totals: {
       totalSharePct,

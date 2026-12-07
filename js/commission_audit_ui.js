@@ -304,23 +304,31 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
             <label class="block">
               <span class="block text-[11px] font-semibold text-neutral-600 mb-1">สูตรแบ่ง Sales</span>
               <select id="comm-split" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white">
-                <option value="SALES_35" ${state.splitPreset === 'SALES_35' ? 'selected' : ''}>Sales 35%</option>
-                <option value="SALES_50" ${state.splitPreset === 'SALES_50' ? 'selected' : ''}>Sales 50%</option>
-                <option value="SALES_35_ASSISTANT_5" ${state.splitPreset === 'SALES_35_ASSISTANT_5' ? 'selected' : ''}>Sales 35% + ผู้ช่วย 5%</option>
+                <option value="SALES_35" ${state.splitPreset === 'SALES_35' ? 'selected' : ''}>เซลอิสระ — ทีมโพสต์ส่งลูกค้า (35%)</option>
+                <option value="SALES_50" ${state.splitPreset === 'SALES_50' ? 'selected' : ''}>เซลอิสระ — โพสต์ขายเอง (50%)</option>
+                <option value="INVESTOR_50" ${state.splitPreset === 'INVESTOR_50' ? 'selected' : ''}>นักลงทุนซื้อเอง (50% — ไม่มีค่าคอมคนโพสต์)</option>
+                <option value="SALES_10" ${state.splitPreset === 'SALES_10' ? 'selected' : ''}>เซลประจำออฟฟิศ — คุณเขมิสรา (10%)</option>
+                <option value="SALES_35_ASSISTANT_5" ${state.splitPreset === 'SALES_35_ASSISTANT_5' ? 'selected' : ''}>เซลอิสระ 35% + ผู้ช่วยขาย 5%</option>
                 <option value="CUSTOM" ${state.splitPreset === 'CUSTOM' ? 'selected' : ''}>กำหนดเอง (%)</option>
               </select>
             </label>
 
-            ${showAdminControls ? `
+            ${showAdminControls ? (() => {
+              const exemptList = Array.isArray(ctx.rules?.payoutPolicies?.leadExemptPresets)
+                ? ctx.rules.payoutPolicies.leadExemptPresets
+                : ['INVESTOR_50'];
+              const isLeadExempt = exemptList.includes(state.splitPreset);
+              return `
               <label class="block">
                 <span class="block text-[11px] font-semibold text-neutral-600 mb-1">ส่วนแบ่งคุณบัว (มีผล 1 ธ.ค. 69)</span>
-                <select id="comm-lead" class="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white">
-                  <option value="NONE" ${state.leadShareMode === 'NONE' ? 'selected' : ''}>ไม่มี (0%)</option>
-                  <option value="TEAM_POSTED" ${state.leadShareMode === 'TEAM_POSTED' ? 'selected' : ''}>น้องในทีมโพสต์ (1%)</option>
-                  <option value="SELF_POSTED" ${state.leadShareMode === 'SELF_POSTED' ? 'selected' : ''}>บัวโพสต์เองส่งต่อ (3%)</option>
+                <select id="comm-lead" ${isLeadExempt ? 'disabled' : ''} class="w-full min-h-[40px] px-2.5 py-1.5 rounded-lg border border-neutral-300 ${isLeadExempt ? 'bg-neutral-100 text-neutral-500 cursor-not-allowed' : 'bg-white'}">
+                  <option value="NONE" ${state.leadShareMode === 'NONE' || isLeadExempt ? 'selected' : ''}>${isLeadExempt ? 'ยกเว้นนักลงทุนซื้อเอง (0%)' : 'ไม่มี (0%)'}</option>
+                  <option value="TEAM_POSTED" ${!isLeadExempt && state.leadShareMode === 'TEAM_POSTED' ? 'selected' : ''}>น้องในทีมโพสต์ (1%)</option>
+                  <option value="SELF_POSTED" ${!isLeadExempt && state.leadShareMode === 'SELF_POSTED' ? 'selected' : ''}>บัวโพสต์เองส่งต่อ (3%)</option>
                 </select>
               </label>
-            ` : ''}
+            `;
+            })() : ''}
 
             ${state.splitPreset === 'CUSTOM' ? `
               <label class="block sm:col-span-2">
@@ -408,6 +416,12 @@ export async function renderPropertyCommissionBridge(containerEl, prop, options 
     });
     modal.querySelector('#comm-split')?.addEventListener('change', (e) => {
       state.splitPreset = e.target.value;
+      const exemptList = Array.isArray(ctx.rules?.payoutPolicies?.leadExemptPresets)
+        ? ctx.rules.payoutPolicies.leadExemptPresets
+        : ['INVESTOR_50'];
+      if (exemptList.includes(state.splitPreset)) {
+        state.leadShareMode = 'NONE';
+      }
       renderAuditModalBody(modal);
     });
     modal.querySelector('#comm-custom-pct')?.addEventListener('change', (e) => {

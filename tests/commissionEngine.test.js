@@ -61,6 +61,31 @@ describe('Tax Mode 1 (VAT_INCLUDED) & Payout Split Spec Verification', () => {
     assert.equal(leadPayout.recipientWht3, 44.06);
     assert.equal(leadPayout.recipientNetTransfer, 1424.54);
   });
+
+  it('supports office sales 10% (SALES_10) and forces 0% lead share on INVESTOR_50', () => {
+    const officeRes = calculateDealCommission(partnerRules, {
+      partnerCode: 'TTB',
+      offerPrice: 2000000,
+      splitPreset: 'SALES_10',
+      leadShareMode: 'TEAM_POSTED',
+    });
+    assert.equal(officeRes.status, 'COMPLETE');
+    const officeSales = officeRes.payouts.items.find((p) => p.role === 'SALES');
+    const buaLead = officeRes.payouts.items.find((p) => p.role === 'ROLE_LEAD');
+    assert.equal(officeSales.sharePct, 0.10);
+    assert.equal(buaLead.sharePct, 0.01);
+
+    const investorRes = calculateDealCommission(partnerRules, {
+      partnerCode: 'TTB',
+      offerPrice: 2000000,
+      splitPreset: 'INVESTOR_50',
+      leadShareMode: 'SELF_POSTED',
+    });
+    assert.equal(investorRes.status, 'COMPLETE');
+    assert.equal(investorRes.payouts.leadShareModeUsed, 'NONE');
+    assert.equal(investorRes.payouts.items.length, 1);
+    assert.equal(investorRes.payouts.items[0].sharePct, 0.50);
+  });
 });
 
 describe('Tax Mode 2 (LAND_TAX_DEDUCTED_VAT_ADDED) & ALPHA Guardrails', () => {

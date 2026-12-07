@@ -378,13 +378,21 @@ function renderTabs(validationRes) {
     ...Object.keys(partnersMap).filter((c) => !TAB_ORDER.includes(c)),
   ];
 
-  if (!partnersMap[activeBankCode] && orderedCodes.length > 0) {
+  if (!partnersMap[activeBankCode] && activeBankCode !== 'TEAM_PAYOUT' && orderedCodes.length > 0) {
     activeBankCode = orderedCodes[0];
   }
 
   const errPartners = new Set((validationRes?.errors || []).map((e) => e.partnerCode));
   const warnPartners = new Set((validationRes?.warnings || []).map((w) => w.partnerCode));
   const { modifiedPartners } = computeChanges();
+
+  const isTeamTabActive = activeBankCode === 'TEAM_PAYOUT';
+  const teamTabHtml = `
+    <button type="button" role="tab" aria-selected="${isTeamTabActive}" data-tab-code="TEAM_PAYOUT" class="bank-tab-btn ${isTeamTabActive ? 'active' : ''}">
+      <svg class="w-4 h-4 shrink-0 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>กติกาทีมงาน</span>
+    </button>
+  `;
 
   bar.innerHTML = orderedCodes.map((code) => {
     const p = partnersMap[code];
@@ -412,7 +420,7 @@ function renderTabs(validationRes) {
         ${modHtml}${dotHtml}
       </button>
     `;
-  }).join('');
+  }).join('') + teamTabHtml;
 
   bar.querySelectorAll('.bank-tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -468,9 +476,165 @@ function applyBindRate(bindKey, pctValue, panel) {
   if (panel) syncModifiedVisuals(panel);
 }
 
+function renderTeamPayoutPanel(panel) {
+  const policies = draftRules?.payoutPolicies || {};
+  const splitPresets = policies.splitPresets || {};
+  const leadModes = policies.leadShareModes || {};
+  const exemptPresets = new Set(
+    Array.isArray(policies.leadExemptPresets) ? policies.leadExemptPresets : ['INVESTOR_50']
+  );
+  const whtPct = Number(((policies.recipientWhtRate ?? 0.03) * 100).toFixed(2));
+  const fmtPctVal = (val) => `${Number(((Number(val) || 0) * 100).toFixed(2))}%`;
+
+  const presetRows = Object.entries(splitPresets).map(([key, splits]) => {
+    const isExempt = exemptPresets.has(key);
+    const totalPct = (splits || []).reduce((acc, s) => acc + (Number(s?.sharePct) || 0), 0);
+    const detailText = (splits || []).map((s) => `${s.label} (${fmtPctVal(s.sharePct)})`).join(' + ');
+    return `
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 hover:bg-slate-50/60 transition-colors">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-1 h-9 rounded-full shrink-0 ${isExempt ? 'bg-amber-500' : 'bg-blue-600'}"></span>
+          <div class="min-w-0">
+            <div class="text-sm font-bold text-slate-900">${esc(detailText)}</div>
+            <div class="text-[11px] text-slate-500 font-mono">รหัส: ${esc(key)} ${isExempt ? '• ยกเว้นค่าคอมคนโพสต์/บัว (0%)' : ''}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          ${isExempt ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">งดจ่าย Lead 0%</span>' : ''}
+          <span class="text-xl font-extrabold text-slate-900 tabular-nums">${esc(fmtPctVal(totalPct))}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const leadRows = Object.entries(leadModes).map(([key, cfg]) => `
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50/60 transition-colors">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-1 h-8 rounded-full shrink-0 bg-emerald-600"></span>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-slate-900">${esc(cfg?.label || key)}</div>
+          <div class="text-[11px] text-slate-500 font-mono">รหัส: ${esc(key)}</div>
+        </div>
+      </div>
+      <span class="text-lg font-extrabold text-slate-900 tabular-nums">${esc(fmtPctVal(cfg?.sharePct))}</span>
+    </div>
+  `).join('');
+
+  panel.style.setProperty('--bank-accent', '#0f172a');
+  panel.innerHTML = `
+    <div class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <span class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-2xs">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div class="min-w-0">
+            <h2 class="text-[1.375rem] sm:text-2xl font-extrabold text-slate-900 leading-tight truncate">กติกาแบ่งค่าคอมฯ ทีมงาน (Payout Policies)</h2>
+            <div class="text-xs text-slate-500 mt-0.5">คิดจากยอดค่าคอมฯ ที่บริษัทได้รับหลังหัก VAT 7% และหัก ณ ที่จ่ายตามเกณฑ์</div>
+          </div>
+        </div>
+        <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">หัก ณ ที่จ่ายผู้รับ ${esc(whtPct)}%</span>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-extrabold text-slate-700">1. ส่วนแบ่งฝั่ง Sales / นักลงทุน (อ้างอิงประกาศพี่ลิลลี่)</div>
+        <div class="rounded-xl border border-slate-200/80 bg-white divide-y divide-slate-100 overflow-hidden">
+          ${presetRows || '<div class="p-4 text-xs text-slate-500">ไม่มีข้อมูลสูตรแบ่ง</div>'}
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs font-extrabold text-slate-700">2. ส่วนแบ่งคุณบัว (มีผล 1 ธ.ค. 2569 — ยกเว้นเคสนักลงทุนซื้อเอง)</div>
+        <div class="rounded-xl border border-slate-200/80 bg-white divide-y divide-slate-100 overflow-hidden">
+          ${leadRows || '<div class="p-4 text-xs text-slate-500">ไม่มีข้อมูลส่วนแบ่ง Lead</div>'}
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
+        <div class="text-xs font-extrabold text-slate-800">3. ทดลองคำนวณส่วนแบ่งเร็ว (Quick Payout Check)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <label class="block">
+            <span class="block text-[11px] font-semibold text-slate-600 mb-1">ฐานค่าคอมสุทธิหลังหัก VAT/WHT (บาท)</span>
+            <input id="team-sim-base" type="number" min="1" step="1000" value="100000" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+          </label>
+          <label class="block">
+            <span class="block text-[11px] font-semibold text-slate-600 mb-1">กลุ่มผู้ขาย / นักลงทุน</span>
+            <select id="team-sim-preset" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+              ${Object.entries(splitPresets).map(([k, arr]) => `<option value="${esc(k)}">${esc((arr || []).map((s) => s.label).join(' + '))}</option>`).join('')}
+            </select>
+          </label>
+          <label class="block">
+            <span class="block text-[11px] font-semibold text-slate-600 mb-1">ส่วนแบ่งคุณบัว</span>
+            <select id="team-sim-lead" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+              ${Object.entries(leadModes).map(([k, cfg]) => `<option value="${esc(k)}">${esc(cfg?.label || k)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        <div id="team-sim-result" class="rounded-lg border border-slate-200 bg-white p-3 text-xs space-y-1.5"></div>
+      </div>
+    </div>
+  `;
+
+  const simBaseEl = panel.querySelector('#team-sim-base');
+  const simPresetEl = panel.querySelector('#team-sim-preset');
+  const simLeadEl = panel.querySelector('#team-sim-lead');
+  const simResEl = panel.querySelector('#team-sim-result');
+
+  const updateTeamSim = () => {
+    if (!simBaseEl || !simPresetEl || !simLeadEl || !simResEl) return;
+    const base = Math.max(0, Number(simBaseEl.value) || 0);
+    const presetKey = simPresetEl.value;
+    const isExempt = exemptPresets.has(presetKey);
+    if (isExempt) {
+      simLeadEl.value = 'NONE';
+      simLeadEl.disabled = true;
+    } else {
+      simLeadEl.disabled = false;
+    }
+    const leadKey = isExempt ? 'NONE' : simLeadEl.value;
+    const splits = [...(splitPresets[presetKey] || [])];
+    const leadCfg = leadModes[leadKey];
+    if (leadCfg && Number(leadCfg.sharePct) > 0) splits.push(leadCfg);
+
+    const whtRate = Number(policies.recipientWhtRate ?? 0.03);
+    let totalGross = 0;
+    const fmtBaht = (n) => `${n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท`;
+    const rowsHtml = splits.map((s) => {
+      const gross = Math.round(base * (Number(s.sharePct) || 0) * 100) / 100;
+      const wht = Math.round(gross * whtRate * 100) / 100;
+      const net = Math.round((gross - wht) * 100) / 100;
+      totalGross = Math.round((totalGross + gross) * 100) / 100;
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-semibold text-slate-800">${esc(s.label)}</span>
+          <span class="font-mono text-slate-700">ยอดเต็ม ${fmtBaht(gross)} − หัก ${whtPct}% (${fmtBaht(wht)}) = <strong class="text-emerald-700">โอนสุทธิ ${fmtBaht(net)}</strong></span>
+        </div>
+      `;
+    }).join('');
+    const companyLeft = Math.round((base - totalGross) * 100) / 100;
+    simResEl.innerHTML = `
+      ${rowsHtml}
+      <div class="pt-1.5 mt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-slate-600">
+        <span class="font-semibold">คงเหลือเข้าบริษัท (ก่อนหักค่าใช้จ่ายอื่น)</span>
+        <span class="font-mono font-bold text-slate-900">${fmtBaht(companyLeft)}</span>
+      </div>
+    `;
+  };
+
+  simBaseEl?.addEventListener('input', updateTeamSim);
+  simPresetEl?.addEventListener('change', updateTeamSim);
+  simLeadEl?.addEventListener('change', updateTeamSim);
+  updateTeamSim();
+}
+
 function renderActiveBankPanel() {
   const panel = document.getElementById('bank-tab-panel');
   if (!panel || !draftRules) return;
+
+  if (activeBankCode === 'TEAM_PAYOUT') {
+    renderTeamPayoutPanel(panel);
+    return;
+  }
 
   const p = draftRules.partners?.[activeBankCode];
   if (!p) {
