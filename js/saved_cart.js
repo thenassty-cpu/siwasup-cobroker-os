@@ -654,8 +654,18 @@
     let isOpen = false;
     let showColorEditor = false;
     let editingNotePropId = null;
+    let pendingRemovePropId = null;
+    let pendingRemoveTimer = null;
     let toastTimer = null;
     let lastToastPropId = null;
+
+    function clearPendingRemove() {
+      pendingRemovePropId = null;
+      if (pendingRemoveTimer) {
+        clearTimeout(pendingRemoveTimer);
+        pendingRemoveTimer = null;
+      }
+    }
 
     let activeFilter = {
       preset: 'all',
@@ -857,6 +867,13 @@
       `).join('');
     }
 
+    function renderRatingHeartSvg(uid, isGhost) {
+      if (isGhost) {
+        return `<svg class="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-35" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#fda4af"/></svg>`;
+      }
+      return `<svg class="h-4 w-4 drop-shadow-xs" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="saved-hg-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="55%" stop-color="#e11d48"/><stop offset="100%" stop-color="#9f1239"/></linearGradient></defs><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#saved-hg-${uid})"/><path d="M7.5 5.2c-1.3 0-2.4.8-2.8 2" stroke="#ffe4e6" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/></svg>`;
+    }
+
     function renderCardItem(item, agent) {
       const { id, title, code, image, zone } = extractDisplayFields(item);
       const safeId = escapeHtml(id);
@@ -878,16 +895,18 @@
         ? `<span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-200">อยู่ในถาดส่ง</span>`
         : '';
 
-      const ratingButtons = [1, 2, 3].map(r => {
-        const active = item.rating === r;
-        const label = r === 3 ? '3❤️' : (active ? `${r}❤️` : `${r}`);
+      const safeGradBase = String(id).replace(/[^a-zA-Z0-9_-]/g, '');
+      const ratingButtons = [3, 2, 1].map(r => {
+        const active = item.rating >= r;
         return `
           <button type="button"
                   data-drawer-action="set-rating"
                   data-prop-id="${safeId}"
                   data-rating="${r}"
-                  class="rounded-full px-2 py-0.5 transition-colors cursor-pointer ${active ? 'bg-rose-500 text-white shadow-sm' : 'text-rose-600 hover:bg-rose-100'}">
-            ${label}
+                  aria-label="ตั้งระดับความสนใจ ${r} หัวใจ"
+                  title="ตั้งเป็น ${r} หัวใจ"
+                  class="flex h-7 w-6 items-center justify-center rounded-full transition-transform hover:scale-110 active:scale-90 cursor-pointer">
+            ${renderRatingHeartSvg(`${safeGradBase}-${r}`, !active)}
           </button>`;
       }).join('');
 
@@ -948,7 +967,7 @@
                   <div class="truncate text-xs font-bold text-slate-800">${escapeHtml(title)}</div>
                   <div class="truncate text-[11px] text-slate-400">${escapeHtml(code)}${zone ? ` • ${escapeHtml(zone)}` : ''}</div>
                 </button>
-                <div class="inline-flex shrink-0 items-center rounded-full bg-rose-50 p-0.5 text-[11px] font-bold">
+                <div class="group inline-flex shrink-0 items-center gap-0.5 rounded-full border border-rose-100 bg-rose-50 px-1.5 py-0.5">
                   ${ratingButtons}
                 </div>
               </div>
@@ -960,11 +979,17 @@
                   ${priceDropBadge}
                   ${inBundleBadge}
                 </div>
-                <button type="button" data-drawer-action="remove-item" data-prop-id="${safeId}"
-                        class="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                        aria-label="ลบออกจากตะกร้า">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
-                </button>
+                ${pendingRemovePropId === id
+                  ? `<button type="button" data-drawer-action="remove-item" data-prop-id="${safeId}"
+                             class="rounded-full bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs hover:bg-rose-700 active:scale-95 transition-all cursor-pointer"
+                             aria-label="ยืนยันลบออกจากตะกร้า">
+                       ยืนยันลบ
+                     </button>`
+                  : `<button type="button" data-drawer-action="remove-item" data-prop-id="${safeId}"
+                             class="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                             aria-label="ลบออกจากตะกร้า">
+                       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
+                     </button>`}
               </div>
             </div>
           </div>
@@ -1287,6 +1312,19 @@
             break;
           }
           case 'remove-item':
+            if (pendingRemovePropId !== propId) {
+              clearPendingRemove();
+              pendingRemovePropId = propId;
+              renderListAndFooter();
+              pendingRemoveTimer = setTimeout(() => {
+                if (pendingRemovePropId === propId) {
+                  clearPendingRemove();
+                  if (isOpen) renderListAndFooter();
+                }
+              }, 3000);
+              break;
+            }
+            clearPendingRemove();
             if (editingNotePropId === propId) editingNotePropId = null;
             CartStore.remove(propId);
             break;

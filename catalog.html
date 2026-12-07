@@ -569,14 +569,14 @@
                   <div id="filter-bank-wrapper" class="px-3 py-0.5 lg:border-l border-neutral-200/80">
                     <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">สถาบัน/เจ้าของ</label>
                     <select id="filter-bank" onchange="syncBankToChips(this.value); applyAllFilters()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
-                      <option value="all">ทุกสถาบัน / เจ้าของ (5,052 หลัง)</option>
+                      <option value="all">ทุกสถาบัน / เจ้าของ (8,558 หลัง)</option>
+                      <option value="KBANK">KBANK กสิกรไทย (3,419 หลัง)</option>
                       <option value="PAMCO">PAMCO (1,312 หลัง)</option>
+                      <option value="KTB">KTB กรุงไทย (868 หลัง)</option>
+                      <option value="ALPHA">ALPHA อัลฟ่า (599 หลัง)</option>
                       <option value="SAM">SAM (581 หลัง)</option>
                       <option value="SCB">SCB (568 หลัง)</option>
                       <option value="KKP">KKP เกียรตินาคินภัทร (511 หลัง)</option>
-                      <option value="KBANK">KBANK กสิกรไทย (500 หลัง)</option>
-                      <option value="KTB">KTB กรุงไทย (464 หลัง)</option>
-                      <option value="ALPHA">ALPHA อัลฟ่า (416 หลัง)</option>
                       <option value="Siwasup">ศิวาทรัพย์ รีโนเวท (280 หลัง)</option>
                       <option value="TTB">TTB (267 หลัง)</option>
                       <option value="GSB">GSB (153 หลัง)</option>
@@ -599,7 +599,15 @@
                       <option value="ลาดกระบัง">ลาดกระบัง / อ่อนนุช / สุวรรณภูมิ</option>
                       <option value="บางใหญ่">บางใหญ่ / บางบัวทอง / นนทบุรี</option>
                       <option value="รังสิต">รังสิต / ลำลูกกา / คลองหลวง / ปทุมธานี</option>
-                      <option value="upcountry">ต่างจังหวัด (เลือกจังหวัด...)</option>
+                      <optgroup label="หัวเมืองใหญ่ (ต่างจังหวัด)">
+                        <option value="ชลบุรี">ชลบุรี / พัทยา / ศรีราชา</option>
+                        <option value="ระยอง">ระยอง</option>
+                        <option value="ฉะเชิงเทรา">ฉะเชิงเทรา</option>
+                        <option value="ภูเก็ต">ภูเก็ต</option>
+                        <option value="นครราชสีมา">นครราชสีมา (โคราช)</option>
+                        <option value="เชียงใหม่">เชียงใหม่</option>
+                      </optgroup>
+                      <option value="upcountry">ต่างจังหวัด (เลือกจังหวัดอื่น...)</option>
                     </select>
                   </div>
 
@@ -1087,8 +1095,8 @@
   <script src="siwasup_agents.js?v=20261203-0115"></script>
   <script src="modals.js?v=20261207-1204"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
-  <script src="siwasup_all_properties.js?v=20261206-1715"></script>
-  <script src="js/saved_cart.js?v=20261206-1910"></script>
+  <script src="siwasup_all_properties.js?v=20261207-1612"></script>
+  <script src="js/saved_cart.js?v=20261207-1652"></script>
   <script>
     let currentMode = 'free_agent';
     let currentCategory = 'all';
@@ -1111,7 +1119,7 @@
         allProperties = window.SIWASUP_PROPERTIES;
       } else {
         try {
-          const resp = await fetch('siwasup_all_properties.json?v=20261206-1715');
+          const resp = await fetch('siwasup_all_properties.json?v=20261207-1612');
           if (resp.ok) {
             allProperties = await resp.json();
           }
@@ -9005,7 +9013,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261203-1503').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261207-1612').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
