@@ -67,6 +67,7 @@ LINE_CHANNEL_SECRET = os.environ.get("LINE_CHANNEL_SECRET") or _cfg.get("line_oa
 LINE_ACCESS_TOKEN = os.environ.get("LINE_ACCESS_TOKEN") or _cfg.get("line_oa", {}).get("channel_access_token", "")
 GEMINI_API_KEY = (os.environ.get("GEMINI_API_KEY") or _cfg.get("gemini_api", {}).get("api_key", "")).strip()
 GEMINI_MODEL = (os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite") or "gemini-3.5-flash-lite").strip()
+GEMINI_API_BASE = (os.environ.get("GEMINI_API_BASE", "https://generativelanguage.googleapis.com") or "https://generativelanguage.googleapis.com").strip().rstrip("/")
 ADMIN_EXPORT_SECRET = os.environ.get("ADMIN_EXPORT_SECRET", "SiwasupAdmin2026_SecureKey_99")
 _R2_CHAT_VAULT_KEY = "_vault/chat_logs_" + hmac.new(ADMIN_EXPORT_SECRET.encode("utf-8"), b"siwasup_chat_logs_vault_v2", hashlib.sha256).hexdigest()[:32] + ".json"
 
@@ -1967,7 +1968,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
 
     for attempt in range(retries):
         active_model = candidate_models[min(attempt, len(candidate_models) - 1)]
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{active_model}:generateContent?key={GEMINI_API_KEY}"
+        url = f"{GEMINI_API_BASE}/v1beta/models/{active_model}:generateContent?key={GEMINI_API_KEY}"
         try:
             req = urllib.request.Request(
                 url,
@@ -2103,7 +2104,7 @@ def ocr_deed_with_gemini(image_bytes: bytes) -> dict:
         return {}
 
     img_b64 = base64.b64encode(image_bytes).decode("utf-8")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+    url = f"{GEMINI_API_BASE}/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "contents": [{
             "parts": [
@@ -5082,7 +5083,7 @@ def extract_contract_ocr(image_base64, doc_type="id_card", mime_type="image/jpeg
         else ["gemini-flash-lite-latest", "gemini-flash-latest"]
     )
     for m in models_to_try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={GEMINI_API_KEY}"
+        url = f"{GEMINI_API_BASE}/v1beta/models/{m}:generateContent?key={GEMINI_API_KEY}"
         payload = {
             "contents": [
                 {
