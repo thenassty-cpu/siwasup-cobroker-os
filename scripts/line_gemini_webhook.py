@@ -5247,6 +5247,53 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             self._send_json(404, {"error": "Shortlink not found or expired"})
             return
 
+        # Trusted Bank/NPA Image Proxy for LINE Flex Cards (/api/img-proxy/<b64url>.jpg)
+        if path.startswith("/api/img-proxy/"):
+            m_img_p = re.fullmatch(r'/api/img-proxy/([A-Za-z0-9_-]{8,1024})\.jpg', path)
+            if not m_img_p:
+                self._send_json(400, {"error": "Invalid image proxy token"})
+                return
+            _allowed_img_hosts = (
+                "krungthai.com", "kasikornbank.com", "scb.co.th", "ttbbank.com",
+                "gsb.or.th", "ghbank.co.th", "kkpfg.com", "sam.or.th",
+                "pamco.co.th", "alpha-asset.co.th", "bangkokbank.com",
+                "krungsri.com", "siwasup.com",
+            )
+            try:
+                tok = m_img_p.group(1)
+                tok += "=" * (-len(tok) % 4)
+                target_url = base64.urlsafe_b64decode(tok.encode("ascii")).decode("utf-8")
+                parsed_t = urllib.parse.urlparse(target_url)
+                host_l = (parsed_t.hostname or "").lower()
+                if parsed_t.scheme != "https" or not any(host_l == h or host_l.endswith("." + h) for h in _allowed_img_hosts):
+                    self._send_json(403, {"error": "Disallowed image host"})
+                    return
+                req_img = urllib.request.Request(
+                    target_url,
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                    },
+                    method="GET",
+                )
+                with urllib.request.urlopen(req_img, timeout=12) as img_resp:
+                    ct = (img_resp.headers.get("Content-Type") or "image/jpeg").split(";")[0].strip()
+                    if not ct.startswith("image/"):
+                        ct = "image/jpeg"
+                    img_bytes = img_resp.read(8 * 1024 * 1024)
+                self.send_response(200)
+                self.send_header("Content-Type", ct)
+                self.send_header("Content-Length", str(len(img_bytes)))
+                self.send_header("Cache-Control", "public, max-age=86400")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.end_headers()
+                self.wfile.write(img_bytes)
+            except Exception:
+                self.send_response(302)
+                self.send_header("Location", "https://assets.siwasup.com/fallback_property.jpg")
+                self.end_headers()
+            return
+
         # Agent QR Comment Card PNG Endpoint (/api/qr-card/<agent_code>.png)
         if path.startswith("/api/qr-card/"):
             m_qr_card = re.fullmatch(r'/api/qr-card/([A-Za-z0-9_-]{2,24})\.png', path)

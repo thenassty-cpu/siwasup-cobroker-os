@@ -1,6 +1,21 @@
 """LINE Flex Message builders for Siwasup Co-Broker OS."""
+import base64
+import os
 import re
 from urllib.parse import quote as _url_quote, urlencode as _url_encode
+
+_PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "https://siwasup-cobroker-os.onrender.com").rstrip("/")
+
+
+def _flex_safe_img_url(raw_url: str) -> str:
+    """Route external bank image URLs (e.g. npa.krungthai.com) through our .jpg image proxy for reliable LINE Flex rendering."""
+    u = str(raw_url or "").strip()
+    if not u.startswith("https://"):
+        return "https://assets.siwasup.com/fallback_property.jpg"
+    if u.startswith(("https://assets.siwasup.com/", "https://siwasup-cobroker-os.onrender.com/")):
+        return u
+    b64 = base64.urlsafe_b64encode(u.encode("utf-8")).decode("ascii").rstrip("=")
+    return f"{_PUBLIC_BASE_URL}/api/img-proxy/{b64}.jpg"
 
 
 def _sanitize_client_title(raw_title: str) -> str:
@@ -23,9 +38,7 @@ def build_property_flex_bubble(prop, client_name="คุณลูกค้า", 
     location = str(prop.get("location") or "กรุงเทพมหานครและปริมณฑล")
     size_str = str(prop.get("size") or prop.get("usable_area") or "")
 
-    img_url = str(prop.get("main_image") or "").strip()
-    if not img_url.startswith("https://"):
-        img_url = "https://assets.siwasup.com/fallback_property.jpg"
+    img_url = _flex_safe_img_url(prop.get("main_image"))
 
     safe_pid_enc = _url_quote(str(masked_pid), safe="")
     safe_ref_enc = _url_quote(str(agent_ref or "SW000"), safe="")
@@ -257,7 +270,8 @@ def build_property_gallery_flex_carousel(prop, agent_ref="SW000", mask_fn=None):
     total = len(imgs)
     show_imgs = imgs[:9] if total > 9 else imgs[:10]
     bubbles = []
-    for idx, img_url in enumerate(show_imgs, 1):
+    for idx, raw_img_u in enumerate(show_imgs, 1):
+        img_url = _flex_safe_img_url(raw_img_u)
         bubbles.append({
             "type": "bubble",
             "size": "kilo",
