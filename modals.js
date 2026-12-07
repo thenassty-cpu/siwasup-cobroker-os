@@ -1917,7 +1917,7 @@
             </div>
 
             <!-- 🏛️ Admin Only: Lobby Manager & Pending Notification -->
-            <div id="profile-admin-lobby-box" class="hidden pt-2 border-t border-amber-200/60">
+            <div id="profile-admin-lobby-box" class="hidden pt-2 border-t border-amber-200/60 space-y-2">
               <a href="admin_lobby_manager.html" target="_blank" rel="noopener" class="w-full bg-gradient-to-r from-slate-900 via-neutral-900 to-slate-800 hover:from-slate-800 hover:to-neutral-800 text-[#E5C985] border border-amber-500/40 font-bold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-between gap-2 transition active:scale-95">
                 <span class="flex items-center gap-2">
                   <span>🏛️</span>
@@ -1925,6 +1925,10 @@
                 </span>
                 <span id="profile-lobby-pending-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse">0 รออนุมัติ</span>
               </a>
+              <button type="button" onclick="copyCenterCatalogLink()" class="w-full bg-white hover:bg-amber-50 text-neutral-900 border border-amber-400/80 font-bold text-xs py-2.5 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-95" title="คัดลอกลิงก์ส่วนกลางบริษัท (Siwasup Center) สำหรับส่งลูกค้าใหม่หรือโพสต์เพจกลาง">
+                <i data-lucide="building-2" class="w-4 h-4 text-amber-700"></i>
+                <span>คัดลอกลิงก์กลางบริษัท (Siwasup Center)</span>
+              </button>
             </div>
           </div>
 

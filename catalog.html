@@ -1085,7 +1085,7 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261205-1220"></script>
+  <script src="modals.js?v=20261207-1204"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261206-1715"></script>
   <script src="js/saved_cart.js?v=20261206-1910"></script>
@@ -6164,6 +6164,22 @@
       }
     }
 
+    function copyCenterCatalogLink() {
+      const targetUrl = 'https://siwasup.com/c/SW000';
+      const msg = `✅ คัดลอกลิงก์กลางบริษัท [${targetUrl}] (Siwasup Center) แล้ว! ส่งให้ลูกค้าใหม่หรือโพสต์เพจกลางได้เลยครับ`;
+      if (typeof copyTextToClipboard === 'function') {
+        copyTextToClipboard(targetUrl, msg);
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(targetUrl).then(() => {
+          if (typeof showToast === 'function') showToast(msg);
+        }).catch(() => {
+          prompt('คัดลอกลิงก์กลางบริษัท (Siwasup Center):', targetUrl);
+        });
+      } else {
+        prompt('คัดลอกลิงก์กลางบริษัท (Siwasup Center):', targetUrl);
+      }
+    }
+
     function previewMyCatalogClientMode() {
       const code = resolveMyProfileShareCode();
       const base = (typeof window !== 'undefined' && window.location && window.location.hostname && window.location.hostname.includes('siwasup.com'))
@@ -7520,7 +7536,7 @@
         tier: 'gryphon',
         publicTitle: 'Siwasup Official Center',
         badgeClass: 'bg-gradient-to-r from-[#8B0000] to-[#5A0000] text-[#C2A460] border border-[#C2A460]',
-        avatar: 'https://sprofile.line-scdn.net/0h755WNVbraBoYLnbBTMoWJGh-a3A7XzEIZB0ufXgqYS4mGXxFZklyeSUuM3pxGC1NYEx3KCp-Yyw6GUg-MU19dU56NSJ2TioeNwhTfU8pT3FjZH8XXCp1JSxQQnNxZGYKZjwgJVt5REphRGYSRjpHCVJ0X2taZ1YHPXkETB0cBpl3LB9PNUgkfyoqPium',
+        avatar: 'https://assets.siwasup.com/assets/siwasup_og_logo.png',
         phone: '094-462-9796'
       },
       // 💻 [NASSTY] (Tech Architect - Mapped to SA000)
@@ -7531,7 +7547,7 @@
         tier: 'gryphon',
         publicTitle: 'Siwasup Official Asset Desk',
         badgeClass: 'bg-gradient-to-r from-[#8B0000] to-[#5A0000] text-[#C2A460] border border-[#C2A460]',
-        avatar: 'https://sprofile.line-scdn.net/0h755WNVbraBoYLnbBTMoWJGh-a3A7XzEIZB0ufXgqYS4mGXxFZklyeSUuM3pxGC1NYEx3KCp-Yyw6GUg-MU19dU56NSJ2TioeNwhTfU8pT3FjZH8XXCp1JSxQQnNxZGYKZjwgJVt5REphRGYSRjpHCVJ0X2taZ1YHPXkETB0cBpl3LB9PNUgkfyoqPium',
+        avatar: 'https://assets.siwasup.com/assets/siwasup_og_logo.png',
         phone: '094-462-9796'
       },
       'NASSTY': {
@@ -7704,7 +7720,7 @@
         tier: 'gryphon',
         publicTitle: isAdminSaCode ? 'Siwasup Official Admin Desk' : 'Verified Property Consultant',
         badgeClass: 'bg-neutral-900 text-[#C2A460] border border-neutral-700',
-        avatar: cleanId ? 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80' : 'https://sprofile.line-scdn.net/0h755WNVbraBoYLnbBTMoWJGh-a3A7XzEIZB0ufXgqYS4mGXxFZklyeSUuM3pxGC1NYEx3KCp-Yyw6GUg-MU19dU56NSJ2TioeNwhTfU8pT3FjZH8XXCp1JSxQQnNxZGYKZjwgJVt5REphRGYSRjpHCVJ0X2taZ1YHPXkETB0cBpl3LB9PNUgkfyoqPium',
+        avatar: cleanId ? 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80' : 'https://assets.siwasup.com/assets/siwasup_og_logo.png',
         phone: '094-462-9796'
       };
     }
@@ -9208,7 +9224,7 @@
       <!-- Agent Mini Profile -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="relative shrink-0">
-          <img id="sticky-agent-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Agent" class="w-10 h-10 rounded-full object-cover border border-[#C2A460]">
+          <img id="sticky-agent-avatar" src="https://assets.siwasup.com/assets/siwasup_og_logo.png" alt="Agent" class="w-10 h-10 rounded-full object-cover border border-[#C2A460] bg-white">
           <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-neutral-900"></span>
         </div>
         <div class="min-w-0">
