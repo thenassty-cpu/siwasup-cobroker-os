@@ -562,6 +562,7 @@
                       <option value="บ้านเดี่ยว">บ้านเดี่ยว</option>
                       <option value="ที่ดิน">ที่ดิน</option>
                       <option value="อาคารพาณิชย์">อาคารพาณิชย์</option>
+                      <option value="โรงงาน">โรงงาน / โกดัง</option>
                     </select>
                   </div>
 
@@ -569,11 +570,11 @@
                   <div id="filter-bank-wrapper" class="px-3 py-0.5 lg:border-l border-neutral-200/80">
                     <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">สถาบัน/เจ้าของ</label>
                     <select id="filter-bank" onchange="syncBankToChips(this.value); applyAllFilters()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
-                      <option value="all">ทุกสถาบัน / เจ้าของ (8,558 หลัง)</option>
-                      <option value="KBANK">KBANK กสิกรไทย (3,419 หลัง)</option>
+                      <option value="all">ทุกสถาบัน / เจ้าของ (8,695 หลัง)</option>
+                      <option value="KBANK">KBANK กสิกรไทย (3,536 หลัง)</option>
                       <option value="PAMCO">PAMCO (1,312 หลัง)</option>
-                      <option value="KTB">KTB กรุงไทย (868 หลัง)</option>
-                      <option value="ALPHA">ALPHA อัลฟ่า (599 หลัง)</option>
+                      <option value="KTB">KTB กรุงไทย (886 หลัง)</option>
+                      <option value="ALPHA">ALPHA อัลฟ่า (601 หลัง)</option>
                       <option value="SAM">SAM (581 หลัง)</option>
                       <option value="SCB">SCB (568 หลัง)</option>
                       <option value="KKP">KKP เกียรตินาคินภัทร (511 หลัง)</option>
@@ -606,6 +607,7 @@
                         <option value="ภูเก็ต">ภูเก็ต</option>
                         <option value="นครราชสีมา">นครราชสีมา (โคราช)</option>
                         <option value="เชียงใหม่">เชียงใหม่</option>
+                        <option value="ราชบุรี">ราชบุรี</option>
                       </optgroup>
                       <option value="upcountry">ต่างจังหวัด (เลือกจังหวัดอื่น...)</option>
                     </select>
@@ -1095,7 +1097,7 @@
   <script src="siwasup_agents.js?v=20261203-0115"></script>
   <script src="modals.js?v=20261207-1204"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
-  <script src="siwasup_all_properties.js?v=20261207-1612"></script>
+  <script src="siwasup_all_properties.js?v=20261207-1701"></script>
   <script src="js/saved_cart.js?v=20261207-1652"></script>
   <script>
     let currentMode = 'free_agent';
@@ -1119,7 +1121,7 @@
         allProperties = window.SIWASUP_PROPERTIES;
       } else {
         try {
-          const resp = await fetch('siwasup_all_properties.json?v=20261207-1612');
+          const resp = await fetch('siwasup_all_properties.json?v=20261207-1701');
           if (resp.ok) {
             allProperties = await resp.json();
           }
@@ -3649,11 +3651,14 @@
           if (!pBank.includes(targetBank)) return false;
         }
 
-        // Category Filter (supports grouped 'บ้าน' = บ้านเดี่ยว/บ้านแฝด/ทาวน์โฮม/ทาวน์เฮ้าส์)
+        // Category Filter (supports grouped 'บ้าน' and 'โรงงาน / โกดัง')
         if (cat !== 'all') {
           if (cat === 'บ้าน') {
             const pCat = (p.category || '');
             if (!['บ้านเดี่ยว', 'บ้านแฝด', 'ทาวน์โฮม', 'ทาวน์เฮ้าส์'].some(c => pCat.includes(c))) return false;
+          } else if (cat === 'โรงงาน') {
+            const pCatText = ((p.category || '') + ' ' + (p.title || '') + ' ' + (p.description || '')).toLowerCase();
+            if (!['โรงงาน', 'โกดัง', 'คลังสินค้า'].some(c => pCatText.includes(c))) return false;
           } else if (!(p.category || '').includes(cat)) {
             return false;
           }
@@ -9013,7 +9018,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261207-1612').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261207-1701').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
