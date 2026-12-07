@@ -1853,7 +1853,7 @@ def is_qr_card_request(text_clean: str) -> bool:
     if not re.search(r'(?:คิวอาร์|\bqr\b)', tl, re.IGNORECASE):
         return False
     if re.search(
-        r'(?:แคตตาล็อก|catalog|ของฉัน|ฉัน|ส่วนตัว|การ์ด|ตัวแทน|เอเจนต์?|agent|คอมเมนต์|เฟส|facebook|\bfb\b)',
+        r'(?:แคตตาล็อก|catalog|ของฉัน|ฉัน|ส่วนตัว|การ์ด|ตัวแทน|เอเจนต์?|agent|คอมเมนต์|เฟส|facebook|\bfb\b|แบบ\s*qr|qr\s*(?:มั้ย|ไหม)|คิวอาร์\s*(?:มั้ย|ไหม)|ลิงก์|ลิงค์)',
         tl,
         re.IGNORECASE,
     ):
@@ -1973,7 +1973,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
             req = urllib.request.Request(
                 url,
                 data=data_bytes,
-                headers={'Content-Type': 'application/json'},
+                headers={'Content-Type': 'application/json', 'User-Agent': 'SiwasupCoBroker/2.0'},
                 method='POST'
             )
             with urllib.request.urlopen(req, timeout=25) as resp:
@@ -2126,7 +2126,7 @@ def ocr_deed_with_gemini(image_bytes: bytes) -> dict:
         req = urllib.request.Request(
             url,
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", "User-Agent": "SiwasupCoBroker/2.0"},
             method="POST"
         )
         with urllib.request.urlopen(req, timeout=20) as resp:
@@ -5107,7 +5107,7 @@ def extract_contract_ocr(image_base64, doc_type="id_card", mime_type="image/jpeg
             req = urllib.request.Request(
                 url,
                 data=json.dumps(payload).encode('utf-8'),
-                headers={'Content-Type': 'application/json'},
+                headers={'Content-Type': 'application/json', 'User-Agent': 'SiwasupCoBroker/2.0'},
                 method='POST'
             )
             with urllib.request.urlopen(req, timeout=30) as resp:
@@ -7929,7 +7929,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 elif catalog_link_res:
                                     ag_ref, catalog_url = catalog_link_res
                                     _u_ctx = USER_SEARCH_CONTEXT.get(uid) or {}
-                                    if not any(w in text_clean for w in ("ทุกโซน", "ทั้งหมด", "ของฉัน", "ส่วนตัว", "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงก์กลุ่ม")) and any(_u_ctx.get(k) for k in ("locs", "types", "max_p")):
+                                    _is_named_staff_req = any(w in text_clean for w in ("วรินทร", "เจี๊ยบ", "กูล", "บัว", "ภมรมาศ", "ป๊อบปี้", "ศุภฤกษ์", "ต้น", "nassty", "ลิลลี่", "lily")) or _has_agent_code_msg
+                                    if not _is_named_staff_req and not any(w in text_clean for w in ("ทุกโซน", "ทั้งหมด", "ของฉัน", "ส่วนตัว", "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงก์กลุ่ม")) and any(_u_ctx.get(k) for k in ("locs", "types", "max_p")):
                                         catalog_url = _build_prefiltered_catalog_url(_u_ctx, agent_ref=ag_ref)
                                     _qr_hint = ""
                                     if any(w in text_clean.lower() for w in ("คิวอาร์", "qr")):
