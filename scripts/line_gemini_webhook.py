@@ -217,6 +217,11 @@ def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 
 _SHORT_AMBIGUOUS_PROVS = {"เลย", "ตาก", "ตราด", "น่าน", "ตรัง", "แพร่", "นนท์"}
 _AMBIGUOUS_DIST_NAMES = {"สอง", "ลอง", "สูง", "งาว", "ปัว", "ปาย", "เทิง", "จุน", "พาน", "แม่ใจ", "เมือง", "ท่า"}
+_AMBIGUOUS_SUB_NAMES = {
+    "วัด", "ตลาด", "บ้าน", "ท่า", "คลอง", "หนอง", "ดอน", "เขา", "เกาะ", "ปาก", "บาง",
+    "ใหม่", "เก่า", "เหนือ", "ใต้", "กลาง", "ใน", "นอก", "ป่า", "นา", "ดง", "ห้วย",
+    "บึง", "ทุ่ง", "โคก", "โพธิ์", "ไทร", "แก้ว", "ทอง", "คำ", "ศรี",
+}
 
 
 def _is_ambiguous_district_hit(dn: str, rem: str, has_geo_prefix: bool) -> bool:
@@ -294,6 +299,12 @@ def _extract_thai_geo(text: str) -> dict | None:
     sub_names = sorted({s["t"] for s in sub_pool if len(s.get("t", "")) >= 3}, key=len, reverse=True)
     for sn in sub_names:
         if sn in rem:
+            if sn in _AMBIGUOUS_SUB_NAMES:
+                # Prevent common Thai words like "วัด" inside "วัดเสด็จ" from matching ต.วัด อ.ยะรัง จ.ปัตตานี
+                explicit_sub_prefix = bool(re.search(rf'(?:ตำบล|ต\.|แขวง)\s*{re.escape(sn)}(?:\s|$)', raw_text))
+                if not explicit_sub_prefix:
+                    if sn == "วัด" or not has_geo_prefix or not re.search(rf'(?:^|\s){re.escape(sn)}(?:\s|$)', rem):
+                        continue
             hits = [s for s in sub_pool if s["t"] == sn]
             matched_sub = sn
             if len(hits) == 1:
@@ -1001,6 +1012,50 @@ SEARCH_ACTION_KEYWORDS = [
 ]
 
 
+_THAI_SPOKEN_DIGITS = {
+    "หนึ่ง": 1, "เอ็ด": 1, "สอง": 2, "ยี่": 2, "สาม": 3, "สี่": 4,
+    "ห้า": 5, "หก": 6, "เจ็ด": 7, "แปด": 8, "เก้า": 9, "สิบ": 10,
+}
+
+
+def _parse_thai_spoken_price(cleaned: str) -> int | None:
+    """Parse Thai spoken price like 'ล้านห้า', 'สองล้าน', 'สามล้านห้า', 'ล้านต้น', 'ห้าแสน'."""
+    m_ml = re.search(
+        r'(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)?ล้าน(ครึ่ง|ต้นๆ?|กลางๆ?|ปลายๆ?|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)?',
+        cleaned,
+    )
+    if m_ml:
+        lead = _THAI_SPOKEN_DIGITS.get(m_ml.group(1) or "", 1)
+        tail = m_ml.group(2) or ""
+        if m_ml.group(1) or tail or re.search(r'(?:งบ|ราคา|ไม่เกิน|เกิน|ตั้งแต่|ประมาณ|สัก)\s*ล้าน', cleaned):
+            base = lead * 1000000
+            if tail == "ครึ่ง":
+                return base + 500000
+            if tail.startswith("ต้น"):
+                return base + 300000
+            if tail.startswith("กลาง"):
+                return base + 600000
+            if tail.startswith("ปลาย"):
+                return base + 900000
+            if tail in _THAI_SPOKEN_DIGITS and _THAI_SPOKEN_DIGITS[tail] < 10:
+                return base + _THAI_SPOKEN_DIGITS[tail] * 100000
+            return base
+    m_k_th = re.search(
+        r'(หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)แสน(ครึ่ง|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)?',
+        cleaned,
+    )
+    if m_k_th:
+        lead = _THAI_SPOKEN_DIGITS[m_k_th.group(1)]
+        tail = m_k_th.group(2) or ""
+        base = lead * 100000
+        if tail == "ครึ่ง":
+            return base + 50000
+        if tail in _THAI_SPOKEN_DIGITS and _THAI_SPOKEN_DIGITS[tail] < 10:
+            return base + _THAI_SPOKEN_DIGITS[tail] * 10000
+        return base
+    return None
+
+
 def parse_price(text):
     # Only parse explicit price mentions (e.g. "3 ล้าน", "งบ 2,500,000", "ราคา 1.8 ล้าน", "ไม่เกิน 4 ล้าน", "5 m")
     # Never treat a property ID like "รหัสทรัพย์ 1090965" as a price!
@@ -1023,6 +1078,9 @@ def parse_price(text):
             return int(m_explicit.group(1).replace(',', ''))
         except Exception:
             pass
+    spoken = _parse_thai_spoken_price(cleaned)
+    if spoken:
+        return spoken
     return None
 
 
@@ -1049,7 +1107,7 @@ def parse_price_range(text):
     min_p = None
     cleaned_for_max = cleaned
     m_min = re.search(
-        r'(?:ไม่ต่ำกว่า|ตั้งแต่|อย่างน้อย|เริ่มต้นที่?|มากกว่า|เกิน)\s*(\d+(?:\.\d+)?)\s*(ล้าน|แสน|m\b|k\b)?(?:\s*บาท)?',
+        r'(?:ไม่ต่ำกว่า|ตั้งแต่|อย่างน้อย|เริ่มต้นที่?|มากกว่า|(?<!ไม่)เกิน)\s*(\d+(?:\.\d+)?)\s*(ล้าน|แสน|m\b|k\b)?(?:\s*บาท)?',
         cleaned,
         re.IGNORECASE,
     )
@@ -1373,6 +1431,10 @@ def search_properties(query, user_id=None):
             new_locs.extend(LOC_MAP[k])
 
     # Thread-safe lazy auto-index of district/province names from CATALOG + SIWASUP_PROPS
+    _geo_stop_terms = {
+        "ธานี", "บุรี", "นคร", "เมือง", "จังหวัด", "อำเภอ", "ตำบล", "แขวง",
+        "กรุงเทพ", "ประเทศไทย", "ถนน", "ซอย", "หมู่บ้าน", "โครงการ",
+    }
     if not hasattr(search_properties, "_geo_terms"):
         with _GEO_INDEX_LOCK:
             if not hasattr(search_properties, "_geo_terms"):
@@ -1380,14 +1442,14 @@ def search_properties(query, user_id=None):
                 for cp in CATALOG:
                     for fld in ("d", "p", "pe"):
                         val = str(cp.get(fld) or "").strip()
-                        if len(val) >= 4:
+                        if len(val) >= 4 and val not in _geo_stop_terms:
                             geo_map.setdefault(val.lower(), val)
                 for sp in SIWASUP_PROPS:
-                    loc_s = str(sp.get("location") or "").strip()
-                    for part in re.split(r"[•,/|\s]+", loc_s):
-                        part = part.strip()
-                        if len(part) >= 4 and not part.isdigit():
-                            geo_map.setdefault(part.lower(), part)
+                    for fld in ("subdistrict_th", "district_th", "province_th"):
+                        val = str(sp.get(fld) or "").strip()
+                        val_clean = re.sub(r'^(?:ต\.|อ\.|จ\.|แขวง|เขต|อำเภอ|จังหวัด)\s*', '', val).strip()
+                        if len(val_clean) >= 4 and not val_clean.isdigit() and val_clean not in _geo_stop_terms:
+                            geo_map.setdefault(val_clean.lower(), val_clean)
                 search_properties._geo_terms = geo_map
                 search_properties._all_candidates = list(LOC_MAP.keys()) + list(geo_map.values())
     geo_terms = search_properties._geo_terms
@@ -3924,8 +3986,23 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
             "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงค์สาธารณะ", "ลิงก์กลุ่ม", "ลิงค์กลุ่ม", "ทุกโซน"
         )
     )
+    _staff_ref_map = (
+        ("SW001", ("วรินทร", "เจี๊ยบ", "กูล")),
+        ("SW002", ("ภมรมาศ", "บัว")),
+        ("SW003", ("ศุภฤกษ์", "ป๊อบปี้")),
+        ("SW004", ("nassty", "ต้น")),
+        ("SW005", ("ลิลลี่", "lily")),
+    )
+
+    def _match_staff_ref(text_chk: str):
+        for ref_c, aliases in _staff_ref_map:
+            for al in aliases:
+                if re.search(rf'(?:^|\s|คุณ|พี่|ของ|ลิงก์|ลิงค์|ลิ้งก์|ลิ้ง|ลิง|link|แคตตาล็อก|แค็ตตาล็อก|catalog){re.escape(al)}(?:\s|$|หน่อย|ที|ด้วย|ครับ|ค่ะ|นะ)', text_chk):
+                    return ref_c
+        return None
+
     starts_with_catalog_req = bool(re.match(
-        r'^(?:ช่วย|รบกวน|อยาก|อยากได้)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link|แคตตาล็อก|แค็ตตาล็อก|แคตตาลอก|catalog)(?:\s*$|\s*(?:มา|ให้|บ้าน|ทรัพย์|แคตตาล็อก|แค็ตตาล็อก|catalog|ขายบ้าน|ของฉัน|ส่วนตัว|ของตัวแทน|ของเซลล์|ตัวแทน|เซลล์|แปะกลุ่ม|กลุ่ม|สาธารณะ|โพสต์|ทุกโซน|ของ|หน่อย|ที|ให้หน่อย|ให้ที|ครับ|ค่ะ|ด้วย))',
+        r'^(?:ช่วย|รบกวน|อยาก|อยากได้)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link|แคตตาล็อก|แค็ตตาล็อก|แคตตาลอก|catalog)(?:\s*$|\s*(?:มา|ให้|บ้าน|ทรัพย์|แคตตาล็อก|แค็ตตาล็อก|catalog|ขายบ้าน|ของฉัน|ส่วนตัว|ของตัวแทน|ของเซลล์|ตัวแทน|เซลล์|แปะกลุ่ม|กลุ่ม|สาธารณะ|โพสต์|ทุกโซน|ของ|หน่อย|ที|ให้หน่อย|ให้ที|ครับ|ค่ะ|ด้วย)|\s*(?:คุณ|พี่)?(?:วรินทร|เจี๊ยบ|กูล|บัว|ภมรมาศ|ป๊อบปี้|ศุภฤกษ์|ต้น|nassty|ลิลลี่|lily)(?=\s|$|หน่อย|ที|ด้วย|ครับ|ค่ะ|นะ))',
         tl
     ))
     if not (has_direct_catalog_phrase or starts_with_catalog_req or has_agent_code):
@@ -3938,20 +4015,13 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
             return None
         stripped_generic = re.sub(r'^(?:ช่วย|รบกวน|อยาก|อยากได้)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link|แคตตาล็อก|แค็ตตาล็อก|แคตตาลอก|catalog)\s*(?:บ้าน|ทรัพย์|แคตตาล็อก|แค็ตตาล็อก|catalog|ขายบ้าน)?\s*', '', tl).strip()
         stripped_generic = re.sub(r'(?:ของฉัน|ของตัวเอง|ฉัน|มาที|มาให้ที|มาให้หน่อย|ให้ที|ให้หน่อย|ที|หน่อย|ด้วยนะ|ด้วยครับ|ด้วยค่ะ|ด้วย|นะครับ|นะคะ|ครับ|ค่ะ|นะ)+\s*$', '', stripped_generic).strip()
-        if len(stripped_generic) >= 3 and not any(w in stripped_generic for w in ("วรินทร", "เจี๊ยบ", "กูล", "บัว", "ป๊อบปี้", "ต้น", "ลิลลี่")):
+        if len(stripped_generic) >= 3 and not _match_staff_ref(stripped_generic):
             return None
 
     ag_ref = resolve_agent_ref_for_member(matched_member) if matched_member else "SW001"
-    if any(n in tl for n in ("วรินทร", "เจี๊ยบ", "กูล")):
-        ag_ref = "SW001"
-    elif any(n in tl for n in ("บัว", "ภมรมาศ")):
-        ag_ref = "SW002"
-    elif any(n in tl for n in ("ป๊อบปี้", "ศุภฤกษ์")):
-        ag_ref = "SW003"
-    elif any(n in tl for n in ("ต้น", "nassty")):
-        ag_ref = "SW004"
-    elif any(n in tl for n in ("ลิลลี่", "lily")):
-        ag_ref = "SW005"
+    staff_hit = _match_staff_ref(tl)
+    if staff_hit:
+        ag_ref = staff_hit
     elif is_admin:
         m_code = re.search(r'\b(s[wa]\d{3}|\d{3})\b', tl, re.IGNORECASE)
         if m_code:
