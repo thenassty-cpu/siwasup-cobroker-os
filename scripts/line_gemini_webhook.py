@@ -7100,7 +7100,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 intake_id = str(payload.get("id") or "").strip()
                 action = str(payload.get("action") or "").strip()
                 review_note = str(payload.get("review_note") or "").strip()[:500]
-                if not intake_id or action not in ("approve", "need_revision", "reject", "archive"):
+                if not intake_id or action not in ("approve", "need_revision", "reject", "archive", "delete"):
                     self._send_json(400, {"error": "Invalid id or action"})
                     return
 
@@ -7110,6 +7110,14 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     target = next((it for it in intakes if it.get("id") == intake_id), None)
                     if not target:
                         self._send_json(404, {"error": "ไม่พบรายการฝากขายนี้"})
+                        return
+
+                    if action == "delete":
+                        actor = acting.get("nickname") or acting.get("name") or acting.get("code") or "Admin"
+                        print(f"[Intake Delete] id={intake_id} title={target.get('title', '')!r} by={actor}")
+                        store["intakes"] = [it for it in intakes if it.get("id") != intake_id]
+                        save_intake_data(store)
+                        self._send_json(200, {"status": "success", "deleted_id": intake_id})
                         return
 
                     now_str = bkk_now().strftime("%Y-%m-%d %H:%M:%S")

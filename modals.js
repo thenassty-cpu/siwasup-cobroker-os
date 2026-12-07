@@ -816,7 +816,13 @@
           </button>
         </div>
 
-        <div id="owner-leads-container" class="space-y-2 text-xs">
+        <div class="flex items-center gap-1.5 bg-gray-100 p-1 rounded-lg text-[11px] font-bold">
+          <button type="button" id="owner-leads-tab-active" onclick="setOwnerLeadsFilter('active')" class="flex-1 py-1.5 px-2.5 rounded-md bg-white text-gray-900 shadow-xs transition-all cursor-pointer">รอดำเนินการ / ใช้งาน</button>
+          <button type="button" id="owner-leads-tab-all" onclick="setOwnerLeadsFilter('all')" class="flex-1 py-1.5 px-2.5 rounded-md text-gray-500 hover:text-gray-800 transition-all cursor-pointer">ทั้งหมด</button>
+          <button type="button" id="owner-leads-tab-archived" onclick="setOwnerLeadsFilter('archived')" class="flex-1 py-1.5 px-2.5 rounded-md text-gray-500 hover:text-gray-800 transition-all cursor-pointer">เก็บถาวร / ไม่รับ</button>
+        </div>
+
+        <div id="owner-leads-container" class="space-y-2 text-xs max-h-[58vh] overflow-y-auto pr-0.5">
           <!-- Dynamically populated -->
         </div>
       </div>

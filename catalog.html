@@ -4289,9 +4289,10 @@
     }
 
     function updateConsignBadge() {
-      const pendingCount = consignments.filter(c => c.status === 'pending_review' || c.status === 'pending').length;
+      const activeIntakes = consignments.filter(c => c.status !== 'archived' && c.status !== 'rejected');
+      const pendingCount = activeIntakes.filter(c => c.status === 'pending_review' || c.status === 'pending' || c.status === 'need_revision').length;
       const badge = document.getElementById('consign-count-badge');
-      if (badge) badge.textContent = pendingCount || consignments.length;
+      if (badge) badge.textContent = pendingCount;
 
       const notifyBtn = document.getElementById('btn-owner-leads-notify');
       if (notifyBtn) {
@@ -4969,14 +4970,40 @@
       archived: '<span class="bg-gray-200 text-gray-600 text-[9px] font-bold px-1.5 py-0.5 rounded">เก็บถาวร</span>'
     };
 
+    let ownerLeadsFilter = 'active';
+
+    function setOwnerLeadsFilter(mode) {
+      ownerLeadsFilter = mode || 'active';
+      ['active', 'all', 'archived'].forEach(tab => {
+        const btn = document.getElementById(`owner-leads-tab-${tab}`);
+        if (!btn) return;
+        if (tab === ownerLeadsFilter) {
+          btn.className = 'flex-1 py-1.5 px-2.5 rounded-md bg-white text-gray-900 shadow-xs transition-all cursor-pointer';
+        } else {
+          btn.className = 'flex-1 py-1.5 px-2.5 rounded-md text-gray-500 hover:text-gray-800 transition-all cursor-pointer';
+        }
+      });
+      renderOwnerLeadsList();
+    }
+
     function renderOwnerLeadsList() {
       const container = document.getElementById('owner-leads-container');
       if (!container) return;
-      if (consignments.length === 0) {
-        container.innerHTML = `<div class="text-center py-6 text-gray-400">ยังไม่มีทรัพย์ฝากขายใหม่ในระบบ</div>`;
+      const filtered = consignments.filter(c => {
+        if (ownerLeadsFilter === 'archived') return c.status === 'archived' || c.status === 'rejected';
+        if (ownerLeadsFilter === 'active') return c.status !== 'archived' && c.status !== 'rejected';
+        return true;
+      });
+      if (filtered.length === 0) {
+        const emptyText = ownerLeadsFilter === 'archived'
+          ? 'ยังไม่มีรายการที่เก็บถาวรหรือปฏิเสธ'
+          : ownerLeadsFilter === 'all'
+            ? 'ยังไม่มีรายการฝากขายในระบบ'
+            : 'ยังไม่มีทรัพย์ฝากขายที่รอดำเนินการในระบบ';
+        container.innerHTML = `<div class="text-center py-6 text-gray-400">${emptyText}</div>`;
         return;
       }
-      container.innerHTML = consignments.map(c => {
+      container.innerHTML = filtered.map(c => {
         const stBadge = INTAKE_STATUS_BADGES[c.status] || INTAKE_STATUS_BADGES.pending_review;
         const modeLabel = CONTRACT_MODE_LABELS[c.contract_mode] || '';
         const swcTag = c.swc_code ? `<span class="bg-emerald-700 text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">${escapeHtmlIntake(c.swc_code)}</span>` : '';
@@ -5001,15 +5028,19 @@
               ${submitterTag}
             </div>
             ${c.note ? `<div class="text-[10.5px] text-gray-600 bg-white px-2 py-1 rounded border border-gray-100">📝 ${escapeHtmlIntake(c.note)}</div>` : ''}
+            ${c.review_note ? `<div class="text-[10.5px] text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">💬 หมายเหตุแอดมิน: ${escapeHtmlIntake(c.review_note)}</div>` : ''}
             <div class="text-[11px] text-gray-600 flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-gray-200">
               <span class="flex items-center gap-1.5">
                 <span class="icon-circle w-3.5 h-3.5"><i data-lucide="user" class="w-2 h-2 stroke-[1.5]"></i></span>
                 <span>${escapeHtmlIntake(c.owner_name)} (<a href="tel:${escapeHtmlIntake(c.phone)}" class="text-[#990000] font-bold underline">${escapeHtmlIntake(c.phone)}</a>)</span>
               </span>
               <div class="flex items-center gap-1.5 flex-wrap">
-                ${c.status !== 'approved' ? `<button type="button" onclick="reviewIntakeItem('${escapeHtmlIntake(c.id)}', 'approve')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-xs">✅ อนุมัติรับเข้าพอร์ต</button>` : ''}
-                ${c.status === 'pending_review' ? `<button type="button" onclick="reviewIntakeItem('${escapeHtmlIntake(c.id)}', 'need_revision')" class="bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-bold text-[10px] px-2 py-1 rounded">ขอข้อมูลเพิ่ม</button>` : ''}
-                <button type="button" onclick="convertLeadToAgent('${escapeHtmlIntake(c.id)}')" class="bg-siwasup-gold hover:opacity-95 text-gray-950 font-bold text-[10px] px-2 py-1 rounded shadow-xs flex items-center gap-1">
+                ${c.status !== 'approved' ? `<button type="button" data-intake-id="${escapeHtmlIntake(c.id)}" onclick="reviewIntakeItem(this.dataset.intakeId, 'approve')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] px-2 py-1 rounded shadow-xs cursor-pointer">✅ อนุมัติรับเข้าพอร์ต</button>` : ''}
+                ${c.status === 'pending_review' ? `<button type="button" data-intake-id="${escapeHtmlIntake(c.id)}" onclick="reviewIntakeItem(this.dataset.intakeId, 'need_revision')" class="bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-bold text-[10px] px-2 py-1 rounded cursor-pointer">ขอข้อมูลเพิ่ม</button>` : ''}
+                ${c.status !== 'rejected' && c.status !== 'archived' ? `<button type="button" data-intake-id="${escapeHtmlIntake(c.id)}" onclick="reviewIntakeItem(this.dataset.intakeId, 'reject')" class="bg-white border border-rose-200 hover:bg-rose-50 text-rose-700 font-bold text-[10px] px-2 py-1 rounded cursor-pointer">ไม่รับเคส</button>` : ''}
+                ${c.status !== 'archived' ? `<button type="button" data-intake-id="${escapeHtmlIntake(c.id)}" onclick="reviewIntakeItem(this.dataset.intakeId, 'archive')" class="bg-white border border-gray-200 hover:bg-gray-100 text-gray-600 font-bold text-[10px] px-2 py-1 rounded cursor-pointer">เก็บเข้ากรุ</button>` : ''}
+                <button type="button" data-intake-id="${escapeHtmlIntake(c.id)}" onclick="reviewIntakeItem(this.dataset.intakeId, 'delete')" class="bg-white border border-rose-300 hover:bg-rose-600 hover:text-white text-rose-600 font-bold text-[10px] px-2 py-1 rounded transition-colors cursor-pointer" title="ลบรายการทดสอบ/สแปมถาวร">🗑️ ลบ</button>
+                <button type="button" data-intake-id="${escapeHtmlIntake(c.id)}" onclick="convertLeadToAgent(this.dataset.intakeId)" class="bg-siwasup-gold hover:opacity-95 text-gray-950 font-bold text-[10px] px-2 py-1 rounded shadow-xs flex items-center gap-1 cursor-pointer">
                   <span class="icon-circle w-3.5 h-3.5"><i data-lucide="user-plus" class="w-2 h-2 stroke-[1.5]"></i></span>
                   <span>ชวนเป็น Agent</span>
                 </button>
@@ -5035,9 +5066,16 @@
         showToast('⚠️ กรุณาเข้าสู่ระบบ LINE ก่อนดำเนินการ');
         return;
       }
+      if (action === 'delete') {
+        if (!confirm('ยืนยันลบรายการนี้ออกจากระบบถาวร?\n(แนะนำสำหรับลบรายการทดสอบหรือสแปม — หากเป็นเคสจริงแนะนำให้ใช้ "เก็บเข้ากรุ" แทน)')) {
+          return;
+        }
+      }
       let reviewNote = '';
       if (action === 'need_revision') {
         reviewNote = prompt('ระบุสิ่งที่ต้องการให้ส่งเพิ่มเติม (เช่น รูปหน้าบ้าน / หน้าโฉนด):', '') || '';
+      } else if (action === 'reject') {
+        reviewNote = prompt('ระบุเหตุผลที่ไม่รับเคส (ถ้ามี):', '') || '';
       }
       try {
         const apiBase = window.SIWASUP_API_BASE || 'https://siwasup-cobroker-os.onrender.com';
@@ -5053,15 +5091,26 @@
         if (!res.ok || data.status !== 'success') {
           throw new Error(data.error || 'อัปเดตสถานะไม่สำเร็จ');
         }
-        const idx = consignments.findIndex(c => c.id === id);
-        if (idx >= 0 && data.intake) {
-          consignments[idx] = data.intake;
+        if (action === 'delete') {
+          consignments = consignments.filter(c => c.id !== id);
+        } else {
+          const idx = consignments.findIndex(c => c.id === id);
+          if (idx >= 0 && data.intake) {
+            consignments[idx] = data.intake;
+          }
         }
         updateConsignBadge();
         renderOwnerLeadsList();
-        showToast(action === 'approve'
+        const toastMsg = action === 'approve'
           ? `✅ อนุมัติแล้ว! ออกรหัสทรัพย์ ${data.intake?.swc_code || ''}`
-          : '📝 อัปเดตสถานะเรียบร้อย');
+          : action === 'delete'
+            ? '🗑️ ลบรายการออกจากระบบถาวรแล้ว'
+            : action === 'archive'
+              ? '📦 ย้ายรายการไปที่เก็บถาวรแล้ว'
+              : action === 'reject'
+                ? '🚫 บันทึกสถานะไม่รับเคสเรียบร้อย'
+                : '📝 อัปเดตสถานะเรียบร้อย';
+        showToast(toastMsg);
       } catch (err) {
         showToast(`⚠️ ${err.message || 'เกิดข้อผิดพลาด'}`);
       }
