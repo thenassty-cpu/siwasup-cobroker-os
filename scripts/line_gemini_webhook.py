@@ -558,6 +558,7 @@ LOC_MAP = {
     "ปทุมวัน": ["Pathum Wan", "ปทุมวัน", "สยาม"],
     "บางซื่อ": ["Bang Su", "บางซื่อ", "เตาปูน", "วงศ์สว่าง"],
     "เตาปูน": ["Bang Su", "เตาปูน"],
+    "วัดเสด็จ": ["เมืองปทุมธานี", "สามโคก", "สวนพริกไทย", "ปทุมธานี", "Mueang Pathum Thani", "Sam Khok", "Pathum Thani", "วัดเสด็จ"],
     "ดุสิต": ["Dusit", "ดุสิต", "ศรีย่าน", "สามเสน"],
     "พระนคร": ["Phra Nakhon", "พระนคร", "เกาะรัตนโกสินทร์"],
     "สัมพันธวงศ์": ["Samphanthawong", "สัมพันธวงศ์", "เยาวราช"],
@@ -1705,6 +1706,8 @@ def search_properties(query, user_id=None):
             kw_boost += 1
         if want_noflood and not any(w in haystack for w in ("น้ำไม่ท่วม", "ไม่เคยท่วม", "ถมสูง")):
             kw_boost += 1
+        if "วัดเสด็จ" in q_low and "วัดเสด็จ" not in haystack:
+            kw_boost += 1
         web_results.append({
             "c": str(sp.get("id")),
             "b": sp.get("bank_source") or "Siwasup",
@@ -1940,7 +1943,9 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
         )
 
     prompt_content = "\n".join(prompt_parts)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+    candidate_models = [GEMINI_MODEL]
+    if GEMINI_MODEL != "gemini-3.8-flash":
+        candidate_models.append("gemini-3.8-flash")
 
     payload = {
         "system_instruction": {
@@ -1961,6 +1966,8 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
     data_bytes = json.dumps(payload).encode('utf-8')
 
     for attempt in range(retries):
+        active_model = candidate_models[min(attempt, len(candidate_models) - 1)]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{active_model}:generateContent?key={GEMINI_API_KEY}"
         try:
             req = urllib.request.Request(
                 url,
@@ -1991,13 +1998,13 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
         except urllib.error.HTTPError as he:
             err_detail = ""
             try:
-                err_detail = he.read().decode("utf-8", errors="replace")[:300]
+                err_detail = re.sub(r'\s+', ' ', he.read().decode("utf-8", errors="replace"))[:300]
             except Exception:
                 pass
-            print(f"[Gemini Error Attempt {attempt+1}]: HTTP {he.code} {he.reason} | {err_detail}")
+            print(f"[Gemini Error Attempt {attempt+1} ({active_model})]: HTTP {he.code} {he.reason} | {err_detail}", flush=True)
             time.sleep(1)
         except Exception as e:
-            print(f"[Gemini Error Attempt {attempt+1}]: {e}")
+            print(f"[Gemini Error Attempt {attempt+1} ({active_model})]: {e}", flush=True)
             time.sleep(1)
 
     if matched_props:
