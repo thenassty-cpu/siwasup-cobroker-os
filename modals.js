@@ -1915,6 +1915,17 @@
                 <span>ทดลองเปิดดู</span>
               </button>
             </div>
+
+            <!-- 📍 Primary Farming Zone Setting -->
+            <div class="pt-2 border-t border-amber-200/60 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[11px] text-slate-700 min-w-0 flex-1">
+                <span class="font-bold text-slate-900">📍 โซนถนัด:</span>
+                <span id="profile-farming-zone-label" class="text-slate-600">ทุกพื้นที่ / ทั่วประเทศ</span>
+              </div>
+              <button type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer transition active:scale-95 shrink-0">
+                <span>ตั้งค่าโซนทำเลหลัก</span>
+              </button>
+            </div>
             <div class="pt-1.5">
               <button type="button" onclick="openMyCatalogQrCardModal()" class="w-full bg-white hover:bg-amber-50/90 text-neutral-900 border border-amber-400/70 font-bold text-xs py-2 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-95" title="สร้างรูปการ์ด QR Code สำหรับวางในคอมเมนต์ Facebook แทนการแปะลิงก์">
                 <i data-lucide="qr-code" class="w-4 h-4 text-amber-700"></i>

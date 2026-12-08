@@ -811,6 +811,9 @@
     <!-- Hidden compatibility container for owner-leads-bar -->
     <div id="owner-leads-bar" class="hidden"></div>
 
+    <!-- Primary Farming Zone Toggle Banner -->
+    <div id="farming-zone-banner" class="hidden px-3 sm:px-6 pt-3"></div>
+
     <!-- 4. Property Cards Stream with Skeleton Loading State -->
     <main class="p-3 sm:p-6 space-y-4 flex-1" id="property-list">
       
@@ -1099,6 +1102,16 @@
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261207-1701"></script>
   <script src="js/saved_cart.js?v=20261207-1652"></script>
+  <script src="js/farming_zone.js?v=20261209-0115"></script>
+  <script>
+    if (window.SiwasupFarmingZone) {
+      window.SiwasupFarmingZone.init(false).then(() => {
+        if (typeof renderProperties === 'function' && Array.isArray(window.allProperties) && window.allProperties.length > 0) {
+          renderProperties();
+        }
+      });
+    }
+  </script>
   <script>
     let currentMode = 'free_agent';
     let currentCategory = 'all';
@@ -3836,8 +3849,18 @@
         </div>
       `;
 
-      const totalCount = filtered.length;
-      const visibleProps = filtered.slice(0, propertiesVisibleCount);
+      let orderedProps = filtered;
+      const fzBanner = document.getElementById('farming-zone-banner');
+      if (window.SiwasupFarmingZone) {
+        const fzRes = window.SiwasupFarmingZone.applyToFilteredList(filtered);
+        orderedProps = fzRes.items;
+        window.SiwasupFarmingZone.renderToggleBanner(fzBanner, fzRes, () => renderProperties());
+      } else if (fzBanner) {
+        fzBanner.classList.add('hidden');
+      }
+
+      const totalCount = orderedProps.length;
+      const visibleProps = orderedProps.slice(0, propertiesVisibleCount);
       const totalLoadedPages = Math.ceil(visibleProps.length / PROPERTIES_PAGE_SIZE);
       const cardsHtml = visibleProps.map((p, idx) => {
         let pageDividerHtml = '';
@@ -6713,6 +6736,10 @@
       const fullnameEl = document.getElementById('profile-fullname');
       const startDateEl = document.getElementById('profile-start-date');
       const phoneEl = document.getElementById('profile-phone');
+      const fzLblEl = document.getElementById('profile-farming-zone-label');
+      if (fzLblEl) {
+        fzLblEl.textContent = (verified && verified.zone) || agent.zone || 'ทุกพื้นที่ / ทั่วประเทศ';
+      }
       const lineEl = document.getElementById('profile-line');
 
       if (avatarEl) avatarEl.textContent = agent.code;

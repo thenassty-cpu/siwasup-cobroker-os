@@ -3061,6 +3061,133 @@ def sanitize_store_for_admin(store):
     return out
 
 
+ZONES_MASTER_PATH = os.path.join(DATA_DIR, "zones_master.json")
+PUBLIC_AGENT_ZONES_PATH = os.path.join(DATA_DIR, "public_agent_zones.json")
+_ZONES_MASTER_CACHE = None
+
+
+def load_zones_master():
+    global _ZONES_MASTER_CACHE
+    if _ZONES_MASTER_CACHE is not None:
+        return _ZONES_MASTER_CACHE
+    if os.path.exists(ZONES_MASTER_PATH):
+        try:
+            with open(ZONES_MASTER_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and isinstance(data.get("zones"), dict):
+                _ZONES_MASTER_CACHE = data
+                return _ZONES_MASTER_CACHE
+        except Exception as e:
+            print(f"[Warn] Failed to load zones_master.json: {e}")
+    return {"schema_version": 1, "zones": {}}
+
+
+def validate_and_clean_zones(payload, master_zones):
+    if not isinstance(payload, dict):
+        raise ValueError("รูปแบบข้อมูลไม่ถูกต้อง")
+    primary = payload.get("primary_zone_id")
+    secondaries = payload.get("secondary_zone_ids")
+    if secondaries is None:
+        secondaries = []
+    if not isinstance(secondaries, list) or len(secondaries) > 2:
+        raise ValueError("เลือกโซนรองได้สูงสุดไม่เกิน 2 โซน")
+    if primary is None or primary == "":
+        if len(secondaries) > 0:
+            raise ValueError("ต้องระบุโซนหลักก่อนจึงจะเลือกโซนรองได้")
+        return None, []
+    if not isinstance(primary, str) or primary not in master_zones:
+        raise ValueError("รหัสโซนหลักไม่อยู่ในระบบ")
+    dedup_sec = []
+    for zid in secondaries:
+        if not isinstance(zid, str) or zid not in master_zones:
+            raise ValueError("รหัสโซนรองไม่อยู่ในระบบ")
+        if zid != primary and zid not in dedup_sec:
+            dedup_sec.append(zid)
+    return primary, dedup_sec
+
+
+def build_public_agent_zones_snapshot(store):
+    agents_map = {}
+    for a in (store or {}).get("approved", []):
+        if not is_real_agent_member(a):
+            continue
+        fp = a.get("farming_profile") or {}
+        if not fp.get("is_configured") or not fp.get("primary_zone_id"):
+            continue
+        code = str(a.get("code") or "").strip().upper()
+        if not code:
+            continue
+        agents_map[code] = {
+            "p": str(fp.get("primary_zone_id")),
+            "s": [str(z) for z in (fp.get("secondary_zone_ids") or [])[:2] if z],
+        }
+    return {
+        "generated_at": bkk_now().isoformat(),
+        "agents": agents_map,
+    }
+
+
+def publish_public_agent_zones(store):
+    snap = build_public_agent_zones_snapshot(store)
+    snap_bytes = json.dumps(snap, ensure_ascii=False, indent=2).encode("utf-8")
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        tmp_path = PUBLIC_AGENT_ZONES_PATH + ".tmp"
+        with open(tmp_path, "wb") as f:
+            f.write(snap_bytes)
+        os.replace(tmp_path, PUBLIC_AGENT_ZONES_PATH)
+    except Exception as e:
+        print(f"[Warn] Local public_agent_zones write failed: {e}")
+    if put_object_r2:
+        try:
+            put_object_r2("public_agent_zones.json", snap_bytes, "application/json; charset=utf-8")
+        except Exception as e:
+            print(f"[Warn] R2 public_agent_zones upload failed: {e}")
+    return snap
+
+
+def update_agent_farming_zone_locked(target_key, is_member_id, primary, secondaries, actor_label):
+    master_zones = load_zones_master().get("zones", {})
+    with _LOBBY_OP_LOCK:
+        store = load_lobby_data()
+        approved = store.get("approved", [])
+        key_up = str(target_key or "").strip().upper()
+        target = next(
+            (x for x in approved if (
+                str(x.get("id") or "").strip().upper() == key_up if is_member_id
+                else str(x.get("code") or "").strip().upper() == key_up or str(x.get("id") or "").strip().upper() == key_up
+            )),
+            None,
+        )
+        if not target:
+            raise LookupError("ไม่พบรหัสตัวแทนในระบบ")
+        if primary is None:
+            summary_label = "ทุกพื้นที่ / ทั่วประเทศ"
+            is_configured = False
+        else:
+            labels = [f"{master_zones[primary]['label_th']} (หลัก)"]
+            labels.extend(master_zones[z]["label_th"] for z in secondaries if z in master_zones)
+            summary_label = ", ".join(labels)
+            is_configured = True
+        now_iso = bkk_now().isoformat()
+        target["zone"] = summary_label
+        target["farming_profile"] = {
+            "is_configured": is_configured,
+            "primary_zone_id": primary,
+            "secondary_zone_ids": secondaries,
+            "updated_at": now_iso,
+            "updated_by": actor_label,
+        }
+        target["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
+        store.setdefault("audit_log", []).insert(
+            0,
+            f"[{target['updated_at']}] 📍 {actor_label} อัปเดตโซนทำเลหลักของ {target.get('name')} ({target.get('code') or target.get('id')}): {summary_label}",
+        )
+        save_lobby_data(store)
+        publish_public_agent_zones(store)
+        return target["farming_profile"], summary_label, sanitize_member(target)
+
+
 def _http_post_form(url, data):
     req = urllib.request.Request(
         url,
@@ -5844,8 +5971,29 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     "phone": hit.get("phone") or "",
                     "line_id": hit.get("line_id") or hit.get("lineId") or "",
                     "avatar": hit.get("avatar") or hit.get("picture") or "",
+                    "zone": hit.get("zone") or "",
+                    "farming_profile": {
+                        "primary_zone_id": (hit.get("farming_profile") or {}).get("primary_zone_id"),
+                        "secondary_zone_ids": (hit.get("farming_profile") or {}).get("secondary_zone_ids") or [],
+                    } if (hit.get("farming_profile") or {}).get("is_configured") else None,
                 },
             })
+            return
+
+        if path == "/api/zones/master":
+            self._send_json(200, load_zones_master())
+            return
+
+        if path == "/api/zones/public":
+            if os.path.exists(PUBLIC_AGENT_ZONES_PATH):
+                try:
+                    with open(PUBLIC_AGENT_ZONES_PATH, "r", encoding="utf-8") as f:
+                        self._send_json(200, json.load(f))
+                        return
+                except Exception:
+                    pass
+            store = load_lobby_data()
+            self._send_json(200, build_public_agent_zones_snapshot(store))
             return
 
         if path == "/api/bug-report/list":
@@ -7733,6 +7881,79 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 safe_member = sanitize_member(target) if "sanitize_member" in globals() else target
                 safe_member["vault_docs"] = target.get("vault_docs") or []
                 self._send_json(200, {"status": "success", "member": safe_member})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if path == "/api/v1/me/farming-zones":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                if content_length <= 0 or content_length > 4096:
+                    self._send_json(400, {"error": "Payload size out of range"})
+                    return
+                payload = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                master_zones = load_zones_master().get("zones", {})
+                primary, secondaries = validate_and_clean_zones(payload, master_zones)
+                actor_code = str(acting.get("code") or acting.get("id") or "").strip()
+                fp, summary, safe_member = update_agent_farming_zone_locked(
+                    acting.get("id"), True, primary, secondaries, actor_code
+                )
+                self._send_json(200, {
+                    "status": "ok",
+                    "data": {
+                        **fp,
+                        "agent_code": safe_member.get("code") or actor_code,
+                        "display_zone_summary": summary,
+                    },
+                    "member": safe_member,
+                })
+            except ValueError as ve:
+                self._send_json(400, {"error": str(ve)})
+            except LookupError as le:
+                self._send_json(404, {"error": str(le)})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if path == "/api/v1/admin/agents/farming-zones":
+            acting = self._require("admin")
+            if not acting:
+                return
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                if content_length <= 0 or content_length > 4096:
+                    self._send_json(400, {"error": "Payload size out of range"})
+                    return
+                payload = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                target_code = str(payload.get("agent_code") or payload.get("member_id") or "").strip()
+                if not target_code:
+                    self._send_json(400, {"error": "กรุณาระบุ agent_code"})
+                    return
+                master_zones = load_zones_master().get("zones", {})
+                primary, secondaries = validate_and_clean_zones(payload, master_zones)
+                actor_label = f"ADMIN:{acting.get('code') or acting.get('id') or 'admin'}"
+                fp, summary, safe_member = update_agent_farming_zone_locked(
+                    target_code, False, primary, secondaries, actor_label
+                )
+                self._send_json(200, {
+                    "status": "ok",
+                    "data": {
+                        **fp,
+                        "agent_code": safe_member.get("code") or target_code,
+                        "display_zone_summary": summary,
+                    },
+                    "member": safe_member,
+                })
+            except ValueError as ve:
+                self._send_json(400, {"error": str(ve)})
+            except LookupError as le:
+                self._send_json(404, {"error": str(le)})
             except Exception as e:
                 self._send_json(500, {"error": str(e)})
             return
