@@ -1925,10 +1925,23 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                 if "description" in p_copy:
                     p_copy["description"] = _sanitize_client_title(p_copy["description"])
                 prompt_props.append(p_copy)
+        amc_note = (
+            " หมายเหตุ: PAMCO, SAM, ALPHA เป็นบริษัทบริหารสินทรัพย์ (AMC) ห้ามเรียกว่า 'ธนาคาร PAMCO/SAM/ALPHA'"
+            if is_agent else ""
+        )
         prompt_parts.append(
             f"\n[ข้อมูลทรัพย์จริงที่ระบบดึงมาให้ตอบ ({search_mode}) ทั้งหมด {len(prompt_props)} หลัง]:\n"
             + json.dumps(prompt_props, ensure_ascii=False, indent=2)
-            + f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบทั้ง {len(prompt_props)} หลัง อย่าตัดทิ้งหรือสรุปย่อ ระบุรหัสทรัพย์ ราคา และทำเลให้ครบถ้วนทุกแปลง และไม่ต้องวาง URL ยาวๆ ลงในข้อความ (ระบบจะส่งการ์ดปุ่มกด 'เครื่องมือตัวแทน' แนบไปให้ท้าย Carousel โดยอัตโนมัติ){flood_guard}{project_guard}"
+            + (
+                f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ระบบจะส่งการ์ดทรัพย์ (Flex Carousel) แนบไปให้ครบทั้ง {len(prompt_props)} หลังอยู่แล้ว "
+                "ให้ตอบข้อความแบบกระชับ อ่านง่ายบนมือถือ: เกริ่นนำสั้นๆ 1 ประโยค แล้วสรุปรายการครบทุกหลังแบบบรรทัดเดียวสั้นๆ "
+                "(เช่น • รหัสทรัพย์ (แหล่งทรัพย์) - ประเภท ทำเล ราคา) ไม่ต้องเขียนรายละเอียดพื้นที่ซ้ำยาวๆ"
+                f"{amc_note} และปิดท้ายสั้นๆ ชวนระบุโซน/ทำเลเพิ่มเติมหรือแจ้งรหัสเพื่อนัดเข้าชม และไม่ต้องวาง URL ยาวๆ ลงในข้อความ"
+                if len(prompt_props) > 1
+                else f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบถ้วน ระบุรหัสทรัพย์ ราคา และทำเลให้ชัดเจน"
+                     f"{amc_note} และไม่ต้องวาง URL ยาวๆ ลงในข้อความ (ระบบจะส่งการ์ดปุ่มกดแนบไปให้โดยอัตโนมัติ)"
+            )
+            + f"{flood_guard}{project_guard}"
         )
     elif search_mode == "TOO_VAGUE_NEEDS_MORE_INFO":
         ctx_types = USER_SEARCH_CONTEXT.get(user_id, {}).get("types", [])
@@ -1989,6 +2002,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                             fallback_url = prefiltered_url or "https://assets.siwasup.com/catalog.html?view=client&ref=SW001"
                             reply = f"🔗 สามารถกดเปิดดูแคตตาล็อกและรูปภาพทรัพย์เพิ่มเติมได้ที่ลิงก์นี้เลยครับ:\n{fallback_url}"
                         reply = re.sub(r'(นะครับ|ครับ|ค่ะ|นะคะ)\s+(?:ครับ|ค่ะ)\s*$', r'\1', reply)
+                        reply = re.sub(r'ธนาคาร\s*(PAMCO|SAM|ALPHA|แพมโก้|แซม|อัลฟ่า)(?![A-Za-z0-9_])', r'\1', reply, flags=re.IGNORECASE)
                         if matched_props and (len(reply) < 40 or finish_reason == 'MAX_TOKENS'):
                             reply = _format_matched_props_fallback(matched_props, is_agent=is_agent)
                         if reply:
@@ -8171,16 +8185,30 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     )
                                     matched_codes, search_mode, matched_props, flex_carousel = [], "AGENT_RULES_AND_COMMISSION", [], None
                                 elif text_clean in ("ค้นหาทรัพย์พร้อมขาย", "ค้นหาทรัพย์"):
-                                    ag_ref = resolve_agent_ref_for_member(matched_member) if is_agent_user else "SW001"
-                                    cat_link = f"https://siwasup.com/c/{ag_ref}" if is_agent_user else "https://assets.siwasup.com/catalog.html?view=client&ref=SW001"
-                                    ai_reply = (
-                                        "🔍 วิธีค้นหาทรัพย์พร้อมขายกับน้องศิวา:\n\n"
-                                        "พิมพ์บอก ประเภท + ทำเล + งบประมาณ ได้เลยครับ เช่น:\n"
-                                        "• บ้านเดี่ยว บางใหญ่ งบ 2 ล้าน\n"
-                                        "• ทาวน์โฮม รามอินทรา ไม่เกิน 3 ล้าน\n"
-                                        "• คอนโด ไอดีโอ สาทร\n\n"
-                                        f"หรือเปิดดูทรัพย์ทั้งหมดบน Web Catalog ได้ที่:\n👉 {cat_link}"
-                                    )
+                                    ag_ref = (resolve_agent_ref_for_member(matched_member) or "SW001") if is_agent_user else (req_agent_ref or "SW001")
+                                    if is_agent_user:
+                                        ai_reply = (
+                                            "🔍 วิธีค้นหาทรัพย์พร้อมขายกับน้องศิวา:\n\n"
+                                            "พิมพ์บอก ประเภท + ทำเล + งบประมาณ หรือพิมพ์ รหัสทรัพย์ ได้เลยครับ เช่น:\n"
+                                            "• บ้านเดี่ยว บางใหญ่ งบ 2 ล้าน\n"
+                                            "• ทาวน์โฮม รามอินทรา ไม่เกิน 3 ล้าน\n"
+                                            "• คอนโด ไอดีโอ สาทร\n"
+                                            "• 1090965 (ค้นหาด้วยรหัสทรัพย์ / ขอดูรูป)\n\n"
+                                            "🔐 ค้นหาบน Web Catalog มุมมองตัวแทน (เห็นรหัสแบงก์ + ค่าคอมฯ):\n"
+                                            "👉 https://assets.siwasup.com/catalog.html\n\n"
+                                            f"🔗 ลิงก์แคตตาล็อกส่วนตัวสำหรับส่งให้ลูกค้า ({ag_ref}):\n"
+                                            f"👉 https://siwasup.com/c/{ag_ref}"
+                                        )
+                                    else:
+                                        cat_link = f"https://assets.siwasup.com/catalog.html?view=client&ref={ag_ref}"
+                                        ai_reply = (
+                                            "🔍 วิธีค้นหาทรัพย์พร้อมขายกับน้องศิวา:\n\n"
+                                            "พิมพ์บอก ประเภท + ทำเล + งบประมาณ ได้เลยครับ เช่น:\n"
+                                            "• บ้านเดี่ยว บางใหญ่ งบ 2 ล้าน\n"
+                                            "• ทาวน์โฮม รามอินทรา ไม่เกิน 3 ล้าน\n"
+                                            "• คอนโด ไอดีโอ สาทร\n\n"
+                                            f"หรือเปิดดูทรัพย์ทั้งหมดบน Web Catalog ได้ที่:\n👉 {cat_link}"
+                                        )
                                     matched_codes, search_mode, matched_props, flex_carousel = [], "RICH_MENU_SEARCH_GUIDE", [], None
                                 elif is_onboarding_link_req:
                                     if is_agent_user:
