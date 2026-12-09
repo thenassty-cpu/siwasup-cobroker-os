@@ -7516,13 +7516,22 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 payload = json.loads(body.decode('utf-8'))
                 app_id = payload.get("applicantId")
                 phone = payload.get("phone")
-                store = load_lobby_data()
-                target_idx = -1
-                for idx, a in enumerate(store.get("approved", [])):
-                    if (app_id and a.get("id") == app_id) or (phone and a.get("phone") == phone):
-                        target_idx = idx
-                        break
-                if target_idx != -1:
+                sync_lock_req = None
+                sanitized_member_out = None
+                with _LOBBY_OP_LOCK:
+                    store = load_lobby_data()
+                    target_idx = -1
+                    for idx, a in enumerate(store.get("approved", [])):
+                        if (app_id and a.get("id") == app_id) or (phone and a.get("phone") == phone):
+                            target_idx = idx
+                            break
+                    if target_idx == -1:
+                        self.send_response(404)
+                        self.send_header('Content-Type', 'application/json; charset=utf-8')
+                        self.send_header('Access-Control-Allow-Origin', '*')
+                        self.end_headers()
+                        self.wfile.write(json.dumps({"error": "Member not found in approved list"}).encode('utf-8'))
+                        return
                     m = store["approved"][target_idx]
                     if is_super_tech_root(m):
                         if not acting_member or not is_super_tech_root(acting_member):
@@ -7532,35 +7541,100 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             payload["permissions"]["systemAdmin"] = True
                             payload["permissions"]["standardAdmin"] = True
                             payload["permissions"]["executiveAuthority"] = True
-                    old_role = m.get("role")
                     if "role" in payload: m["role"] = payload["role"]
                     if "role_code" in payload: m["role_code"] = payload["role_code"]
                     if "title" in payload: m["title"] = payload["title"]
                     if "zone" in payload and payload["zone"]: m["zone"] = payload["zone"]
                     if "badges" in payload: m["badges"] = payload["badges"]
                     if "permissions" in payload: m["permissions"] = payload["permissions"]
+                    owner_note = ""
+                    if any(k in payload for k in ("owner_agent_id", "owner_agent_ref", "owner_agent_name")):
+                        owner_id = re.sub(r"[^A-Za-z0-9_\-]", "", str(payload.get("owner_agent_id") or "").strip())[:64]
+                        owner_ref = re.sub(r"[^A-Za-z0-9_\-]", "", str(payload.get("owner_agent_ref") or "").strip().upper())[:24]
+                        owner_name = str(payload.get("owner_agent_name") or "").strip()[:80]
+                        if owner_id or owner_ref:
+                            m["owner_agent_id"] = owner_id
+                            m["owner_agent_ref"] = owner_ref
+                            m["owner_agent_name"] = owner_name or owner_ref
+                            owner_note = f" [ผูกเซล: {m['owner_agent_name']} ({owner_ref or owner_id})]"
+                            sync_lock_req = {
+                                "eff_ref": owner_ref or owner_id,
+                                "line_id": str(m.get("lineUserId") or "").strip(),
+                                "phone": re.sub(r"\D", "", str(m.get("phone") or ""))
+                            }
+                        else:
+                            m.pop("owner_agent_id", None)
+                            m.pop("owner_agent_ref", None)
+                            m.pop("owner_agent_name", None)
+                            owner_note = " [ปลดผูกเซล]"
+                            sync_lock_req = {
+                                "eff_ref": "",
+                                "line_id": str(m.get("lineUserId") or "").strip(),
+                                "phone": re.sub(r"\D", "", str(m.get("phone") or ""))
+                            }
                     perms_now = m.get("permissions") or {}
                     if not str(m.get("code") or "").strip() and any(bool(perms_now.get(k)) for k in ("standardAdmin", "keyboxAdmin", "executiveAuthority", "systemAdmin")):
                         m["code"] = _next_admin_sa_code(store)
                     m["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
                     
-                    audit_entry = f"[{m['updated_at']}] ⚙️ ปรับสิทธิ์: {m.get('name')} เป็น {m.get('role')} ({len(m.get('badges', []))} สิทธิ์)"
+                    audit_entry = f"[{m['updated_at']}] ⚙️ ปรับสิทธิ์: {m.get('name')} เป็น {m.get('role')} ({len(m.get('badges', []))} สิทธิ์){owner_note}"
                     store.setdefault("audit_log", []).insert(0, audit_entry)
                     store["audit_log"] = store["audit_log"][:100]
                     save_lobby_data(store, create_snapshot=True, snapshot_reason=f"update_perms:{m.get('name', app_id)}")
-                    self.send_response(200)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.send_header('Access-Control-Allow-Origin', '*')
-                    self.end_headers()
-                    self.wfile.write(json.dumps({"status": "success", "member": sanitize_member(m)}, ensure_ascii=False).encode('utf-8'))
-                    return
-                else:
-                    self.send_response(404)
-                    self.send_header('Content-Type', 'application/json; charset=utf-8')
-                    self.send_header('Access-Control-Allow-Origin', '*')
-                    self.end_headers()
-                    self.wfile.write(json.dumps({"error": "Member not found in approved list"}).encode('utf-8'))
-                    return
+                    sanitized_member_out = sanitize_member(m)
+
+                if sync_lock_req is not None:
+                    try:
+                        with CLIENT_TRACKING_LOCK:
+                            t_store = load_client_tracking_data()
+                            visitors = t_store.get("visitors") or {}
+                            m_line = sync_lock_req["line_id"]
+                            m_phone = sync_lock_req["phone"]
+                            eff_ref = sync_lock_req["eff_ref"]
+                            now_dt = bkk_now()
+                            now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
+                            min_exp = (now_dt + timedelta(days=15)).strftime("%Y-%m-%d %H:%M:%S")
+                            changed = False
+                            for vid_k, vis in visitors.items():
+                                v_line = str(vis.get("line_user_id") or "").strip()
+                                v_phone = re.sub(r"\D", "", str(vis.get("phone") or ""))
+                                if (m_line and v_line == m_line) or (m_phone and len(m_phone) >= 9 and v_phone == m_phone):
+                                    lk = vis.setdefault("lock", {})
+                                    if lk.get("status") == "booked":
+                                        continue
+                                    if eff_ref:
+                                        lk["owner_ref"] = eff_ref
+                                        lk["status"] = "active"
+                                        if not lk.get("expires_at") or lk.get("expires_at") < min_exp:
+                                            lk["expires_at"] = min_exp
+                                        lk.setdefault("history", []).append({
+                                            "action": "ADMIN_ASSIGNED_AGENT",
+                                            "ref": eff_ref,
+                                            "by": str((acting_member or {}).get("name") or "admin"),
+                                            "at": now_str
+                                        })
+                                        changed = True
+                                    elif lk.get("owner_ref"):
+                                        prev_ref = lk.pop("owner_ref", None)
+                                        lk["status"] = "unassigned"
+                                        lk.setdefault("history", []).append({
+                                            "action": "ADMIN_UNASSIGNED_AGENT",
+                                            "prev_ref": prev_ref,
+                                            "by": str((acting_member or {}).get("name") or "admin"),
+                                            "at": now_str
+                                        })
+                                        changed = True
+                            if changed:
+                                save_client_tracking_data(t_store)
+                    except Exception as sync_err:
+                        print(f"[Warn] Customer lock sync failed: {sync_err}")
+
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "success", "member": sanitized_member_out}, ensure_ascii=False).encode('utf-8'))
+                return
             except Exception as e:
                 self.send_response(500)
                 self.send_header('Content-Type', 'application/json; charset=utf-8')
