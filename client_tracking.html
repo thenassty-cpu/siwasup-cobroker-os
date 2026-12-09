@@ -254,6 +254,23 @@
       return s.length > maxLen ? `${s.slice(0, maxLen)}...` : s;
     }
 
+    function summarizePropertyInterest(title, propId) {
+      const t = String(title || '').trim();
+      if (!t) return String(propId || '');
+      const typeMap = ['บ้านเดี่ยว', 'บ้านแฝด', 'ทาวน์เฮ้าส์', 'ทาวน์โฮม', 'คอนโด', 'ที่ดิน', 'อาคารพาณิชย์', 'ตึกแถว', 'โกดัง', 'โรงงาน'];
+      const foundType = typeMap.find(tp => t.includes(tp)) || '';
+      const locMatch = t.match(/(?:อ\.|อำเภอ|เขต|ย่าน|โซน)\s*([ก-๙A-Za-z0-9]+)/);
+      let zone = locMatch ? locMatch[1] : '';
+      if (!zone) {
+        const knownZones = ['บางใหญ่', 'บางบัวทอง', 'ปากเกร็ด', 'รัตนาธิเบศร์', 'ราชพฤกษ์', 'ชัยพฤกษ์', 'ลาดพร้าว', 'รามอินทรา', 'บางนา', 'ศรีนครินทร์', 'พระราม 2', 'ประชาอุทิศ', 'พุทธมณฑล', 'ศาลายา', 'รังสิต', 'ลำลูกกา', 'ปทุมธานี', 'นนทบุรี', 'สมุทรปราการ'];
+        zone = knownZones.find(z => t.includes(z)) || '';
+      }
+      if (foundType && zone) return `${foundType} • ${zone}`;
+      if (foundType) return foundType;
+      if (zone) return zone;
+      return truncateText(t, 24);
+    }
+
     function getAuthHeaders() {
       const token = localStorage.getItem('siwasup_session') || '';
       const h = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
@@ -712,7 +729,7 @@
         firstSeenLabel = daysAgo === 0 ? `เข้าครั้งแรก ${md} (วันนี้)` : (daysAgo !== null ? `เข้าครั้งแรก ${md} (${daysAgo} วันที่แล้ว)` : `เข้าครั้งแรก ${md}`);
       }
       const latestClickEv = allRelEvents.find(e => e.event === 'property_click' && (e.property_title || e.property_id));
-      const latestInterest = latestClickEv ? truncateText(latestClickEv.property_title || latestClickEv.property_id, 28) : '';
+      const latestInterest = latestClickEv ? summarizePropertyInterest(latestClickEv.property_title, latestClickEv.property_id) : '';
       const metaItems = [];
       if (v.ua_type) {
         metaItems.push(`<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>${escapeHtml(v.ua_type)}</span>`);
@@ -798,10 +815,16 @@
         const conflictBtns = cands.map(c =>
           `<button type="button" data-vid="${escapeHtml(key)}" data-ref="${escapeHtml(c)}" onclick="adminChooseAgent(this.dataset.vid, this.dataset.ref)" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">เลือก ${escapeHtml(c)}</button>`
         ).join('');
+        const isUnlocked = !lk.status || lk.status === 'expired';
+        const assignRefs = isUnlocked ? (v.refs || []).filter(r => r && !INTERNAL_REFS.has(String(r).toUpperCase())) : [];
+        const assignBtns = assignRefs.slice(0, 4).map(r =>
+          `<button type="button" data-vid="${escapeHtml(key)}" data-ref="${escapeHtml(r)}" onclick="adminAssignLock(this.dataset.vid, this.dataset.ref, 15)" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">ล็อก 15 วันให้ ${escapeHtml(r)}</button>`
+        ).join('');
 
         adminFooter.innerHTML = `
           <div class="text-xs font-semibold text-slate-700">Admin Resolution Panel</div>
           ${cands.length ? `<div class="space-y-1.5"><div class="text-[11px] text-rose-700 font-medium">ตัดสินเคส Conflict:</div><div class="flex flex-wrap gap-2">${conflictBtns}</div></div>` : ''}
+          ${assignBtns ? `<div class="space-y-1.5"><div class="text-[11px] text-emerald-800 font-medium">ล็อกสิทธิ์ 15 วันให้ Ref:</div><div class="flex flex-wrap gap-2">${assignBtns}</div></div>` : ''}
           <div class="flex flex-wrap gap-2">
             ${lk.status === 'active' ? `<button type="button" data-vid="${escapeHtml(key)}" onclick="adminExtendLock(this.dataset.vid, 15)" class="min-h-[36px] px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">ต่อเวลา Lock +15 วัน</button>` : ''}
             <button type="button" onclick="closeDetailDrawer()" class="min-h-[36px] px-3 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition">ปิดหน้าต่าง</button>
@@ -847,6 +870,22 @@
         await loadTrackingSummary();
       } catch (err) {
         showDrawerError(err && err.message ? err.message : 'ไม่สามารถตัดสินเคสได้');
+      }
+    }
+
+    async function adminAssignLock(vid, ownerRef, days) {
+      if (!confirm(`ยืนยันล็อกสิทธิ์ #${vid} (${days} วัน) ให้ตัวแทน ${ownerRef} ใช่หรือไม่?`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/track/extend-lock`, {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ vid, extra_days: days, owner_ref: ownerRef, reason: `Admin ล็อกสิทธิ์ให้ ${ownerRef} จากหน้า Client Tracking` })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'ล็อกสิทธิ์ไม่สำเร็จ');
+        await loadTrackingSummary();
+      } catch (err) {
+        showDrawerError(err && err.message ? err.message : 'ไม่สามารถล็อกสิทธิ์ได้');
       }
     }
 

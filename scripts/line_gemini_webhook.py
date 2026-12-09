@@ -6590,6 +6590,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 raw_vid = re.sub(r"[^A-Z0-9\-]", "", str(payload.get("vid") or "").strip().upper())[:24]
                 extra_days = int(payload.get("extra_days") or 15)
                 extra_days = max(1, min(30, extra_days))
+                assign_ref = re.sub(r"[^A-Za-z0-9_\-]", "", str(payload.get("owner_ref") or "").strip().upper())[:24]
                 reason = str(payload.get("reason") or "").strip()[:150]
                 if not raw_vid or not reason:
                     self._send_json(400, {"error": "กรุณาระบุรหัสเครื่อง (vid) และเหตุผลในการต่ออายุล็อก"})
@@ -6617,7 +6618,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     lk["extended_days"] = int(lk.get("extended_days") or 0) + extra_days
                     lk["extended_by"] = str(acting.get("nickname") or acting.get("name") or acting.get("code") or "")
                     lk["extend_reason"] = reason
-                    if not lk.get("owner_ref") and vis.get("refs"):
+                    if assign_ref and (not lk.get("owner_ref") or lk.get("status") in (None, "", "expired")):
+                        lk["owner_ref"] = assign_ref
+                    elif not lk.get("owner_ref") and vis.get("refs"):
                         lk["owner_ref"] = str(vis["refs"][-1]).upper()
                     lk["status"] = "active"
                     lk.setdefault("history", []).append({"action": "ADMIN_EXTEND", "days": extra_days, "reason": reason, "by": lk["extended_by"], "at": now_str})
