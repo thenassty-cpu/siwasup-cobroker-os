@@ -8,7 +8,7 @@
 
 ## Key Stakeholders
 - **พี่ต้น (Ton / NASSTY / `app_office_004`):** Tech Architect & Senior Advisor
-- **คุณกูล (Gool / `SW001 JEAB` / `app_office_001`):** Supreme Executive (CEO) — ผู้ตัดสินใจหลักด้านสิทธิ์ตัวแทน, VIP Client, และนโยบายขาย
+- **คุณกูล / ครูเจี๊ยบ / คุณวรินทร (Gool / `SW001 JEAB` / `app_office_001` — ทั้ง 3 ชื่อคือบุคคลเดียวกัน):** Supreme Executive (CEO) — ผู้ตัดสินใจหลักด้านสิทธิ์ตัวแทน, VIP Client, และนโยบายขาย
 - **ทีมงานสำคัญ:** พี่ลิลลี่ (Keybox Admin / ท่าข้าม 12), ป๊อบปี้ & บัว (บทความ & ตรวจข้อมูล)
 
 ## Critical Engineering & Security Guardrails

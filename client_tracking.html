@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Tracking &amp; Identity Insights — Siwasup Co-Broker OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Prompt', 'Sarabun', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-1 h-10 rounded-full bg-amber-500 shrink-0"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Client Tracking &amp; Identity Insights</h1>
+            <span id="role-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200"></span>
+          </div>
+          <p class="text-xs text-slate-500 truncate">ติดตามพฤติกรรมลูกค้า รายคน (<code class="text-[11px] bg-slate-100 px-1 rounded">siwasup_vid</code>) &amp; สถานะล็อกสิทธิ์ 15 วัน</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="catalog.html" class="min-h-[40px] px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 border border-slate-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>กลับแคตตาล็อก</span>
+        </a>
+        <a id="btn-hub-link" href="executive_quick_hub.html" class="hidden min-h-[40px] px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 border border-slate-200 items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Executive Hub</span>
+        </a>
+        <button id="btn-refresh" type="button" onclick="loadTrackingSummary()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white flex items-center gap-1.5 transition active:scale-95">
+          <svg id="refresh-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>รีเฟรช</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUTH GATE (shown when not logged in / 401 / 403) -->
+  <section id="auth-gate" class="hidden flex-1 flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white border border-slate-200/80 rounded-2xl p-6 text-center space-y-4 shadow-sm">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="space-y-1">
+        <h2 id="auth-gate-title" class="text-base font-extrabold text-slate-900">กรุณาเข้าสู่ระบบตัวแทน</h2>
+        <p id="auth-gate-desc" class="text-xs text-slate-500 leading-relaxed">เข้าสู่ระบบด้วย LINE เพื่อดูข้อมูลพฤติกรรมลูกค้าและสถานะล็อกสิทธิ์ที่ดูแลอยู่</p>
+      </div>
+      <a href="agent_registration.html?mode=login&return=client_tracking" class="inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+        <span>เข้าสู่ระบบด้วย LINE</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+
+    <!-- ERROR BANNER -->
+    <div id="error-banner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-700 flex items-center justify-between gap-2">
+      <span id="error-banner-text"></span>
+      <button type="button" onclick="document.getElementById('error-banner').classList.add('hidden')" class="text-rose-500 hover:text-rose-800 font-bold text-sm">&times;</button>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+          <span>ผู้เข้าชมทั้งหมด</span>
+          <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div id="kpi-total" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</div>
+        <div id="kpi-updated" class="text-[11px] text-slate-400">อัปเดตล่าสุด: -</div>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+          <span>รู้ตัวตน / Stitched</span>
+          <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <div id="kpi-identified" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums">0</div>
+        <div class="text-[11px] text-slate-500">ติดแท็ก &amp;t= หรือกรอกฟอร์ม</div>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+          <span>ล็อกสิทธิ์ 15 วัน</span>
+          <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div id="kpi-locked" class="text-2xl sm:text-3xl font-extrabold text-amber-700 tabular-nums">0</div>
+        <div id="kpi-conflict" class="text-[11px] text-rose-600 font-medium">ชนกัน: 0 รายการ</div>
+      </div>
+
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-1">
+        <div class="flex items-center justify-between text-xs text-slate-500 font-semibold">
+          <span>คลิกดูทรัพย์ล่าสุด</span>
+          <svg class="w-4 h-4 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div id="kpi-events" class="text-2xl sm:text-3xl font-extrabold text-sky-700 tabular-nums">0</div>
+        <div class="text-[11px] text-slate-500">Events ล่าสุด (สูงสุด 200)</div>
+      </div>
+    </div>
+
+    <!-- FILTER & TABS BAR -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="text" placeholder="ค้นหาชื่อลูกค้า, รหัส V-XXXX, โน้ต, เบอร์โทร, รหัสทรัพย์..." class="w-full min-h-[44px] pl-10 pr-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" oninput="applyFilters()" />
+        </div>
+
+        <select id="status-filter" onchange="applyFilters()" class="min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <option value="all">สถานะทั้งหมด</option>
+          <option value="identified">รู้ตัวตน / ติดแท็กแล้ว</option>
+          <option value="stitched">Stitched (เชื่อมฟอร์มแล้ว)</option>
+          <option value="locked">ติด Lock 15 วัน</option>
+          <option value="conflict">ชนกัน (Conflict)</option>
+          <option value="booked">จองแล้ว (Booked)</option>
+        </select>
+
+        <div id="admin-ref-wrap" class="hidden flex items-center gap-2">
+          <input id="admin-ref-input" type="text" placeholder="กรอง ref (เช่น SW001)" class="w-40 min-h-[44px] px-3 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-amber-400" onkeydown="if(event.key==='Enter') loadTrackingSummary()" />
+          <button type="button" onclick="loadTrackingSummary()" class="min-h-[44px] px-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-900">กรอง</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-slate-100 pt-3 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <button id="tab-visitors" type="button" onclick="switchTab('visitors')" class="min-h-[38px] px-4 rounded-xl text-xs font-bold bg-slate-900 text-white transition">รายชื่อลูกค้า (<span id="count-visitors">0</span>)</button>
+          <button id="tab-events" type="button" onclick="switchTab('events')" class="min-h-[38px] px-4 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">ความเคลื่อนไหวล่าสุด (<span id="count-events">0</span>)</button>
+        </div>
+        <div id="vid-filter-chip" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+          <span>กำลังดูเฉพาะ: <strong id="vid-filter-label"></strong></span>
+          <button type="button" onclick="clearVidFilter()" class="ml-1 text-amber-700 hover:text-amber-950 font-bold">&times;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL: VISITORS -->
+    <section id="panel-visitors" class="space-y-3">
+      <div id="visitors-empty" class="hidden bg-white border border-slate-200/80 rounded-2xl p-10 text-center text-sm text-slate-500">
+        ไม่พบข้อมูลลูกค้าที่ตรงกับเงื่อนไข
+      </div>
+
+      <!-- Desktop Table -->
+      <div id="visitors-table-wrap" class="hidden lg:block bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div class="grid grid-cols-12 gap-3 px-5 py-3 bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold text-slate-500 uppercase tracking-wide">
+          <div class="col-span-3">ลูกค้า / Visitor ID</div>
+          <div class="col-span-2">ความน่าเชื่อถือ &amp; Stitch</div>
+          <div class="col-span-3">สถานะ Lock &amp; โน้ต</div>
+          <div class="col-span-2">ทรัพย์ที่สนใจ</div>
+          <div class="col-span-2 text-right">ใช้งานล่าสุด</div>
+        </div>
+        <div id="visitors-desktop-rows" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- Mobile / Tablet Cards -->
+      <div id="visitors-mobile-cards" class="lg:hidden space-y-3"></div>
+    </section>
+
+    <!-- PANEL: EVENTS -->
+    <section id="panel-events" class="hidden space-y-3">
+      <div id="events-empty" class="hidden bg-white border border-slate-200/80 rounded-2xl p-10 text-center text-sm text-slate-500">
+        ยังไม่มีประวัติการเข้าชมล่าสุด
+      </div>
+      <div class="bg-white border border-slate-200/80 rounded-2xl divide-y divide-slate-100" id="events-list"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const API_BASE = window.SIWASUP_API_BASE || 'https://siwasup-cobroker-os.onrender.com';
+    let _state = {
+      isAdmin: false,
+      agentRef: '',
+      visitors: [],
+      events: [],
+      activeTab: 'visitors',
+      selectedVid: ''
+    };
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getAuthHeaders() {
+      const token = localStorage.getItem('siwasup_session') || '';
+      const h = { 'Accept': 'application/json' };
+      if (token) h['Authorization'] = `Bearer ${token}`;
+      return h;
+    }
+
+    function showAuthGate(title, desc) {
+      document.getElementById('main-content').classList.add('hidden');
+      const gate = document.getElementById('auth-gate');
+      gate.classList.remove('hidden');
+      if (title) document.getElementById('auth-gate-title').textContent = title;
+      if (desc) document.getElementById('auth-gate-desc').textContent = desc;
+    }
+
+    function consumeSessionFromHash() {
+      try {
+        const hash = String(window.location.hash || '');
+        if (!hash.startsWith('#')) return;
+        const hp = new URLSearchParams(hash.slice(1));
+        const tok = (hp.get('session') || '').trim();
+        if (tok) {
+          localStorage.setItem('siwasup_session', tok);
+          hp.delete('session');
+          const cleanHash = hp.toString() ? `#${hp.toString()}` : '';
+          history.replaceState(null, '', window.location.pathname + window.location.search + cleanHash);
+        }
+      } catch (e) {}
+    }
+
+    function showErrorBanner(msg) {
+      const box = document.getElementById('error-banner');
+      const txt = document.getElementById('error-banner-text');
+      if (box && txt) {
+        txt.textContent = msg || 'เกิดข้อผิดพลาดในการโหลดข้อมูล';
+        box.classList.remove('hidden');
+      }
+    }
+
+    function hideErrorBanner() {
+      const box = document.getElementById('error-banner');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function initPage() {
+      consumeSessionFromHash();
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/me`, {
+          headers: getAuthHeaders()
+        });
+        if (!res.ok) {
+          showAuthGate('กรุณาเข้าสู่ระบบตัวแทน', 'ต้องยืนยันตัวตนผ่าน LINE ก่อนจึงจะเข้าดูข้อมูล Client Tracking ได้');
+          return;
+        }
+        const me = await res.json();
+        const mem = me && me.member;
+        const isRealAgent = Boolean(mem && !mem.vipClient && !mem.sellerClient);
+        if (!me || me.status !== 'approved' || !isRealAgent) {
+          showAuthGate('บัญชีของคุณยังไม่ได้รับอนุมัติ', 'หน้านี้สำหรับตัวแทนและแอดมินที่ได้รับอนุมัติใน Lobby เท่านั้น');
+          return;
+        }
+        _state.isAdmin = Boolean(me.isAdmin);
+        _state.agentRef = String(mem.code || mem.agent_ref || '').toUpperCase();
+
+        const roleBadge = document.getElementById('role-badge');
+        roleBadge.classList.remove('hidden');
+        roleBadge.textContent = _state.isAdmin ? 'Admin / CEO View' : `Agent ${_state.agentRef || ''}`;
+
+        if (_state.isAdmin) {
+          document.getElementById('admin-ref-wrap').classList.remove('hidden');
+          document.getElementById('btn-hub-link').classList.remove('hidden');
+          document.getElementById('btn-hub-link').classList.add('flex');
+        }
+        document.getElementById('auth-gate').classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+        await loadTrackingSummary();
+      } catch (e) {
+        showAuthGate('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'กรุณาลองรีเฟรชหน้าเว็บใหม่อีกครั้ง');
+      }
+    }
+
+    async function loadTrackingSummary() {
+      const icon = document.getElementById('refresh-icon');
+      if (icon) icon.classList.add('animate-spin');
+      hideErrorBanner();
+      try {
+        const params = new URLSearchParams();
+        if (_state.isAdmin) {
+          const refVal = (document.getElementById('admin-ref-input').value || '').trim().toUpperCase();
+          if (refVal) params.set('ref', refVal);
+        }
+        const qs = params.toString() ? `?${params.toString()}` : '';
+        const res = await fetch(`${API_BASE}/api/track/summary${qs}`, {
+          headers: getAuthHeaders()
+        });
+        if (res.status === 401 || res.status === 403) {
+          showAuthGate('หมดเวลาเชื่อมต่อ หรือไม่มีสิทธิ์เข้าถึง', 'กรุณาเข้าสู่ระบบตัวแทนด้วย LINE ใหม่อีกครั้ง');
+          return;
+        }
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') {
+          throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
+        }
+        _state.visitors = Array.isArray(data.visitors) ? data.visitors : [];
+        _state.events = Array.isArray(data.events) ? data.events : [];
+        document.getElementById('kpi-updated').textContent = `อัปเดต: ${data.updated_at || '-'}`;
+        updateKpis();
+        applyFilters();
+      } catch (err) {
+        console.error(err);
+        showErrorBanner(`โหลดข้อมูลไม่สำเร็จ: ${err && err.message ? err.message : 'กรุณาลองใหม่อีกครั้ง'}`);
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
+      }
+    }
+
+    function updateKpis() {
+      const vis = _state.visitors;
+      const identified = vis.filter(v => Boolean(v.primary_name || v.confirmed || (v.stitched_sources && v.stitched_sources.length))).length;
+      const locked = vis.filter(v => v.lock && (v.lock.status === 'active' || v.lock.status === 'booked')).length;
+      const conflict = vis.filter(v => v.lock && v.lock.status === 'conflict_pending').length;
+
+      document.getElementById('kpi-total').textContent = vis.length;
+      document.getElementById('kpi-identified').textContent = identified;
+      document.getElementById('kpi-locked').textContent = locked;
+      document.getElementById('kpi-conflict').textContent = `ชนกัน: ${conflict} รายการ`;
+      document.getElementById('kpi-events').textContent = _state.events.length;
+    }
+
+    function getLockBadgeHtml(vis) {
+      const lk = vis && vis.lock;
+      if (!lk || !lk.status) return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500">ยังไม่ล็อก</span>';
+      const owner = escapeHtml(lk.owner_ref || '-');
+      if (lk.status === 'booked') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">จองแล้ว [${escapeHtml(lk.booked_property_id || '-')}] (${owner})</span>`;
+      }
+      if (lk.status === 'conflict_pending') {
+        const cands = (lk.conflict_candidates || []).map(escapeHtml).join(', ');
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">ชนกัน (${cands})</span>`;
+      }
+      if (lk.status === 'active') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">ล็อก [${owner}] ถึง ${escapeHtml(String(lk.expires_at || '').slice(0, 10))}</span>`;
+      }
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500">หมดอายุล็อก</span>';
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const st = document.getElementById('status-filter').value;
+
+      const filteredVisitors = _state.visitors.filter(v => {
+        if (_state.selectedVid && String(v.vid || '').toUpperCase() !== _state.selectedVid) return false;
+        if (st === 'identified' && !(v.primary_name || v.confirmed)) return false;
+        if (st === 'stitched' && !(v.stitched_sources && v.stitched_sources.length)) return false;
+        if (st === 'locked' && !(v.lock && v.lock.status === 'active')) return false;
+        if (st === 'conflict' && !(v.lock && v.lock.status === 'conflict_pending')) return false;
+        if (st === 'booked' && !(v.lock && v.lock.status === 'booked')) return false;
+
+        if (!q) return true;
+        const hay = [
+          v.vid, v.primary_name, v.agent_note, v.stitched_phone, v.stitched_phone_masked,
+          ...(v.refs || []), ...(v.viewed_properties || []), ...(v.name_history || [])
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      const filteredEvents = _state.events.filter(ev => {
+        if (_state.selectedVid && String(ev.raw_vid || '').toUpperCase() !== _state.selectedVid) return false;
+        if (!q) return true;
+        const hay = [ev.raw_vid, ev.avatar_name, ev.agent_note, ev.ref, ev.property_id, ev.property_title].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('count-visitors').textContent = filteredVisitors.length;
+      document.getElementById('count-events').textContent = filteredEvents.length;
+
+      renderVisitors(filteredVisitors);
+      renderEvents(filteredEvents);
+    }
+
+    function renderVisitors(list) {
+      const emptyEl = document.getElementById('visitors-empty');
+      const tableWrap = document.getElementById('visitors-table-wrap');
+      const desktopRows = document.getElementById('visitors-desktop-rows');
+      const mobileCards = document.getElementById('visitors-mobile-cards');
+
+      if (!list.length) {
+        emptyEl.classList.remove('hidden');
+        tableWrap.classList.add('hidden');
+        mobileCards.innerHTML = '';
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      tableWrap.classList.remove('hidden');
+
+      desktopRows.innerHTML = list.map(v => {
+        const vid = escapeHtml(v.vid || '-');
+        const name = escapeHtml(v.primary_name || 'ผู้เข้าชมไม่ระบุชื่อ');
+        const phone = escapeHtml(v.stitched_phone || v.stitched_phone_masked || '');
+        const isStitched = Boolean(v.stitched_sources && v.stitched_sources.length);
+        const note = escapeHtml(v.agent_note || '');
+        const trustScore = Number(v.trust_score || 25);
+        const props = (v.viewed_properties || []).slice(0, 4);
+        const refs = (v.refs || []).map(escapeHtml).join(', ');
+        const propsHtml = props.length
+          ? props.map(p => `<a href="catalog.html?prop=${encodeURIComponent(p)}" target="_blank" class="inline-block px-2 py-0.5 rounded bg-slate-100 hover:bg-amber-50 text-[11px] font-semibold text-slate-700 border border-slate-200">${escapeHtml(p)}</a>`).join(' ')
+          : '<span class="text-xs text-slate-400">ยังไม่ได้คลิกบ้าน</span>';
+
+        return `
+          <div class="grid grid-cols-12 gap-3 px-5 py-3.5 items-center hover:bg-slate-50/70 transition">
+            <div class="col-span-3 min-w-0">
+              <div class="flex items-center gap-2">
+                <button type="button" data-vid="${vid}" onclick="filterByVid(this.dataset.vid)" class="text-xs font-extrabold text-amber-700 hover:underline tabular-nums">#${vid}</button>
+                ${isStitched ? '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Stitched</span>' : ''}
+              </div>
+              <div class="text-sm font-bold text-slate-900 truncate">${name}</div>
+              ${phone ? `<div class="text-xs text-slate-600 tabular-nums">${phone}</div>` : ''}
+              ${refs ? `<div class="text-[11px] text-slate-400">Ref: ${refs}</div>` : ''}
+            </div>
+            <div class="col-span-2 space-y-1">
+              <div class="text-xs font-bold text-slate-800 tabular-nums">Trust ${trustScore}%</div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full ${trustScore >= 75 ? 'bg-emerald-500' : trustScore >= 50 ? 'bg-amber-500' : 'bg-slate-400'}" style="width:${Math.min(100, trustScore)}%"></div>
+              </div>
+              <div class="text-[11px] text-slate-500">เปิด ${Number(v.open_count || 0)} / คลิก ${Number(v.click_count || 0)}</div>
+            </div>
+            <div class="col-span-3 space-y-1 min-w-0">
+              <div>${getLockBadgeHtml(v)}</div>
+              ${note ? `<div class="text-xs text-slate-600 truncate" title="${note}">โน้ต: ${note}</div>` : '<div class="text-[11px] text-slate-400">ไม่มีโน้ต</div>'}
+            </div>
+            <div class="col-span-2 flex flex-wrap gap-1">${propsHtml}</div>
+            <div class="col-span-2 text-right">
+              <div class="text-xs font-semibold text-slate-700 tabular-nums">${escapeHtml(v.last_seen_at || '-')}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(v.ua_type || '-')}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      mobileCards.innerHTML = list.map(v => {
+        const vid = escapeHtml(v.vid || '-');
+        const name = escapeHtml(v.primary_name || 'ผู้เข้าชมไม่ระบุชื่อ');
+        const phone = escapeHtml(v.stitched_phone || v.stitched_phone_masked || '');
+        const isStitched = Boolean(v.stitched_sources && v.stitched_sources.length);
+        const note = escapeHtml(v.agent_note || '');
+        const trustScore = Number(v.trust_score || 25);
+        const props = (v.viewed_properties || []).slice(0, 4);
+        return `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-vid="${vid}" onclick="filterByVid(this.dataset.vid)" class="text-xs font-extrabold text-amber-700 tabular-nums">#${vid}</button>
+                  ${isStitched ? '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Stitched</span>' : ''}
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">Trust ${trustScore}%</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${name}</div>
+                ${phone ? `<div class="text-xs text-slate-600 tabular-nums">${phone}</div>` : ''}
+              </div>
+              <div class="text-right text-[11px] text-slate-400 shrink-0 tabular-nums">${escapeHtml(String(v.last_seen_at || '').slice(5, 16))}</div>
+            </div>
+            <div>${getLockBadgeHtml(v)}</div>
+            ${note ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2">โน้ต: ${note}</div>` : ''}
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+              <span>เปิด ${Number(v.open_count || 0)} ครั้ง / คลิก ${Number(v.click_count || 0)} ครั้ง</span>
+              <span>${escapeHtml((v.refs || []).join(', ') || '-')}</span>
+            </div>
+            ${props.length ? `<div class="flex flex-wrap gap-1">${props.map(p => `<a href="catalog.html?prop=${encodeURIComponent(p)}" target="_blank" class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-semibold text-slate-700">${escapeHtml(p)}</a>`).join('')}</div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderEvents(list) {
+      const emptyEl = document.getElementById('events-empty');
+      const listEl = document.getElementById('events-list');
+      if (!list.length) {
+        emptyEl.classList.remove('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = list.map(ev => {
+        const vid = escapeHtml(ev.raw_vid || '-');
+        const name = escapeHtml(ev.avatar_name || 'ไม่ระบุชื่อ');
+        const isClick = ev.event === 'property_click';
+        const propBadge = ev.property_id
+          ? `<a href="catalog.html?prop=${encodeURIComponent(ev.property_id)}" target="_blank" class="font-bold text-sky-700 hover:underline">${escapeHtml(ev.property_id)}</a>`
+          : '';
+        return `
+          <div class="px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/70">
+            <div class="space-y-0.5 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isClick ? 'bg-sky-50 text-sky-700 border border-sky-200' : 'bg-slate-100 text-slate-600'}">${isClick ? 'คลิกดูทรัพย์' : 'เปิดแคตตาล็อก'}</span>
+                <button type="button" data-vid="${vid}" onclick="filterByVid(this.dataset.vid)" class="text-xs font-extrabold text-amber-700 hover:underline tabular-nums">#${vid}</button>
+                <span class="text-xs font-bold text-slate-800">${name}</span>
+                <span class="text-[11px] text-slate-400">Ref: ${escapeHtml(ev.ref || '-')}</span>
+              </div>
+              ${ev.property_id ? `<div class="text-xs text-slate-600 truncate">${propBadge} ${escapeHtml(ev.property_title || '')}</div>` : ''}
+            </div>
+            <div class="text-[11px] text-slate-400 tabular-nums shrink-0">${escapeHtml(ev.timestamp || '-')} (${escapeHtml(ev.ua_type || '-')})</div>
+          </div>`;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      _state.activeTab = tab;
+      const isVis = tab === 'visitors';
+      document.getElementById('panel-visitors').classList.toggle('hidden', !isVis);
+      document.getElementById('panel-events').classList.toggle('hidden', isVis);
+      document.getElementById('tab-visitors').className = isVis
+        ? 'min-h-[38px] px-4 rounded-xl text-xs font-bold bg-slate-900 text-white transition'
+        : 'min-h-[38px] px-4 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      document.getElementById('tab-events').className = !isVis
+        ? 'min-h-[38px] px-4 rounded-xl text-xs font-bold bg-slate-900 text-white transition'
+        : 'min-h-[38px] px-4 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+    }
+
+    function filterByVid(vid) {
+      _state.selectedVid = String(vid || '').toUpperCase();
+      document.getElementById('vid-filter-label').textContent = `#${_state.selectedVid}`;
+      const chip = document.getElementById('vid-filter-chip');
+      chip.classList.remove('hidden');
+      chip.classList.add('inline-flex');
+      applyFilters();
+    }
+
+    function clearVidFilter() {
+      _state.selectedVid = '';
+      const chip = document.getElementById('vid-filter-chip');
+      chip.classList.add('hidden');
+      chip.classList.remove('inline-flex');
+      applyFilters();
+    }
+
+    initPage();
+  </script>
+</body>
+</html>

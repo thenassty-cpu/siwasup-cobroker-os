@@ -2914,6 +2914,7 @@ FRONTEND_URLS = {
     "contracts": "https://assets.siwasup.com/exclusive_contracts.html",
     "content": "https://assets.siwasup.com/admin_content_hub.html",
     "catalog": "https://assets.siwasup.com/catalog.html",
+    "client_tracking": "https://assets.siwasup.com/client_tracking.html",
     "seller": "https://assets.siwasup.com/catalog.html?view=seller",
 }
 ADMIN_PERM_KEYS = ("standardAdmin", "executiveAuthority", "keyboxAdmin", "systemAdmin")
@@ -4657,6 +4658,74 @@ def _format_lock_badge(vis: dict, now_dt=None) -> str:
     return ""
 
 
+def stitch_visitor_identity(vid: str, name: str, phone: str = "", source: str = "intake", ref: str = "", source_id: str = "") -> bool:
+    """Stitch an anonymous browser visitor ID (siwasup_vid) with a submitted contact identity."""
+    raw_vid = re.sub(r"[^A-Z0-9\-]", "", str(vid or "").strip().upper())[:24]
+    if not re.match(r"^V-[A-Z0-9]{4,}$", raw_vid):
+        return False
+    clean_name = re.sub(r"[\r\n\t]+", " ", str(name or "")).strip()[:80]
+    clean_phone = re.sub(r"[^0-9+\- ]", "", str(phone or "")).strip()[:24]
+    ref_u = re.sub(r"[^A-Za-z0-9_\-]", "", str(ref or "").strip().upper())[:24]
+    if not clean_name and not clean_phone:
+        return False
+    now_dt = bkk_now()
+    now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
+    digits = re.sub(r"\D", "", clean_phone)
+    masked_phone = (f"{digits[:3]}-xxx-{digits[-4:]}" if len(digits) >= 7 else ("***" if clean_phone else ""))
+
+    with CLIENT_TRACKING_LOCK:
+        store = load_client_tracking_data()
+        visitors = store.setdefault("visitors", {})
+        root_vid = _resolve_root_visitor(visitors, raw_vid) if raw_vid in visitors else raw_vid
+        vis = visitors.setdefault(root_vid, {
+            "vid": root_vid,
+            "primary_name": "",
+            "agent_note": "",
+            "notes_by_ref": {},
+            "name_history": [],
+            "notes_history": [],
+            "refs": [],
+            "viewed_properties": [],
+            "open_count": 0,
+            "click_count": 0,
+            "first_seen_at": now_str,
+            "last_seen_at": now_str,
+            "ua_type": "web",
+            "trust_score": 25,
+            "trust_label": "🌱 ผู้เข้าชมลิงก์รวม (25%)",
+            "confirmed": False,
+            "shared_link_warning": False,
+            "merged_into": None
+        })
+        if clean_name:
+            if not vis.get("primary_name"):
+                vis["primary_name"] = clean_name
+            nh = vis.setdefault("name_history", [])
+            if clean_name not in nh:
+                nh.append(clean_name)
+        if clean_phone:
+            vis["stitched_phone"] = clean_phone
+            vis["stitched_phone_masked"] = masked_phone
+        if ref_u:
+            vis["stitched_ref"] = ref_u
+            if ref_u not in vis.setdefault("refs", []):
+                vis["refs"].append(ref_u)
+        sources = vis.setdefault("stitched_sources", [])
+        sources.insert(0, {"type": str(source)[:24], "id": str(source_id)[:40], "ref": ref_u, "at": now_str})
+        vis["stitched_sources"] = sources[:10]
+        if clean_name and clean_phone:
+            vis["confirmed"] = True
+        vis["last_seen_at"] = now_str
+        score, label = compute_visitor_trust(vis)
+        vis["trust_score"] = score
+        vis["trust_label"] = label
+        if ref_u and ref_u != "SW000":
+            _apply_lock_on_visit(visitors, root_vid, ref_u, True, now_dt)
+        _prune_old_visitors(visitors)
+        save_client_tracking_data(store)
+    return True
+
+
 def record_client_tracking_event(payload: dict) -> dict:
     raw_vid = re.sub(r"[^A-Z0-9\-]", "", str(payload.get("vid") or "").strip().upper())[:24]
     tag_token = str(payload.get("t") or "").strip()
@@ -5823,7 +5892,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     return
                 lobby = load_lobby_data()
                 acting = next((a for a in lobby.get("approved", []) if a.get("lineUserId") == s.get("sub")), None)
-                if not acting:
+                if not acting or not is_real_agent_member(acting):
                     self._send_json(403, {"error": "Forbidden"})
                     return
                 is_admin_req = is_admin_member(acting)
@@ -5843,17 +5912,23 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         lock_changed = True
                 if lock_changed:
                     save_client_tracking_data(store)
-            if not is_admin_req and req_ref:
-                ref_u = req_ref.upper()
-                vis_list = []
-                for v in visitors.values():
-                    if ref_u in [r.upper() for r in (v.get("refs") or [])]:
-                        v_safe = dict(v)
-                        v_safe["agent_note"] = (v.get("notes_by_ref") or {}).get(ref_u, "")
-                        v_safe.pop("notes_history", None)
-                        v_safe.pop("notes_by_ref", None)
-                        vis_list.append(v_safe)
-                ev_list = [e for e in events if str(e.get("ref", "")).upper() == ref_u]
+            if not is_admin_req:
+                if not req_ref:
+                    vis_list = []
+                    ev_list = []
+                else:
+                    ref_u = req_ref.upper()
+                    vis_list = []
+                    for v in visitors.values():
+                        if ref_u in [r.upper() for r in (v.get("refs") or [])]:
+                            v_safe = dict(v)
+                            v_safe["agent_note"] = (v.get("notes_by_ref") or {}).get(ref_u, "")
+                            v_safe.pop("notes_history", None)
+                            v_safe.pop("notes_by_ref", None)
+                            if str(v.get("stitched_ref") or "").upper() != ref_u:
+                                v_safe.pop("stitched_phone", None)
+                            vis_list.append(v_safe)
+                    ev_list = [e for e in events if str(e.get("ref", "")).upper() == ref_u]
             else:
                 vis_list = list(visitors.values())
                 if req_ref:
@@ -7243,6 +7318,18 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     intakes = store.setdefault("intakes", [])
                     intakes.insert(0, item)
                     save_intake_data(store)
+                if not submitted_by_line_id and payload.get("vid"):
+                    try:
+                        stitch_visitor_identity(
+                            vid=str(payload.get("vid") or ""),
+                            name=owner_name,
+                            phone=phone,
+                            source="public_consign",
+                            ref=submitted_by_ref,
+                            source_id=intake_id,
+                        )
+                    except Exception:
+                        pass
                 self._send_json(200, {"status": "success", "intake": item})
             except Exception as e:
                 self._send_json(500, {"status": "error", "message": str(e)})

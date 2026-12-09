@@ -448,6 +448,12 @@
               <span class="hidden sm:inline font-bold">เรตแบงก์</span>
             </a>
 
+            <!-- ปุ่มดูสถิติติดตามลูกค้า (Client Tracking Phase 2 - เฉพาะตัวแทนที่ล็อกอิน/แอดมิน) -->
+            <a id="btn-header-client-tracking" href="client_tracking.html" target="_blank" rel="noopener" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-emerald-500/40 text-emerald-300 items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ติดตามพฤติกรรมลูกค้ารายคน (Client Tracking)">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span class="hidden sm:inline font-bold">เช็กลูกค้า</span>
+            </a>
+
             <!-- ปุ่มกุญแจ NPA -->
             <button id="btn-header-npa-key" type="button" onclick="openNpaKeyModal()" class="h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 flex items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ระบบเบิกกุญแจ NPA & Messenger">
               <i data-lucide="key-round" class="w-3.5 h-3.5 stroke-[2] text-[#D4BC8B] shrink-0"></i>
@@ -1999,6 +2005,11 @@
           adminLobbyHeaderBtn.classList.add('hidden');
           adminLobbyHeaderBtn.classList.remove('flex');
         }
+        const trackingHeaderBtn = document.getElementById('btn-header-client-tracking');
+        if (trackingHeaderBtn) {
+          trackingHeaderBtn.classList.add('hidden');
+          trackingHeaderBtn.classList.remove('flex');
+        }
 
         const storedRef = (typeof getStoredAgentRef === 'function') ? getStoredAgentRef() : (localStorage.getItem('siwasup_referred_by') || 'SW000');
         const agentProfile = (typeof getAgentProfile === 'function') ? getAgentProfile(storedRef) : null;
@@ -2054,6 +2065,12 @@
         if (npaKeyBtn) npaKeyBtn.classList.remove('hidden');
         if (leaderboardBtn) leaderboardBtn.classList.remove('hidden');
         if (profileBtn) profileBtn.classList.remove('hidden');
+        const trackingHeaderBtn = document.getElementById('btn-header-client-tracking');
+        if (trackingHeaderBtn) {
+          const showTracking = Boolean(window._siwasupVerifiedMember || window._siwasupAdminMode);
+          trackingHeaderBtn.classList.toggle('hidden', !showTracking);
+          trackingHeaderBtn.classList.toggle('flex', showTracking);
+        }
 
         if (topBanner) {
           topBanner.classList.remove('hidden');
@@ -4407,6 +4424,7 @@
             phone,
             note,
             agent_ref: (typeof getStoredAgentRef === 'function' ? getStoredAgentRef() : ''),
+            vid: (typeof isAdminSession === 'function' && isAdminSession()) ? '' : (typeof getOrCreateSiwasupVisitorId === 'function' ? getOrCreateSiwasupVisitorId() : ''),
             _hp_website: hpWebsite
           })
         });
