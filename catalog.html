@@ -1658,6 +1658,10 @@
           : localStorage.getItem('siwasup_session');
         if (!sess) {
           syncClientToAgentSwitchButton();
+          if (typeof window.sendSiwasupClientBeacon === 'function' && !window._siwasupCatalogOpenSent) {
+            window._siwasupCatalogOpenSent = true;
+            window.sendSiwasupClientBeacon('catalog_open');
+          }
           return;
         }
         const r = await fetch('https://siwasup-cobroker-os.onrender.com/api/auth/me', {
@@ -1680,12 +1684,20 @@
             }
           }
           syncClientToAgentSwitchButton();
+          if (typeof window.sendSiwasupClientBeacon === 'function' && !window._siwasupCatalogOpenSent) {
+            window._siwasupCatalogOpenSent = true;
+            window.sendSiwasupClientBeacon('catalog_open');
+          }
           return;
         }
         const me = await r.json();
         if (me && me.status === 'approved' && me.member) {
           window._siwasupVerifiedMember = me.member;
           const isCustomerOnly = isVerifiedCustomerMember(me.member);
+          if (!isCustomerOnly) {
+            const staleChooser = document.getElementById('siwasup-agent-chooser-modal');
+            if (staleChooser) staleChooser.remove();
+          }
           const code = String(me.member.code || '').toUpperCase();
           const id = String(me.member.id || '').toLowerCase();
           window._siwasupVerifiedIsAdmin = !isCustomerOnly && (
@@ -8612,6 +8624,7 @@
     window.sendSiwasupClientBeacon = function(eventType, extra = {}) {
       try {
         if (typeof isAdminSession === 'function' && isAdminSession()) return;
+        if (window._siwasupVerifiedMember && typeof isVerifiedCustomerMember === 'function' && !isVerifiedCustomerMember(window._siwasupVerifiedMember)) return;
         if (window.currentMode && window.currentMode === 'owner') return;
 
         const params = new URLSearchParams(window.location.search);
@@ -8679,6 +8692,7 @@
 
     function _showSiwasupAgentChooserModal(vid, candidates) {
       if (window._siwasupVerifiedIsAdmin) return;
+      if (window._siwasupVerifiedMember && typeof isVerifiedCustomerMember === 'function' && !isVerifiedCustomerMember(window._siwasupVerifiedMember)) return;
       if (document.getElementById('siwasup-agent-chooser-modal')) return;
       const hqAdminRefs = new Set(['SW000', 'SW001', 'SA000', 'SA001', 'SA002']);
       const normalized = (candidates || []).map(c => {
@@ -8857,7 +8871,12 @@
         }
       }
 
-      if (typeof window.sendSiwasupClientBeacon === 'function') {
+      const hasPendingSession = Boolean(
+        (window.location.hash && window.location.hash.includes('session=')) ||
+        (typeof _siwasupSafeStorage === 'function' ? _siwasupSafeStorage('local', 'get', 'siwasup_session') : localStorage.getItem('siwasup_session'))
+      );
+      if (!hasPendingSession && typeof window.sendSiwasupClientBeacon === 'function' && !window._siwasupCatalogOpenSent) {
+        window._siwasupCatalogOpenSent = true;
         window.sendSiwasupClientBeacon('catalog_open');
       }
 
