@@ -481,8 +481,13 @@
       return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-500">หมดอายุล็อก</span>';
     }
 
-    function getRefsSummaryHtml(refs) {
-      const clean = (refs || []).map(r => String(r).trim()).filter(Boolean);
+    function getRefsSummaryHtml(refs, isConflict) {
+      const hideInternal = document.getElementById('toggle-hide-internal') && document.getElementById('toggle-hide-internal').checked;
+      let clean = (refs || []).map(r => String(r).trim()).filter(Boolean);
+      if (hideInternal && !isConflict) {
+        const externalOnly = clean.filter(r => !INTERNAL_REFS.has(r.toUpperCase()));
+        if (externalOnly.length) clean = externalOnly;
+      }
       if (!clean.length) return '<span class="text-xs text-slate-400">-</span>';
       const head = clean.slice(0, 2).map(r => `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${escapeHtml(r)}</span>`).join(' ');
       const rest = clean.length > 2 ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[11px] font-semibold">+${clean.length - 2}</span>` : '';
@@ -567,19 +572,20 @@
         const opens = Number(v.open_count || 0);
         const isStitched = Boolean(v.stitched_sources && v.stitched_sources.length);
         const isHot = clicks >= 10;
+        const isConflict = Boolean(v.lock && v.lock.status === 'conflict_pending');
 
         return `
-          <div role="button" tabindex="0" data-vid="${vid}" onclick="openDetailDrawer(this.dataset.vid)" onkeydown="if(event.key==='Enter') openDetailDrawer(this.dataset.vid)" class="grid grid-cols-12 gap-3 px-5 py-3.5 items-center hover:bg-slate-50 cursor-pointer transition">
+          <div role="button" tabindex="0" data-vid="${vid}" onclick="openDetailDrawer(this.dataset.vid)" onkeydown="if(event.key==='Enter') openDetailDrawer(this.dataset.vid)" class="grid grid-cols-12 gap-3 px-5 py-3.5 items-center hover:bg-slate-50/80 cursor-pointer transition">
             <div class="col-span-3 min-w-0">
               <div class="flex items-center gap-1.5">
                 <span class="text-xs font-bold text-slate-900 tabular-nums">#${vid}</span>
                 ${isStitched ? '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">Stitched</span>' : ''}
               </div>
-              <div class="text-sm font-medium text-slate-700 truncate" title="${fullNameAttr}">${shortName}</div>
+              <div class="text-sm font-medium text-slate-700 truncate max-w-[200px]" title="${fullNameAttr}">${shortName}</div>
             </div>
 
             <div class="col-span-2 min-w-0">
-              ${getRefsSummaryHtml(v.refs)}
+              ${getRefsSummaryHtml(v.refs, isConflict)}
             </div>
 
             <div class="col-span-3 flex items-center gap-2 flex-wrap">
@@ -591,9 +597,12 @@
               ${getLockBadgeHtml(v)}
             </div>
 
-            <div class="col-span-2 text-right">
-              <div class="text-xs font-medium text-slate-700 tabular-nums">${escapeHtml(String(v.last_seen_at || '-').slice(0, 16))}</div>
-              <div class="text-[11px] text-slate-400">${escapeHtml(v.ua_type || '-')}</div>
+            <div class="col-span-2 flex items-center justify-end gap-2 text-right">
+              <div>
+                <div class="text-xs font-medium text-slate-700 tabular-nums">${escapeHtml(String(v.last_seen_at || '-').slice(0, 16))}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(v.ua_type || '-')}</div>
+              </div>
+              <svg class="w-4 h-4 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </div>
           </div>`;
       }).join('');
@@ -605,23 +614,27 @@
         const clicks = Number(v.click_count || 0);
         const opens = Number(v.open_count || 0);
         const isHot = clicks >= 10;
+        const isConflict = Boolean(v.lock && v.lock.status === 'conflict_pending');
         return `
-          <div role="button" tabindex="0" data-vid="${vid}" onclick="openDetailDrawer(this.dataset.vid)" class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 cursor-pointer hover:bg-slate-50 transition">
+          <div role="button" tabindex="0" data-vid="${vid}" onclick="openDetailDrawer(this.dataset.vid)" class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 cursor-pointer hover:bg-slate-50/80 transition">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-bold text-slate-900 tabular-nums">#${vid}</span>
                   ${isHot ? '<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold">Hot Lead</span>' : ''}
                 </div>
-                <div class="text-sm font-semibold text-slate-800 truncate mt-0.5">${shortName}</div>
+                <div class="text-sm font-semibold text-slate-800 truncate max-w-[200px] mt-0.5">${shortName}</div>
               </div>
-              <span class="text-[11px] text-slate-400 tabular-nums shrink-0">${escapeHtml(String(v.last_seen_at || '').slice(5, 16))}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(String(v.last_seen_at || '').slice(5, 16))}</span>
+                <svg class="w-4 h-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </div>
             </div>
             <div class="flex items-center justify-between gap-2 flex-wrap">
               ${getLockBadgeHtml(v)}
               <span class="text-xs text-slate-600 tabular-nums">เปิด ${opens} / คลิก <strong>${clicks}</strong></span>
             </div>
-            <div>${getRefsSummaryHtml(v.refs)}</div>
+            <div>${getRefsSummaryHtml(v.refs, isConflict)}</div>
           </div>`;
       }).join('');
     }
