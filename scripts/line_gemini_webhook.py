@@ -5948,12 +5948,49 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 vis_list = [v for v in vis_list if v.get("vid") in group_vids]
                 ev_list = [e for e in ev_list if e.get("raw_vid") in group_vids]
             vis_list.sort(key=lambda x: x.get("last_seen_at", ""), reverse=True)
+            top_vis = vis_list[:200]
+            top_ev = ev_list[:200]
+            used_refs = set()
+            for v in top_vis:
+                for r in (v.get("refs") or []):
+                    if r:
+                        used_refs.add(str(r).strip().upper())
+                lk = v.get("lock") or {}
+                if lk.get("owner_ref"):
+                    used_refs.add(str(lk["owner_ref"]).strip().upper())
+                for c in (lk.get("conflict_candidates") or []):
+                    if c:
+                        used_refs.add(str(c).strip().upper())
+            for e in top_ev:
+                if e.get("ref"):
+                    used_refs.add(str(e["ref"]).strip().upper())
+            ref_lookup = {
+                "SW000": "ศูนย์กลางศิวาทรัพย์",
+                "SW001": "คุณกูล",
+                "SA000": "พี่ต้น (NASSTY)",
+                "SA001": "คุณบัว",
+                "STAFF": "ทีมงานภายใน",
+            }
+            try:
+                lobby_for_names = lobby if "lobby" in locals() and isinstance(lobby, dict) else load_lobby_data()
+                for m in (lobby_for_names.get("approved") or []):
+                    disp = str(m.get("nickname") or m.get("name") or "").strip()[:24]
+                    if not disp:
+                        continue
+                    for rk in (resolve_agent_ref_for_member(m), m.get("code"), m.get("agent_ref")):
+                        ru = str(rk or "").strip().upper()
+                        if ru:
+                            ref_lookup.setdefault(ru, disp)
+            except Exception:
+                pass
+            ref_names = {r: ref_lookup[r] for r in used_refs if r in ref_lookup}
             self._send_json(200, {
                 "status": "success",
                 "updated_at": updated_at,
                 "visitor_count": len(vis_list),
-                "visitors": vis_list[:200],
-                "events": ev_list[:200]
+                "visitors": top_vis,
+                "events": top_ev,
+                "ref_names": ref_names,
             })
             return
 

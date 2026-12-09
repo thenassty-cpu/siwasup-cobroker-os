@@ -234,6 +234,7 @@
       visitors: [],
       events: [],
       visitorMap: {},
+      refNames: {},
       activeTab: 'focus',
       extraFilter: '', // '', 'stitched', 'conflict', 'locked'
       drawerVid: ''
@@ -388,6 +389,7 @@
         }
         _state.visitors = Array.isArray(data.visitors) ? data.visitors : [];
         _state.events = Array.isArray(data.events) ? data.events : [];
+        _state.refNames = (data && data.ref_names && typeof data.ref_names === 'object') ? data.ref_names : {};
         _state.visitorMap = {};
         _state.visitors.forEach(v => {
           if (v && v.vid) _state.visitorMap[String(v.vid).toUpperCase()] = v;
@@ -499,6 +501,19 @@
       return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-500">หมดอายุล็อก</span>';
     }
 
+    function getRefName(ref) {
+      const ru = String(ref || '').trim().toUpperCase();
+      return _state.refNames[ru] || '';
+    }
+
+    function formatRefWithShortName(ref) {
+      const r = String(ref || '').trim();
+      const nm = getRefName(r);
+      if (nm) return `${r} (${truncateText(nm, 14)})`;
+      if (/^S\d{2,3}$/i.test(r)) return `${r} (รหัสเก่า)`;
+      return r;
+    }
+
     function getRefsSummaryHtml(refs, isConflict) {
       const hideInternal = document.getElementById('toggle-hide-internal') && document.getElementById('toggle-hide-internal').checked;
       let clean = (refs || []).map(r => String(r).trim()).filter(Boolean);
@@ -507,8 +522,12 @@
         if (externalOnly.length) clean = externalOnly;
       }
       if (!clean.length) return '<span class="text-xs text-slate-400">-</span>';
-      const head = clean.slice(0, 2).map(r => `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${escapeHtml(r)}</span>`).join(' ');
-      const rest = clean.length > 2 ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[11px] font-semibold">+${clean.length - 2}</span>` : '';
+      const head = clean.slice(0, 2).map(r => {
+        const nm = getRefName(r);
+        const tip = nm ? `${r} • ${nm}` : (/^S\d{2,3}$/i.test(r) ? `${r} • รหัสเก่า` : r);
+        return `<span title="${escapeHtml(tip)}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${escapeHtml(r)}</span>`;
+      }).join(' ');
+      const rest = clean.length > 2 ? `<span title="${escapeHtml(clean.slice(2).map(formatRefWithShortName).join(', '))}" class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[11px] font-semibold">+${clean.length - 2}</span>` : '';
       return `<div class="flex flex-wrap items-center gap-1">${head}${rest}</div>`;
     }
 
@@ -745,7 +764,7 @@
 
       const phone = v.stitched_phone || v.stitched_phone_masked || '';
       const refsHtml = (v.refs || []).length
-        ? (v.refs || []).map(r => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(r)}</span>`).join('')
+        ? (v.refs || []).map(r => `<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">${escapeHtml(formatRefWithShortName(r))}</span>`).join('')
         : '<span class="text-xs text-slate-400">ไม่มีข้อมูล Ref</span>';
 
       const propsHtml = (v.viewed_properties || []).length
@@ -813,12 +832,12 @@
         const lk = v.lock || {};
         const cands = lk.status === 'conflict_pending' ? (lk.conflict_candidates || []) : [];
         const conflictBtns = cands.map(c =>
-          `<button type="button" data-vid="${escapeHtml(key)}" data-ref="${escapeHtml(c)}" onclick="adminChooseAgent(this.dataset.vid, this.dataset.ref)" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">เลือก ${escapeHtml(c)}</button>`
+          `<button type="button" data-vid="${escapeHtml(key)}" data-ref="${escapeHtml(c)}" onclick="adminChooseAgent(this.dataset.vid, this.dataset.ref)" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition">เลือก ${escapeHtml(formatRefWithShortName(c))}</button>`
         ).join('');
         const isUnlocked = !lk.status || lk.status === 'expired';
         const assignRefs = isUnlocked ? (v.refs || []).filter(r => r && !INTERNAL_REFS.has(String(r).toUpperCase())) : [];
         const assignBtns = assignRefs.slice(0, 4).map(r =>
-          `<button type="button" data-vid="${escapeHtml(key)}" data-ref="${escapeHtml(r)}" onclick="adminAssignLock(this.dataset.vid, this.dataset.ref, 15)" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">ล็อก 15 วันให้ ${escapeHtml(r)}</button>`
+          `<button type="button" data-vid="${escapeHtml(key)}" data-ref="${escapeHtml(r)}" onclick="adminAssignLock(this.dataset.vid, this.dataset.ref, 15)" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">ล็อก 15 วันให้ ${escapeHtml(formatRefWithShortName(r))}</button>`
         ).join('');
 
         adminFooter.innerHTML = `
