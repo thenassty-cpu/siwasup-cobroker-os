@@ -1502,161 +1502,113 @@
       const perms = item.permissions || {};
       const name = (item.name || "").toLowerCase();
 
-      // 1) Tech Architect -> นิลกาฬ Onyx (#0F172A / tint #F1F5F9)
+      // 1) Tech Architect -> ดำ-เทา (#1e293b)
       if (perms.systemAdmin || role.includes("tech") || title.includes("tech") || name.includes("nassty") || name.includes("ต้น") || item.id === 'app_office_004') {
         return {
           key: 'tech',
           roleBadgeText: 'Tech Architect',
           icon: 'laptop',
-          primaryHex: '#0F172A',
-          bannerHex: '#0F172A',
-          badgeBg: '#0F172A',
-          badgeBorder: '#0F172A',
-          badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#0F172A',
-          badgeIconColor: '#C2A460',
-          titleColor: '#0F172A',
-          bottomBarHex: '#0F172A',
+          primaryHex: '#1e293b',
+          barTextHex: '#ffffff',
+          barSubBtnClass: 'bg-black/25 hover:bg-black/40 text-white',
           tintClasses: 'bg-slate-100 text-slate-800 border-slate-200',
           isLocked: true
         };
       }
 
-      // 2) Supreme EXE -> ทับทิม Ruby (#990000 / tint #FEF2F2)
+      // 2) Supreme EXE -> ส้มแดง Coral Terracotta (#e15b42)
       if (role.includes("ceo") || (role.includes("partner") && !role.includes("free agent") && !title.includes("free agent")) || role.includes("supreme") || perms.executiveAuthority || item.is_leader) {
         return {
           key: 'supreme',
           roleBadgeText: 'Supreme EXE',
           icon: 'crown',
-          primaryHex: '#990000',
-          bannerHex: '#990000',
-          badgeBg: '#990000',
-          badgeBorder: '#990000',
-          badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#7F0000',
-          badgeIconColor: '#FFFFFF',
-          titleColor: '#990000',
-          bottomBarHex: '#990000',
-          tintClasses: 'bg-red-50 text-[#990000] border-red-200',
+          primaryHex: '#e15b42',
+          barTextHex: '#ffffff',
+          barSubBtnClass: 'bg-black/20 hover:bg-black/35 text-white',
+          tintClasses: 'bg-orange-50 text-[#c2410c] border-orange-200',
           isLocked: false
         };
       }
 
-      // 3) Key Master -> ไพลิน Royal Sapphire (#1E40AF / tint #EFF6FF)
+      // 3) Key Master -> น้ำเงินกรมท่า (#014576)
       if (perms.keyboxAdmin || role.includes("viewing") || role.includes("กุญแจ") || role.includes("key") || item.is_keybox) {
         return {
           key: 'keymaster',
           roleBadgeText: 'Key Master',
           icon: 'key',
-          primaryHex: '#1E40AF',
-          bannerHex: '#1E40AF',
-          badgeBg: '#1E40AF',
-          badgeBorder: '#1E40AF',
-          badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#1E3A8A',
-          badgeIconColor: '#FFFFFF',
-          titleColor: '#1E40AF',
-          bottomBarHex: '#1E40AF',
-          tintClasses: 'bg-blue-50 text-[#1E40AF] border-blue-200',
+          primaryHex: '#014576',
+          barTextHex: '#ffffff',
+          barSubBtnClass: 'bg-black/20 hover:bg-black/35 text-white',
+          tintClasses: 'bg-blue-50 text-[#014576] border-blue-200',
           isLocked: false
         };
       }
 
-      // 4) Administrator -> มรกต Emerald (#047857 / tint #ECFDF5)
+      // 4) Administrator -> มิ้นต์ Aqua Teal (#68c4b6)
       if (perms.standardAdmin || role.includes("admin") || role.includes("ซัพพอร์ต") || role.includes("office")) {
         return {
           key: 'admin',
           roleBadgeText: 'Administrator',
           icon: 'shield-check',
-          primaryHex: '#047857',
-          bannerHex: '#047857',
-          badgeBg: '#047857',
-          badgeBorder: '#047857',
-          badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#065F46',
-          badgeIconColor: '#FFFFFF',
-          titleColor: '#047857',
-          bottomBarHex: '#047857',
-          tintClasses: 'bg-emerald-50 text-[#047857] border-emerald-200',
+          primaryHex: '#68c4b6',
+          barTextHex: '#064e3b',
+          barSubBtnClass: 'bg-white/45 hover:bg-white/70 text-[#064e3b]',
+          tintClasses: 'bg-teal-50 text-[#0f766e] border-teal-200',
           isLocked: false
         };
       }
 
-      // 5) VIP Client -> อเมทิสต์ Amethyst (#6D28D9 / tint #F5F3FF)
+      // 5) VIP Client -> ทองแชมเปญ Champagne Gold (#E5CF94)
       if (isVipClientItem(item)) {
         return {
           key: 'vip_client',
           roleBadgeText: 'VIP Client',
           icon: 'crown',
-          primaryHex: '#6D28D9',
-          bannerHex: '#6D28D9',
-          badgeBg: '#6D28D9',
-          badgeBorder: '#6D28D9',
-          badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#5B21B6',
-          badgeIconColor: '#FFFFFF',
-          titleColor: '#6D28D9',
-          bottomBarHex: '#6D28D9',
-          tintClasses: 'bg-purple-50 text-[#6D28D9] border-purple-200',
+          primaryHex: '#E5CF94',
+          barTextHex: '#4A3711',
+          barSubBtnClass: 'bg-white/45 hover:bg-white/70 text-[#4A3711]',
+          tintClasses: 'bg-[#FAF7F0] text-[#7A5E22] border-[#C2A460]/50',
           isLocked: false
         };
       }
 
-      // 6) Seller -> อำพัน Warm Amber (#B45309 / tint #FFFBEB)
+      // 6) Seller -> เขียว Teal (#0d9488)
       if (isSellerItem(item)) {
         return {
           key: 'seller',
           roleBadgeText: 'Seller (ฝากขาย)',
           icon: 'home',
-          primaryHex: '#B45309',
-          bannerHex: '#B45309',
-          badgeBg: '#B45309',
-          badgeBorder: '#B45309',
-          badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#92400E',
-          badgeIconColor: '#FFFFFF',
-          titleColor: '#B45309',
-          bottomBarHex: '#B45309',
-          tintClasses: 'bg-orange-50 text-[#B45309] border-orange-200',
+          primaryHex: '#0d9488',
+          barTextHex: '#ffffff',
+          barSubBtnClass: 'bg-black/20 hover:bg-black/35 text-white',
+          tintClasses: 'bg-teal-50 text-teal-800 border-teal-200',
           isLocked: false
         };
       }
 
-      // 7) Contract Agent -> บุษราคัม Citrine Gold (#B48A3E)
+      // 7) Contract Agent -> ชมพูพาสเทล Pink Sand (#ffa8b6)
       if (isContractAgentItem(item)) {
         return {
           key: 'contract_agent',
           roleBadgeText: 'Contract Agent',
           icon: 'award',
-          primaryHex: '#B48A3E',
-          bannerHex: '#B48A3E',
-          badgeBg: '#B48A3E',
-          badgeBorder: '#B48A3E',
-          badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#96712E',
-          badgeIconColor: '#FFFFFF',
-          titleColor: '#8A6D2F',
-          bottomBarHex: '#B48A3E',
-          tintClasses: 'bg-amber-50 text-[#8A6D2F] border-amber-200',
+          primaryHex: '#ffa8b6',
+          barTextHex: '#6e1d2c',
+          barSubBtnClass: 'bg-white/45 hover:bg-white/70 text-[#6e1d2c]',
+          tintClasses: 'bg-[#ffa8b6]/20 text-[#9e3b4f] border-[#ffa8b6]',
           isLocked: false
         };
       }
 
-      // 8) Free Agent -> โทแพซ Blue Topaz (#0369A1)
+      // 8) Free Agent -> ม่วงพาสเทล Kimberly (#786ea1)
       return {
         key: 'free_agent',
         roleBadgeText: 'Free Agent',
         icon: 'handshake',
-        primaryHex: '#0369A1',
-        bannerHex: '#0369A1',
-        badgeBg: '#0369A1',
-        badgeBorder: '#0369A1',
-        badgeTextColor: '#FFFFFF',
-        badgeIconBg: '#075985',
-        badgeIconColor: '#FFFFFF',
-        titleColor: '#0369A1',
-        bottomBarHex: '#0369A1',
-        tintClasses: 'bg-sky-50 text-[#0369A1] border-sky-200',
+        primaryHex: '#786ea1',
+        barTextHex: '#ffffff',
+        barSubBtnClass: 'bg-black/20 hover:bg-black/35 text-white',
+        tintClasses: 'bg-[#786ea1]/15 text-[#4a4269] border-[#786ea1]/40',
         isLocked: false
       };
     }
@@ -1867,7 +1819,7 @@
                 <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white flex flex-col justify-between">
                   
                   <!-- 1. FULL-WIDTH COLORED HEADER BAR -->
-                  <div class="px-4 py-2.5 flex items-center justify-between gap-2 text-white" style="background-color: ${theme.primaryHex};">
+                  <div class="px-4 py-2.5 flex items-center justify-between gap-2" style="background-color: ${theme.primaryHex}; color: ${theme.barTextHex};">
                     <div class="flex items-center gap-2 min-w-0">
                       <i data-lucide="${theme.icon}" class="w-4 h-4 shrink-0"></i>
                       <span class="text-xs sm:text-sm font-bold tracking-wide truncate">${theme.roleBadgeText}</span>
@@ -1980,15 +1932,15 @@
 
                     ${!isProtected ? `
                     <!-- Row 2: Suspend & Remove -->
-                    <div class="grid grid-cols-2 gap-1.5 mt-1.5 pt-1.5 border-t border-white/20">
+                    <div class="grid grid-cols-2 gap-1.5 mt-1.5 pt-1.5 border-t border-white/25">
                       <button type="button" onclick="suspendMember('${safeId}')" 
-                              class="bg-black/20 hover:bg-black/35 text-white text-[11px] font-medium py-1 rounded-md flex items-center justify-center gap-1.5 transition cursor-pointer"
+                              class="${theme.barSubBtnClass} text-[11px] font-medium py-1 rounded-md flex items-center justify-center gap-1.5 transition cursor-pointer"
                               title="พักงานชั่วคราว (ย้ายกลับ Pending)">
                         <i data-lucide="pause-circle" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>พักงาน</span>
                       </button>
                       <button type="button" onclick="openRevokeModal('${safeId}')" 
-                              class="bg-black/20 hover:bg-black/35 text-white text-[11px] font-medium py-1 rounded-md flex items-center justify-center gap-1.5 transition cursor-pointer">
+                              class="${theme.barSubBtnClass} text-[11px] font-medium py-1 rounded-md flex items-center justify-center gap-1.5 transition cursor-pointer">
                         <i data-lucide="user-x" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>Remove</span>
                       </button>
