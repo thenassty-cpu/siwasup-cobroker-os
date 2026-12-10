@@ -2809,8 +2809,34 @@
       const isCustomer = isVip || isSeller;
       const lockBox = document.getElementById('editCustomerLockBox');
       const scopeBox = document.getElementById('editSalesScopeBox');
+      const adminGroup = document.getElementById('editAdminPermsGroup');
       if (lockBox) lockBox.classList.toggle('hidden', !isCustomer);
       if (scopeBox) scopeBox.classList.toggle('hidden', isCustomer);
+      if (adminGroup) adminGroup.classList.toggle('hidden', isCustomer);
+    }
+
+    const ADMIN_PERM_CHECKBOX_IDS = [
+      'chk_contentEditor', 'chk_standardAdmin', 'chk_editPrice',
+      'chk_executiveAuthority', 'chk_keyboxAdmin', 'chk_leadInspector',
+      'chk_catalogCurator', 'chk_systemAdmin'
+    ];
+    function handleRoleCheckboxChange(changedKey) {
+      const cContract = document.getElementById('chk_contractAgent');
+      const cVip = document.getElementById('chk_vipClient');
+      const cSeller = document.getElementById('chk_sellerClient');
+      if (changedKey === 'vip_client' && cVip && cVip.checked) {
+        if (cSeller) cSeller.checked = false;
+        if (cContract) cContract.checked = false;
+        ADMIN_PERM_CHECKBOX_IDS.forEach(id => { const el = document.getElementById(id); if (el && !el.disabled) el.checked = false; });
+      } else if (changedKey === 'seller' && cSeller && cSeller.checked) {
+        if (cVip) cVip.checked = false;
+        if (cContract) cContract.checked = false;
+        ADMIN_PERM_CHECKBOX_IDS.forEach(id => { const el = document.getElementById(id); if (el && !el.disabled) el.checked = false; });
+      } else if (changedKey === 'contract_agent' && cContract && cContract.checked) {
+        if (cVip) cVip.checked = false;
+        if (cSeller) cSeller.checked = false;
+      }
+      syncEditModalContextBoxes();
     }
 
     function openRolePickerModal(applicantId) {
@@ -3052,7 +3078,7 @@
 
           <div class="space-y-2 text-xs">
             <label class="flex items-start gap-2.5 p-2 rounded-xl bg-[#ffa8b6]/20 hover:bg-[#ffa8b6]/30 cursor-pointer border border-[#ffa8b6]">
-              <input type="checkbox" id="chk_contractAgent" class="mt-0.5 rounded text-pink-500 focus:ring-0">
+              <input type="checkbox" id="chk_contractAgent" onchange="handleRoleCheckboxChange('contract_agent')" class="mt-0.5 rounded text-pink-500 focus:ring-0">
               <div>
                 <strong class="text-[#9e3b4f]">📑 Contract Agent (ตัวแทนสัญญาสังกัดทางการ - Pink Sand #ffa8B6)</strong>
                 <p class="text-[11px] text-[#b84a60]">ตัวแทนที่มีสัญญาแต่งตั้ง รับสิทธิ์ลีดกลางบริษัท (หากไม่ติ๊กและไม่ได้เป็น Admin/VIP/Seller จะเป็น Free Agent สีม่วง #786ea1)</p>
@@ -3060,7 +3086,7 @@
             </label>
 
             <label class="flex items-start gap-2.5 p-2 rounded-xl bg-[#FAF7F0] hover:bg-[#F3ECD8] cursor-pointer border border-[#C2A460]">
-              <input type="checkbox" id="chk_vipClient" onchange="syncEditModalContextBoxes()" class="mt-0.5 rounded text-amber-600 focus:ring-0">
+              <input type="checkbox" id="chk_vipClient" onchange="handleRoleCheckboxChange('vip_client')" class="mt-0.5 rounded text-amber-600 focus:ring-0">
               <div>
                 <strong class="text-[#7A5E22]">👑 VIP Client (ลูกค้า VIP - Champagne Gold #C2A460)</strong>
                 <p class="text-[11px] text-[#9A7B38]">ล็อกให้อยู่ในโหมดลูกค้าเท่านั้น (ซ่อนรหัสแบงก์/ค่าคอม 100%) พร้อมรองรับสิทธิ์ VIP ที่คุณกูลจะกำหนดเพิ่ม</p>
@@ -3068,7 +3094,7 @@
             </label>
 
             <label class="flex items-start gap-2.5 p-2 rounded-xl bg-teal-50/70 hover:bg-teal-100/70 cursor-pointer border border-teal-400">
-              <input type="checkbox" id="chk_sellerClient" onchange="syncEditModalContextBoxes()" class="mt-0.5 rounded text-teal-600 focus:ring-0">
+              <input type="checkbox" id="chk_sellerClient" onchange="handleRoleCheckboxChange('seller')" class="mt-0.5 rounded text-teal-600 focus:ring-0">
               <div>
                 <strong class="text-teal-900">🏠 Seller (ลูกค้าฝากขายบ้าน - Teal #0d9488)</strong>
                 <p class="text-[11px] text-teal-700">เจ้าของทรัพย์ที่ลงทะเบียนฝากขายบ้าน (ล็อกให้อยู่ในโหมดลูกค้า ซ่อนข้อมูลหลังบ้าน 100%)</p>
@@ -3092,6 +3118,7 @@
               <p class="text-[10px] text-emerald-700">ใช้สำหรับล็อกลูกค้า VIP / Seller ให้เป็นเคสของเซลประจำออฟฟิศหรือตัวแทนผู้ดูแลโดยตรง</p>
             </div>
 
+            <div id="editAdminPermsGroup" class="space-y-2">
             <label class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 hover:bg-slate-100 cursor-pointer border border-slate-200">
               <input type="checkbox" id="chk_contentEditor" class="mt-0.5 rounded text-pink-600 focus:ring-0">
               <div>
@@ -3155,6 +3182,7 @@
                 <p class="text-[11px] text-rose-700">คุม Render Cloud, LINE Webhook API, ฐานข้อมูล (คุณต้น)</p>
               </div>
             </label>
+            </div>
           </div>
         </div>
       </div>
