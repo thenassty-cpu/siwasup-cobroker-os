@@ -135819,10 +135819,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_028_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7f0c44c7cdb070b588.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_028_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_028_G01_P02.jpg"
+      "https://assets.siwasup.com/alpha_images/7f0c44c7cdb070b588.jpg",
+      "https://assets.siwasup.com/alpha_images/ac6d44628f7aa3eb18.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้นทาวน์ ศรีนครินทร์ – สุขุมวิท\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 19 ตร.ว.\nพื้นที่ใช้สอย: 110 ตร.ม.",
     "specs": {
@@ -135848,12 +135848,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/SCB01_05_016_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/27b7335d3ce2c01e8c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SCB01_05_016_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SCB01_05_016_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SCB01_05_016_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SCB01_05_016_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/27b7335d3ce2c01e8c.jpg",
+      "https://assets.siwasup.com/alpha_images/fbe7d93b0519d03b4e.jpg",
+      "https://assets.siwasup.com/alpha_images/5437e759fc145ffccd.jpg",
+      "https://assets.siwasup.com/alpha_images/5987c973adc96ad48d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น คาซ่าวิลล์ บางใหญ่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 50.6 ตร.ว.\nพื้นที่ใช้สอย: 165 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนาภิเษก ประมาณ 3,300 เมตร",
     "specs": {
@@ -135879,10 +135879,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_015_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d53f9103abd1f8d18a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_015_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_015_G01_.jpg"
+      "https://assets.siwasup.com/alpha_images/d53f9103abd1f8d18a.jpg",
+      "https://assets.siwasup.com/alpha_images/62927cea7d784b3e32.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ศุภาลัย ไพรด์ บางนา-วงแหวน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 21.4 ตร.ว.\nพื้นที่ใช้สอย: 138.7 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนถนนกาญจนาภิเษก 39 ประมาณ 600 เมตร",
     "specs": {
@@ -135908,20 +135908,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6d2a99aea14235ee6c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_010_G01_P12-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/6d2a99aea14235ee6c.jpg",
+      "https://assets.siwasup.com/alpha_images/c1caff5936f164a067.jpg",
+      "https://assets.siwasup.com/alpha_images/9a3893d3fc196a4185.jpg",
+      "https://assets.siwasup.com/alpha_images/3d831ced8f6771a5aa.jpg",
+      "https://assets.siwasup.com/alpha_images/e8333a30287b277b58.jpg",
+      "https://assets.siwasup.com/alpha_images/6f144f1e63d8fa4050.jpg",
+      "https://assets.siwasup.com/alpha_images/2e3e77ebb581b46618.jpg",
+      "https://assets.siwasup.com/alpha_images/609e0ad6a48dc86a32.jpg",
+      "https://assets.siwasup.com/alpha_images/a0106a8310c752cb7f.jpg",
+      "https://assets.siwasup.com/alpha_images/09c6bde87c305e8c32.jpg",
+      "https://assets.siwasup.com/alpha_images/c129c9f5ef58a6fc04.jpg",
+      "https://assets.siwasup.com/alpha_images/6fcd4f1bf1f45eda35.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ศุภาลัย พาร์ควิลล์ วงแหวน-ราชพฤกษ์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 68.5 ตร.ว.\nพื้นที่ใช้สอย: 160 ตร.ม.",
     "specs": {
@@ -135949,13 +135949,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/SCB01_01_039_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0499d781077eb087ff.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/SCB01_01_039_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_039_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_039_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/SCB01_01_039_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/SCB01_01_039_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0499d781077eb087ff.jpg",
+      "https://assets.siwasup.com/alpha_images/65232df9a95d4751ec.jpg",
+      "https://assets.siwasup.com/alpha_images/2b4fa091ca5a1041b1.jpg",
+      "https://assets.siwasup.com/alpha_images/30dbb10d62bf4a1237.jpg",
+      "https://assets.siwasup.com/alpha_images/dbf415dddd7111c063.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะคัลเลอร์ส วงแหวน-รามอินทรา 2 เฟส 4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 24.2 ตร.ว.\nพื้นที่ใช้สอย: 112 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสุเหร่าคลองหนึ่ง ประมาณ 400 เมตร",
     "specs": {
@@ -135983,29 +135983,29 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7661f86672ff8515d6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P20.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_112_G01_P21.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZB_112_G01_P918.jpg"
+      "https://assets.siwasup.com/alpha_images/7661f86672ff8515d6.jpg",
+      "https://assets.siwasup.com/alpha_images/d8b053cccfbce52567.jpg",
+      "https://assets.siwasup.com/alpha_images/9d4a67cdcb6f35b08a.jpg",
+      "https://assets.siwasup.com/alpha_images/98114e6bcb781592f6.jpg",
+      "https://assets.siwasup.com/alpha_images/046573413a5530ab64.jpg",
+      "https://assets.siwasup.com/alpha_images/65aa5dd4116b3905c4.jpg",
+      "https://assets.siwasup.com/alpha_images/d1048f4d6d808b2233.jpg",
+      "https://assets.siwasup.com/alpha_images/dc7bf9370b4ed4177f.jpg",
+      "https://assets.siwasup.com/alpha_images/36eb52ada8604097a3.jpg",
+      "https://assets.siwasup.com/alpha_images/e90074a7a6132f02f0.jpg",
+      "https://assets.siwasup.com/alpha_images/70fb94ddb8628d44a6.jpg",
+      "https://assets.siwasup.com/alpha_images/ffc49f0876a1bae77e.jpg",
+      "https://assets.siwasup.com/alpha_images/c971770c99e2713689.jpg",
+      "https://assets.siwasup.com/alpha_images/b6d30120b55435f179.jpg",
+      "https://assets.siwasup.com/alpha_images/1d4b13576d3addada3.jpg",
+      "https://assets.siwasup.com/alpha_images/01b3ffb1a0a05b2d11.jpg",
+      "https://assets.siwasup.com/alpha_images/ebfe0b96d9799756e3.jpg",
+      "https://assets.siwasup.com/alpha_images/f0dab350e6dfd5f81e.jpg",
+      "https://assets.siwasup.com/alpha_images/39b64a2f77c1bdbf96.jpg",
+      "https://assets.siwasup.com/alpha_images/89516428d0027c90bd.jpg",
+      "https://assets.siwasup.com/alpha_images/b5bbc011970af4cf6d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น บ้านฟ้าปิยะรมย์ เฟส 9 (เลค & พาร์ค)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 63 ตร.ว.\nพื้นที่ใช้สอย: 215.6 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนลำลูกกา ประมาณ 1.595 กม.",
     "specs": {
@@ -136033,33 +136033,33 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/52d85d06829711da97.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_192_G01_P20-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_192_G01_P21-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_192_G01_P22-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_192_G01_P23-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_192_G01_P24-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_192_G01_P25-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/52d85d06829711da97.jpg",
+      "https://assets.siwasup.com/alpha_images/bb86f0503af4efba7a.jpg",
+      "https://assets.siwasup.com/alpha_images/0243fdba6e56de60d7.jpg",
+      "https://assets.siwasup.com/alpha_images/770e230caaf2da2203.jpg",
+      "https://assets.siwasup.com/alpha_images/fc6df6633c398d0683.jpg",
+      "https://assets.siwasup.com/alpha_images/b66b2e8d88d332bf19.jpg",
+      "https://assets.siwasup.com/alpha_images/d76c9bf06534ed8f13.jpg",
+      "https://assets.siwasup.com/alpha_images/ff1f5a5f60b2799397.jpg",
+      "https://assets.siwasup.com/alpha_images/b691a3f11f41136e88.jpg",
+      "https://assets.siwasup.com/alpha_images/8edd4d87602cf9190e.jpg",
+      "https://assets.siwasup.com/alpha_images/bd32f4952ac19e884e.jpg",
+      "https://assets.siwasup.com/alpha_images/9c3e29a47e0430b15b.jpg",
+      "https://assets.siwasup.com/alpha_images/19b8ef606227c0c291.jpg",
+      "https://assets.siwasup.com/alpha_images/70447f73dd249c1984.jpg",
+      "https://assets.siwasup.com/alpha_images/4fe61ad25c2b54bf75.jpg",
+      "https://assets.siwasup.com/alpha_images/4dadf448218a5faafb.jpg",
+      "https://assets.siwasup.com/alpha_images/bcda15a73991621931.jpg",
+      "https://assets.siwasup.com/alpha_images/7d595d77eb23efd28b.jpg",
+      "https://assets.siwasup.com/alpha_images/119e5d803bb457ea27.jpg",
+      "https://assets.siwasup.com/alpha_images/8cffe16b9c39a76ab0.jpg",
+      "https://assets.siwasup.com/alpha_images/69bef8cffe43de060f.jpg",
+      "https://assets.siwasup.com/alpha_images/a73265aee00c1c344a.jpg",
+      "https://assets.siwasup.com/alpha_images/883331c48cd2453915.jpg",
+      "https://assets.siwasup.com/alpha_images/818db5428c9019405a.jpg",
+      "https://assets.siwasup.com/alpha_images/116117758e09c5a1f8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 งาน 49 ตร.วา อ.เมืองปทุมธานี จ.ปทุมธานี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 149 ตร.ว.\nพื้นที่ใช้สอย: 592.5 ตร.ม.\nจุดเด่น / การเดินทาง: ในซอยบ้านกระแชง 10 ห่างจากถนนวัดเสด็จ ประมาณ 96 เมตร",
     "specs": {
@@ -136087,19 +136087,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bc12783d8fc3f6061d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0519_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0519_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0519_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0519_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bc12783d8fc3f6061d.jpg",
+      "https://assets.siwasup.com/alpha_images/0244aa19120e0bbc87.jpg",
+      "https://assets.siwasup.com/alpha_images/6b56d057f96535f7d0.jpg",
+      "https://assets.siwasup.com/alpha_images/7e4fe31d424a952bd8.jpg",
+      "https://assets.siwasup.com/alpha_images/379145d718597c55bf.jpg",
+      "https://assets.siwasup.com/alpha_images/a37f3d85fe83bafbca.jpg",
+      "https://assets.siwasup.com/alpha_images/5f6f4a28a2d36a7cbf.jpg",
+      "https://assets.siwasup.com/alpha_images/c91126e440bad528a7.jpg",
+      "https://assets.siwasup.com/alpha_images/61c57390063c3d7b8b.jpg",
+      "https://assets.siwasup.com/alpha_images/9fb3528d6ea0469d65.jpg",
+      "https://assets.siwasup.com/alpha_images/f2b2ac9db115d53980.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พฤกษา วิลเลจ 35\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 53.1 ตร.ว.\nพื้นที่ใช้สอย: 221.95 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองสาม ประมาณ 400 เมตร",
     "specs": {
@@ -136127,19 +136127,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cae5685a79a7cddd99.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_090_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/cae5685a79a7cddd99.jpg",
+      "https://assets.siwasup.com/alpha_images/cfe615ee390953831d.jpg",
+      "https://assets.siwasup.com/alpha_images/7e6db22485a3372f7b.jpg",
+      "https://assets.siwasup.com/alpha_images/9b03c2b13e5e6d591a.jpg",
+      "https://assets.siwasup.com/alpha_images/5501642d5da617a592.jpg",
+      "https://assets.siwasup.com/alpha_images/362a1f87c374874b37.jpg",
+      "https://assets.siwasup.com/alpha_images/8cf952b327da829f86.jpg",
+      "https://assets.siwasup.com/alpha_images/29b7d69d468e1fabe8.jpg",
+      "https://assets.siwasup.com/alpha_images/9805809218476912c2.jpg",
+      "https://assets.siwasup.com/alpha_images/2bb9e5f6c1b9c35a90.jpg",
+      "https://assets.siwasup.com/alpha_images/0b01dc2bacc050d5ee.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ธัญญาภิรมย์ แกรนด์วิลล์ คลอง 7\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 52 ตร.ว.\nพื้นที่ใช้สอย: 133 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนถนนรังสิต - นครนายก (ทล.305) ประมาณ 300 เมตร",
     "specs": {
@@ -136167,27 +136167,27 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ff23d53039402211e8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_060_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_060_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ff23d53039402211e8.jpg",
+      "https://assets.siwasup.com/alpha_images/81b761a3f2ae01274d.jpg",
+      "https://assets.siwasup.com/alpha_images/303a48ffa260d84bac.jpg",
+      "https://assets.siwasup.com/alpha_images/6bcb3d96928b5d2fd7.jpg",
+      "https://assets.siwasup.com/alpha_images/bc23f31527e686027b.jpg",
+      "https://assets.siwasup.com/alpha_images/c2117d4917e83cbbf9.jpg",
+      "https://assets.siwasup.com/alpha_images/5bbedc3e1e335f5f38.jpg",
+      "https://assets.siwasup.com/alpha_images/ef55e5a05a28b6e2e5.jpg",
+      "https://assets.siwasup.com/alpha_images/7fd2e219bab41b09fa.jpg",
+      "https://assets.siwasup.com/alpha_images/e86a726c20398c5223.jpg",
+      "https://assets.siwasup.com/alpha_images/4dc23a8e9ba88ad455.jpg",
+      "https://assets.siwasup.com/alpha_images/41c70cf904437905fa.jpg",
+      "https://assets.siwasup.com/alpha_images/16ce09dcf93c3d7bff.jpg",
+      "https://assets.siwasup.com/alpha_images/af7e327cea1776bff8.jpg",
+      "https://assets.siwasup.com/alpha_images/4c8e8e85b7f37138a1.jpg",
+      "https://assets.siwasup.com/alpha_images/3d0f6c1a30e60edb0d.jpg",
+      "https://assets.siwasup.com/alpha_images/93ee61e9a09122c26a.jpg",
+      "https://assets.siwasup.com/alpha_images/f0f3cad1c03ff4bf62.jpg",
+      "https://assets.siwasup.com/alpha_images/7c4374cc43c0c9f251.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ภัทรีดา อเวนิว รังสิต-คลอง 2/2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 53.9 ตร.ว.\nพื้นที่ใช้สอย: 144.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองสองฝั่งตะวันตก ประมาณ 200 เมตร",
     "specs": {
@@ -136215,28 +136215,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7cf165e7c2f61dcc10.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P17-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7cf165e7c2f61dcc10.jpg",
+      "https://assets.siwasup.com/alpha_images/e0540703dfcc544f8e.jpg",
+      "https://assets.siwasup.com/alpha_images/4508a611f8890bd1e6.jpg",
+      "https://assets.siwasup.com/alpha_images/f6927a12f919f7d96c.jpg",
+      "https://assets.siwasup.com/alpha_images/025ae3e1fb3f8cf2d9.jpg",
+      "https://assets.siwasup.com/alpha_images/39833e6658e6231c25.jpg",
+      "https://assets.siwasup.com/alpha_images/b06195ef36475a5663.jpg",
+      "https://assets.siwasup.com/alpha_images/867c4a2c27ae608656.jpg",
+      "https://assets.siwasup.com/alpha_images/c3cacee278ecf15308.jpg",
+      "https://assets.siwasup.com/alpha_images/2386a1535e44067a6b.jpg",
+      "https://assets.siwasup.com/alpha_images/0ab6e8312165010a7b.jpg",
+      "https://assets.siwasup.com/alpha_images/6a9e004cf0099925a0.jpg",
+      "https://assets.siwasup.com/alpha_images/8649a2b1c34be00b9d.jpg",
+      "https://assets.siwasup.com/alpha_images/d52bd6c34e1297fd4b.jpg",
+      "https://assets.siwasup.com/alpha_images/d1a45030f97aec6edf.jpg",
+      "https://assets.siwasup.com/alpha_images/66c23e2ecad7a5d00d.jpg",
+      "https://assets.siwasup.com/alpha_images/f95f766e64d19292e2.jpg",
+      "https://assets.siwasup.com/alpha_images/5a9deaef76feec702a.jpg",
+      "https://assets.siwasup.com/alpha_images/5895477bdc9fb9f6e4.jpg",
+      "https://assets.siwasup.com/alpha_images/adaab54d34110a8f2b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น อินนิซิโอ รังสิต-คลอง 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 54 ตร.ว.\nพื้นที่ใช้สอย: 154.75 ตร.ม.",
     "specs": {
@@ -136264,18 +136264,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_184_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/afb7e036bf39073e45.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_184_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_184_G01_P02-1154x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_184_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_184_G01_P04-1197x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_184_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_184_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_184_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_184_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_184_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_184_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/afb7e036bf39073e45.jpg",
+      "https://assets.siwasup.com/alpha_images/8272aa14170573d5f9.jpg",
+      "https://assets.siwasup.com/alpha_images/eea30efcb9f8b9020b.jpg",
+      "https://assets.siwasup.com/alpha_images/97373723d8289af250.jpg",
+      "https://assets.siwasup.com/alpha_images/b1b6dd46b2f18bb4c8.jpg",
+      "https://assets.siwasup.com/alpha_images/1ac7fcd81c098b7c6f.jpg",
+      "https://assets.siwasup.com/alpha_images/309456bfd9bded55e0.jpg",
+      "https://assets.siwasup.com/alpha_images/7e753cb1c197541f18.jpg",
+      "https://assets.siwasup.com/alpha_images/dcd13c1f306f4a7789.jpg",
+      "https://assets.siwasup.com/alpha_images/1eb9aae06427ef4652.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ศุภกัญญา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 84 ตร.ว.\nพื้นที่ใช้สอย: 169 ตร.ม.\nจุดเด่น / การเดินทาง: ถนนคลองสิบสองล่าง-บ้านคลองหกวา ประมาณ 193 เมตร",
     "specs": {
@@ -136303,18 +136303,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P01-1169x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4de559e35f3209af57.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P01-1169x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_177_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4de559e35f3209af57.jpg",
+      "https://assets.siwasup.com/alpha_images/d284c42a9136891119.jpg",
+      "https://assets.siwasup.com/alpha_images/b43857ef8d9c09cda6.jpg",
+      "https://assets.siwasup.com/alpha_images/6f8d2be8067db48955.jpg",
+      "https://assets.siwasup.com/alpha_images/02af4f0d3fe86bf6c4.jpg",
+      "https://assets.siwasup.com/alpha_images/86f803784d2edb2086.jpg",
+      "https://assets.siwasup.com/alpha_images/23ee9bf7ffa6e723e3.jpg",
+      "https://assets.siwasup.com/alpha_images/1b0bc007c4b682b981.jpg",
+      "https://assets.siwasup.com/alpha_images/67373d128553371263.jpg",
+      "https://assets.siwasup.com/alpha_images/12c5af1cfd07010a57.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะ ไพร์ด รังสิต – คลอง 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 38.5 ตร.ว.\nพื้นที่ใช้สอย: 123.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรังสิต - นครนายก ประมาณ 666 เมตร",
     "specs": {
@@ -136342,26 +136342,26 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_165_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c2931bfa1273c5c303.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_165_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_165_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_165_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_165_G01_P04-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_165_G01_P05-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_165_G01_P06-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_165_G01_P07-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P11-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P12-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P14-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_165_G01_P17-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_165_G01_S01-717x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c2931bfa1273c5c303.jpg",
+      "https://assets.siwasup.com/alpha_images/5e2b5930ebeb16241c.jpg",
+      "https://assets.siwasup.com/alpha_images/7f4874e1ed6e469fc4.jpg",
+      "https://assets.siwasup.com/alpha_images/438fa44eac10a46d8d.jpg",
+      "https://assets.siwasup.com/alpha_images/7c58d8010f9ffa8ac0.jpg",
+      "https://assets.siwasup.com/alpha_images/b2fb93fda48907ab94.jpg",
+      "https://assets.siwasup.com/alpha_images/19abbf2177935c977d.jpg",
+      "https://assets.siwasup.com/alpha_images/880292366aa052acb1.jpg",
+      "https://assets.siwasup.com/alpha_images/eaa7ceec64847de017.jpg",
+      "https://assets.siwasup.com/alpha_images/50e86e0cdd6f3dd72a.jpg",
+      "https://assets.siwasup.com/alpha_images/406e7f74d24035f58c.jpg",
+      "https://assets.siwasup.com/alpha_images/94d47b7b4da35c0789.jpg",
+      "https://assets.siwasup.com/alpha_images/04ab79bf459cba388f.jpg",
+      "https://assets.siwasup.com/alpha_images/ce6d7f25fe21a8d5bf.jpg",
+      "https://assets.siwasup.com/alpha_images/29e4f509025585bf14.jpg",
+      "https://assets.siwasup.com/alpha_images/5c57dbd9460b4bcf46.jpg",
+      "https://assets.siwasup.com/alpha_images/f01e928bf228250efd.jpg",
+      "https://assets.siwasup.com/alpha_images/f792d044e31c4ce511.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ภัสสร เพรสทีจ รังสิต-คลอง 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 59.8 ตร.ว.\nพื้นที่ใช้สอย: 262.5 ตร.ม.",
     "specs": {
@@ -136389,19 +136389,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3fdeba60e1735dfc3b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_132_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_132_G01_S01-1127x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3fdeba60e1735dfc3b.jpg",
+      "https://assets.siwasup.com/alpha_images/4e8002460a852017f1.jpg",
+      "https://assets.siwasup.com/alpha_images/dedf8c7be868014f22.jpg",
+      "https://assets.siwasup.com/alpha_images/ba0144e9db78cd591a.jpg",
+      "https://assets.siwasup.com/alpha_images/c53957f372e1ba0800.jpg",
+      "https://assets.siwasup.com/alpha_images/c77d64ffaa5dc0ce52.jpg",
+      "https://assets.siwasup.com/alpha_images/3e9e93ba660f92e6ad.jpg",
+      "https://assets.siwasup.com/alpha_images/f68de8f2d8ee78a288.jpg",
+      "https://assets.siwasup.com/alpha_images/a43f471e32c58d4fac.jpg",
+      "https://assets.siwasup.com/alpha_images/1204aecb278d0cdf72.jpg",
+      "https://assets.siwasup.com/alpha_images/6789b62e5bc8884695.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เซนโทร รังสิต\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 52.1 ตร.ว.\nพื้นที่ใช้สอย: 144 ตร.ม.",
     "specs": {
@@ -136427,21 +136427,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7482382b276de3b51c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_115_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_115_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_115_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_115_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7482382b276de3b51c.jpg",
+      "https://assets.siwasup.com/alpha_images/d40ca46e19f12edd92.jpg",
+      "https://assets.siwasup.com/alpha_images/7cad0e4b8f620729e8.jpg",
+      "https://assets.siwasup.com/alpha_images/ccf573842619a8c639.jpg",
+      "https://assets.siwasup.com/alpha_images/8d0665529359dc3f65.jpg",
+      "https://assets.siwasup.com/alpha_images/86d850c69af5c01aaa.jpg",
+      "https://assets.siwasup.com/alpha_images/0c17613731c28b7621.jpg",
+      "https://assets.siwasup.com/alpha_images/ee4a7d56b94c6a435c.jpg",
+      "https://assets.siwasup.com/alpha_images/648982d9082260a0ce.jpg",
+      "https://assets.siwasup.com/alpha_images/759fac812cd01a4c5c.jpg",
+      "https://assets.siwasup.com/alpha_images/be8b20adc2279a8070.jpg",
+      "https://assets.siwasup.com/alpha_images/117b2972b7fea39b97.jpg",
+      "https://assets.siwasup.com/alpha_images/43b3396515edbb675b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น วราบดินทร์ รังสิต-คลอง 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 55.8 ตร.ว.\nพื้นที่ใช้สอย: 110.39 ตร.ม.",
     "specs": {
@@ -136469,16 +136469,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/96484da85cd1586af4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P05-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P06-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P07-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_104_G01_P08-964x800.jpg"
+      "https://assets.siwasup.com/alpha_images/96484da85cd1586af4.jpg",
+      "https://assets.siwasup.com/alpha_images/cecd9fce4d4f85c596.jpg",
+      "https://assets.siwasup.com/alpha_images/2cac6b4e6424107c19.jpg",
+      "https://assets.siwasup.com/alpha_images/950b0611c987228921.jpg",
+      "https://assets.siwasup.com/alpha_images/8ca536ef4f14e68e66.jpg",
+      "https://assets.siwasup.com/alpha_images/24fc8660e1909c7ca7.jpg",
+      "https://assets.siwasup.com/alpha_images/f66541523405f3a1fc.jpg",
+      "https://assets.siwasup.com/alpha_images/44931202fa40c9a67b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น อินนิซิโอ 2 รังสิต-คลอง 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 51 ตร.ว.\nพื้นที่ใช้สอย: 104 ตร.ม.",
     "specs": {
@@ -136506,19 +136506,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_122_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a5eabe8fd6fd30c4ce.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_122_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_122_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_122_G02_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_122_G02_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_122_G02_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_122_G02_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_122_G02_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_122_G02_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_122_G02_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_122_G02_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_122_G02_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/a5eabe8fd6fd30c4ce.jpg",
+      "https://assets.siwasup.com/alpha_images/353951c1028c7f9c67.jpg",
+      "https://assets.siwasup.com/alpha_images/4aef0af7aef9c4acc7.jpg",
+      "https://assets.siwasup.com/alpha_images/61767c1ab87754b7a9.jpg",
+      "https://assets.siwasup.com/alpha_images/e220a7313932a0998d.jpg",
+      "https://assets.siwasup.com/alpha_images/7f2c8b19d091145166.jpg",
+      "https://assets.siwasup.com/alpha_images/fbd94e1b05a515d120.jpg",
+      "https://assets.siwasup.com/alpha_images/f6d96b736831bed6c4.jpg",
+      "https://assets.siwasup.com/alpha_images/0f04d69550e8402639.jpg",
+      "https://assets.siwasup.com/alpha_images/d3444f55902e52e6cd.jpg",
+      "https://assets.siwasup.com/alpha_images/21965fd83f42dc01b4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะวัน พลัส ดี คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 32.72 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนหัวหมาก ประมาณ 580 เมตร",
     "specs": {
@@ -136546,15 +136546,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจตุจักร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_024_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1f865ab3634fef755a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_024_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZF_024_G01_P02-1093x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZF_024_G01_P06-1089x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZF_024_G01_P07-1094x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZF_024_G01_P08-1084x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/ZF_024_G01_P09-1079x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/ZF_024_G01_P10.jpg"
+      "https://assets.siwasup.com/alpha_images/1f865ab3634fef755a.jpg",
+      "https://assets.siwasup.com/alpha_images/7b7edd122c2187605f.jpg",
+      "https://assets.siwasup.com/alpha_images/d4207713b8cc42fd5b.jpg",
+      "https://assets.siwasup.com/alpha_images/50b7ac3f7d07bd6de8.jpg",
+      "https://assets.siwasup.com/alpha_images/51d67e6d7c0c80f069.jpg",
+      "https://assets.siwasup.com/alpha_images/5924b414aef84f9c9c.jpg",
+      "https://assets.siwasup.com/alpha_images/6993f5ceebb34d475c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แอด บีทีเอส เรสซิเด้นซ์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตจตุจักร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 32.79 ตร.ม.",
     "specs": {
@@ -136582,26 +136582,26 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสาน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6a4723f933f7972e1b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P10-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P14-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_068_G01_P17.jpg"
+      "https://assets.siwasup.com/alpha_images/6a4723f933f7972e1b.jpg",
+      "https://assets.siwasup.com/alpha_images/a0b8f22c71a2f2da4d.jpg",
+      "https://assets.siwasup.com/alpha_images/63f7da140a5cb6d1b1.jpg",
+      "https://assets.siwasup.com/alpha_images/0d6eb406ab065fb6ec.jpg",
+      "https://assets.siwasup.com/alpha_images/88dfa729afc89a79e3.jpg",
+      "https://assets.siwasup.com/alpha_images/6d74b472442941e7f3.jpg",
+      "https://assets.siwasup.com/alpha_images/506b757a0eebfe1153.jpg",
+      "https://assets.siwasup.com/alpha_images/d3113c053f205dc700.jpg",
+      "https://assets.siwasup.com/alpha_images/b4f7c778c239b56a3b.jpg",
+      "https://assets.siwasup.com/alpha_images/9a967a074ac4ee7aa1.jpg",
+      "https://assets.siwasup.com/alpha_images/071732967f4fd7d386.jpg",
+      "https://assets.siwasup.com/alpha_images/cb94a90b21c5f38da9.jpg",
+      "https://assets.siwasup.com/alpha_images/d1172a5dd0d1cd0e1a.jpg",
+      "https://assets.siwasup.com/alpha_images/64edca797d2166f043.jpg",
+      "https://assets.siwasup.com/alpha_images/dc193c73ee52d8680e.jpg",
+      "https://assets.siwasup.com/alpha_images/09102f6a3c72171556.jpg",
+      "https://assets.siwasup.com/alpha_images/b064f23a7ea3960d7c.jpg",
+      "https://assets.siwasup.com/alpha_images/5170f250bcb8dfec2b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไอดีโอ โมบิ สาทร\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตคลองสาน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 61.29 ตร.ม.",
     "specs": {
@@ -136627,17 +136627,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตประเวศ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8e6731e5079dfce259.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_S01-818x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_147_G01_S02-816x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8e6731e5079dfce259.jpg",
+      "https://assets.siwasup.com/alpha_images/c8f0a95bb4bfb41900.jpg",
+      "https://assets.siwasup.com/alpha_images/fad20d3719dc93bd5d.jpg",
+      "https://assets.siwasup.com/alpha_images/48dc73caa0fc25a8c1.jpg",
+      "https://assets.siwasup.com/alpha_images/4e898e1d127f314d66.jpg",
+      "https://assets.siwasup.com/alpha_images/d46a5eec2e910d4219.jpg",
+      "https://assets.siwasup.com/alpha_images/e333a3924d91a0775d.jpg",
+      "https://assets.siwasup.com/alpha_images/952c128fd5c94def38.jpg",
+      "https://assets.siwasup.com/alpha_images/e26ab31de10e83681e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด อิลีเม้นท์ ศรีนครินทร์ 3\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตประเวศ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 54.94 ตร.ม.",
     "specs": {
@@ -136665,17 +136665,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางนา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_110_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f3b8ed893ac2bb93de.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_110_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P08-1099x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_110_G01_P09.jpg"
+      "https://assets.siwasup.com/alpha_images/f3b8ed893ac2bb93de.jpg",
+      "https://assets.siwasup.com/alpha_images/c92ebc73e2e4af086b.jpg",
+      "https://assets.siwasup.com/alpha_images/e4423ac03a04ab9a29.jpg",
+      "https://assets.siwasup.com/alpha_images/5f3d3b1b5e5f25e84f.jpg",
+      "https://assets.siwasup.com/alpha_images/d066a9de933a7acb3a.jpg",
+      "https://assets.siwasup.com/alpha_images/bab005b1d197637fd7.jpg",
+      "https://assets.siwasup.com/alpha_images/9018968d5835e6b4c1.jpg",
+      "https://assets.siwasup.com/alpha_images/be1b75644e857798a0.jpg",
+      "https://assets.siwasup.com/alpha_images/3d1aa21f9df17f553d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ดิ เอ็กซ์เซล ไฮบริด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางนา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.48 ตร.ม.",
     "specs": {
@@ -136703,15 +136703,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางนา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/32fc5435a3be09de26.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_094_G01_P07-964x800.jpg"
+      "https://assets.siwasup.com/alpha_images/32fc5435a3be09de26.jpg",
+      "https://assets.siwasup.com/alpha_images/6e95e11c4559391e6e.jpg",
+      "https://assets.siwasup.com/alpha_images/810226a08a87b51a04.jpg",
+      "https://assets.siwasup.com/alpha_images/7aebce0e99362ccf34.jpg",
+      "https://assets.siwasup.com/alpha_images/61613008e1409258d3.jpg",
+      "https://assets.siwasup.com/alpha_images/c386e3d47edce31a14.jpg",
+      "https://assets.siwasup.com/alpha_images/a61f3a7a91787575e4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด วิลล่าลาซาล สุขุมวิท 105\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางนา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 26.22 ตร.ม.",
     "specs": {
@@ -136739,20 +136739,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางนา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9fd1a1644e4e5083a7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZA_079_G01_P12-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9fd1a1644e4e5083a7.jpg",
+      "https://assets.siwasup.com/alpha_images/e3d6482ce7477fb006.jpg",
+      "https://assets.siwasup.com/alpha_images/45ac6ac98dda90e089.jpg",
+      "https://assets.siwasup.com/alpha_images/353ee48a73e24d5fd0.jpg",
+      "https://assets.siwasup.com/alpha_images/4d7342ee6655d80445.jpg",
+      "https://assets.siwasup.com/alpha_images/68b72f3832a6935e65.jpg",
+      "https://assets.siwasup.com/alpha_images/1aed8e8e5247eb3167.jpg",
+      "https://assets.siwasup.com/alpha_images/0162332f6366e168d8.jpg",
+      "https://assets.siwasup.com/alpha_images/8ac3554b8a59db2b57.jpg",
+      "https://assets.siwasup.com/alpha_images/a7830e4d8d78bd07ec.jpg",
+      "https://assets.siwasup.com/alpha_images/1cb5aeefb389814e01.jpg",
+      "https://assets.siwasup.com/alpha_images/bfab83b0dfcde1b138.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แมนฮัตตัน พาร์ค เรสซิเด้นท์ เซส\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางนา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.38 ตร.ม.",
     "specs": {
@@ -136780,23 +136780,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตประเวศ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/94446f6891b0490f30.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_051_G01_P15-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/94446f6891b0490f30.jpg",
+      "https://assets.siwasup.com/alpha_images/fb6ee11f625bc1e281.jpg",
+      "https://assets.siwasup.com/alpha_images/3c7ce7ead3433cb2ef.jpg",
+      "https://assets.siwasup.com/alpha_images/dc902c03d58874628c.jpg",
+      "https://assets.siwasup.com/alpha_images/8374e36ea559795ce1.jpg",
+      "https://assets.siwasup.com/alpha_images/c7f90423241e2d43ca.jpg",
+      "https://assets.siwasup.com/alpha_images/c7645386539917ed35.jpg",
+      "https://assets.siwasup.com/alpha_images/92554452e319debaf0.jpg",
+      "https://assets.siwasup.com/alpha_images/369e74d59a53a0e0d4.jpg",
+      "https://assets.siwasup.com/alpha_images/6f87c6092f3caec568.jpg",
+      "https://assets.siwasup.com/alpha_images/5f15e4f71463dfb184.jpg",
+      "https://assets.siwasup.com/alpha_images/3e2f4d7d34e80d1f48.jpg",
+      "https://assets.siwasup.com/alpha_images/6d368251752a069dac.jpg",
+      "https://assets.siwasup.com/alpha_images/07b2282821d62f6c3a.jpg",
+      "https://assets.siwasup.com/alpha_images/644382f8635907e57f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ แฮปปี้เนส ซี\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตประเวศ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 23.79 ตร.ม.",
     "specs": {
@@ -136824,17 +136824,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจอมทอง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bd026293be113d3aba.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_P08-1200x720.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_P09-1200x720.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_P10-1200x720.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_P11-720x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_6_0654_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0654_G01_M01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/bd026293be113d3aba.jpg",
+      "https://assets.siwasup.com/alpha_images/3ea58f267c2fd77557.jpg",
+      "https://assets.siwasup.com/alpha_images/48d06921045b760c55.jpg",
+      "https://assets.siwasup.com/alpha_images/7a75a3c4037f7a73b0.jpg",
+      "https://assets.siwasup.com/alpha_images/95f019152f98747d9e.jpg",
+      "https://assets.siwasup.com/alpha_images/6d491c9ea860b90e92.jpg",
+      "https://assets.siwasup.com/alpha_images/616d3745c8d33830ba.jpg",
+      "https://assets.siwasup.com/alpha_images/35dc3f763553a112fd.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด แอสปาย สาทร – ตากสิน (ทิมเบอร์โซน)\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตจอมทอง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 45.6 ตร.ม.",
     "specs": {
@@ -136862,17 +136862,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_146_G01_P01-1095x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/61dee564a9de3a3964.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_146_G01_P01-1095x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_146_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_146_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_146_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_146_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_146_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_146_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_146_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_146_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/61dee564a9de3a3964.jpg",
+      "https://assets.siwasup.com/alpha_images/e90ceaeeab23037d1a.jpg",
+      "https://assets.siwasup.com/alpha_images/991a4cb73d489a435c.jpg",
+      "https://assets.siwasup.com/alpha_images/7ed98e8c9ea7be8558.jpg",
+      "https://assets.siwasup.com/alpha_images/6079b117e0e781c92b.jpg",
+      "https://assets.siwasup.com/alpha_images/93b0a059555b921874.jpg",
+      "https://assets.siwasup.com/alpha_images/b8fc80c88d4762155d.jpg",
+      "https://assets.siwasup.com/alpha_images/8a712ea15116b30385.jpg",
+      "https://assets.siwasup.com/alpha_images/4ad9c0c6f366761dde.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไฮ สุขุมวิท 93 คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 28.01 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสุขุมวิท 1.2 กม.",
     "specs": {
@@ -136900,28 +136900,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตลาดพร้าว • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5b65725dbbf021a65e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P12-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P13-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P14-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P15-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P16-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P17-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P18-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_052_G01_P19-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/5b65725dbbf021a65e.jpg",
+      "https://assets.siwasup.com/alpha_images/a3fc48d11680c2d952.jpg",
+      "https://assets.siwasup.com/alpha_images/3283a2aa15739857ea.jpg",
+      "https://assets.siwasup.com/alpha_images/1530918205226a9b20.jpg",
+      "https://assets.siwasup.com/alpha_images/4932a7c73310782ba8.jpg",
+      "https://assets.siwasup.com/alpha_images/8f14130449ed193e2f.jpg",
+      "https://assets.siwasup.com/alpha_images/33356eb7ae130ea52b.jpg",
+      "https://assets.siwasup.com/alpha_images/5fcb9dffa0cf5b70cf.jpg",
+      "https://assets.siwasup.com/alpha_images/8c5bf26b7cd103b6bd.jpg",
+      "https://assets.siwasup.com/alpha_images/429f2fca945c8df656.jpg",
+      "https://assets.siwasup.com/alpha_images/6f9650cb61996527cb.jpg",
+      "https://assets.siwasup.com/alpha_images/c261fa293021ff56fb.jpg",
+      "https://assets.siwasup.com/alpha_images/c8f7162259666a3d5d.jpg",
+      "https://assets.siwasup.com/alpha_images/0d3f07b6daf12b3116.jpg",
+      "https://assets.siwasup.com/alpha_images/673db6d39095c087dc.jpg",
+      "https://assets.siwasup.com/alpha_images/0834944b4fe340f218.jpg",
+      "https://assets.siwasup.com/alpha_images/ee4d13e9d5282eb7bc.jpg",
+      "https://assets.siwasup.com/alpha_images/1bdced3fd4ab1ae5db.jpg",
+      "https://assets.siwasup.com/alpha_images/72683f2a96410bdd79.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แอทโมซ ลาดพร้าว 71\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตลาดพร้าว จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 38.11 ตร.ม.",
     "specs": {
@@ -136947,19 +136947,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_027_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/524ea09683fe9bfeb3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_027_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_027_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P05-1174x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_027_G01_P11-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/524ea09683fe9bfeb3.jpg",
+      "https://assets.siwasup.com/alpha_images/5d3d3ff6718b270db6.jpg",
+      "https://assets.siwasup.com/alpha_images/60487eee2a528891f6.jpg",
+      "https://assets.siwasup.com/alpha_images/ec18f7aee3497d8f9d.jpg",
+      "https://assets.siwasup.com/alpha_images/6d9cae9d3ee38ce975.jpg",
+      "https://assets.siwasup.com/alpha_images/43f45ee66bb89b8541.jpg",
+      "https://assets.siwasup.com/alpha_images/0d854f1602543b60ac.jpg",
+      "https://assets.siwasup.com/alpha_images/940a15e680d374f849.jpg",
+      "https://assets.siwasup.com/alpha_images/d0dfb5455be2fd6d07.jpg",
+      "https://assets.siwasup.com/alpha_images/78787563f038d88128.jpg",
+      "https://assets.siwasup.com/alpha_images/ceca1e016aedbc569d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เมืองประชา รามอินทรา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 104 ตร.ม.",
     "specs": {
@@ -136985,11 +136985,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_028_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8adc6db9e2729f6451.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_028_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_028_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/8adc6db9e2729f6451.jpg",
+      "https://assets.siwasup.com/alpha_images/7404a9d48d6498c5ad.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: อื่นๆ\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 101 ตร.ว.\nพื้นที่ใช้สอย: 284 ตร.ม.",
     "specs": {
@@ -137017,10 +137017,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_016_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/75e2c2fcb7259b79bf.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_016_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_016_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/75e2c2fcb7259b79bf.jpg",
+      "https://assets.siwasup.com/alpha_images/fea7d88981f8e9266d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พฤกษ์ลดา ประชาอุทิศ 90\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 70.7 ตร.ว.\nพื้นที่ใช้สอย: 136 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนประชาอุทิศ 90 ประมาณ 1,150 เมตร",
     "specs": {
@@ -137046,14 +137046,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_011_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3accc0495172c88ae7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_011_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_011_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_011_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_011_G01_P02-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_011_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_011_G01_P03-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/3accc0495172c88ae7.jpg",
+      "https://assets.siwasup.com/alpha_images/e8abf3a702a4838af8.jpg",
+      "https://assets.siwasup.com/alpha_images/a93798f4ba92e706e9.jpg",
+      "https://assets.siwasup.com/alpha_images/d80897bf956cfad7a8.jpg",
+      "https://assets.siwasup.com/alpha_images/0faf4bf5c18f2a67e1.jpg",
+      "https://assets.siwasup.com/alpha_images/e28f2f84a461fb7d77.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เซนโทร พหลโยธิน – วิภาวดี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 54.6 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนพหลโยธิน (ทล.) ประมาณ 1.2 กิโลเมตร",
     "specs": {
@@ -137081,12 +137081,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0573_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/5030cbd5315fc760f3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0573_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0573_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0573_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0573_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5030cbd5315fc760f3.jpg",
+      "https://assets.siwasup.com/alpha_images/c8e522eb7c373821fc.jpg",
+      "https://assets.siwasup.com/alpha_images/4139da8d0893a0d195.jpg",
+      "https://assets.siwasup.com/alpha_images/763bce53f38651a09f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น ทรัพย์รุ่งเรือง\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 25 ตร.ว.\nพื้นที่ใช้สอย: 189.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนประชาอุทิศประมาณ 1.49 กม.",
     "specs": {
@@ -137114,9 +137114,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0341_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5bebb6d8d9e77028b0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0341_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/5bebb6d8d9e77028b0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น แพรมาพร ลำลูกกา คลอง 7\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 21.3 ตร.ว.\nพื้นที่ใช้สอย: 85 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลอง 7 ประมาณ 300 เมตร",
     "specs": {
@@ -137144,11 +137144,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB03_4_053_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/38ce661c8cf24b6ab5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB03_4_053_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB03_4_053_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB03_4_053_G01_S01-743x800.jpg"
+      "https://assets.siwasup.com/alpha_images/38ce661c8cf24b6ab5.jpg",
+      "https://assets.siwasup.com/alpha_images/6aa677cc1ab4a2bf72.jpg",
+      "https://assets.siwasup.com/alpha_images/659a3d52085fa58b35.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น มิวส์ เพชรเกษม 69\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 23.3 ตร.ว.\nพื้นที่ใช้สอย: 180 ตร.ม.",
     "specs": {
@@ -137176,16 +137176,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลาดหลุมแก้ว • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_074_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7259fdf810269394a6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_074_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_1_074_G01_P02-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_1_074_G01_P03-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_1_074_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_1_074_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_1_074_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_1_074_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_074_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/7259fdf810269394a6.jpg",
+      "https://assets.siwasup.com/alpha_images/3246349eed7b2f9b55.jpg",
+      "https://assets.siwasup.com/alpha_images/d96dc3a3dc0ccf321c.jpg",
+      "https://assets.siwasup.com/alpha_images/aa0b2bb05819994353.jpg",
+      "https://assets.siwasup.com/alpha_images/c821ffb69fefc1573a.jpg",
+      "https://assets.siwasup.com/alpha_images/df426d1333ba85f3f1.jpg",
+      "https://assets.siwasup.com/alpha_images/e010f3846c3618b4a8.jpg",
+      "https://assets.siwasup.com/alpha_images/019c35f1642aaf37fb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะโมดิช ราชพฤกษ์-กาญจนาภิเษก\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ลาดหลุมแก้ว จ.ปทุมธานี\nเนื้อที่ดิน: 22 ตร.ว.\nพื้นที่ใช้สอย: 110.5 ตร.ม.",
     "specs": {
@@ -137211,10 +137211,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_050_G01_P01-1.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1a949997ec7201bee0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_050_G01_P01-1.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_050_G01_S01-1002x800.jpg"
+      "https://assets.siwasup.com/alpha_images/1a949997ec7201bee0.jpg",
+      "https://assets.siwasup.com/alpha_images/d05657b802399d0695.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ภัคภิรมย์ โครงการ 6 เทพารักษ์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 18.8 ตร.ว.\nพื้นที่ใช้สอย: 105 ตร.ม.",
     "specs": {
@@ -137240,11 +137240,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตห้วยขวาง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_033_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a1ceb3e3338fd68d94.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_033_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_033_G01_S01-1002x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_033_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a1ceb3e3338fd68d94.jpg",
+      "https://assets.siwasup.com/alpha_images/dafb55dd73581bdfa3.jpg",
+      "https://assets.siwasup.com/alpha_images/baddb848481ee0159a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ นิช ไพรด์ ทองหล่อ – เพชรบุรี\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตห้วยขวาง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 35.19 ตร.ม.",
     "specs": {
@@ -137272,10 +137272,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระนคร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_128_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b68a4bcf1a24f91825.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_128_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/b68a4bcf1a24f91825.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้น ทาวน์ รามอินทรา-วงแหวน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตพระนคร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16.3 ตร.ว.\nพื้นที่ใช้สอย: 78 ตร.ม.",
     "specs": {
@@ -137303,11 +137303,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_171_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/64ae20c695fb579a00.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_171_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_171_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_171_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/64ae20c695fb579a00.jpg",
+      "https://assets.siwasup.com/alpha_images/44feb81b3848a3671e.jpg",
+      "https://assets.siwasup.com/alpha_images/24b91e9aecb80c985f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โมดิ วิลล่า รังสิต 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 17.9 ตร.ว.\nพื้นที่ใช้สอย: 95 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนวัดเสด็จ ประมาณ 780 เมตร",
     "specs": {
@@ -137333,9 +137333,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0638_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f2037a2768f43c915e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0638_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/f2037a2768f43c915e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น เด่นชัย\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 54 ตร.ว.\nพื้นที่ใช้สอย: 199.66 ตร.ม.",
     "specs": {
@@ -137363,12 +137363,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_166_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b28ffd4b9dd8b8d47f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_166_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_166_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_166_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_166_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b28ffd4b9dd8b8d47f.jpg",
+      "https://assets.siwasup.com/alpha_images/721799d4eb0ca98ffb.jpg",
+      "https://assets.siwasup.com/alpha_images/45b1ebb99ff9583054.jpg",
+      "https://assets.siwasup.com/alpha_images/520e3a1f476c349486.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 2.5 ชั้น บัวทองธานี\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 140 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนาภิเษกวงแหวนรอบนอกฝั่งตะวันตก ประมาณ 1.1 กิโลเมตร",
     "specs": {
@@ -137394,15 +137394,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_044_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d1c15ada5479685aef.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_044_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_044_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZF_044_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZF_044_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZF_044_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZF_044_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZF_044_G01_P07-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d1c15ada5479685aef.jpg",
+      "https://assets.siwasup.com/alpha_images/9c53ddf4cbd539a38d.jpg",
+      "https://assets.siwasup.com/alpha_images/229de4eba81d3e5369.jpg",
+      "https://assets.siwasup.com/alpha_images/32e940c360cd60506e.jpg",
+      "https://assets.siwasup.com/alpha_images/61820ac9b7b553c7fc.jpg",
+      "https://assets.siwasup.com/alpha_images/43283224024d500eb2.jpg",
+      "https://assets.siwasup.com/alpha_images/f33c760fcff996976b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น ไอลิฟ ทาวน์ พระราม 2 กม.18\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 27 ตร.ว.\nพื้นที่ใช้สอย: 100.81 ตร.ม.",
     "specs": {
@@ -137430,10 +137430,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_022_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/38a8217f600a8d00a0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_022_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_022_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/38a8217f600a8d00a0.jpg",
+      "https://assets.siwasup.com/alpha_images/42e9818b4124925706.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ภัสสร 4 (ซอย 39)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 98.9 ตร.ว.\nพื้นที่ใช้สอย: 280.75 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรังสิต-นครนายก ประมาณ 1 กม.",
     "specs": {
@@ -137461,10 +137461,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตภาษีเจริญ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_010_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1d6910b55b751c8848.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_010_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/1d6910b55b751c8848.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น ขุมทองเพชรเกษม\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตภาษีเจริญ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 62.1 ตร.ว.\nพื้นที่ใช้สอย: 383 ตร.ม.",
     "specs": {
@@ -137492,10 +137492,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_058_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/712d295f52b7a69cff.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_058_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_058_G01_P02.jpg"
+      "https://assets.siwasup.com/alpha_images/712d295f52b7a69cff.jpg",
+      "https://assets.siwasup.com/alpha_images/dc1766f89af096c94f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เดอะเลกาซี่ กอล์ฟคลับ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 607 ตร.ว.\nพื้นที่ใช้สอย: 972 ตร.ม.",
     "specs": {
@@ -137523,10 +137523,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตลาดกระบัง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_041_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d569104f836fdadf7c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_041_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_041_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d569104f836fdadf7c.jpg",
+      "https://assets.siwasup.com/alpha_images/11037f046bcb0df088.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัยตึก 3 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตลาดกระบัง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 100 ตร.ว.\nพื้นที่ใช้สอย: 333 ตร.ม.",
     "specs": {
@@ -137552,21 +137552,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_008_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/81adf1ef2c004477e0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_008_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_008_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZC_008_G02_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_008_G02_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/81adf1ef2c004477e0.jpg",
+      "https://assets.siwasup.com/alpha_images/5d72570f5f467ae067.jpg",
+      "https://assets.siwasup.com/alpha_images/22d562b29cdd445284.jpg",
+      "https://assets.siwasup.com/alpha_images/c658ae7fce102cc8be.jpg",
+      "https://assets.siwasup.com/alpha_images/990e3fb887eda7b11b.jpg",
+      "https://assets.siwasup.com/alpha_images/c21207c895aa185b87.jpg",
+      "https://assets.siwasup.com/alpha_images/ce2ef332325d2b9b8b.jpg",
+      "https://assets.siwasup.com/alpha_images/d7e4b01a324e6507b5.jpg",
+      "https://assets.siwasup.com/alpha_images/ba5c9ff0cdff7e4f57.jpg",
+      "https://assets.siwasup.com/alpha_images/e5439ec5555902b47c.jpg",
+      "https://assets.siwasup.com/alpha_images/edfd93a19a48b027be.jpg",
+      "https://assets.siwasup.com/alpha_images/0ee64f736082007e39.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 104 ตร.ว.\nพื้นที่ใช้สอย: 375.5 ตร.ม.",
     "specs": {
@@ -137592,12 +137592,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_125_G01_P01-1200x764.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6618eac84fa4e7446d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_125_G01_P01-1200x764.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_125_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_125_G01_S01-725x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/6618eac84fa4e7446d.jpg",
+      "https://assets.siwasup.com/alpha_images/75b8d3e82ccc877cd9.jpg",
+      "https://assets.siwasup.com/alpha_images/ec779df44f8772f237.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 งาน 26 ตร.วา อ.คลองหลวง จ.ปทุมธานี\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 226 ตร.ว.\nพื้นที่ใช้สอย: 726.99 ตร.ม.",
     "specs": {
@@ -137625,10 +137625,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตห้วยขวาง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_041_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/aa5804fc72f92822ec.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_041_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_041_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/aa5804fc72f92822ec.jpg",
+      "https://assets.siwasup.com/alpha_images/404a3d57b57e64aa07.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอ็กซ์ที ห้วยขวาง\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตห้วยขวาง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.09 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจาก MRT ห้วยขวาง ประมาณ 75 เมตร",
     "specs": {
@@ -137656,11 +137656,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f75d24cce06a89e4eb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f75d24cce06a89e4eb.jpg",
+      "https://assets.siwasup.com/alpha_images/8404c2d7484824c081.jpg",
+      "https://assets.siwasup.com/alpha_images/dafd8d5f823f93d66d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านราชพฤกษ์ ตลาดไท\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 22.5 ตร.ว.\nพื้นที่ใช้สอย: 114 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทพกุญชร 2 ประมาณ 2.9 กิโลเมตร",
     "specs": {
@@ -137688,10 +137688,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระประแดง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_013_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/63832ea18015c1d888.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_013_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_013_G02_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/63832ea18015c1d888.jpg",
+      "https://assets.siwasup.com/alpha_images/988d9912a02a45f05e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.พระประแดง จ.สมุทรปราการ\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 300.86 ตร.ม.",
     "specs": {
@@ -137719,11 +137719,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระประแดง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_013_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7ebe26f04b1bb51220.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_013_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_013_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_013_G01_S01-1100x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7ebe26f04b1bb51220.jpg",
+      "https://assets.siwasup.com/alpha_images/009414adb29e67a99b.jpg",
+      "https://assets.siwasup.com/alpha_images/5e7463b61cd8e0a048.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.พระประแดง จ.สมุทรปราการ\nเนื้อที่ดิน: 22 ตร.ว.\nพื้นที่ใช้สอย: 262 ตร.ม.",
     "specs": {
@@ -137751,11 +137751,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_043_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/089865d5feadbd71f8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_043_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_043_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_043_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/089865d5feadbd71f8.jpg",
+      "https://assets.siwasup.com/alpha_images/fd6de04fa272bc2d7b.jpg",
+      "https://assets.siwasup.com/alpha_images/a3d33d3b0c1738e2c1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น จำนวน 2 หลัง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 60.9 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -137783,11 +137783,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/SC02_28_011_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/55763a67b84ee7295a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SC02_28_011_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_011_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_011_G01_P03-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/55763a67b84ee7295a.jpg",
+      "https://assets.siwasup.com/alpha_images/d7e4f15e4bcac559c6.jpg",
+      "https://assets.siwasup.com/alpha_images/5e4832b08975a82eae.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ซาริ บาย แสนสิริ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 47.88 ตร.ม.",
     "specs": {
@@ -137813,11 +137813,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_197_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c4be16e81fd60091b4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_197_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_197_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_197_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c4be16e81fd60091b4.jpg",
+      "https://assets.siwasup.com/alpha_images/8e6da2ea816d8ed88b.jpg",
+      "https://assets.siwasup.com/alpha_images/7109729afc87d3b049.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สวีทโฮมปาร์ค\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 18.4 ตร.ว.\nพื้นที่ใช้สอย: 110 ตร.ม.",
     "specs": {
@@ -137845,10 +137845,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคันนายาว • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_182_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c047a666f8d75ef270.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_182_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_182_G01_S01-839x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c047a666f8d75ef270.jpg",
+      "https://assets.siwasup.com/alpha_images/3c791c5c40a1b29a4a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตคันนายาว จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 51.3 ตร.ว.\nพื้นที่ใช้สอย: 199 ตร.ม.",
     "specs": {
@@ -137876,16 +137876,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_020_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/519c2da35142f9277f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_020_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB06_5_020_G01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_020_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_020_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_020_G01_S01-1200x505.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_020_G01_S02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_020_G01_S03-1200x531.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_020_G02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/519c2da35142f9277f.jpg",
+      "https://assets.siwasup.com/alpha_images/6ced6b7276c1171693.jpg",
+      "https://assets.siwasup.com/alpha_images/b6ca4ac5ca259ec075.jpg",
+      "https://assets.siwasup.com/alpha_images/b8a6ef3cbabff58c77.jpg",
+      "https://assets.siwasup.com/alpha_images/71e588e12bf78ce9ef.jpg",
+      "https://assets.siwasup.com/alpha_images/d0a90cef32d5eb0ad3.jpg",
+      "https://assets.siwasup.com/alpha_images/99fbfc895b588dd789.jpg",
+      "https://assets.siwasup.com/alpha_images/1ed9af2614f824ae60.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ศุภาลัย พาร์ควิลล์ ปิ่นเกล้า – กาญจนาภิเษก\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 68.8 ตร.ว.\nพื้นที่ใช้สอย: 150.04 ตร.ม.",
     "specs": {
@@ -137911,11 +137911,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_056_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4a7ba5adc6ea756c73.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_056_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_056_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_2_056_G01_S01-1200x679.jpg"
+      "https://assets.siwasup.com/alpha_images/4a7ba5adc6ea756c73.jpg",
+      "https://assets.siwasup.com/alpha_images/d046b7bca35bdaf242.jpg",
+      "https://assets.siwasup.com/alpha_images/19e6e010836ae40a74.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะ แพลนท์กรุงเทพ-ปทุมธานี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 45.4 ตร.ว.\nพื้นที่ใช้สอย: 120.5 ตร.ม.",
     "specs": {
@@ -137943,12 +137943,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_1_031_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7cbd7c79667c883d51.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_1_031_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_1_031_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_031_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB04_1_031_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7cbd7c79667c883d51.jpg",
+      "https://assets.siwasup.com/alpha_images/268aee12ff7554278b.jpg",
+      "https://assets.siwasup.com/alpha_images/e26bfab35c9b698609.jpg",
+      "https://assets.siwasup.com/alpha_images/c667029ae6a39784d0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ฮาบิเทีย บอนด์ ราชพฤกษ์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 56.2 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -137976,10 +137976,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_066_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cae298a1eb29eeb21d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_066_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_066_G01_P02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/cae298a1eb29eeb21d.jpg",
+      "https://assets.siwasup.com/alpha_images/ffa62caac97d98cca4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น คณาสิริ ชัยพฤกษ์-วงแหวน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 65.5 ตร.ว.\nพื้นที่ใช้สอย: 147.37 ตร.ม.",
     "specs": {
@@ -138007,9 +138007,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตธนบุรี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_032_G01_P01-1081x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cb5d90a508789db66e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_032_G01_P01-1081x800.jpg"
+      "https://assets.siwasup.com/alpha_images/cb5d90a508789db66e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตธนบุรี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 15 ตร.ว.\nพื้นที่ใช้สอย: 190 ตร.ม.",
     "specs": {
@@ -138035,25 +138035,25 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P01-1200x800.png",
+    "main_image": "https://assets.siwasup.com/alpha_images/fdf332f723c0626a62.png",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P01-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P02-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P03-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P04-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P05-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P06-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P07-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P08-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZE_119_G01_P09-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/fdf332f723c0626a62.png",
+      "https://assets.siwasup.com/alpha_images/24583ff14c9e1d9815.jpg",
+      "https://assets.siwasup.com/alpha_images/012ef6067a16a9ee38.jpg",
+      "https://assets.siwasup.com/alpha_images/ee68a1db59b81120bd.jpg",
+      "https://assets.siwasup.com/alpha_images/f5269b15b3db848322.jpg",
+      "https://assets.siwasup.com/alpha_images/308b7431821fd41014.jpg",
+      "https://assets.siwasup.com/alpha_images/20b7fef37d189cf149.jpg",
+      "https://assets.siwasup.com/alpha_images/67c0bf1c0655471b95.jpg",
+      "https://assets.siwasup.com/alpha_images/0887dc76a7f9552d9d.jpg",
+      "https://assets.siwasup.com/alpha_images/d4d9adedcf3977dbc5.jpg",
+      "https://assets.siwasup.com/alpha_images/3bba6fa84c24ca162c.jpg",
+      "https://assets.siwasup.com/alpha_images/a381e8e6b87bbdcebb.jpg",
+      "https://assets.siwasup.com/alpha_images/190719c079ebb2a191.jpg",
+      "https://assets.siwasup.com/alpha_images/2436acd88788c4fb67.jpg",
+      "https://assets.siwasup.com/alpha_images/5af85d08b65897cd84.jpg",
+      "https://assets.siwasup.com/alpha_images/2f9be6415e6c8c340b.jpg",
+      "https://assets.siwasup.com/alpha_images/605c0bdba2aebe603e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด เดอะ พาร์คแลนด์ งามวงศ์วาน\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.72 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากสถานีไฟฟ้าสายสีม่วงประมาณ 400 เมตร",
     "specs": {
@@ -138081,10 +138081,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_028_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cef4a0634f326564c4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_028_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_028_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/cef4a0634f326564c4.jpg",
+      "https://assets.siwasup.com/alpha_images/90792073995b1b9285.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา 25\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -138112,12 +138112,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_205_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e29b7cb5ba6ea2239b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_205_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_205_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_205_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_205_G01_S01-1081x800.jpg"
+      "https://assets.siwasup.com/alpha_images/e29b7cb5ba6ea2239b.jpg",
+      "https://assets.siwasup.com/alpha_images/fd30f7ff04884c7d01.jpg",
+      "https://assets.siwasup.com/alpha_images/85a62dba0486c8eeb7.jpg",
+      "https://assets.siwasup.com/alpha_images/f2191179f13f98913c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา ลาดกระบัง – ฉลองกรุง\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17.4 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -138145,11 +138145,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจตุจักร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_244_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b9fa9019cdaa745896.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_244_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_244_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_244_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b9fa9019cdaa745896.jpg",
+      "https://assets.siwasup.com/alpha_images/0f5a7c2077da6f8378.jpg",
+      "https://assets.siwasup.com/alpha_images/da4dc1226525b39e8d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ พรีเว่ รัชดาภิเษก 30\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตจตุจักร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 31.78 ตร.ม.",
     "specs": {
@@ -138175,11 +138175,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_123_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7b6c3bde1ede7354d9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_123_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_123_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_123_G01_S01-987x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7b6c3bde1ede7354d9.jpg",
+      "https://assets.siwasup.com/alpha_images/f87d02a88bbbb03bc1.jpg",
+      "https://assets.siwasup.com/alpha_images/bdf283a95b8c5eb14d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะแพลนท์ กิ่งแก้ว -เทพารักษ์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 42.2 ตร.ว.\nพื้นที่ใช้สอย: 120.74 ตร.ม.",
     "specs": {
@@ -138205,12 +138205,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพญาไท • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_066_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/16af8f2cdee7189cb5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_066_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_066_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB03_4_066_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_066_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/16af8f2cdee7189cb5.jpg",
+      "https://assets.siwasup.com/alpha_images/e7d7b57e156d258304.jpg",
+      "https://assets.siwasup.com/alpha_images/5350b3488b01096ecb.jpg",
+      "https://assets.siwasup.com/alpha_images/226e438a2c55a0c3dc.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เวลาดี เรสซิเด้นท์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพญาไท จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 23.98 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนประดิพัทธิ์ ประมาณ 350 เมตร",
     "specs": {
@@ -138238,11 +138238,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตมีนบุรี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/SC02_28_020_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/58395008478dbc64ad.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SC02_28_020_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SC02_28_020_G01_S01-1173x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/58395008478dbc64ad.jpg",
+      "https://assets.siwasup.com/alpha_images/911eec085fdb60dc1c.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด อัสสกาญจน์ ซิตี้ รามคำแหง\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตมีนบุรี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0\nพื้นที่ใช้สอย: 49 ตร.ม.",
     "specs": {
@@ -138270,9 +138270,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_055_G01_P01-918x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bcdca8528da5e31e83.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_055_G01_P01-918x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bcdca8528da5e31e83.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้น ทาวน์ รามอินทรา – คู้บอน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 21.2 ตร.ว.\nพื้นที่ใช้สอย: 114 ตร.ม.",
     "specs": {
@@ -138300,12 +138300,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_214_G02_P01-1140x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/be91f6dde394c17e38.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_214_G02_P01-1140x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_214_G02_01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_214_G02_P02-662x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_214_G02_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/be91f6dde394c17e38.jpg",
+      "https://assets.siwasup.com/alpha_images/142b8a2e325fa4dc20.jpg",
+      "https://assets.siwasup.com/alpha_images/d923972c778aee97e1.jpg",
+      "https://assets.siwasup.com/alpha_images/e33cdd8c85140c8cf7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษา 113 กรุงเทพ-ปทุมธานี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 79.8 ตร.ม.",
     "specs": {
@@ -138333,12 +138333,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_089_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3c8408bb7259bdef68.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_089_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_089_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_089_G01_S01-1041x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_089_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3c8408bb7259bdef68.jpg",
+      "https://assets.siwasup.com/alpha_images/cc266ba3e1644f7c9e.jpg",
+      "https://assets.siwasup.com/alpha_images/6757e566fe25988e92.jpg",
+      "https://assets.siwasup.com/alpha_images/3eeeef845648716271.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น วิสต้า อเวนิว เพชรเกษม 81\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 21 ตร.ว.\nพื้นที่ใช้สอย: 129 ตร.ม.",
     "specs": {
@@ -138366,11 +138366,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB05_02_077_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/fecc3ae7b033e411d2.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB05_02_077_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB05_02_077_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB05_02_077_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/fecc3ae7b033e411d2.jpg",
+      "https://assets.siwasup.com/alpha_images/8b66ad6b21161222d4.jpg",
+      "https://assets.siwasup.com/alpha_images/4318ffe5cd5db1c64f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น บ้านบุรีรมย์ (พระราม 2-เอกชัย)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 62 ตร.ว.\nพื้นที่ใช้สอย: 184.75 ตร.ม.",
     "specs": {
@@ -138396,12 +138396,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_120_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1be864d774bbb44ac5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_120_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB02_4_120_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB02_4_120_G02_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_120_G02_S01-966x800.jpg"
+      "https://assets.siwasup.com/alpha_images/1be864d774bbb44ac5.jpg",
+      "https://assets.siwasup.com/alpha_images/195b8725a20bca8ecd.jpg",
+      "https://assets.siwasup.com/alpha_images/3e177fb3fdf517356c.jpg",
+      "https://assets.siwasup.com/alpha_images/d0cfe056ac7c3d2a25.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น มณีรินทร์ กรีนเนอร์รี่ พาร์ค\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 68.4 ตร.ว.\nพื้นที่ใช้สอย: 269.25 ตร.ม.",
     "specs": {
@@ -138429,11 +138429,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5587b507ea3306ffcb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G01_S01-935x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5587b507ea3306ffcb.jpg",
+      "https://assets.siwasup.com/alpha_images/3a5c6bfe5d52e38b95.jpg",
+      "https://assets.siwasup.com/alpha_images/a34c9cabec1cad476a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น จำนวน 2 คูหา ฉัตรนคร\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 32 ตร.ว.\nพื้นที่ใช้สอย: 212 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนอ่อนนุช ประมาณ 580 เมตร",
     "specs": {
@@ -138459,12 +138459,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตลาดกระบัง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_111_G01-_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/371c6f684f517cf61f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_111_G01-_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_111_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_111_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/371c6f684f517cf61f.jpg",
+      "https://assets.siwasup.com/alpha_images/68309d302d236fda8c.jpg",
+      "https://assets.siwasup.com/alpha_images/48609fff77e54dadc7.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น รุ่งกิจวิลล่า 14\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตลาดกระบัง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18.1 ตร.ว.\nพื้นที่ใช้สอย: 130 ตร.ม.",
     "specs": {
@@ -138492,11 +138492,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบึงกุ่ม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_070_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/256677f7f92fdff5a3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_070_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_070_G01_S01-1200x788.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_070_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/256677f7f92fdff5a3.jpg",
+      "https://assets.siwasup.com/alpha_images/11f9196b5bbe108853.jpg",
+      "https://assets.siwasup.com/alpha_images/db69d9a59fdec606c5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพิบูลย์ ลาดพร้าว 101-โพธิ์แก้ว\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบึงกุ่ม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 116 ตร.ม.",
     "specs": {
@@ -138522,9 +138522,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_8_011_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e1f25cd24315c8ff16.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_8_011_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/e1f25cd24315c8ff16.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ศุภาลัย วิลล์ รังสิต คลองหลวง-คลอง 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 61.4 ตร.ว.\nพื้นที่ใช้สอย: 171 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนเลียบคลองสอง",
     "specs": {
@@ -138552,15 +138552,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_106_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2da8c06a067a3d2d90.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_106_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_106_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_106_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_106_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_106_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_106_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_106_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/2da8c06a067a3d2d90.jpg",
+      "https://assets.siwasup.com/alpha_images/9acf67c27010e42f87.jpg",
+      "https://assets.siwasup.com/alpha_images/7590a95654b2c7aeb4.jpg",
+      "https://assets.siwasup.com/alpha_images/41affa055e3bbd6fc6.jpg",
+      "https://assets.siwasup.com/alpha_images/99af30a4336aced137.jpg",
+      "https://assets.siwasup.com/alpha_images/487ff31befe6567d33.jpg",
+      "https://assets.siwasup.com/alpha_images/4ba7edf559543f1b7d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น สัมมากร รังสิต – คลอง 7\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 58.4 ตร.ว.\nพื้นที่ใช้สอย: 147.9 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรังสิต - นครนายก (ทล. 305) ประมาณ 1.5 กิโลเมตร",
     "specs": {
@@ -138588,19 +138588,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_067_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c3b076ef13b6ffca81.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_067_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_067_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_067_G01_P11-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c3b076ef13b6ffca81.jpg",
+      "https://assets.siwasup.com/alpha_images/db3205ed36247578bd.jpg",
+      "https://assets.siwasup.com/alpha_images/f77607f43d992068d7.jpg",
+      "https://assets.siwasup.com/alpha_images/3bc69424354ea05af6.jpg",
+      "https://assets.siwasup.com/alpha_images/fe42b25a88fefcf07f.jpg",
+      "https://assets.siwasup.com/alpha_images/d57c1916a450208e03.jpg",
+      "https://assets.siwasup.com/alpha_images/2326354027adb729f6.jpg",
+      "https://assets.siwasup.com/alpha_images/ac9838da0890a66b44.jpg",
+      "https://assets.siwasup.com/alpha_images/5326efff7e66ede39a.jpg",
+      "https://assets.siwasup.com/alpha_images/70f439210743172bdf.jpg",
+      "https://assets.siwasup.com/alpha_images/20eac168a3dc2ad2ca.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เมลิโซ่ พาร์ค ศรีนครินทร์-หนามแดง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 37 ตร.ว.\nพื้นที่ใช้สอย: 124 ตร.ม.",
     "specs": {
@@ -138626,11 +138626,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_019_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/de5016fa9270c1cbd0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_019_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_019_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_019_G01_S02-1099x800.jpg"
+      "https://assets.siwasup.com/alpha_images/de5016fa9270c1cbd0.jpg",
+      "https://assets.siwasup.com/alpha_images/a90bb1da2b32756b98.jpg",
+      "https://assets.siwasup.com/alpha_images/58024464757f4c3684.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น คลองหลวงเมืองใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 56 ตร.ว.\nพื้นที่ใช้สอย: 154.45 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนคลองหลวง ประมาณ 456 เมตร",
     "specs": {
@@ -138656,10 +138656,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_010_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5104bd8c3d5334085a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_2_010_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_010_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5104bd8c3d5334085a.jpg",
+      "https://assets.siwasup.com/alpha_images/2d69c7147d2f201fb5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ชวนชื่น ไพร์ม\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 50.5 ตร.ว.\nพื้นที่ใช้สอย: 12.3 ตร.ม.",
     "specs": {
@@ -138687,9 +138687,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_106_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f6a3d386f88325c397.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_106_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/f6a3d386f88325c397.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น กิตตินคร\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 52.5 ตร.ว.\nพื้นที่ใช้สอย: 187.8 ตร.ม.",
     "specs": {
@@ -138715,10 +138715,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_042_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1d17628bb360300e7e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_042_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_042_G01_S01-1181x800.jpg"
+      "https://assets.siwasup.com/alpha_images/1d17628bb360300e7e.jpg",
+      "https://assets.siwasup.com/alpha_images/b8e4ff63301798ce24.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น วิเศษสุขนคร เฟส 6\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 105 ตร.ว.\nพื้นที่ใช้สอย: 144.5 ตร.ม.",
     "specs": {
@@ -138744,10 +138744,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสาน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_039_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/60b85569a690177586.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_039_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_039_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/60b85569a690177586.jpg",
+      "https://assets.siwasup.com/alpha_images/4c5c82ffa0b3470b90.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ เพลนเนอรี่ สาทร\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตคลองสาน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 41.14 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจาก BTS กรุงธนบุรี ประมาณ 450 เมตร",
     "specs": {
@@ -138775,11 +138775,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบึงกุ่ม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_026_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/84e077e4e549f47747.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_026_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_026_G01_S01-1094x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_026_G01_S02-1091x800.jpg"
+      "https://assets.siwasup.com/alpha_images/84e077e4e549f47747.jpg",
+      "https://assets.siwasup.com/alpha_images/5b273fb401efe19e18.jpg",
+      "https://assets.siwasup.com/alpha_images/74f708bac0256bc7e9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3.5 ชั้น The Primary เกษตร-นวมินทร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบึงกุ่ม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 20.7 ตร.ว.\nพื้นที่ใช้สอย: 182 ตร.ม.",
     "specs": {
@@ -138805,11 +138805,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตห้วยขวาง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_044_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f927fa9df01a7e0330.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_044_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_044_G01_P02-1198x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_044_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f927fa9df01a7e0330.jpg",
+      "https://assets.siwasup.com/alpha_images/1cbfe488739c2caa5a.jpg",
+      "https://assets.siwasup.com/alpha_images/848d81fe49369c649e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอ็กซ์ที ห้วยขวาง\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตห้วยขวาง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.04 ตร.ม.\nจุดเด่น / การเดินทาง: โครงการนี้อยู่ใกล้กับสถานีรถไฟฟ้า MRT ห้วยขวาง ทางออก 1 ในระยะเดินสบายๆ เพียงประมาณ 75 เมตร",
     "specs": {
@@ -138837,11 +138837,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_043_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/223594fb8a289a51cf.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_043_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_043_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_01_043_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/223594fb8a289a51cf.jpg",
+      "https://assets.siwasup.com/alpha_images/76c14e9a4540163b12.jpg",
+      "https://assets.siwasup.com/alpha_images/40bf3e436f36a77c2f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พลีโน่ พหลโยธิน-วัชรพล 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18.6 ตร.ว.\nพื้นที่ใช้สอย: 100 ตร.ม.",
     "specs": {
@@ -138867,11 +138867,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจตุจักร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_047_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e5b985e3260355d35f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_047_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_047_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_047_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/e5b985e3260355d35f.jpg",
+      "https://assets.siwasup.com/alpha_images/7721189db3fbb53ce5.jpg",
+      "https://assets.siwasup.com/alpha_images/209816b6492ea55518.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตจตุจักร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 39 ตร.ว.\nพื้นที่ใช้สอย: 267.25 ตร.ม.",
     "specs": {
@@ -138899,12 +138899,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_05_038_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c0a6b7521a5d82fe96.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_05_038_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_05_038_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_05_038_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SCB01_05_038_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c0a6b7521a5d82fe96.jpg",
+      "https://assets.siwasup.com/alpha_images/ee44ae3b4fd7cc43bd.jpg",
+      "https://assets.siwasup.com/alpha_images/b75ab74c74613f0a12.jpg",
+      "https://assets.siwasup.com/alpha_images/8381af4862785b7cf2.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สิริเพลส บางนา – เทพารักษ์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 16.9 ตร.ว.\nพื้นที่ใช้สอย: 99 ตร.ม.",
     "specs": {
@@ -138932,10 +138932,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_009_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/965c9a096dcacf78fa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_009_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/SC02_28_009_G01_S01-1200x556.jpg"
+      "https://assets.siwasup.com/alpha_images/965c9a096dcacf78fa.jpg",
+      "https://assets.siwasup.com/alpha_images/d49b798e0ed9ba7bf8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะเบส สะพานใหม่\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 27.88 ตร.ม.",
     "specs": {
@@ -138963,12 +138963,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตยานนาวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_01_008_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2351700ae5ed27512d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_01_008_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_01_008_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_01_008_G02_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/2351700ae5ed27512d.jpg",
+      "https://assets.siwasup.com/alpha_images/1b1f67638c66228102.jpg",
+      "https://assets.siwasup.com/alpha_images/3ea5b3c5382cbd57a8.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: คอนโดเลต พิกเซล สาทร\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตยานนาวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 22.22 ตร.ม.",
     "specs": {
@@ -138996,11 +138996,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/95280dfc516baff1eb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G02_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_147_G02_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/95280dfc516baff1eb.jpg",
+      "https://assets.siwasup.com/alpha_images/e9a19674120388c50a.jpg",
+      "https://assets.siwasup.com/alpha_images/81ffddc2b0ff8f04d2.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น วินน์ ธานี\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 17.5 ตร.ว.\nพื้นที่ใช้สอย: 192 ตร.ม.\nจุดเด่น / การเดินทาง: ใกล้ตลาดไท และตลาดไอยรา",
     "specs": {
@@ -139028,10 +139028,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/KB02_4_143_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/dcd5b9c40b85c0094f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB02_4_143_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB02_4_143_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/dcd5b9c40b85c0094f.jpg",
+      "https://assets.siwasup.com/alpha_images/3ae3add06fef0e9a99.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ศิรินเทพ 8\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 100 ตร.ม.\nจุดเด่น / การเดินทาง: โครงการอยู่ห่างจากถนนศรีนครินทร์ประมาณ 300 เมตร",
     "specs": {
@@ -139059,10 +139059,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_100_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f81ab5f8fbd6833a70.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_100_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_100_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f81ab5f8fbd6833a70.jpg",
+      "https://assets.siwasup.com/alpha_images/2bb3926c0580428a70.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ไอ-ดีไซน์ ลำลูกกา-คลอง 3\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 31.2 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนลำลูกกา ประมาณ 50 เมตร",
     "specs": {
@@ -139090,12 +139090,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตราษฎร์บูรณะ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_012_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/87456fe9686821b53d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_012_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_012_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_012_G02_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_012_G02_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/87456fe9686821b53d.jpg",
+      "https://assets.siwasup.com/alpha_images/cc162ab6685ba8dd77.jpg",
+      "https://assets.siwasup.com/alpha_images/21198aaed7a9d1c82b.jpg",
+      "https://assets.siwasup.com/alpha_images/eed07a282cbb6ca785.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด มติมิตรแมนชั่น\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตราษฎร์บูรณะ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 34.2 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนประชาอุทิศ 37 ประมาณ 30 เมตร",
     "specs": {
@@ -139123,10 +139123,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_043_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/92d6d6bf981dbaacb4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_043_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SCB01_05_043_G01_S01-486x800.jpg"
+      "https://assets.siwasup.com/alpha_images/92d6d6bf981dbaacb4.jpg",
+      "https://assets.siwasup.com/alpha_images/abd815d135efb04529.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เซนโทร รังสิต\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 51.4 ตร.ว.\nพื้นที่ใช้สอย: 173 ตร.ม.\nจุดเด่น / การเดินทาง: อยู่ติดถนนรังสิต-นครนายก",
     "specs": {
@@ -139154,12 +139154,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/07/SCB01_05_037_G01_P01-1183x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/25796a38e203f61f51.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/07/SCB01_05_037_G01_P01-1183x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_037_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_037_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/SCB01_05_037_G01_S01-1200x775.jpg"
+      "https://assets.siwasup.com/alpha_images/25796a38e203f61f51.jpg",
+      "https://assets.siwasup.com/alpha_images/9d611a73484c3bda89.jpg",
+      "https://assets.siwasup.com/alpha_images/43ac958f57c382a61e.jpg",
+      "https://assets.siwasup.com/alpha_images/25281b0f1ba103e245.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พลีโน่ ราชพฤกษ์ – แจ้งวัฒนะ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 17.5 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -139187,12 +139187,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดินแดง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_007_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/56f348c41eefbb0cc9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_007_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_007_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_007_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/56f348c41eefbb0cc9.jpg",
+      "https://assets.siwasup.com/alpha_images/8b1cee295cdab109d2.jpg",
+      "https://assets.siwasup.com/alpha_images/285c6ad2fdf8390de4.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แอสปาย อโศก-รัชดา\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตดินแดง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.31 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรัชดาภิเษก ประมาณ 700 เมตร",
     "specs": {
@@ -139220,12 +139220,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_192_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4ffce420411bc21500.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_192_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_192_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_192_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_192_G01_S01-1132x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4ffce420411bc21500.jpg",
+      "https://assets.siwasup.com/alpha_images/84d08854a2835f1e70.jpg",
+      "https://assets.siwasup.com/alpha_images/211616b009295452e0.jpg",
+      "https://assets.siwasup.com/alpha_images/ac38c434f4f4268a00.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บัวทอง 4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 96 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนาภิเษก 8 กิโลเมตร",
     "specs": {
@@ -139253,10 +139253,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_116_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ce69ca3e4a58ea3cc7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_116_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB06_5_116_G01_S01-946x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ce69ca3e4a58ea3cc7.jpg",
+      "https://assets.siwasup.com/alpha_images/f8f53c8eb5e156ed4c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษา บี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 114 ตร.ม.\nจุดเด่น / การเดินทาง: โครงการอยู่ติดถนนเลียบคลองสาม",
     "specs": {
@@ -139284,13 +139284,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคันนายาว • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB05_02_033_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2c5a9b8722a8261acb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB05_02_033_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB05_02_033_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB05_02_033_G01_P01-896x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB05_02_033_G01_S01-762x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/2c5a9b8722a8261acb.jpg",
+      "https://assets.siwasup.com/alpha_images/aafe676650527fcd29.jpg",
+      "https://assets.siwasup.com/alpha_images/ca5df4fc19773a10c1.png",
+      "https://assets.siwasup.com/alpha_images/faeb1bf5707d8bb04b.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 4 ชั้น สราญรมย์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตคันนายาว จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 37.8 ตร.ว.\nพื้นที่ใช้สอย: 462.2 ตร.ม.",
     "specs": {
@@ -139318,11 +139318,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/07/SCB01_01_035_G01_P01-1062x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/330099348eb4d07292.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/07/SCB01_01_035_G01_P01-1062x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/SCB01_01_035_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/SCB01_01_035_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/330099348eb4d07292.jpg",
+      "https://assets.siwasup.com/alpha_images/f96e04e82cef8aeabb.jpg",
+      "https://assets.siwasup.com/alpha_images/8d8557a271a714ba0e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เต็มสิริ พรีว่า\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 38.8 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -139350,11 +139350,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB06_5_068_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9472538f511de24034.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB06_5_068_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB06_5_068_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB06_5_068_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9472538f511de24034.jpg",
+      "https://assets.siwasup.com/alpha_images/a2dbd626d34a6130ce.jpg",
+      "https://assets.siwasup.com/alpha_images/266de079c7b48f340d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะ คอนเนค 51 เทพารักษ์-เมืองใหม่\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 18.3 ตร.ว.\nพื้นที่ใช้สอย: 101.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทพารักษ์ ประมาณ 1.3 กิโลเมตร",
     "specs": {
@@ -139380,10 +139380,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_068_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5f9e00eb6a9180dda7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_068_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_068_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5f9e00eb6a9180dda7.jpg",
+      "https://assets.siwasup.com/alpha_images/7c5c809d4ec62bbde7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะทรี สุขุมวิท 64\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 42.63 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสุขุมวิท 300 เมตร",
     "specs": {
@@ -139409,11 +139409,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_105_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e4bf70d42d759838d8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_105_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_105_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_105_G01_P02.jpg"
+      "https://assets.siwasup.com/alpha_images/e4bf70d42d759838d8.jpg",
+      "https://assets.siwasup.com/alpha_images/591389b88777fe7f2e.jpg",
+      "https://assets.siwasup.com/alpha_images/6df78ddb39ea35ceef.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านสวัสดี แกรนด์วิลล์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 96 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนแพรกษา ประมาณ 600 เมตร",
     "specs": {
@@ -139441,19 +139441,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลาดหลุมแก้ว • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/SCB01_05_036_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ffdb850aa55052acaa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SCB01_05_036_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_036_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P07-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P09-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SCB01_05_036_G01_S01-1200x720.jpg"
+      "https://assets.siwasup.com/alpha_images/ffdb850aa55052acaa.jpg",
+      "https://assets.siwasup.com/alpha_images/526638cb95e8b0be81.jpg",
+      "https://assets.siwasup.com/alpha_images/e4e60f951e087052d2.jpg",
+      "https://assets.siwasup.com/alpha_images/da09d75de62ec0f4c6.jpg",
+      "https://assets.siwasup.com/alpha_images/96a48476a39b1290af.jpg",
+      "https://assets.siwasup.com/alpha_images/5784ec0a5623bb9630.jpg",
+      "https://assets.siwasup.com/alpha_images/27b52cb90b52c94d81.jpg",
+      "https://assets.siwasup.com/alpha_images/76464861a9f4b7f394.jpg",
+      "https://assets.siwasup.com/alpha_images/bc4409bb8e1b4c0f3a.jpg",
+      "https://assets.siwasup.com/alpha_images/f251fd9fc1878d9dbc.jpg",
+      "https://assets.siwasup.com/alpha_images/141c89ea1fa69678e5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะ แกรนดีโอส์ วิลล์ ลาดหลุมแก้ว\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลาดหลุมแก้ว จ.ปทุมธานี\nเนื้อที่ดิน: 41.1 ตร.ว.\nพื้นที่ใช้สอย: 140 ตร.ม.",
     "specs": {
@@ -139481,20 +139481,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_117_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9568ec1872bc8015dd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_117_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_117_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_117_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/9568ec1872bc8015dd.jpg",
+      "https://assets.siwasup.com/alpha_images/b81b2e6aa41c80af60.jpg",
+      "https://assets.siwasup.com/alpha_images/ccf3a64915a8ba5908.jpg",
+      "https://assets.siwasup.com/alpha_images/53c03f818f5facb8a8.jpg",
+      "https://assets.siwasup.com/alpha_images/b5d6cd5bce56a4d4c5.jpg",
+      "https://assets.siwasup.com/alpha_images/3c646ba0fd33f26c19.jpg",
+      "https://assets.siwasup.com/alpha_images/03a68becae2c0a0238.jpg",
+      "https://assets.siwasup.com/alpha_images/3a7bb7336026ac53d4.jpg",
+      "https://assets.siwasup.com/alpha_images/26c37cdad70bf28137.jpg",
+      "https://assets.siwasup.com/alpha_images/2b08007cd4d650c76f.jpg",
+      "https://assets.siwasup.com/alpha_images/4a3b22275f99c2259e.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น ศวรรยา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 38.3 ตร.ว.\nพื้นที่ใช้สอย: 396.1 ตร.ม.",
     "specs": {
@@ -139522,19 +139522,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/64054ff0418e5be02d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_088_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/64054ff0418e5be02d.jpg",
+      "https://assets.siwasup.com/alpha_images/f274952ac6de74a45f.jpg",
+      "https://assets.siwasup.com/alpha_images/786f4a06d86dc8a272.jpg",
+      "https://assets.siwasup.com/alpha_images/55577237fb951cd86f.jpg",
+      "https://assets.siwasup.com/alpha_images/1ec539f2bf5ad660bb.jpg",
+      "https://assets.siwasup.com/alpha_images/3b5412d8b876e03014.jpg",
+      "https://assets.siwasup.com/alpha_images/a5801d26752a42de67.jpg",
+      "https://assets.siwasup.com/alpha_images/f3d5b0cd56a390b12f.jpg",
+      "https://assets.siwasup.com/alpha_images/1a3d50a5f6b8cbf893.jpg",
+      "https://assets.siwasup.com/alpha_images/494a6ef3648d17d56d.jpg",
+      "https://assets.siwasup.com/alpha_images/a7e3746d1c0cf1f4e8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 3 ชั้น บางกอก บูเลอร์วาร์ด รามอินทรา กม.2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 60.1 ตร.ว.\nพื้นที่ใช้สอย: 260 ตร.ม.",
     "specs": {
@@ -139562,9 +139562,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_085_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/731c6bd22feaff26b9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_085_G01_P01-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/731c6bd22feaff26b9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น บัณฑิต โฮม\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 32 ตร.ว.\nพื้นที่ใช้สอย: 448 ตร.ม.",
     "specs": {
@@ -139592,10 +139592,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_187_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/409e9fa5791f661d44.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_187_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_187_G01_S01-641x800.jpg"
+      "https://assets.siwasup.com/alpha_images/409e9fa5791f661d44.jpg",
+      "https://assets.siwasup.com/alpha_images/333092ef6ec70c73d8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น พิพรพงษ์ 4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 53.3 ตร.ว.\nพื้นที่ใช้สอย: 250 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนวิภาวดีรังสิต ประมาณ 200 เมตร",
     "specs": {
@@ -139623,10 +139623,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_119_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ca995471199e7e94d6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_119_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_119_G01_S01-815x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ca995471199e7e94d6.jpg",
+      "https://assets.siwasup.com/alpha_images/ba1c500fe2f2d620e4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แบงค์คอก ฮอไรซอน รามคำแหง\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 40.37 ตร.ม.",
     "specs": {
@@ -139654,12 +139654,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_118_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d7c113c55a85c4e435.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_118_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_118_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_118_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_118_G01_S01-1114x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d7c113c55a85c4e435.jpg",
+      "https://assets.siwasup.com/alpha_images/ef0bafe0fac41fb360.jpg",
+      "https://assets.siwasup.com/alpha_images/edbf81ebfbe08f45be.jpg",
+      "https://assets.siwasup.com/alpha_images/513627dd31f422216d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น บ้านฟ้าปิยรมย์ พฤกษ์วนา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 72 ตร.ว.\nพื้นที่ใช้สอย: 243 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนลำลูกกา ประมาณ 1,260 เมตร",
     "specs": {
@@ -139687,13 +139687,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลาดหลุมแก้ว • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_046_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/18549a0e4551371e87.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_046_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_046_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_046_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_046_G01_S01-762x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_046_G01_S03.jpg"
+      "https://assets.siwasup.com/alpha_images/18549a0e4551371e87.jpg",
+      "https://assets.siwasup.com/alpha_images/576d41ba30a8d1660e.jpg",
+      "https://assets.siwasup.com/alpha_images/0bf544f1ce25bd4112.jpg",
+      "https://assets.siwasup.com/alpha_images/3b6764e6287bb4ecb7.jpg",
+      "https://assets.siwasup.com/alpha_images/506cc22cdbcc598b67.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านสวนธนาการ์เด้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ลาดหลุมแก้ว จ.ปทุมธานี\nเนื้อที่ดิน: 33.1 ตร.ว.\nพื้นที่ใช้สอย: 115.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนภิเษก (วงแหวนรอบนอกฝั่งตะวันตก) ประมาณ 1,200 เมตร",
     "specs": {
@@ -139721,17 +139721,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางบอน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_002_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e1bd188c8679e18a3b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_002_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB07_2_002_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB07_2_002_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB07_2_002_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB07_2_002_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB07_2_002_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB07_2_002_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB07_2_002_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/e1bd188c8679e18a3b.jpg",
+      "https://assets.siwasup.com/alpha_images/4975d6b18a94fa315b.jpg",
+      "https://assets.siwasup.com/alpha_images/a234ef289381cca972.jpg",
+      "https://assets.siwasup.com/alpha_images/29eb4ee814ea04cc28.jpg",
+      "https://assets.siwasup.com/alpha_images/8c8e9864b5daff6f9d.jpg",
+      "https://assets.siwasup.com/alpha_images/7694afe5a97a509cb5.jpg",
+      "https://assets.siwasup.com/alpha_images/f94052b67d42a4cf0f.jpg",
+      "https://assets.siwasup.com/alpha_images/3fedb22c2262e855ae.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 83.9 ตร.วา อ.บางบอน จ.กรุงเทพมหานคร ชนิกา บางบอน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางบอน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 83.9 ตร.ว.\nพื้นที่ใช้สอย: 153.5 ตร.ม.",
     "specs": {
@@ -139759,10 +139759,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_133_G01-_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/aff9e6761d29674c25.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_133_G01-_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_133_G01_S01-840x800.jpg"
+      "https://assets.siwasup.com/alpha_images/aff9e6761d29674c25.jpg",
+      "https://assets.siwasup.com/alpha_images/a168d1add7d843e031.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น 89 บางบอนวิลล์ 3\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 22.5 ตร.ว.\nพื้นที่ใช้สอย: 175.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนาภิเษก ประมาณ 320 เมตร",
     "specs": {
@@ -139788,12 +139788,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_131_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/54fc99906f764ca792.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_131_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_131_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_131_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_131_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/54fc99906f764ca792.jpg",
+      "https://assets.siwasup.com/alpha_images/60e1a2c3d1d6a871f6.jpg",
+      "https://assets.siwasup.com/alpha_images/65a332d1ba7a12d855.jpg",
+      "https://assets.siwasup.com/alpha_images/8387270cc3379aef68.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น บ้านพฤกษาประชาอุทิศ 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 50 ตร.ว.\nพื้นที่ใช้สอย: 143.6 ตร.ม.",
     "specs": {
@@ -139821,12 +139821,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_124_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cd47fb197c5d9a1bad.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_124_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_124_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_124_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_124_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/cd47fb197c5d9a1bad.jpg",
+      "https://assets.siwasup.com/alpha_images/3703b99f91051fc6b1.jpg",
+      "https://assets.siwasup.com/alpha_images/c45007b4c7f9a4e52a.jpg",
+      "https://assets.siwasup.com/alpha_images/22a17b9ac1546f9de2.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะแพลนท์ รังสิต – คลอง 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 40.1 ตร.ว.\nพื้นที่ใช้สอย: 117.4 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลอง 3 ประมาณ 840 เมตร",
     "specs": {
@@ -139854,12 +139854,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_076_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/52d4e6886c8bcf9188.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_076_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_076_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_076_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_076_G01_P04-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/52d4e6886c8bcf9188.jpg",
+      "https://assets.siwasup.com/alpha_images/d34e38ee702be8c976.jpg",
+      "https://assets.siwasup.com/alpha_images/21fb3e8717d33df203.jpg",
+      "https://assets.siwasup.com/alpha_images/f6f17c5d0f129afd2a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะ วิลเลจ รังสิต – วงแหวน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 35.7 ตร.ว.\nพื้นที่ใช้สอย: 105.84 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลอง 5 ฝั่งตะวันตก ประมาณ 230 เมตร",
     "specs": {
@@ -139885,24 +139885,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตประเวศ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_034_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/908cdcd85965531a36.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_034_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB06_5_034_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_034_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_034_G01_S02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/908cdcd85965531a36.jpg",
+      "https://assets.siwasup.com/alpha_images/ddea7259ccfc73d1d1.jpg",
+      "https://assets.siwasup.com/alpha_images/28691bf8e7f74d800b.jpg",
+      "https://assets.siwasup.com/alpha_images/9c10b36019346443bc.jpg",
+      "https://assets.siwasup.com/alpha_images/df5a4ec928af51d864.jpg",
+      "https://assets.siwasup.com/alpha_images/dc4500022f6b213d70.jpg",
+      "https://assets.siwasup.com/alpha_images/7e9ca762bd6f128283.jpg",
+      "https://assets.siwasup.com/alpha_images/2cd420cef9684c516d.jpg",
+      "https://assets.siwasup.com/alpha_images/88712353504db35fb8.jpg",
+      "https://assets.siwasup.com/alpha_images/37d279be35eddd6c39.jpg",
+      "https://assets.siwasup.com/alpha_images/d311e25e5c111fe454.jpg",
+      "https://assets.siwasup.com/alpha_images/3097c52ef706e6cbf8.jpg",
+      "https://assets.siwasup.com/alpha_images/1065c69956a348509b.jpg",
+      "https://assets.siwasup.com/alpha_images/4bb8b36c23c578cfdd.jpg",
+      "https://assets.siwasup.com/alpha_images/96875fa5225291a621.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะคอนเนค อ่อนนุช 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตประเวศ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 35.6 ตร.ว.\nพื้นที่ใช้สอย: 94.05 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนอ่อนนุช ประมาณ 805 เมตร",
     "specs": {
@@ -139930,15 +139930,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_002_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/53e4a7d85731b815c4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_002_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_002_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_002_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_002_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_002_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_002_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_002_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/53e4a7d85731b815c4.jpg",
+      "https://assets.siwasup.com/alpha_images/809e24c5a869308851.jpg",
+      "https://assets.siwasup.com/alpha_images/601a0b3ee38ac952dc.jpg",
+      "https://assets.siwasup.com/alpha_images/f976a5f6c0485c3918.jpg",
+      "https://assets.siwasup.com/alpha_images/4592a6c466f82ebef9.jpg",
+      "https://assets.siwasup.com/alpha_images/4fcb1c163945e161cc.jpg",
+      "https://assets.siwasup.com/alpha_images/2225630b602ef40372.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา 124\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 18.2 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรังสิต-นครนายก ประมาณ 650 เมตร",
     "specs": {
@@ -139966,12 +139966,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางเสาธง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_185_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/76f259dba1d04d8e4f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_185_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_185_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_185_G01_P01-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/76f259dba1d04d8e4f.jpg",
+      "https://assets.siwasup.com/alpha_images/0c3dce0ace7874f9bc.jpg",
+      "https://assets.siwasup.com/alpha_images/d25d7def7db1d3a332.png",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านเทพารักษ์ กม.25\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางเสาธง จ.สมุทรปราการ\nเนื้อที่ดิน: 16.1 ตร.ว.\nพื้นที่ใช้สอย: อาคาร 2 ชั้น\nจุดเด่น / การเดินทาง: ห่างจากถนนเทพารักษ์ ประมาณ 352 เมตร",
     "specs": {
@@ -139997,12 +139997,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลาดหลุมแก้ว • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_168_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8c9392c70b2b9ad5f8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_168_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_168_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_168_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_168_G01_S01-1200x775.jpg"
+      "https://assets.siwasup.com/alpha_images/8c9392c70b2b9ad5f8.jpg",
+      "https://assets.siwasup.com/alpha_images/5f7afad809780d58d0.jpg",
+      "https://assets.siwasup.com/alpha_images/2be6ff5b6973acdfb4.jpg",
+      "https://assets.siwasup.com/alpha_images/475d2ed917a16329b0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะโมดิช ราชพฤกษ์-กาญจนาภิเษก\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ลาดหลุมแก้ว จ.ปทุมธานี\nเนื้อที่ดิน: 28.7 ตร.ว.\nพื้นที่ใช้สอย: 153 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนวัดท่าเกวียน ประมาณ 354 เมตร",
     "specs": {
@@ -140030,14 +140030,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/406c4391ba6d336224.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_097_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_097_G02_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_097_G02_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_097_G02_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_097_G02_P06-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/406c4391ba6d336224.jpg",
+      "https://assets.siwasup.com/alpha_images/9a7baa8c7963f57bcd.jpg",
+      "https://assets.siwasup.com/alpha_images/81da9c449c638261ee.jpg",
+      "https://assets.siwasup.com/alpha_images/4b1fdcf7c6929b633a.jpg",
+      "https://assets.siwasup.com/alpha_images/f0debd39c894918bc2.jpg",
+      "https://assets.siwasup.com/alpha_images/fe8c5ce2da25c9e245.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ไลฟ์ บางกอกบูเลอวาร์ด รังสิต\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 50.6 ตร.ว.\nพื้นที่ใช้สอย: 154 ตร.ม.",
     "specs": {
@@ -140065,13 +140065,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_002_G03_P01-1155x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d5e0835b5633256b7b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_002_G03_P01-1155x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_002_G03_P02-1110x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_002_G03_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_002_G03_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_002_G03_P05-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d5e0835b5633256b7b.jpg",
+      "https://assets.siwasup.com/alpha_images/12b2a6b84113197927.jpg",
+      "https://assets.siwasup.com/alpha_images/a04c6e9468b78e785a.jpg",
+      "https://assets.siwasup.com/alpha_images/45c27711b10dd00826.jpg",
+      "https://assets.siwasup.com/alpha_images/8332d5a7db0a5d9c57.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไดนาสตี้ คอนโดมิเนี่ยม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.6 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนลาดพร้าว ประมาณ 260 เมตร",
     "specs": {
@@ -140097,11 +140097,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_188_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/849efdd80ecd1ec208.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_188_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_188_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_188_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/849efdd80ecd1ec208.jpg",
+      "https://assets.siwasup.com/alpha_images/9dcd393f9e8f46f45a.jpg",
+      "https://assets.siwasup.com/alpha_images/673e99886246a7a48c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ภัสสร 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 50.7 ตร.ว.\nพื้นที่ใช้สอย: 153 ตร.ม.",
     "specs": {
@@ -140129,11 +140129,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_185_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/75b4d8375a816aca0e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_185_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_185_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_185_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/75b4d8375a816aca0e.jpg",
+      "https://assets.siwasup.com/alpha_images/7ff063ccec2644936e.jpg",
+      "https://assets.siwasup.com/alpha_images/4aee376937314b7d69.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษา 81\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 20.9 ตร.ว.\nพื้นที่ใช้สอย: 79.8 ตร.ม.",
     "specs": {
@@ -140161,10 +140161,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_171_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/44fefb01f1578fc311.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_171_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_171_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/44fefb01f1578fc311.jpg",
+      "https://assets.siwasup.com/alpha_images/cefad7d922dda0e028.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะริคโค้ ทาวน์ (วงแหวน-ลำลูกกา)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 19.2 ตร.ว.\nพื้นที่ใช้สอย: 96.9 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนพระองค์เจ้าสาย ประมาณ 450 เมตร",
     "specs": {
@@ -140192,28 +140192,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_163_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d4d10adfa3f4612403.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_163_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_163_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_163_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_163_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_163_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P06-946x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P07-957x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P08-936x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P09-948x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P10-914x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P11-955x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P12-936x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P13-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P14-946x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P15-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P16-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P17-939x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P18-934x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_163_G01_P19-927x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_163_G01_S01-791x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d4d10adfa3f4612403.jpg",
+      "https://assets.siwasup.com/alpha_images/1a27b4f9d4ce730daf.jpg",
+      "https://assets.siwasup.com/alpha_images/23eaf010c7522e321a.jpg",
+      "https://assets.siwasup.com/alpha_images/ce66813cee23773498.jpg",
+      "https://assets.siwasup.com/alpha_images/5474a455328b48a2e9.jpg",
+      "https://assets.siwasup.com/alpha_images/9b9a5184722a03c247.jpg",
+      "https://assets.siwasup.com/alpha_images/7f8fd059d82389bf60.jpg",
+      "https://assets.siwasup.com/alpha_images/4fe15e3bd29881006a.jpg",
+      "https://assets.siwasup.com/alpha_images/5859ac75f14c71e496.jpg",
+      "https://assets.siwasup.com/alpha_images/5b359aa9d6d906b9e2.jpg",
+      "https://assets.siwasup.com/alpha_images/8b0dae154c84aef0f5.jpg",
+      "https://assets.siwasup.com/alpha_images/e50bcd7a8fc48631e5.jpg",
+      "https://assets.siwasup.com/alpha_images/01f54add71c0755341.jpg",
+      "https://assets.siwasup.com/alpha_images/d51b358a8837ea3a13.jpg",
+      "https://assets.siwasup.com/alpha_images/c61b462c4a9f4330d1.jpg",
+      "https://assets.siwasup.com/alpha_images/2dcf45eeca33754fb5.jpg",
+      "https://assets.siwasup.com/alpha_images/0902d64d166bdeac4a.jpg",
+      "https://assets.siwasup.com/alpha_images/0e30f9e6b2645bb0ba.jpg",
+      "https://assets.siwasup.com/alpha_images/c4a3edeaad4ce0bbf6.jpg",
+      "https://assets.siwasup.com/alpha_images/65e23393a045c253fd.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษาวิลล์ สรงประภา-ดอนเมือง\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 32.6 ตร.ว.\nพื้นที่ใช้สอย: 132.1 ตร.ม.",
     "specs": {
@@ -140241,13 +140241,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_162_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e7569c04ea2a319fc5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_162_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_162_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_162_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_162_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_162_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/e7569c04ea2a319fc5.jpg",
+      "https://assets.siwasup.com/alpha_images/802dd7e8af77079fa4.jpg",
+      "https://assets.siwasup.com/alpha_images/5889173da6f45abb4f.jpg",
+      "https://assets.siwasup.com/alpha_images/41dfadb02b7eeba5c6.jpg",
+      "https://assets.siwasup.com/alpha_images/36a8c2dc1d5a4f8e81.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา 144 รังสิต – บางพูน 3\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 20.7 ตร.ว.\nพื้นที่ใช้สอย: 122.55 ตร.ม.",
     "specs": {
@@ -140275,11 +140275,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_149_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4605eb50779400aff0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_149_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_149_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_149_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4605eb50779400aff0.jpg",
+      "https://assets.siwasup.com/alpha_images/b4fcd2183a2468bd5d.jpg",
+      "https://assets.siwasup.com/alpha_images/176b477709c14a368e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้นทาวน์ 3 พระราม 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 19 ตร.ว.\nพื้นที่ใช้สอย: 99 ตร.ม.",
     "specs": {
@@ -140307,15 +140307,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางบอน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_141_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b4fc4c50526dda6532.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_141_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_141_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_141_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_141_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_141_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_141_G01_M01.png",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/b4fc4c50526dda6532.jpg",
+      "https://assets.siwasup.com/alpha_images/3b8b79a3880cd9fe01.jpg",
+      "https://assets.siwasup.com/alpha_images/86bff525973265301a.jpg",
+      "https://assets.siwasup.com/alpha_images/37f6c3f95ce40e4abb.jpg",
+      "https://assets.siwasup.com/alpha_images/7a7af30161d1427bfb.jpg",
+      "https://assets.siwasup.com/alpha_images/4134ccab00a0185e7f.png",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น เจ แกรนด์ สาทร-กัลปพฤกษ์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางบอน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 27.3 ตร.ว.\nพื้นที่ใช้สอย: 142.5 ตร.ม.",
     "specs": {
@@ -140343,17 +140343,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตธนบุรี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_135_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b1a3f8e650e92a322e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_135_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_135_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_135_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_135_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_135_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_135_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_135_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_135_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/b1a3f8e650e92a322e.jpg",
+      "https://assets.siwasup.com/alpha_images/ec4eef577cb2851cd5.jpg",
+      "https://assets.siwasup.com/alpha_images/c7574664eeb47905ef.jpg",
+      "https://assets.siwasup.com/alpha_images/4e966ddb7c923436b3.jpg",
+      "https://assets.siwasup.com/alpha_images/c026d97b13118466b3.jpg",
+      "https://assets.siwasup.com/alpha_images/f486128daa98b3f531.jpg",
+      "https://assets.siwasup.com/alpha_images/f00100630043f0c23b.jpg",
+      "https://assets.siwasup.com/alpha_images/ec006b1aed57749a21.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แบงค์คอก ฮอไรซอน รัชดา-ท่าพระ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตธนบุรี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 27.28 ตร.ม.",
     "specs": {
@@ -140379,9 +140379,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_124_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d6eef20117091c8c34.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_124_G01_P01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d6eef20117091c8c34.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น –\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 60 ตร.ว.\nพื้นที่ใช้สอย: 235.3 ตร.ม.",
     "specs": {
@@ -140409,11 +140409,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_121_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/379c01e94d45129b0b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_121_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_121_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_121_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/379c01e94d45129b0b.jpg",
+      "https://assets.siwasup.com/alpha_images/e03df74a7eda4d2060.jpg",
+      "https://assets.siwasup.com/alpha_images/cb7845c771d221bbcb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น วโรชา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 56.5 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทพารักษ์ ประมาณ 2.8 เมตร",
     "specs": {
@@ -140441,9 +140441,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางเสาธง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_109_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ec48b133e3c77c73fc.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_109_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/ec48b133e3c77c73fc.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ศุภาลัย การ์เด้นวิลล์ สุวรรณภูมิ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางเสาธง จ.สมุทรปราการ\nเนื้อที่ดิน: 67 ตร.ว.\nพื้นที่ใช้สอย: 197 ตร.ม.",
     "specs": {
@@ -140471,13 +140471,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_108_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/24772b0e220fda662b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_108_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_108_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_108_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_108_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_108_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/24772b0e220fda662b.jpg",
+      "https://assets.siwasup.com/alpha_images/aa6ded2c4ecc1d2897.jpg",
+      "https://assets.siwasup.com/alpha_images/275ed3c3a5e4328270.jpg",
+      "https://assets.siwasup.com/alpha_images/c4ce1eaaaecb657817.jpg",
+      "https://assets.siwasup.com/alpha_images/47862135f28eb4eab1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ชาโตว์ อินทาวน์ สุขุมวิท 64/1\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.1 ตร.ม.",
     "specs": {
@@ -140505,12 +140505,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_107_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c6b693c010c76dc6c7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_107_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_107_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_107_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_107_G01_S01-719x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c6b693c010c76dc6c7.jpg",
+      "https://assets.siwasup.com/alpha_images/9533262819531651ed.jpg",
+      "https://assets.siwasup.com/alpha_images/bffc7c7f0e15f1c406.jpg",
+      "https://assets.siwasup.com/alpha_images/35e873daee1505c56b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 งาน อ.หนองจอก จ.กรุงเทพมหานคร\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 200 ตร.ว.\nพื้นที่ใช้สอย: 738.75 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองสิบสามฝั่งตะวันออก ประมาณ 300 เมตร",
     "specs": {
@@ -140538,12 +140538,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_101_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c28b45b5bddc0753e1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_101_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_101_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_101_G01_S01-1051x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_101_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c28b45b5bddc0753e1.jpg",
+      "https://assets.siwasup.com/alpha_images/c3a9030121d07c8b72.jpg",
+      "https://assets.siwasup.com/alpha_images/17c0f86563c25a19e5.jpg",
+      "https://assets.siwasup.com/alpha_images/94b1880493cd8be6c7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เอสเกต กรุงเทพฯ-ปทุมธานี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 21 ตร.ว.\nพื้นที่ใช้สอย: 137 ตร.ม.",
     "specs": {
@@ -140571,10 +140571,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_089_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b4866cc059e377e58f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_089_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_089_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b4866cc059e377e58f.jpg",
+      "https://assets.siwasup.com/alpha_images/767b371b3fb4501469.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น มัณฑนา เลค วัชรพล\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 50 ตร.ว.\nพื้นที่ใช้สอย: 127 ตร.ม.",
     "specs": {
@@ -140602,14 +140602,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดุสิต • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_077_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5d8503169eb2b80a58.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_077_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_077_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_077_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_077_G01_S01-1200x780.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_077_G01_S02-1200x776.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/5d8503169eb2b80a58.jpg",
+      "https://assets.siwasup.com/alpha_images/a70028c070f0e03dd8.jpg",
+      "https://assets.siwasup.com/alpha_images/e2c62d6f41cac19010.jpg",
+      "https://assets.siwasup.com/alpha_images/0ae2d84d440f34b4b5.jpg",
+      "https://assets.siwasup.com/alpha_images/de516ec2c8d7c0defd.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตดุสิต จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 14 ตร.ว.\nพื้นที่ใช้สอย: 168 ตร.ม.",
     "specs": {
@@ -140637,17 +140637,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_074_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f7ae5d0e6062b8fd13.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_074_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_074_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_074_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_074_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_074_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_074_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_074_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_074_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_074_G01_P09-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f7ae5d0e6062b8fd13.jpg",
+      "https://assets.siwasup.com/alpha_images/e8ec91a716a33a5a9d.jpg",
+      "https://assets.siwasup.com/alpha_images/870ec50becae39abae.jpg",
+      "https://assets.siwasup.com/alpha_images/56f40a2e2d0fb39a7c.jpg",
+      "https://assets.siwasup.com/alpha_images/5b300911a5bf9e34d5.jpg",
+      "https://assets.siwasup.com/alpha_images/23f80d72be95e4655d.jpg",
+      "https://assets.siwasup.com/alpha_images/d3651c07bd7999ed9c.jpg",
+      "https://assets.siwasup.com/alpha_images/7231c7f4b953d30892.jpg",
+      "https://assets.siwasup.com/alpha_images/94d456ccb352aedbd1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 15 ตร.ว.\nพื้นที่ใช้สอย: 144 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนวุฒากาศ 42 ประมาณ 800 เมตร",
     "specs": {
@@ -140673,11 +140673,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_067_G01_P01-1200x648.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f03693712105d1ff14.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_067_G01_P01-1200x648.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_067_G01_S01-933x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_067_G01_P01-1200x800.png"
+      "https://assets.siwasup.com/alpha_images/f03693712105d1ff14.jpg",
+      "https://assets.siwasup.com/alpha_images/e18a0c817b4d04f0de.jpg",
+      "https://assets.siwasup.com/alpha_images/9a69c9b9f64dd59c66.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น บ้านฐานมั่นคง 15\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 89.9 ตร.ว.\nพื้นที่ใช้สอย: 96 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเอราวัณ ประมาณ 300 เมตร",
     "specs": {
@@ -140705,21 +140705,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_063_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/76e0fb9e08a359605b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_063_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_063_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_063_G01_S01-1158x800.jpg"
+      "https://assets.siwasup.com/alpha_images/76e0fb9e08a359605b.jpg",
+      "https://assets.siwasup.com/alpha_images/9a457e39677a37493a.jpg",
+      "https://assets.siwasup.com/alpha_images/f3d6d432ad6db19b8b.jpg",
+      "https://assets.siwasup.com/alpha_images/c0515b3d9dd981143b.jpg",
+      "https://assets.siwasup.com/alpha_images/b0559d6398505cfb8c.jpg",
+      "https://assets.siwasup.com/alpha_images/f6504350d230837e75.jpg",
+      "https://assets.siwasup.com/alpha_images/4963b9561071712468.jpg",
+      "https://assets.siwasup.com/alpha_images/1b32d68a0548ce8262.jpg",
+      "https://assets.siwasup.com/alpha_images/8d6b3575e791724ea9.jpg",
+      "https://assets.siwasup.com/alpha_images/2600d55523b5f7cb8e.jpg",
+      "https://assets.siwasup.com/alpha_images/6e1c5e00539e30da7f.jpg",
+      "https://assets.siwasup.com/alpha_images/fb93958ae9b12acda5.jpg",
+      "https://assets.siwasup.com/alpha_images/5e26af127bad7fca30.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บัวทองธานี พาร์ควิลล์ 3\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 21 ตร.ว.\nพื้นที่ใช้สอย: 126 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทศบาล 2 ประมาณ 51 เมตร",
     "specs": {
@@ -140747,19 +140747,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สามโคก • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_059_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/48982e3bece829b8db.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_059_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P09-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_059_G01_P10-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/48982e3bece829b8db.jpg",
+      "https://assets.siwasup.com/alpha_images/5d16b111a13957b121.jpg",
+      "https://assets.siwasup.com/alpha_images/28f4250ea3afdc6609.jpg",
+      "https://assets.siwasup.com/alpha_images/fed6898fa9657f2583.jpg",
+      "https://assets.siwasup.com/alpha_images/039b51b71b84208194.jpg",
+      "https://assets.siwasup.com/alpha_images/cb144bfe6e3202c69d.jpg",
+      "https://assets.siwasup.com/alpha_images/c285c9f8d5bd31fc8b.jpg",
+      "https://assets.siwasup.com/alpha_images/ff71bb8df720970d94.jpg",
+      "https://assets.siwasup.com/alpha_images/b634dfb65b1cc6297e.jpg",
+      "https://assets.siwasup.com/alpha_images/de4d0c24061d4f50da.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ฉัตรหลวง 8\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สามโคก จ.ปทุมธานี\nเนื้อที่ดิน: 53.8 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -140787,20 +140787,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/021510a3d431f713a0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_066_G01_P12-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/021510a3d431f713a0.jpg",
+      "https://assets.siwasup.com/alpha_images/ff363c693d3320a0b5.jpg",
+      "https://assets.siwasup.com/alpha_images/723ffb507a2bc80765.jpg",
+      "https://assets.siwasup.com/alpha_images/8fe832a781c2aebffb.jpg",
+      "https://assets.siwasup.com/alpha_images/5e9eb4d8bc7615d655.jpg",
+      "https://assets.siwasup.com/alpha_images/0721b28463f4f47ae2.jpg",
+      "https://assets.siwasup.com/alpha_images/99f99e7a48f1b491bd.jpg",
+      "https://assets.siwasup.com/alpha_images/b1a572ebfc65b58964.jpg",
+      "https://assets.siwasup.com/alpha_images/ef41f453be904fda5b.jpg",
+      "https://assets.siwasup.com/alpha_images/cb93c70746fa90e710.jpg",
+      "https://assets.siwasup.com/alpha_images/35c181e991e2449e31.jpg",
+      "https://assets.siwasup.com/alpha_images/6bb070dc8a4d0a3a5e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น สาริน ซิตี้ โซนบ้านวงตะวัน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 90.4 ตร.ว.\nพื้นที่ใช้สอย: 368.9 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเจษฎาวิถี ประมาณ 1.75 กม.",
     "specs": {
@@ -140828,17 +140828,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1521e31ff765e5d896.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_063_G01_P09.jpg"
+      "https://assets.siwasup.com/alpha_images/1521e31ff765e5d896.jpg",
+      "https://assets.siwasup.com/alpha_images/ce13aadf5299e01ebd.jpg",
+      "https://assets.siwasup.com/alpha_images/ea7b55667753710d1a.jpg",
+      "https://assets.siwasup.com/alpha_images/be9da1e4155f08545d.jpg",
+      "https://assets.siwasup.com/alpha_images/17b6b947326036a981.jpg",
+      "https://assets.siwasup.com/alpha_images/1dbf24843fa1e78640.jpg",
+      "https://assets.siwasup.com/alpha_images/d64c757d3445efd59c.jpg",
+      "https://assets.siwasup.com/alpha_images/c20e9c44d2e14c8135.jpg",
+      "https://assets.siwasup.com/alpha_images/5f16f5a1dd508f8cf1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น อินดี้ ประชาอุทิศ 90\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 18.1 ตร.ว.\nพื้นที่ใช้สอย: 80 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนประชาอุทิศ ประมาณ 2,680 เมตร",
     "specs": {
@@ -140866,19 +140866,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหลักสี่ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ec2c228c73b4561aaa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_026_G01_P11-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ec2c228c73b4561aaa.jpg",
+      "https://assets.siwasup.com/alpha_images/b88346f364504c6497.jpg",
+      "https://assets.siwasup.com/alpha_images/b261caa91099aa095d.jpg",
+      "https://assets.siwasup.com/alpha_images/109920d58ef9b69a76.jpg",
+      "https://assets.siwasup.com/alpha_images/4c3ff69136935dbbd6.jpg",
+      "https://assets.siwasup.com/alpha_images/39f24ab35d4fa911cc.jpg",
+      "https://assets.siwasup.com/alpha_images/76e381262e5279182e.jpg",
+      "https://assets.siwasup.com/alpha_images/efb7c1be9305ef2c37.jpg",
+      "https://assets.siwasup.com/alpha_images/be70a48127b4f1cc06.jpg",
+      "https://assets.siwasup.com/alpha_images/7a5d029c88fc762336.jpg",
+      "https://assets.siwasup.com/alpha_images/4cbf79a69c83f5c2af.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 3 ชั้น บ้านกลางเมือง งามวงศ์วาน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหลักสี่ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 23.8 ตร.ว.\nพื้นที่ใช้สอย: 135 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนงามวงศ์วาน ประมาณ 2.036 กม.",
     "specs": {
@@ -140906,17 +140906,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตห้วยขวาง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e21bb71b9735e9e0a9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P07-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_020_G01_P09-964x800.jpg"
+      "https://assets.siwasup.com/alpha_images/e21bb71b9735e9e0a9.jpg",
+      "https://assets.siwasup.com/alpha_images/d5581cf0908ce3044f.jpg",
+      "https://assets.siwasup.com/alpha_images/86090fa6c0b378b59f.jpg",
+      "https://assets.siwasup.com/alpha_images/0ade0291fc00c35878.jpg",
+      "https://assets.siwasup.com/alpha_images/f28e8291ec99caffdb.jpg",
+      "https://assets.siwasup.com/alpha_images/14b8d88578849c425b.jpg",
+      "https://assets.siwasup.com/alpha_images/e448f0abb9eb2db8cf.jpg",
+      "https://assets.siwasup.com/alpha_images/6df585739df1639b80.jpg",
+      "https://assets.siwasup.com/alpha_images/b4fe210abf69ef0ed4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด ชาโตว์ อิน ทาวน์ รัชดาภิเษก 20\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตห้วยขวาง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 48.52 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรัชดาภิเษก ประมาณ 230 เมตร",
     "specs": {
@@ -140944,25 +140944,25 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/22fbf6459e236a9f06.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P07-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_015_G01_P17.jpg"
+      "https://assets.siwasup.com/alpha_images/22fbf6459e236a9f06.jpg",
+      "https://assets.siwasup.com/alpha_images/cc55c4c58d7a281b89.jpg",
+      "https://assets.siwasup.com/alpha_images/5b8bc29454987a9372.jpg",
+      "https://assets.siwasup.com/alpha_images/93f786ad806ebea11f.jpg",
+      "https://assets.siwasup.com/alpha_images/7cf4f239088fc65cd5.jpg",
+      "https://assets.siwasup.com/alpha_images/7e73733a17612e4b51.jpg",
+      "https://assets.siwasup.com/alpha_images/fd02f5b015fb13514b.jpg",
+      "https://assets.siwasup.com/alpha_images/b79b029df61db2b1fb.jpg",
+      "https://assets.siwasup.com/alpha_images/d559f1f6bed4acad8e.jpg",
+      "https://assets.siwasup.com/alpha_images/44158090f987476440.jpg",
+      "https://assets.siwasup.com/alpha_images/bd2f1acf16b8f3ba3a.jpg",
+      "https://assets.siwasup.com/alpha_images/002c392b27b09eff1b.jpg",
+      "https://assets.siwasup.com/alpha_images/b1ae86038f9a639f0f.jpg",
+      "https://assets.siwasup.com/alpha_images/3f2c28c5deb722e7ed.jpg",
+      "https://assets.siwasup.com/alpha_images/45ecf7edb17a586bb9.jpg",
+      "https://assets.siwasup.com/alpha_images/b59a15af5399e3ff4e.jpg",
+      "https://assets.siwasup.com/alpha_images/0d03e884d9993b7681.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3.5 ชั้น อัมรินทร์ นิเวศ 3 ผัง 4\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 28 ตร.ว.\nพื้นที่ใช้สอย: 400 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสายไหม ประมาณ 76 เมตร และ 80 เมตร",
     "specs": {
@@ -140990,22 +140990,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7c66a8810c348cbb1a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P02-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P03-1200x720.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P04-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P05-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P06-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P07-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P08-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_010_G01_P14.jpg"
+      "https://assets.siwasup.com/alpha_images/7c66a8810c348cbb1a.jpg",
+      "https://assets.siwasup.com/alpha_images/afc560e3c929a26a80.jpg",
+      "https://assets.siwasup.com/alpha_images/031bbf174bf9abe38c.jpg",
+      "https://assets.siwasup.com/alpha_images/0469d843799d473d3e.jpg",
+      "https://assets.siwasup.com/alpha_images/42392a6248e8fafb12.jpg",
+      "https://assets.siwasup.com/alpha_images/f3a68f2595c1ab18b0.jpg",
+      "https://assets.siwasup.com/alpha_images/6e2674b267dae1c835.jpg",
+      "https://assets.siwasup.com/alpha_images/373c51ddced65356a8.jpg",
+      "https://assets.siwasup.com/alpha_images/23fba5b959052b1527.jpg",
+      "https://assets.siwasup.com/alpha_images/477eab706eea5d3df5.jpg",
+      "https://assets.siwasup.com/alpha_images/24898630198baff188.jpg",
+      "https://assets.siwasup.com/alpha_images/d606008ca2f9815ee0.jpg",
+      "https://assets.siwasup.com/alpha_images/a484fd8e9213958c01.jpg",
+      "https://assets.siwasup.com/alpha_images/f5602b7b1d767179a5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น มัณฑนา แจ้งวัฒนะ-ราชพฤกษ์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 70.2 ตร.ว.\nพื้นที่ใช้สอย: 188 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนชัยพฤกษ์ ประมาณ 445 เมตร",
     "specs": {
@@ -141033,13 +141033,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_039_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2363041fe7678ed3a7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_039_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_039_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_039_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_039_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_039_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/2363041fe7678ed3a7.jpg",
+      "https://assets.siwasup.com/alpha_images/76d041fbbabc5551eb.jpg",
+      "https://assets.siwasup.com/alpha_images/e0746ed4982b0fb46b.jpg",
+      "https://assets.siwasup.com/alpha_images/3b3d2a5b1321af27b5.jpg",
+      "https://assets.siwasup.com/alpha_images/9d3d6ad38353018b6c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เซล รัตนาธิเบศร์ อาคาร 5\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.49 ตร.ม.",
     "specs": {
@@ -141067,10 +141067,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_031_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3e18c0060b2a3d36d9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_031_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_031_G01_S01-861x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3e18c0060b2a3d36d9.jpg",
+      "https://assets.siwasup.com/alpha_images/7aeb4e48b1bcc110e9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น แกรนด์วิลล์ ดอนเมือง ฯ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 24.8 ตร.ว.\nพื้นที่ใช้สอย: 233.7 ตร.ม.",
     "specs": {
@@ -141098,11 +141098,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระประแดง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_023_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7fbc8df292400cc7ec.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_023_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_023_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_023_G01_S01-937x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7fbc8df292400cc7ec.jpg",
+      "https://assets.siwasup.com/alpha_images/c23e6132edb31487c3.jpg",
+      "https://assets.siwasup.com/alpha_images/ae897428f1948be6bf.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.พระประแดง จ.สมุทรปราการ\nเนื้อที่ดิน: 13 ตร.ว.\nพื้นที่ใช้สอย: 141.75 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนปู่เจ้าสมิงพราย",
     "specs": {
@@ -141130,22 +141130,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G05_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/856617c58bf15c3b60.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G05_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_010_G05_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G05_S01-1114x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G05_S02-1056x800.jpg"
+      "https://assets.siwasup.com/alpha_images/856617c58bf15c3b60.jpg",
+      "https://assets.siwasup.com/alpha_images/cd157e65f658de40e3.jpg",
+      "https://assets.siwasup.com/alpha_images/26442694f45ae0a78f.jpg",
+      "https://assets.siwasup.com/alpha_images/145a9e2b3378a3c364.jpg",
+      "https://assets.siwasup.com/alpha_images/9f3947f62fe5a82cca.jpg",
+      "https://assets.siwasup.com/alpha_images/e03ec0262da4942d74.jpg",
+      "https://assets.siwasup.com/alpha_images/e1f4c51d4070d8eedc.jpg",
+      "https://assets.siwasup.com/alpha_images/d11c7f84f284b43147.jpg",
+      "https://assets.siwasup.com/alpha_images/8edb19038513d0fc8f.jpg",
+      "https://assets.siwasup.com/alpha_images/af3bd33ba9051155e1.jpg",
+      "https://assets.siwasup.com/alpha_images/fb5afd7d3a5ffcd174.jpg",
+      "https://assets.siwasup.com/alpha_images/f338b6d178f01ff2c2.jpg",
+      "https://assets.siwasup.com/alpha_images/342911f3a27781fd63.jpg",
+      "https://assets.siwasup.com/alpha_images/b6edc95e27151706ab.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บัวทองธานี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 137.5 ตร.ม.",
     "specs": {
@@ -141173,11 +141173,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/810cf5c8546708e37f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_010_G02_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/810cf5c8546708e37f.jpg",
+      "https://assets.siwasup.com/alpha_images/fea1fd232443a01d15.jpg",
+      "https://assets.siwasup.com/alpha_images/6604340cfcf42b79d3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น สินธร\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 85 ตร.ว.\nพื้นที่ใช้สอย: 253.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรังสิต-ปทุมธานี ประมาณ 1 กิโลเมตร",
     "specs": {
@@ -141205,11 +141205,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_060_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/899b5f7c4e362d612e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_060_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_060_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_060_G01_S01-680x800.jpg"
+      "https://assets.siwasup.com/alpha_images/899b5f7c4e362d612e.jpg",
+      "https://assets.siwasup.com/alpha_images/cfab0b31c462d782a8.jpg",
+      "https://assets.siwasup.com/alpha_images/5022ffda1d74469d1b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น จำนวน 2 คูหา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 39 ตร.ว.\nพื้นที่ใช้สอย: 360 ตร.ม.",
     "specs": {
@@ -141235,25 +141235,25 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/171e38a484d9c822cd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_075_G01_S01-852x800.jpg"
+      "https://assets.siwasup.com/alpha_images/171e38a484d9c822cd.jpg",
+      "https://assets.siwasup.com/alpha_images/0645443248bb8b75a6.jpg",
+      "https://assets.siwasup.com/alpha_images/6b96a0237d8e0f157d.jpg",
+      "https://assets.siwasup.com/alpha_images/7c01711f2b946e2685.jpg",
+      "https://assets.siwasup.com/alpha_images/ac2585eb5a52d4b2c4.jpg",
+      "https://assets.siwasup.com/alpha_images/b664a56822da1a85f5.jpg",
+      "https://assets.siwasup.com/alpha_images/6dd440e6a0a623a570.jpg",
+      "https://assets.siwasup.com/alpha_images/ecba504c5b9840594b.jpg",
+      "https://assets.siwasup.com/alpha_images/412f9b6f5649f0d635.jpg",
+      "https://assets.siwasup.com/alpha_images/2d67b04f1b091f89a6.jpg",
+      "https://assets.siwasup.com/alpha_images/dc79ea8520c2bf95d1.jpg",
+      "https://assets.siwasup.com/alpha_images/eb0ef6b85e7bae47f8.jpg",
+      "https://assets.siwasup.com/alpha_images/36d0fa2538df39d91d.jpg",
+      "https://assets.siwasup.com/alpha_images/c681f7e060d122d1d6.jpg",
+      "https://assets.siwasup.com/alpha_images/00eec60496349f3b8f.jpg",
+      "https://assets.siwasup.com/alpha_images/e51632c3e9a262c10e.jpg",
+      "https://assets.siwasup.com/alpha_images/f846ddec4572c5d257.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 49.5 ตร.ว.\nพื้นที่ใช้สอย: 359 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนเพิ่มสิน",
     "specs": {
@@ -141281,20 +141281,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f9b2fe11e3f9073366.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P07-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P09-880x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_123_G01_S01-710x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f9b2fe11e3f9073366.jpg",
+      "https://assets.siwasup.com/alpha_images/f6e20bf471715762bf.jpg",
+      "https://assets.siwasup.com/alpha_images/64895ffa61db4d6575.jpg",
+      "https://assets.siwasup.com/alpha_images/14d561c2d56d354f49.jpg",
+      "https://assets.siwasup.com/alpha_images/f76a19e289234f2df1.jpg",
+      "https://assets.siwasup.com/alpha_images/cb14f45e4d3ee9cfeb.jpg",
+      "https://assets.siwasup.com/alpha_images/020b5b12b39f5296c1.jpg",
+      "https://assets.siwasup.com/alpha_images/725dfcc8665a048638.jpg",
+      "https://assets.siwasup.com/alpha_images/864a9531e5ec562fcc.jpg",
+      "https://assets.siwasup.com/alpha_images/a2affcd43bd964faea.jpg",
+      "https://assets.siwasup.com/alpha_images/950b949d0b38049803.jpg",
+      "https://assets.siwasup.com/alpha_images/683e1c47571fa22045.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น  คาชาลีน่า เพลส\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 144 ตร.ม.",
     "specs": {
@@ -141322,18 +141322,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/47bb3287413854c0ba.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_122_G01_S01-710x800.jpg"
+      "https://assets.siwasup.com/alpha_images/47bb3287413854c0ba.jpg",
+      "https://assets.siwasup.com/alpha_images/4afd82b58ee517a444.jpg",
+      "https://assets.siwasup.com/alpha_images/3822894ac424312285.jpg",
+      "https://assets.siwasup.com/alpha_images/66d5481ea8775c38bc.jpg",
+      "https://assets.siwasup.com/alpha_images/25d0220589f203c913.jpg",
+      "https://assets.siwasup.com/alpha_images/e574533cbf9069f877.jpg",
+      "https://assets.siwasup.com/alpha_images/2a9f2f066dcfbc8b82.jpg",
+      "https://assets.siwasup.com/alpha_images/40ca7fceb2a39eb9b6.jpg",
+      "https://assets.siwasup.com/alpha_images/aaabc2b8232ca77cb0.jpg",
+      "https://assets.siwasup.com/alpha_images/67808c2d9d0730a83d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น  คาชาลิน่า เพลส\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 144 ตร.ม.",
     "specs": {
@@ -141361,20 +141361,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7d03960800d402ac31.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_115_G01_S01-642x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7d03960800d402ac31.jpg",
+      "https://assets.siwasup.com/alpha_images/4b6d4f6f3ba7df2d0f.jpg",
+      "https://assets.siwasup.com/alpha_images/6609e9d2184a3614c3.jpg",
+      "https://assets.siwasup.com/alpha_images/7c96f8019d7b6b1e6b.jpg",
+      "https://assets.siwasup.com/alpha_images/fb5a698ab914568936.jpg",
+      "https://assets.siwasup.com/alpha_images/ffd82037fedd6b0067.jpg",
+      "https://assets.siwasup.com/alpha_images/80385078f3ac2bb2ba.jpg",
+      "https://assets.siwasup.com/alpha_images/99c2a963034ec36b7d.jpg",
+      "https://assets.siwasup.com/alpha_images/fa9f26c7311b47a4cb.jpg",
+      "https://assets.siwasup.com/alpha_images/f45fb8feb63a88da82.jpg",
+      "https://assets.siwasup.com/alpha_images/9b0aee4080ae2d411b.jpg",
+      "https://assets.siwasup.com/alpha_images/f688a429d244f75374.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 3 ชั้น ลีนะวัฒนา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 72.1 ตร.ว.\nพื้นที่ใช้สอย: 263 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสวนหลวงร่วมใจ ประมาณ 85 เมตร",
     "specs": {
@@ -141402,18 +141402,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2b2504b44e92d63b24.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P03-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P04-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P05-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P06-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_110_G01_P09-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/2b2504b44e92d63b24.jpg",
+      "https://assets.siwasup.com/alpha_images/bf4c0ec70884e9443a.jpg",
+      "https://assets.siwasup.com/alpha_images/77ad97d1fd45626fc0.jpg",
+      "https://assets.siwasup.com/alpha_images/8d6f2bfa49c33e3d80.jpg",
+      "https://assets.siwasup.com/alpha_images/91a6c8de3ee42ad350.jpg",
+      "https://assets.siwasup.com/alpha_images/2b47fae9af3ad089c1.jpg",
+      "https://assets.siwasup.com/alpha_images/42bcaf64befe7f9058.jpg",
+      "https://assets.siwasup.com/alpha_images/16446efd722ea6a766.jpg",
+      "https://assets.siwasup.com/alpha_images/0ecbf35f590ab7aee8.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ฟรีซ คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 29.21 ตร.ม.",
     "specs": {
@@ -141441,30 +141441,30 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8baca4e2be98a37232.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZE_109_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P10-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P11-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P12-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P13-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P14-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P15-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P16-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P17-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P18-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P19-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P20-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_P21-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_109_G01_S01-720x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8baca4e2be98a37232.jpg",
+      "https://assets.siwasup.com/alpha_images/d64e35a7ec39c0dafe.jpg",
+      "https://assets.siwasup.com/alpha_images/c85c74aab33c1c4597.jpg",
+      "https://assets.siwasup.com/alpha_images/bd1a8164014e7aac64.jpg",
+      "https://assets.siwasup.com/alpha_images/62be34f3a7394c91f1.jpg",
+      "https://assets.siwasup.com/alpha_images/8a85e3fd2571236b7d.jpg",
+      "https://assets.siwasup.com/alpha_images/9648cfc13114f7467f.jpg",
+      "https://assets.siwasup.com/alpha_images/67abafe4ba5298523a.jpg",
+      "https://assets.siwasup.com/alpha_images/9e71cd64a4942b82e6.jpg",
+      "https://assets.siwasup.com/alpha_images/91b063fc3a08f663f9.jpg",
+      "https://assets.siwasup.com/alpha_images/ee258105167e7cf5f2.jpg",
+      "https://assets.siwasup.com/alpha_images/452f421ee271fdc361.jpg",
+      "https://assets.siwasup.com/alpha_images/6ba914eb431396cc84.jpg",
+      "https://assets.siwasup.com/alpha_images/443fb1829e6f2409d7.jpg",
+      "https://assets.siwasup.com/alpha_images/a6772e8eb9faef3f2e.jpg",
+      "https://assets.siwasup.com/alpha_images/798a98940fc1f9eb5f.jpg",
+      "https://assets.siwasup.com/alpha_images/e2a8a0f7cacfd178a5.jpg",
+      "https://assets.siwasup.com/alpha_images/bd115bd9fa578090f8.jpg",
+      "https://assets.siwasup.com/alpha_images/fe9c76ea338600c8e2.jpg",
+      "https://assets.siwasup.com/alpha_images/e5e785ae9038398244.jpg",
+      "https://assets.siwasup.com/alpha_images/19aa9dfea50fe61211.jpg",
+      "https://assets.siwasup.com/alpha_images/d782bc07e850a6d8d6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น พฤกษาวิลล์ 41/1 บางกะดี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 18.7 ตร.ว.\nพื้นที่ใช้สอย: 111 ตร.ม.",
     "specs": {
@@ -141492,20 +141492,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bcf4c235bbd38684cb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZE_102_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZE_102_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZE_102_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZE_102_G01_S01-630x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bcf4c235bbd38684cb.jpg",
+      "https://assets.siwasup.com/alpha_images/e079f488d2bdd3cc65.jpg",
+      "https://assets.siwasup.com/alpha_images/096e962a62d392e630.jpg",
+      "https://assets.siwasup.com/alpha_images/7195977293cc4da11f.jpg",
+      "https://assets.siwasup.com/alpha_images/86f8ee7e4067f2f3f8.jpg",
+      "https://assets.siwasup.com/alpha_images/9e2a738fbb68783a2d.jpg",
+      "https://assets.siwasup.com/alpha_images/fa50f1176aadab0949.jpg",
+      "https://assets.siwasup.com/alpha_images/e70aea57b87e9deac4.jpg",
+      "https://assets.siwasup.com/alpha_images/0d01179683fd0e6aa3.jpg",
+      "https://assets.siwasup.com/alpha_images/b141f96a1de86a6d7c.jpg",
+      "https://assets.siwasup.com/alpha_images/ae180838c0a7f3c700.jpg",
+      "https://assets.siwasup.com/alpha_images/ca747fa0d25cc0800f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษาวิลล์ 41/1 บางกะดี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 25.2 ตร.ว.\nพื้นที่ใช้สอย: 97 ตร.ม.",
     "specs": {
@@ -141533,23 +141533,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d26ad97d6853449d1c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P06-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_092_G01_P15.jpg"
+      "https://assets.siwasup.com/alpha_images/d26ad97d6853449d1c.jpg",
+      "https://assets.siwasup.com/alpha_images/2d108ad14d51e49803.jpg",
+      "https://assets.siwasup.com/alpha_images/f3a319dbbf54708241.jpg",
+      "https://assets.siwasup.com/alpha_images/c56cbb53f0370476d8.jpg",
+      "https://assets.siwasup.com/alpha_images/89ce757660c8624168.jpg",
+      "https://assets.siwasup.com/alpha_images/61e1738d128a00cb3c.jpg",
+      "https://assets.siwasup.com/alpha_images/7ba6ae1ba0e9422f36.jpg",
+      "https://assets.siwasup.com/alpha_images/a6f4d1ea1456bdfc66.jpg",
+      "https://assets.siwasup.com/alpha_images/7a19d2375c836ebdd6.jpg",
+      "https://assets.siwasup.com/alpha_images/62520628573894c7a5.jpg",
+      "https://assets.siwasup.com/alpha_images/5edfd541cf97bc2f0c.jpg",
+      "https://assets.siwasup.com/alpha_images/e3e2f99654f7dfd27d.jpg",
+      "https://assets.siwasup.com/alpha_images/5ec801ab68b6cd9d0e.jpg",
+      "https://assets.siwasup.com/alpha_images/28410e09944cbb695f.jpg",
+      "https://assets.siwasup.com/alpha_images/0773373f7078a07dc5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3.5 ชั้น ซิกเนเจอร์ วัชรพล\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16.5 ตร.ว.\nพื้นที่ใช้สอย: 204 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนวัชรพล ประมาณ 350 เมตร",
     "specs": {
@@ -141577,27 +141577,27 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_068_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bc974fbd93f85e8d36.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_068_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P13-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P16-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P17-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZE_068_G01_P19-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bc974fbd93f85e8d36.jpg",
+      "https://assets.siwasup.com/alpha_images/43e9319db5045a7d24.jpg",
+      "https://assets.siwasup.com/alpha_images/4b359413fabb8a1315.jpg",
+      "https://assets.siwasup.com/alpha_images/e1743cc82d9f011469.jpg",
+      "https://assets.siwasup.com/alpha_images/42b5ee1f7b9c36a187.jpg",
+      "https://assets.siwasup.com/alpha_images/55ade815667debb260.jpg",
+      "https://assets.siwasup.com/alpha_images/14938b1a2f060fe5a9.jpg",
+      "https://assets.siwasup.com/alpha_images/2e9ca81fb2bc43ebb5.jpg",
+      "https://assets.siwasup.com/alpha_images/67fa1cab952f57cd6f.jpg",
+      "https://assets.siwasup.com/alpha_images/7eaca9fe184e8582b5.jpg",
+      "https://assets.siwasup.com/alpha_images/0dfb3fbde2be472941.jpg",
+      "https://assets.siwasup.com/alpha_images/95a9e124e67fbecca1.jpg",
+      "https://assets.siwasup.com/alpha_images/7a77bb5340677d8e13.jpg",
+      "https://assets.siwasup.com/alpha_images/4b759f14fdce3c3a15.jpg",
+      "https://assets.siwasup.com/alpha_images/695b3c8aece5c6703d.jpg",
+      "https://assets.siwasup.com/alpha_images/1017787729e0e85323.jpg",
+      "https://assets.siwasup.com/alpha_images/211a6758b77f61a4d4.jpg",
+      "https://assets.siwasup.com/alpha_images/39afba4cd578aeb8d8.jpg",
+      "https://assets.siwasup.com/alpha_images/d6ad517863cba98f33.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น รุ่งทวี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 80 ตร.ว.\nพื้นที่ใช้สอย: 313 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนแพรกษา ประมาณ 970 เมตร",
     "specs": {
@@ -141625,20 +141625,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไทรน้อย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c11d9f42337959a5bd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P02-576x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P03-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P04-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P05-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P06-576x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P07-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P08-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P09-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_P10-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_066_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/c11d9f42337959a5bd.jpg",
+      "https://assets.siwasup.com/alpha_images/d085c8af30a8a0b063.jpg",
+      "https://assets.siwasup.com/alpha_images/8f68fe522cef46f123.jpg",
+      "https://assets.siwasup.com/alpha_images/3f926b5ded30bcd289.jpg",
+      "https://assets.siwasup.com/alpha_images/9e4e0be0a80509407f.jpg",
+      "https://assets.siwasup.com/alpha_images/57ff869d4fa6374fe5.jpg",
+      "https://assets.siwasup.com/alpha_images/e8dc12879556d93e6f.jpg",
+      "https://assets.siwasup.com/alpha_images/b3aac03903966a5d8c.jpg",
+      "https://assets.siwasup.com/alpha_images/77aaf33ea70a958f99.jpg",
+      "https://assets.siwasup.com/alpha_images/14918872987df9368e.jpg",
+      "https://assets.siwasup.com/alpha_images/dd350fb6fc2a73b5af.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 4.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ไทรน้อย จ.นนทบุรี\nเนื้อที่ดิน: 22 ตร.ว.\nพื้นที่ใช้สอย: 212 ตร.ม.\nจุดเด่น / การเดินทาง: อยู่ติดถนนบางกรวย-ไทรน้อย",
     "specs": {
@@ -141666,20 +141666,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_036_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5a289206c8cc5d90bc.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_036_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/ZE_036_G01_P12-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5a289206c8cc5d90bc.jpg",
+      "https://assets.siwasup.com/alpha_images/a07004f997efd73007.jpg",
+      "https://assets.siwasup.com/alpha_images/c5c225ffcb3478b149.jpg",
+      "https://assets.siwasup.com/alpha_images/6b619ff5aa8c865c3f.jpg",
+      "https://assets.siwasup.com/alpha_images/d586fe67550a1df553.jpg",
+      "https://assets.siwasup.com/alpha_images/138a054a21e112056f.jpg",
+      "https://assets.siwasup.com/alpha_images/d13e1f9a1070d51881.jpg",
+      "https://assets.siwasup.com/alpha_images/e06bd1635ffb68602d.jpg",
+      "https://assets.siwasup.com/alpha_images/d8ede3e677fe49e7b1.jpg",
+      "https://assets.siwasup.com/alpha_images/17b4334e81f1352c18.jpg",
+      "https://assets.siwasup.com/alpha_images/ba5f2d53fbbe814a36.jpg",
+      "https://assets.siwasup.com/alpha_images/9ab773c787eb8af830.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ฌ็องเซลิเซ่ ติวานนท์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 46.61 ตร.ม.",
     "specs": {
@@ -141707,20 +141707,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_025_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9049891bea97fd4a27.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_025_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P02-1191x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/ZE_025_G01_P12-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9049891bea97fd4a27.jpg",
+      "https://assets.siwasup.com/alpha_images/1b0bdff5db4ae333f9.jpg",
+      "https://assets.siwasup.com/alpha_images/8c0b7583378a18feec.jpg",
+      "https://assets.siwasup.com/alpha_images/e605bb26cabc8ef9a9.jpg",
+      "https://assets.siwasup.com/alpha_images/1319255c869f33316b.jpg",
+      "https://assets.siwasup.com/alpha_images/faf74e8817d2d367bb.jpg",
+      "https://assets.siwasup.com/alpha_images/bf08460b60cc450b93.jpg",
+      "https://assets.siwasup.com/alpha_images/318d2615e403a0b9db.jpg",
+      "https://assets.siwasup.com/alpha_images/3d0f2e42450d3da45f.jpg",
+      "https://assets.siwasup.com/alpha_images/4047e43d3ec48d646d.jpg",
+      "https://assets.siwasup.com/alpha_images/7b77b30dc1e8cfa8ef.jpg",
+      "https://assets.siwasup.com/alpha_images/719c1090b8fa917834.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น รัตนาธิเบศร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 120 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรัตนธิเบศร์ ประมาณ 650 เมตร",
     "specs": {
@@ -141748,19 +141748,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P01-1200x720.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3f7b5ae924cf859a06.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P01-1200x720.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_015_G01_P11.jpg"
+      "https://assets.siwasup.com/alpha_images/3f7b5ae924cf859a06.jpg",
+      "https://assets.siwasup.com/alpha_images/2f550965427cc93869.jpg",
+      "https://assets.siwasup.com/alpha_images/de4ba982383f424d66.jpg",
+      "https://assets.siwasup.com/alpha_images/9c1e58c1319431ed58.jpg",
+      "https://assets.siwasup.com/alpha_images/018c4e6efb50b023f6.jpg",
+      "https://assets.siwasup.com/alpha_images/90cb138ae2791680f5.jpg",
+      "https://assets.siwasup.com/alpha_images/e73f2e3ef5d0a64df9.jpg",
+      "https://assets.siwasup.com/alpha_images/3c6b2f5db63be3388d.jpg",
+      "https://assets.siwasup.com/alpha_images/748749d158bf17f5d5.jpg",
+      "https://assets.siwasup.com/alpha_images/51b3f9730e71164d52.jpg",
+      "https://assets.siwasup.com/alpha_images/076979e8c6b70bb9a5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น พฤกษ์ลดา เพชรเกษม สาย4\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 60.2 ตร.ว.\nพื้นที่ใช้สอย: 142.7 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนพุทธสาคร ประมาณ 547 เมตร",
     "specs": {
@@ -141788,24 +141788,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4c68851d89c770b6bb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_001_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/4c68851d89c770b6bb.jpg",
+      "https://assets.siwasup.com/alpha_images/3b6b0f45e218156a9e.jpg",
+      "https://assets.siwasup.com/alpha_images/433cd058d050ba6168.jpg",
+      "https://assets.siwasup.com/alpha_images/6e80dc21652e1e230f.jpg",
+      "https://assets.siwasup.com/alpha_images/ce2b7d4cef69f636fa.jpg",
+      "https://assets.siwasup.com/alpha_images/5a6396782049c3506e.jpg",
+      "https://assets.siwasup.com/alpha_images/56c4aad86ade06a836.jpg",
+      "https://assets.siwasup.com/alpha_images/85455e1a2bcac8df08.jpg",
+      "https://assets.siwasup.com/alpha_images/228cf1b0f55e49ec3f.jpg",
+      "https://assets.siwasup.com/alpha_images/812c7db797a83a6cfa.jpg",
+      "https://assets.siwasup.com/alpha_images/ca1dc12e49f64ee0cc.jpg",
+      "https://assets.siwasup.com/alpha_images/2927e84e38a1e5c035.jpg",
+      "https://assets.siwasup.com/alpha_images/df7a4619cf9edfd9b5.jpg",
+      "https://assets.siwasup.com/alpha_images/e83eb53c55e9a51bb1.jpg",
+      "https://assets.siwasup.com/alpha_images/76aa7f41d96775730f.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 4 ชั้น เคริช ทาวน์\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17.1 ตร.ว.\nพื้นที่ใช้สอย: 192 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนิมิตใหม่ ประมาณ 30 เมตร",
     "specs": {
@@ -141833,12 +141833,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_063_G01_P01-1141x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0a02fb4e9c5b5be125.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_063_G01_P01-1141x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_063_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/ZC_063_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_063_G01_S02-992x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0a02fb4e9c5b5be125.jpg",
+      "https://assets.siwasup.com/alpha_images/9d1dd7eb358d1cb289.jpg",
+      "https://assets.siwasup.com/alpha_images/09e3e1d5ba69d96c43.jpg",
+      "https://assets.siwasup.com/alpha_images/a20eef8e17c58316c5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 3 งาน 33 ตร.วา อ.บางกะปิ จ.กรุงเทพมหานคร\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 333 ตร.ว.\nพื้นที่ใช้สอย: 995 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนศรีนครินทร์ ประมาณ 100 เมตร",
     "specs": {
@@ -141864,16 +141864,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตประเวศ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ed3443f9348c220762.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_062_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZC_062_G01_P08-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ed3443f9348c220762.jpg",
+      "https://assets.siwasup.com/alpha_images/9d0d4ae10c2278143e.jpg",
+      "https://assets.siwasup.com/alpha_images/e78f4455ae260359b7.jpg",
+      "https://assets.siwasup.com/alpha_images/4705d58e89ef64b154.jpg",
+      "https://assets.siwasup.com/alpha_images/c37790e8a1e4b0c734.jpg",
+      "https://assets.siwasup.com/alpha_images/a8f47b2df732dabadb.jpg",
+      "https://assets.siwasup.com/alpha_images/a99a16a8519195b533.jpg",
+      "https://assets.siwasup.com/alpha_images/42da235537ed7c1fdb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ราชพฤกษ์-สุขุมวิท 103\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตประเวศ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 85.9 ตร.ว.\nพื้นที่ใช้สอย: 259 ตร.ม.",
     "specs": {
@@ -141901,32 +141901,32 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจอมทอง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e422f9f6a49d77e48e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P03-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P10-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P11-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P12-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P17.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P18.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P20.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P21.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P22.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P23.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_050_G01_P24.jpg"
+      "https://assets.siwasup.com/alpha_images/e422f9f6a49d77e48e.jpg",
+      "https://assets.siwasup.com/alpha_images/6c91d39774d6b7ec88.jpg",
+      "https://assets.siwasup.com/alpha_images/70a831e99d816c3967.jpg",
+      "https://assets.siwasup.com/alpha_images/a410635a6d7294105d.jpg",
+      "https://assets.siwasup.com/alpha_images/d505a735f8688e764d.jpg",
+      "https://assets.siwasup.com/alpha_images/ef399a4d17db9656a7.jpg",
+      "https://assets.siwasup.com/alpha_images/1e6acc4ca180d5388d.jpg",
+      "https://assets.siwasup.com/alpha_images/c6e81f91faf3e634a5.jpg",
+      "https://assets.siwasup.com/alpha_images/335e9484c290875900.jpg",
+      "https://assets.siwasup.com/alpha_images/5b3328285b09f43408.jpg",
+      "https://assets.siwasup.com/alpha_images/982067c304c02a22a0.jpg",
+      "https://assets.siwasup.com/alpha_images/dffc7f52d82fe67675.jpg",
+      "https://assets.siwasup.com/alpha_images/15c846158edbffcd36.jpg",
+      "https://assets.siwasup.com/alpha_images/b8d859d14ac7912705.jpg",
+      "https://assets.siwasup.com/alpha_images/a6fd46083b90b6010c.jpg",
+      "https://assets.siwasup.com/alpha_images/f9cb5b76f3422814e1.jpg",
+      "https://assets.siwasup.com/alpha_images/27fdcef8c62efc527d.jpg",
+      "https://assets.siwasup.com/alpha_images/6b7ae10ae4db74d615.jpg",
+      "https://assets.siwasup.com/alpha_images/9bb0995df1c315d78c.jpg",
+      "https://assets.siwasup.com/alpha_images/6b24122234b2398d03.jpg",
+      "https://assets.siwasup.com/alpha_images/510326f7a56fb4c62b.jpg",
+      "https://assets.siwasup.com/alpha_images/40042166ad83f43843.jpg",
+      "https://assets.siwasup.com/alpha_images/365d2b52184189e8f1.jpg",
+      "https://assets.siwasup.com/alpha_images/05213fed6274f0d2b1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 งาน 53.2 ตร.วา อ.จอมทอง จ.กรุงเทพมหานคร\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตจอมทอง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 153.2 ตร.ว.\nพื้นที่ใช้สอย: 810 ตร.ม.",
     "specs": {
@@ -141954,24 +141954,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9e6c7feeb98fc46225.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P02-1099x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P09-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P10-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P12-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P13-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_048_G01_C001_P16-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9e6c7feeb98fc46225.jpg",
+      "https://assets.siwasup.com/alpha_images/06f0065ca2bf502125.jpg",
+      "https://assets.siwasup.com/alpha_images/49660c5168843901e5.jpg",
+      "https://assets.siwasup.com/alpha_images/28841a5ae93f74b5c4.jpg",
+      "https://assets.siwasup.com/alpha_images/6257845671b770f641.jpg",
+      "https://assets.siwasup.com/alpha_images/042d95e9ef9c1b251c.jpg",
+      "https://assets.siwasup.com/alpha_images/0ff075d61ff9e59a1c.jpg",
+      "https://assets.siwasup.com/alpha_images/ae90ca973d1af42456.jpg",
+      "https://assets.siwasup.com/alpha_images/9fbe3053779b54a8ee.jpg",
+      "https://assets.siwasup.com/alpha_images/4159e1766bb9a85ec6.jpg",
+      "https://assets.siwasup.com/alpha_images/0c385bdd2d181c3e0f.jpg",
+      "https://assets.siwasup.com/alpha_images/60c3a203d5377a390d.jpg",
+      "https://assets.siwasup.com/alpha_images/20507693155aabf741.jpg",
+      "https://assets.siwasup.com/alpha_images/21597da264e304e5c6.jpg",
+      "https://assets.siwasup.com/alpha_images/1beb0be220e0ac7995.jpg",
+      "https://assets.siwasup.com/alpha_images/2d944e65af232dbd13.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น ไลฟ์ บางกอกบูเลอวาร์ด รังสิต\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 68.5 ตร.ว.\nพื้นที่ใช้สอย: 198 ตร.ม.",
     "specs": {
@@ -141997,19 +141997,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f38c125f600457d20a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P05-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P06-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P07-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P08-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P09-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P10-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_036_G01_P11-1200x576.jpg"
+      "https://assets.siwasup.com/alpha_images/f38c125f600457d20a.jpg",
+      "https://assets.siwasup.com/alpha_images/032328783e862f6165.jpg",
+      "https://assets.siwasup.com/alpha_images/9ac7d0349e3c8f0d2a.jpg",
+      "https://assets.siwasup.com/alpha_images/ec5a572e4c3cdcc1c5.jpg",
+      "https://assets.siwasup.com/alpha_images/024407a90ea8936681.jpg",
+      "https://assets.siwasup.com/alpha_images/54d8f7e73d779134dd.jpg",
+      "https://assets.siwasup.com/alpha_images/861908d02df07ff0b3.jpg",
+      "https://assets.siwasup.com/alpha_images/9a6081260019101cc9.jpg",
+      "https://assets.siwasup.com/alpha_images/ea1aec6944172221a7.jpg",
+      "https://assets.siwasup.com/alpha_images/a809d8a714280dadc5.jpg",
+      "https://assets.siwasup.com/alpha_images/0d070e0adcaa5f2137.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น บ้านบางบัวทอง\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 138 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบ้านกล้วย-ไทรน้อย ประมาณ 400 เมตร",
     "specs": {
@@ -142037,10 +142037,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_028_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/42a57dd5a7263a3904.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_028_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_028_G01_S01-797x800.jpg"
+      "https://assets.siwasup.com/alpha_images/42a57dd5a7263a3904.jpg",
+      "https://assets.siwasup.com/alpha_images/70e9b3c70a118b1ef7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 97 ตร.วา อ.เมืองนนทบุรี จ.นนทบุรี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 97 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนงามวงศ์วาน ประมาณ 360 เมตร",
     "specs": {
@@ -142068,20 +142068,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a192967a8379c7dca9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_010_G03_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/a192967a8379c7dca9.jpg",
+      "https://assets.siwasup.com/alpha_images/9f90eff7612032fb7b.jpg",
+      "https://assets.siwasup.com/alpha_images/93d3b431241dd541a1.jpg",
+      "https://assets.siwasup.com/alpha_images/b7e47cdc2441da4897.jpg",
+      "https://assets.siwasup.com/alpha_images/9684f63412a9897c0d.jpg",
+      "https://assets.siwasup.com/alpha_images/a86e48de1327ba1490.jpg",
+      "https://assets.siwasup.com/alpha_images/71fc9e24d360eefb12.jpg",
+      "https://assets.siwasup.com/alpha_images/757c57e88b2badada5.jpg",
+      "https://assets.siwasup.com/alpha_images/dc79219f11d55e8408.jpg",
+      "https://assets.siwasup.com/alpha_images/35c918cfe4708b01d1.jpg",
+      "https://assets.siwasup.com/alpha_images/9e832d515e35d0dff8.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น ศูนย์การค้าเซียงกงปทุมธานี\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 28 ตร.ว.\nพื้นที่ใช้สอย: 164 ตร.ม.",
     "specs": {
@@ -142109,12 +142109,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_123_G03_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6418124a857855f3ac.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_123_G03_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_123_G03_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_123_G03_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_123_G03_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/6418124a857855f3ac.jpg",
+      "https://assets.siwasup.com/alpha_images/5bfe5fcdb5ca12296b.jpg",
+      "https://assets.siwasup.com/alpha_images/84ed79ab5831cff886.jpg",
+      "https://assets.siwasup.com/alpha_images/ab5e07a68ce210d725.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ภัสสร 4\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 151.2 ตร.ว.\nพื้นที่ใช้สอย: 277.65 ตร.ม.",
     "specs": {
@@ -142142,9 +142142,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจอมทอง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_109_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/08244bc4f5eddda911.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_109_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/08244bc4f5eddda911.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เดอะพาลาซโซ สาทร ซอย 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตจอมทอง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 108.8 ตร.ว.\nพื้นที่ใช้สอย: 227.8 ตร.ม.",
     "specs": {
@@ -142172,23 +142172,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_108_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5fa984d90cb31b7f73.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_108_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01-13-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_108_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_108_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_108_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_108_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_108_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01_P10-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_108_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01_P11-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_108_G01_P12-1200x800.png"
+      "https://assets.siwasup.com/alpha_images/5fa984d90cb31b7f73.jpg",
+      "https://assets.siwasup.com/alpha_images/65efd5779b205abbc7.jpg",
+      "https://assets.siwasup.com/alpha_images/d5aac429dc649c9e4f.png",
+      "https://assets.siwasup.com/alpha_images/bd9af94ff1076f9898.jpg",
+      "https://assets.siwasup.com/alpha_images/e8c9f559f55caa5a19.jpg",
+      "https://assets.siwasup.com/alpha_images/44db985dd462dbc36b.jpg",
+      "https://assets.siwasup.com/alpha_images/765891f50a0e388e06.jpg",
+      "https://assets.siwasup.com/alpha_images/d77d192c427021dffa.jpg",
+      "https://assets.siwasup.com/alpha_images/0534eac02831d5e782.jpg",
+      "https://assets.siwasup.com/alpha_images/d0c4100a4c0f9c67a8.jpg",
+      "https://assets.siwasup.com/alpha_images/4d25ab7643c88e198b.jpg",
+      "https://assets.siwasup.com/alpha_images/ca782abf144777010b.png",
+      "https://assets.siwasup.com/alpha_images/bdd6975aa69a8eb91c.jpg",
+      "https://assets.siwasup.com/alpha_images/93e95b26036a70a8d7.png",
+      "https://assets.siwasup.com/alpha_images/d0aafaef05cf32df6e.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ริเวอร์ไรน์เพลส\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 141.43 ตร.ม.",
     "specs": {
@@ -142214,25 +142214,25 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/82277c9307fa07e70c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_103_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/82277c9307fa07e70c.jpg",
+      "https://assets.siwasup.com/alpha_images/3d4a57d13d374a85f8.jpg",
+      "https://assets.siwasup.com/alpha_images/21b64b2602b67186af.jpg",
+      "https://assets.siwasup.com/alpha_images/ec3c58cbf2ea00f797.jpg",
+      "https://assets.siwasup.com/alpha_images/0822977dd017fc60b6.jpg",
+      "https://assets.siwasup.com/alpha_images/dfc5649aa1eae6279c.jpg",
+      "https://assets.siwasup.com/alpha_images/768a51fac82a3f5f5f.jpg",
+      "https://assets.siwasup.com/alpha_images/fe0dc5405f3ca5fc11.jpg",
+      "https://assets.siwasup.com/alpha_images/a72abd3f8c2684b156.jpg",
+      "https://assets.siwasup.com/alpha_images/e00808ddfba3c95e65.jpg",
+      "https://assets.siwasup.com/alpha_images/95e622d60e2efee0b3.jpg",
+      "https://assets.siwasup.com/alpha_images/ed78ff4a8908897aa8.jpg",
+      "https://assets.siwasup.com/alpha_images/88f6f70695173a9075.jpg",
+      "https://assets.siwasup.com/alpha_images/52290f833ed68369fa.jpg",
+      "https://assets.siwasup.com/alpha_images/127307ed61c79154b7.jpg",
+      "https://assets.siwasup.com/alpha_images/2220a3464b62dccbb7.jpg",
+      "https://assets.siwasup.com/alpha_images/517e1da068f12237aa.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น ไพรเวท เลค การ์เด้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 54.4 ตร.ว.\nพื้นที่ใช้สอย: 180 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนพระยาสุเรนทร์ ประมาณ 315 เมตร",
     "specs": {
@@ -142260,16 +142260,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/aff60c9bdf4c61a7e1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_094_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/aff60c9bdf4c61a7e1.jpg",
+      "https://assets.siwasup.com/alpha_images/cd67230060c14dbe84.jpg",
+      "https://assets.siwasup.com/alpha_images/9b1c217eb44b32d335.jpg",
+      "https://assets.siwasup.com/alpha_images/1395142a62726c9cba.jpg",
+      "https://assets.siwasup.com/alpha_images/284266e71bf3a73457.jpg",
+      "https://assets.siwasup.com/alpha_images/5d221098edf178675c.jpg",
+      "https://assets.siwasup.com/alpha_images/ae5ec673275ba8bfa7.jpg",
+      "https://assets.siwasup.com/alpha_images/26554cf641da6d1483.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 ไร่ อ.หนองจอก จ.กรุงเทพมหานคร\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 800 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -142295,13 +142295,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_093_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/407dfb2ae32fe3205f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_093_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_093_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_093_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/ZB_093_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_093_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/407dfb2ae32fe3205f.jpg",
+      "https://assets.siwasup.com/alpha_images/6e28268dc86a480a4f.jpg",
+      "https://assets.siwasup.com/alpha_images/354d252d957cd7c69c.jpg",
+      "https://assets.siwasup.com/alpha_images/eabc8d7046d146feef.jpg",
+      "https://assets.siwasup.com/alpha_images/ae35744c96897309c4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด นนทิพย์ คอนโดวิล\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 36 ตร.ม.",
     "specs": {
@@ -142329,24 +142329,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/66122690a89304b23a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/ZB_072_G01_P16.jpg",
+      "https://assets.siwasup.com/alpha_images/66122690a89304b23a.jpg",
+      "https://assets.siwasup.com/alpha_images/506f8a76b801539231.jpg",
+      "https://assets.siwasup.com/alpha_images/bff10c4ac8e589ec33.jpg",
+      "https://assets.siwasup.com/alpha_images/8cd872a64ee399585c.jpg",
+      "https://assets.siwasup.com/alpha_images/fd4e6ab4c9ee1ce19d.jpg",
+      "https://assets.siwasup.com/alpha_images/a098cafd02cbe7ad99.jpg",
+      "https://assets.siwasup.com/alpha_images/5921b48463f7626f4d.jpg",
+      "https://assets.siwasup.com/alpha_images/b86efc753e27c8c268.jpg",
+      "https://assets.siwasup.com/alpha_images/b9e2545b47bbd6a711.jpg",
+      "https://assets.siwasup.com/alpha_images/8097bb59120e271746.jpg",
+      "https://assets.siwasup.com/alpha_images/14d921bc3aeb81013c.jpg",
+      "https://assets.siwasup.com/alpha_images/dc6449f1d4f7fd9228.jpg",
+      "https://assets.siwasup.com/alpha_images/0d1706650f03d54612.jpg",
+      "https://assets.siwasup.com/alpha_images/a4b980fbab59c85438.jpg",
+      "https://assets.siwasup.com/alpha_images/66ea9731db70407fc1.jpg",
+      "https://assets.siwasup.com/alpha_images/08747db52df95eb042.jpg",
       "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_072_G01_S01-831x800.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 งาน 91 ตร.วา อ.บางบ่อ จ.สมุทรปราการ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 191 ตร.ว.\nพื้นที่ใช้สอย: 372 ตร.ม.",
@@ -142373,28 +142373,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/037c0e06aafd755783.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P17.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P18.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_066_G01_P20.jpg"
+      "https://assets.siwasup.com/alpha_images/037c0e06aafd755783.jpg",
+      "https://assets.siwasup.com/alpha_images/08bb4893f08c267b99.jpg",
+      "https://assets.siwasup.com/alpha_images/68ef4c33228f8997a1.jpg",
+      "https://assets.siwasup.com/alpha_images/16214144af5da8c8cf.jpg",
+      "https://assets.siwasup.com/alpha_images/28efdf7e6b8ca10fcc.jpg",
+      "https://assets.siwasup.com/alpha_images/02d9b70e960af6e68f.jpg",
+      "https://assets.siwasup.com/alpha_images/3fee4c6ceec9f3b311.jpg",
+      "https://assets.siwasup.com/alpha_images/ec820f9765453057d0.jpg",
+      "https://assets.siwasup.com/alpha_images/0d8c1fdfe2ff337cd2.jpg",
+      "https://assets.siwasup.com/alpha_images/5fc4d2826f8cbc855a.jpg",
+      "https://assets.siwasup.com/alpha_images/f982db180c4be09260.jpg",
+      "https://assets.siwasup.com/alpha_images/3754f0af8992287b8a.jpg",
+      "https://assets.siwasup.com/alpha_images/73be7c27075355c06c.jpg",
+      "https://assets.siwasup.com/alpha_images/ca4905a06a88512d93.jpg",
+      "https://assets.siwasup.com/alpha_images/3ec1e94ad8042bf7b3.jpg",
+      "https://assets.siwasup.com/alpha_images/68999b875476188a41.jpg",
+      "https://assets.siwasup.com/alpha_images/c36a0480ad0d98477f.jpg",
+      "https://assets.siwasup.com/alpha_images/3be078a1139c312c5c.jpg",
+      "https://assets.siwasup.com/alpha_images/350e4e544c44ae50da.jpg",
+      "https://assets.siwasup.com/alpha_images/ea268738c28fb16ab4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น เพลส แอนด์ พาร์ค ประชาอุทิศ – สวนธนฯ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 120.8 ตร.ว.\nพื้นที่ใช้สอย: 298.9 ตร.ม.",
     "specs": {
@@ -142422,12 +142422,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระประแดง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_060_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/408ccf0c990b9a949e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_060_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_060_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_060_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/408ccf0c990b9a949e.jpg",
+      "https://assets.siwasup.com/alpha_images/49104cab17f7ed3036.jpg",
+      "https://assets.siwasup.com/alpha_images/e30ab91fe5bdc7652e.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 งาน 33.5 ตร.วา อ.พระประแดง จ.สมุทรปราการ สยามชัย\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.พระประแดง จ.สมุทรปราการ\nเนื้อที่ดิน: 233.5 ตร.ว.\nพื้นที่ใช้สอย: 540.6 ตร.ม.",
     "specs": {
@@ -142453,12 +142453,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_053_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c08d939872f1826f17.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_053_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_053_G02_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_053_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_053_G02_P02-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/c08d939872f1826f17.jpg",
+      "https://assets.siwasup.com/alpha_images/89a9e25dee23cf0147.jpg",
+      "https://assets.siwasup.com/alpha_images/21f8d627f80d3f5fc2.jpg",
+      "https://assets.siwasup.com/alpha_images/dfbc3926df92e1fd50.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ศุภลักษณ์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 45 ตร.ว.\nพื้นที่ใช้สอย: 192 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนคลองหลวง ประมาณ 160 เมตร",
     "specs": {
@@ -142486,22 +142486,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไทรน้อย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9e52cf76f8355964a5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_P01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_029_G01_S01-923x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/9e52cf76f8355964a5.jpg",
+      "https://assets.siwasup.com/alpha_images/d32ba910d5af2e1c78.jpg",
+      "https://assets.siwasup.com/alpha_images/683095c6fa099d7714.jpg",
+      "https://assets.siwasup.com/alpha_images/14c15e4b0689238031.jpg",
+      "https://assets.siwasup.com/alpha_images/c0959f4c886f3de459.jpg",
+      "https://assets.siwasup.com/alpha_images/68d7d99f7ba3cf6ff2.jpg",
+      "https://assets.siwasup.com/alpha_images/11e7fe5b361e0c0b07.jpg",
+      "https://assets.siwasup.com/alpha_images/401c7d02163def9373.jpg",
+      "https://assets.siwasup.com/alpha_images/bad4914ded4f797764.jpg",
+      "https://assets.siwasup.com/alpha_images/b52e39ccc94c84642b.jpg",
+      "https://assets.siwasup.com/alpha_images/0add3301ff512fa771.jpg",
+      "https://assets.siwasup.com/alpha_images/5276f14514b2374e0a.jpg",
+      "https://assets.siwasup.com/alpha_images/a8479978ce10f50be0.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 5 ไร่ 22 ตร.วา อ.ไทรน้อย จ.นนทบุรี\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.ไทรน้อย จ.นนทบุรี\nเนื้อที่ดิน: 2022 ตร.ว.\nพื้นที่ใช้สอย: 3262 ตร.ม.",
     "specs": {
@@ -142529,13 +142529,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางซื่อ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_010_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0e7237b92d15e5c2df.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_010_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_010_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_010_G02_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_010_G02_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/0e7237b92d15e5c2df.jpg",
+      "https://assets.siwasup.com/alpha_images/1f0258457495bcb8c9.jpg",
+      "https://assets.siwasup.com/alpha_images/9aacd4cf8d54f17d3e.jpg",
+      "https://assets.siwasup.com/alpha_images/5017278cd4215a9265.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น และ ที่จอดรถ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางซื่อ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 264 ตร.ว.\nพื้นที่ใช้สอย: 634 ตร.ม.",
     "specs": {
@@ -142561,23 +142561,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/af2f2a7dbf29bf6caa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P04-1155x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P05-1155x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P08-1155x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_003_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_003_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_003_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_003_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZB_003_G01_P15-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/af2f2a7dbf29bf6caa.jpg",
+      "https://assets.siwasup.com/alpha_images/976361d49afb4df186.jpg",
+      "https://assets.siwasup.com/alpha_images/f3c9d89dbe558a21cf.jpg",
+      "https://assets.siwasup.com/alpha_images/46ed4aec269f866b78.jpg",
+      "https://assets.siwasup.com/alpha_images/7122246bd4879dab99.jpg",
+      "https://assets.siwasup.com/alpha_images/25d525cd8a25485136.jpg",
+      "https://assets.siwasup.com/alpha_images/1fcedb0776115a94f7.jpg",
+      "https://assets.siwasup.com/alpha_images/b3742661af3984245e.jpg",
+      "https://assets.siwasup.com/alpha_images/0bd0343d32f876385f.jpg",
+      "https://assets.siwasup.com/alpha_images/6c3a59c41a46d81fb2.jpg",
+      "https://assets.siwasup.com/alpha_images/b8def55f8a380d6983.jpg",
+      "https://assets.siwasup.com/alpha_images/a4122153a7589c627a.jpg",
+      "https://assets.siwasup.com/alpha_images/dcf828ba014f7603b0.jpg",
+      "https://assets.siwasup.com/alpha_images/69f43007b9ee345882.jpg",
+      "https://assets.siwasup.com/alpha_images/c1d59f6f55c2673966.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น บ้านกลางเมือง ลาดพร้าว 101\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 34.8 ตร.ว.\nพื้นที่ใช้สอย: 177.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนลาดพร้าว 101 ประมาณ 300 เมตร",
     "specs": {
@@ -142605,21 +142605,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/90deabb641b9a1f113.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P05-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P06-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P10-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P11-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_191_G01_P12-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_191_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/90deabb641b9a1f113.jpg",
+      "https://assets.siwasup.com/alpha_images/fa5e04393e505ced08.jpg",
+      "https://assets.siwasup.com/alpha_images/d2029c2d2c32b04340.jpg",
+      "https://assets.siwasup.com/alpha_images/dbcc000d64230f583c.jpg",
+      "https://assets.siwasup.com/alpha_images/fd9b70bd20cc29f0c7.jpg",
+      "https://assets.siwasup.com/alpha_images/4cf592b0933f89760e.jpg",
+      "https://assets.siwasup.com/alpha_images/7c2303b54b260dae0a.jpg",
+      "https://assets.siwasup.com/alpha_images/b1dd298b5c104a5af6.jpg",
+      "https://assets.siwasup.com/alpha_images/1713639d187090d3b1.jpg",
+      "https://assets.siwasup.com/alpha_images/3cdff7ccce8c0e22a1.jpg",
+      "https://assets.siwasup.com/alpha_images/e454654d86720c435c.jpg",
+      "https://assets.siwasup.com/alpha_images/a8b989ab4b5690bfc6.jpg",
+      "https://assets.siwasup.com/alpha_images/41f3a80568eeaf7e9e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น หมู่บ้านครีเอทีฟ ลิฟวิ่ง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 56 ตร.ว.\nพื้นที่ใช้สอย: 161.25 ตร.ม.",
     "specs": {
@@ -142647,9 +142647,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_189_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f0997af093d5837d55.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_189_G01_P01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f0997af093d5837d55.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ไทยสมบูรณ์ 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 24.8 ตร.ว.\nพื้นที่ใช้สอย: 149.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองสาม ประมาณ 900 เมตร",
     "specs": {
@@ -142677,10 +142677,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_175_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/46fcab44e4ce1d1bd9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_175_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_175_G01_S01-1200x725.jpg"
+      "https://assets.siwasup.com/alpha_images/46fcab44e4ce1d1bd9.jpg",
+      "https://assets.siwasup.com/alpha_images/c4752910331b058ddf.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 21.5 ตร.ว.\nพื้นที่ใช้สอย: 249.5 ตร.ม.",
     "specs": {
@@ -142708,17 +142708,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3d5573b7b102048a3d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_158_G02_S01-806x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3d5573b7b102048a3d.jpg",
+      "https://assets.siwasup.com/alpha_images/8591e8bc88096d8bf7.jpg",
+      "https://assets.siwasup.com/alpha_images/14324e36fb65c9c671.jpg",
+      "https://assets.siwasup.com/alpha_images/3064df7646c6faa71e.jpg",
+      "https://assets.siwasup.com/alpha_images/ae7d9f3e9b78e26a7c.jpg",
+      "https://assets.siwasup.com/alpha_images/6a40d68da117e23ec4.jpg",
+      "https://assets.siwasup.com/alpha_images/612ee165526ecadd59.jpg",
+      "https://assets.siwasup.com/alpha_images/c8bc9aa46eb8f7849d.jpg",
+      "https://assets.siwasup.com/alpha_images/281a4aca6f730f962b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอ็ม โซไซตี้ คอนโดมิเนียม อาคารซี\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 61.59 ตร.ม.",
     "specs": {
@@ -142746,12 +142746,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_109_G01_P01-1106x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/df1236e2efbdde50f3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_109_G01_P01-1106x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_109_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_109_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_109_G01_S01-808x800.jpg"
+      "https://assets.siwasup.com/alpha_images/df1236e2efbdde50f3.jpg",
+      "https://assets.siwasup.com/alpha_images/e2dd10b151b202e9cc.jpg",
+      "https://assets.siwasup.com/alpha_images/b3b757caec5247f878.jpg",
+      "https://assets.siwasup.com/alpha_images/fc27d9696b6892e028.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอ็ม โซไซตี้ คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 50.49 ตร.ม.",
     "specs": {
@@ -142777,21 +142777,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/06048d64a1f966ccc3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P02-956x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P03-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P04-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P05-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P09-880x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_092_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/06048d64a1f966ccc3.jpg",
+      "https://assets.siwasup.com/alpha_images/d29feb89d2eb4f8183.jpg",
+      "https://assets.siwasup.com/alpha_images/12cc5ad71ae43027cc.jpg",
+      "https://assets.siwasup.com/alpha_images/1a03ebec0389e66419.jpg",
+      "https://assets.siwasup.com/alpha_images/71033ec7140506568d.jpg",
+      "https://assets.siwasup.com/alpha_images/798a7f058e53c8c923.jpg",
+      "https://assets.siwasup.com/alpha_images/9e6baa02d9f43c728b.jpg",
+      "https://assets.siwasup.com/alpha_images/017bb8c218ec2a61ed.jpg",
+      "https://assets.siwasup.com/alpha_images/cd1be276269be36852.jpg",
+      "https://assets.siwasup.com/alpha_images/a1af64414e0f68df40.jpg",
+      "https://assets.siwasup.com/alpha_images/e03d67bfda9ee43bd1.jpg",
+      "https://assets.siwasup.com/alpha_images/f16ad3b0e7889b0612.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น ทัศนีย์ โฮมออฟฟิศ\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 23 ตร.ว.\nพื้นที่ใช้สอย: 132 ตร.ม.",
     "specs": {
@@ -142819,22 +142819,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/55f5b5f42997fbe7ce.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_090_G01_P14.jpg"
+      "https://assets.siwasup.com/alpha_images/55f5b5f42997fbe7ce.jpg",
+      "https://assets.siwasup.com/alpha_images/a054d6f3a16b2e0816.jpg",
+      "https://assets.siwasup.com/alpha_images/edb88f110a72990dd0.jpg",
+      "https://assets.siwasup.com/alpha_images/841b0cb0b6ded47bd5.jpg",
+      "https://assets.siwasup.com/alpha_images/c09537c79a7a833f2d.jpg",
+      "https://assets.siwasup.com/alpha_images/5c0a5adb01439713d3.jpg",
+      "https://assets.siwasup.com/alpha_images/e1faa4e1f06f2eaa59.jpg",
+      "https://assets.siwasup.com/alpha_images/215cd6a9e3ce3bd1d1.jpg",
+      "https://assets.siwasup.com/alpha_images/c8d4efd395079aa253.jpg",
+      "https://assets.siwasup.com/alpha_images/b0941e5aecd021008e.jpg",
+      "https://assets.siwasup.com/alpha_images/2c7e7ffe515616148e.jpg",
+      "https://assets.siwasup.com/alpha_images/7e89d153914b682a6a.jpg",
+      "https://assets.siwasup.com/alpha_images/968057065966d3fdd4.jpg",
+      "https://assets.siwasup.com/alpha_images/cb7e4db174cfd657b4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เวียงสิริ 2 ราชพฤกษ์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 60 ตร.ว.\nพื้นที่ใช้สอย: 158 ตร.ม.",
     "specs": {
@@ -142862,24 +142862,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/330f41c4d7373cfe73.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_P14-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_S01-798x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_086_G01_S02-793x800.jpg"
+      "https://assets.siwasup.com/alpha_images/330f41c4d7373cfe73.jpg",
+      "https://assets.siwasup.com/alpha_images/4067438f4c0e01b7c2.jpg",
+      "https://assets.siwasup.com/alpha_images/5d16632b5b60d82993.jpg",
+      "https://assets.siwasup.com/alpha_images/e29d1282f76a34495b.jpg",
+      "https://assets.siwasup.com/alpha_images/93de6651955709b21f.jpg",
+      "https://assets.siwasup.com/alpha_images/4961d9d90656546dc5.jpg",
+      "https://assets.siwasup.com/alpha_images/eda011f12724ba700e.jpg",
+      "https://assets.siwasup.com/alpha_images/3fc56ac86b7e5818dc.jpg",
+      "https://assets.siwasup.com/alpha_images/e5a326691b8e063878.jpg",
+      "https://assets.siwasup.com/alpha_images/d545ed6d771a6a791e.jpg",
+      "https://assets.siwasup.com/alpha_images/b727599f277aad53fb.jpg",
+      "https://assets.siwasup.com/alpha_images/9c8ad58ecd0bad7216.jpg",
+      "https://assets.siwasup.com/alpha_images/e3122b35c9d29c32c8.jpg",
+      "https://assets.siwasup.com/alpha_images/c4c7e50ab20865c9e8.jpg",
+      "https://assets.siwasup.com/alpha_images/a2880d1b892594dcfa.jpg",
+      "https://assets.siwasup.com/alpha_images/e3fb6a55ffa3d88a91.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ ไพรเวซี่ เรวดี\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 33.17 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนติวานนท์ ประมาณ 800 เมตร",
     "specs": {
@@ -142907,20 +142907,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_078_G01_P01-ALPWS137-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/debcf5c5fafbbe386e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_078_G01_P01-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_078_G01_P02-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_078_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_078_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_078_G01_P03-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZA_078_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZA_078_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_078_G01_P05-ALPWS137-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZA_078_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_078_G01_P06-ALPWS137-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZA_078_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/ZA_078_G01_P07-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/debcf5c5fafbbe386e.jpg",
+      "https://assets.siwasup.com/alpha_images/f0ccdf6dcea81dd51b.jpg",
+      "https://assets.siwasup.com/alpha_images/7173c91c1ea44e8c5c.jpg",
+      "https://assets.siwasup.com/alpha_images/03f7e1f354140efea1.jpg",
+      "https://assets.siwasup.com/alpha_images/ac72c6906999d89c47.jpg",
+      "https://assets.siwasup.com/alpha_images/30db74546dd5ad8ead.jpg",
+      "https://assets.siwasup.com/alpha_images/1af4be6902a8d88810.jpg",
+      "https://assets.siwasup.com/alpha_images/dfc736158ef1d69558.jpg",
+      "https://assets.siwasup.com/alpha_images/691510299d16e7bdfb.jpg",
+      "https://assets.siwasup.com/alpha_images/3eecb19c308534c722.jpg",
+      "https://assets.siwasup.com/alpha_images/90a36f6b52c4f06698.jpg",
+      "https://assets.siwasup.com/alpha_images/475a03d13fdfc80579.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ฮอลล์มาร์ค งามวงศ์วาน\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 27.79 ตร.ม.",
     "specs": {
@@ -142948,16 +142948,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_075_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/fc6bb9663401b51205.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_075_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_075_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZA_075_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZA_075_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZA_075_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZA_075_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZA_075_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/ZA_075_G01_P08-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/fc6bb9663401b51205.jpg",
+      "https://assets.siwasup.com/alpha_images/62af4aec9d054e2b7d.jpg",
+      "https://assets.siwasup.com/alpha_images/a1b2fe82f653e2402c.jpg",
+      "https://assets.siwasup.com/alpha_images/2090bdeada25e3608e.jpg",
+      "https://assets.siwasup.com/alpha_images/9b660d5d8784a078a8.jpg",
+      "https://assets.siwasup.com/alpha_images/ecb422006d0b2076d2.jpg",
+      "https://assets.siwasup.com/alpha_images/0acde5e81618d52f30.jpg",
+      "https://assets.siwasup.com/alpha_images/1784a5a54f7c87dd71.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 208 ตร.ม.",
     "specs": {
@@ -142985,23 +142985,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7713ab084811d792be.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P12-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P13-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P14-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_060_G01_P15-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7713ab084811d792be.jpg",
+      "https://assets.siwasup.com/alpha_images/21a40675b2fe5d7262.jpg",
+      "https://assets.siwasup.com/alpha_images/1a9d0fc99e9ab58010.jpg",
+      "https://assets.siwasup.com/alpha_images/df14efa86ed1d7d595.jpg",
+      "https://assets.siwasup.com/alpha_images/c2a0a0954fc0a044a1.jpg",
+      "https://assets.siwasup.com/alpha_images/272d5aa15f3fc93be8.jpg",
+      "https://assets.siwasup.com/alpha_images/fe5aacbfa46c946604.jpg",
+      "https://assets.siwasup.com/alpha_images/c5c33c053d3e380ecf.jpg",
+      "https://assets.siwasup.com/alpha_images/9c233109060126fe1c.jpg",
+      "https://assets.siwasup.com/alpha_images/37ab2b784eaf1f6b76.jpg",
+      "https://assets.siwasup.com/alpha_images/9afdd6b4a11d108e26.jpg",
+      "https://assets.siwasup.com/alpha_images/0738e347569f53cfa9.jpg",
+      "https://assets.siwasup.com/alpha_images/f319baa1e9f79718cf.jpg",
+      "https://assets.siwasup.com/alpha_images/58586d63409d5cf93c.jpg",
+      "https://assets.siwasup.com/alpha_images/bfdb7d9c22a1d29918.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะไพรเวซี่ ติวานนท์ โครงการ เอ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 28.24 ตร.ม.",
     "specs": {
@@ -143027,12 +143027,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจตุจักร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/VC_10_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/718a619fa12020ed66.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/VC_10_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/VC_10_G01_P01-3-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/VC_10_G01_P01-3-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/VC_10_G01_P02-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/718a619fa12020ed66.jpg",
+      "https://assets.siwasup.com/alpha_images/c1bd377e112c2ea9cb.jpg",
+      "https://assets.siwasup.com/alpha_images/bffcf8edbfd891eeb8.jpg",
+      "https://assets.siwasup.com/alpha_images/c8f9cd7702229f84ce.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น บ้านกลางเมืองรัชโยธิน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตจตุจักร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 34.2 ตร.ว.\nพื้นที่ใช้สอย: 202 ตร.ม.",
     "specs": {
@@ -143060,22 +143060,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/SCB01_05_035_G01_P01-1200x756.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/23e7916aa3a8221ef5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SCB01_05_035_G01_P01-1200x756.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P20-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P21-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P22-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_05_035_G01_P23-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SCB01_05_035_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/23e7916aa3a8221ef5.jpg",
+      "https://assets.siwasup.com/alpha_images/b5d8ca60ee8a9a73bc.jpg",
+      "https://assets.siwasup.com/alpha_images/d4d7837ac3c8de8945.jpg",
+      "https://assets.siwasup.com/alpha_images/6823faa33d23fb7bdc.jpg",
+      "https://assets.siwasup.com/alpha_images/fc631a6a773e443ea0.jpg",
+      "https://assets.siwasup.com/alpha_images/c645f3da78dbbec65b.jpg",
+      "https://assets.siwasup.com/alpha_images/a91ed54f7eed996eab.jpg",
+      "https://assets.siwasup.com/alpha_images/dc8edaf67e9c09a97e.jpg",
+      "https://assets.siwasup.com/alpha_images/cdd52cf47128f481e0.jpg",
+      "https://assets.siwasup.com/alpha_images/7ed3a242e5050d0075.jpg",
+      "https://assets.siwasup.com/alpha_images/20dc638ec23e3c882b.jpg",
+      "https://assets.siwasup.com/alpha_images/e17410603f04206945.jpg",
+      "https://assets.siwasup.com/alpha_images/418cc7ec9200fd9ab6.jpg",
+      "https://assets.siwasup.com/alpha_images/1664d98d06b83e381a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น บุราสิริ รังสิต\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 70.3 ตร.ว.\nพื้นที่ใช้สอย: 182 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรังสิต-ปทุมธานีประมาณ 350 เมตร",
     "specs": {
@@ -143103,10 +143103,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_022_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/dc6a89a24889141c68.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_022_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_022_G01_S01-868x800.jpg"
+      "https://assets.siwasup.com/alpha_images/dc6a89a24889141c68.jpg",
+      "https://assets.siwasup.com/alpha_images/4465698f1da37a62f1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะคัลเลอร์ บางนา-วงแหวนฯ 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 17.5 ตร.ว.\nพื้นที่ใช้สอย: 108 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางนา-ตราด ประมาณ 3.3 กิโลเมตร",
     "specs": {
@@ -143132,11 +143132,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_021_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f817a5c432f80d689a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_021_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_021_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_05_021_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f817a5c432f80d689a.jpg",
+      "https://assets.siwasup.com/alpha_images/9a2eec2cf3cc465118.jpg",
+      "https://assets.siwasup.com/alpha_images/b73e114360ba82a78d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พลีโน่ รังสิตคลอง 4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 24.8 ตร.ว.\nพื้นที่ใช้สอย: 106 ตร.ม.",
     "specs": {
@@ -143164,11 +143164,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจอมทอง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_051_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cbaf95407daa41d0bd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_051_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_051_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/cbaf95407daa41d0bd.jpg",
+      "https://assets.siwasup.com/alpha_images/1d5e966b840da2058c.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้นท์ ทาวน์ สาทร\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตจอมทอง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17.8 ตร.ว.\nพื้นที่ใช้สอย: 103 ตร.ม.",
     "specs": {
@@ -143196,18 +143196,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_047_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b67130e99c48bafb46.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_047_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SCB01_01_047_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SCB01_01_047_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SCB01_01_047_G01_P04-882x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SCB01_01_047_G01_P05-932x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SCB01_01_047_G01_P06-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SCB01_01_047_G01_P07-915x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/SCB01_01_047_G01_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_047_G01_S01-896x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_047_G01_S02-810x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b67130e99c48bafb46.jpg",
+      "https://assets.siwasup.com/alpha_images/1a36db80fdc2dc78e0.jpg",
+      "https://assets.siwasup.com/alpha_images/53e54c832eb492cc52.jpg",
+      "https://assets.siwasup.com/alpha_images/d316b1853f07edbb00.jpg",
+      "https://assets.siwasup.com/alpha_images/f447338456d4218374.jpg",
+      "https://assets.siwasup.com/alpha_images/afa4db86cd7555276e.jpg",
+      "https://assets.siwasup.com/alpha_images/c5bb53c5ff3220cb9b.jpg",
+      "https://assets.siwasup.com/alpha_images/b1ab38575343f98c82.jpg",
+      "https://assets.siwasup.com/alpha_images/da59c22de99d5ce25d.jpg",
+      "https://assets.siwasup.com/alpha_images/37793bdad7ad246dec.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เวิร์ฟ เพชรเกษม 81-2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 20.7 ตร.ว.\nพื้นที่ใช้สอย: 139 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเพชรเกษม ประมาณ 1,500 เมตร",
     "specs": {
@@ -143233,17 +143233,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตลาดกระบัง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/SCB01_01_040_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f7b6d97f37d8fc0557.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/SCB01_01_040_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_040_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_040_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_040_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_040_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_040_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_040_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_040_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/SCB01_01_040_G01_S01-859x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f7b6d97f37d8fc0557.jpg",
+      "https://assets.siwasup.com/alpha_images/1b3a62e825f2ce148e.jpg",
+      "https://assets.siwasup.com/alpha_images/66269745bb803bd8a9.jpg",
+      "https://assets.siwasup.com/alpha_images/2bc23fe38ff7ad380a.jpg",
+      "https://assets.siwasup.com/alpha_images/82cf15844e27ad184a.jpg",
+      "https://assets.siwasup.com/alpha_images/45abebcb50aea2f972.jpg",
+      "https://assets.siwasup.com/alpha_images/8698ac9823e4aaa1f0.jpg",
+      "https://assets.siwasup.com/alpha_images/6e7d8b8b91f98ac23f.jpg",
+      "https://assets.siwasup.com/alpha_images/a538a9f46c22ad3d83.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เคหะร่มเกล้า\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตลาดกระบัง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 21.6 ตร.ว.\nพื้นที่ใช้สอย: 101 ตร.ม.",
     "specs": {
@@ -143271,11 +143271,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/SCB01_01_034_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5341e5aa0da9f4a8b5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SCB01_01_034_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_034_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_034_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5341e5aa0da9f4a8b5.jpg",
+      "https://assets.siwasup.com/alpha_images/23d91428961fed4160.jpg",
+      "https://assets.siwasup.com/alpha_images/9e129208f192d01ef3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น อาร์ เค พาร์ค 2 (วัชรพล – สายไหม)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 26.9 ตร.ว.\nพื้นที่ใช้สอย: 171 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสายไหม ประมาณ 480 เมตร",
     "specs": {
@@ -143303,10 +143303,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_033_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f255950a6aae20f50d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_033_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_033_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f255950a6aae20f50d.jpg",
+      "https://assets.siwasup.com/alpha_images/ce54544c58eda2e6d3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เดอะแพลนท์ ฉลองกรุง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 115 ตร.ว.\nพื้นที่ใช้สอย: 159 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนฉลองกรุง ประมาณ 500 เมตร",
     "specs": {
@@ -143334,10 +143334,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบึงกุ่ม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_017_G01_P01-1145x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/dbe226fb9409143db0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_017_G01_P01-1145x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_017_G01_P02-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/dbe226fb9409143db0.jpg",
+      "https://assets.siwasup.com/alpha_images/d15b29bc8a8ede6382.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น เดอะทรัสต์ ซิตี้ เกษตร นวมินทร์-นวลจันทร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบึงกุ่ม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 20.2 ตร.ว.\nพื้นที่ใช้สอย: 170 ตร.ม.",
     "specs": {
@@ -143365,15 +143365,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/39d2487ddd9961293b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_012_G01_P07.jpg"
+      "https://assets.siwasup.com/alpha_images/39d2487ddd9961293b.jpg",
+      "https://assets.siwasup.com/alpha_images/44fbefe8ea475b6caf.jpg",
+      "https://assets.siwasup.com/alpha_images/5b30c86116d8832ea3.jpg",
+      "https://assets.siwasup.com/alpha_images/f401abdfbfaa49066b.jpg",
+      "https://assets.siwasup.com/alpha_images/c1d84f19efe3bdb6b1.jpg",
+      "https://assets.siwasup.com/alpha_images/8929625e28cb601895.jpg",
+      "https://assets.siwasup.com/alpha_images/d712547b63b1abb061.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พฤกษ์ลดา ท่าข้าม – พระราม 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 61.6 ตร.ว.\nพื้นที่ใช้สอย: 163 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบวงแหวนรอบนอกฝั่งใต้ ประมาณ 1,120 เมตร",
     "specs": {
@@ -143399,11 +143399,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_010_G01_P01-1140x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5ce92adbedb76af25a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_010_G01_P01-1140x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SCB01_01_010_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SCB01_01_010_G01_S01-683x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5ce92adbedb76af25a.jpg",
+      "https://assets.siwasup.com/alpha_images/effc17d66eb39e10b8.jpg",
+      "https://assets.siwasup.com/alpha_images/3c23539df0e5d4742f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษาวิลล์ พหลฯ-สายไหม\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 25.6 ตร.ว.\nพื้นที่ใช้สอย: 115 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสายไหม ประมาณ 15 เมตร",
     "specs": {
@@ -143429,12 +143429,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/SC03_2_013_G01_P01-2-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ad10ba4c048030a58b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/SC03_2_013_G01_P01-2-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/SC03_2_013_G01_P01-2-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/SC03_2_013_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/ad10ba4c048030a58b.jpg",
+      "https://assets.siwasup.com/alpha_images/ccb5a1bfabdfbc6a7c.jpg",
+      "https://assets.siwasup.com/alpha_images/d86916fb40ec938863.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เดอะ ซิตี้ พระราม 2-พุทธบูชา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 59.5 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -143460,31 +143460,31 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางเสาธง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/75d3145d383b9c4bef.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P17.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P18.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0424_G01_P20.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_8_0424_G01_P21.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_8_0424_G01_P22.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_8_0424_G01_P23.jpg"
+      "https://assets.siwasup.com/alpha_images/75d3145d383b9c4bef.jpg",
+      "https://assets.siwasup.com/alpha_images/e9ef30b8a4fb5058f4.jpg",
+      "https://assets.siwasup.com/alpha_images/4ae79f7660091c5a83.jpg",
+      "https://assets.siwasup.com/alpha_images/16cedb303fdc35be61.jpg",
+      "https://assets.siwasup.com/alpha_images/90ce8476308e0bbc44.jpg",
+      "https://assets.siwasup.com/alpha_images/4cbd18166ec36886ed.jpg",
+      "https://assets.siwasup.com/alpha_images/c10a1f3c24f34acba6.jpg",
+      "https://assets.siwasup.com/alpha_images/335fe167ddc51d05ed.jpg",
+      "https://assets.siwasup.com/alpha_images/8df46f7573ebe3b0f4.jpg",
+      "https://assets.siwasup.com/alpha_images/a425e4600106197f4d.jpg",
+      "https://assets.siwasup.com/alpha_images/635dc771f8e02c4948.jpg",
+      "https://assets.siwasup.com/alpha_images/3907c89cbfb9d98f3d.jpg",
+      "https://assets.siwasup.com/alpha_images/9e13323029c94cfd17.jpg",
+      "https://assets.siwasup.com/alpha_images/66d61b097fd5611d07.jpg",
+      "https://assets.siwasup.com/alpha_images/1314ca7d07dda7f333.jpg",
+      "https://assets.siwasup.com/alpha_images/d97123b8d0b70d53f1.jpg",
+      "https://assets.siwasup.com/alpha_images/22f9e0b1a6b7292e85.jpg",
+      "https://assets.siwasup.com/alpha_images/eab2d482bffdf7c5cd.jpg",
+      "https://assets.siwasup.com/alpha_images/f3b25fcb0e8d274eb9.jpg",
+      "https://assets.siwasup.com/alpha_images/e914db0330d55a71a1.jpg",
+      "https://assets.siwasup.com/alpha_images/93934d9d7546a76ba6.jpg",
+      "https://assets.siwasup.com/alpha_images/82734872b8a894389e.jpg",
+      "https://assets.siwasup.com/alpha_images/1c553ba98cf9877d1f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น ออคิด วิลล่า เฟส 5\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางเสาธง จ.สมุทรปราการ\nเนื้อที่ดิน: 71.2 ตร.ว.\nพื้นที่ใช้สอย: 292 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางนา-ตราด ประมาณ 1.64 กม.",
     "specs": {
@@ -143512,26 +143512,26 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7127ba64f94eb92270.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0308_G01_M01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/7127ba64f94eb92270.jpg",
+      "https://assets.siwasup.com/alpha_images/9307e2d083c454e9b3.jpg",
+      "https://assets.siwasup.com/alpha_images/5310ad27262b8cbdae.jpg",
+      "https://assets.siwasup.com/alpha_images/7594f107abf194e171.jpg",
+      "https://assets.siwasup.com/alpha_images/173ca7d58438c73a80.jpg",
+      "https://assets.siwasup.com/alpha_images/cb3c69c2a18838fdef.jpg",
+      "https://assets.siwasup.com/alpha_images/3b6ca499cab28a5e29.jpg",
+      "https://assets.siwasup.com/alpha_images/6ea9bfd8b89e816b9d.jpg",
+      "https://assets.siwasup.com/alpha_images/558650612022dbda6a.jpg",
+      "https://assets.siwasup.com/alpha_images/61739dc2c347e133cc.jpg",
+      "https://assets.siwasup.com/alpha_images/9f2a371b463fa20050.jpg",
+      "https://assets.siwasup.com/alpha_images/14146ccccee5ada03f.jpg",
+      "https://assets.siwasup.com/alpha_images/1a36825cc51569aa1a.jpg",
+      "https://assets.siwasup.com/alpha_images/f71efc2a654392fd59.jpg",
+      "https://assets.siwasup.com/alpha_images/6e36684f9ca4246fb9.jpg",
+      "https://assets.siwasup.com/alpha_images/9b188383b8a3757548.jpg",
+      "https://assets.siwasup.com/alpha_images/d68cb5d11ed22ce73c.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 4 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 29 ตร.ว.\nพื้นที่ใช้สอย: 300 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนสุขุมวิท (ทล.3) กม.21-22",
     "specs": {
@@ -143559,15 +143559,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางซื่อ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/SC02_28_034_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/fa9621a300bfa477cc.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SC02_28_034_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SC02_28_034_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_034_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_034_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_034_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SC02_28_034_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/SC02_28_034_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/fa9621a300bfa477cc.jpg",
+      "https://assets.siwasup.com/alpha_images/3f046e0fca93054ae6.jpg",
+      "https://assets.siwasup.com/alpha_images/6896085b17224abc33.jpg",
+      "https://assets.siwasup.com/alpha_images/44b8c3ccc0f87e819c.jpg",
+      "https://assets.siwasup.com/alpha_images/515dec86c32cd847f0.jpg",
+      "https://assets.siwasup.com/alpha_images/b278d7e69df25dc6e9.jpg",
+      "https://assets.siwasup.com/alpha_images/01f9b4c64f8247d44d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ ไลน์ วงศ์สว่าง\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางซื่อ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 32.07 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกรุงเทพ - นนทบุรี ประมาณ 300 เมตร",
     "specs": {
@@ -143593,16 +143593,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพญาไท • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ca4ac97e9ae5487016.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_024_G01_P08-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ca4ac97e9ae5487016.jpg",
+      "https://assets.siwasup.com/alpha_images/d62c4b96629c2b8054.jpg",
+      "https://assets.siwasup.com/alpha_images/8754ec78b8d43fb10b.jpg",
+      "https://assets.siwasup.com/alpha_images/61a89a1b4b99e3164b.jpg",
+      "https://assets.siwasup.com/alpha_images/e67e1ab3cc9b70de1c.jpg",
+      "https://assets.siwasup.com/alpha_images/5edd846942c92c641c.jpg",
+      "https://assets.siwasup.com/alpha_images/ef6cf9eb95d7d1a7d1.jpg",
+      "https://assets.siwasup.com/alpha_images/9dd6e53a41b04f6d77.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เซ็นทริค อารีย์ สเตชั่น\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพญาไท จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.18 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนพหลโยธิน 5 ประมาณ 250 เมตร",
     "specs": {
@@ -143628,13 +143628,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสาน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_28_023_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d7487854ab610641d9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_28_023_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_023_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_023_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_023_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_023_G01_P06-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d7487854ab610641d9.jpg",
+      "https://assets.siwasup.com/alpha_images/a591ea5de5f04246ab.jpg",
+      "https://assets.siwasup.com/alpha_images/260715d60a3dba8dc9.jpg",
+      "https://assets.siwasup.com/alpha_images/e4583d312ef456cd08.jpg",
+      "https://assets.siwasup.com/alpha_images/038c725d62f26677ac.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะเพลนเนอรี่ สาทร\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตคลองสาน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 41.16 ตร.ม.",
     "specs": {
@@ -143662,14 +143662,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตราชเทวี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_021_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0fdf9174c1223fee9d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_021_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_021_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_021_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/SC02_28_021_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_021_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/SC02_28_021_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/0fdf9174c1223fee9d.jpg",
+      "https://assets.siwasup.com/alpha_images/5bef6ae9e45a204148.jpg",
+      "https://assets.siwasup.com/alpha_images/d5630ab276c0212b78.jpg",
+      "https://assets.siwasup.com/alpha_images/e27230d03de871a1ef.jpg",
+      "https://assets.siwasup.com/alpha_images/a0c89eddeb694d3f27.jpg",
+      "https://assets.siwasup.com/alpha_images/58c352089cdb744617.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไลฟ์ อโศก ไฮป์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตราชเทวี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 26.52 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนจตุรทิศ ประมาณ 60 เมตร",
     "specs": {
@@ -143695,9 +143695,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางซื่อ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_002_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/95fbef4d363ff0a18d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/SC02_28_002_G01_P01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/95fbef4d363ff0a18d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ยู ดีไลท์ @ บางซ่อน สเตชั่น\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางซื่อ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 38.39 ตร.ม.",
     "specs": {
@@ -143725,12 +143725,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_039_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/54d47beaf14f60d0b1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_039_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_039_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/SC02_11_039_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_039_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/54d47beaf14f60d0b1.jpg",
+      "https://assets.siwasup.com/alpha_images/d50f43e00c8a2155d8.jpg",
+      "https://assets.siwasup.com/alpha_images/26b241d9bbf1fc8b68.jpg",
+      "https://assets.siwasup.com/alpha_images/537a455314421f5303.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พฤกษ์ลดา ราชพฤกษ์ – 345\nประเภททรัพย์: อื่นๆ\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 62.2 ตร.ว.\nพื้นที่ใช้สอย: 137 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางบัวทอง - บางคูวัด (ทล.345) ประมาณ 300 เมตร",
     "specs": {
@@ -143758,9 +143758,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/SC02_11_025_G02_P01-1200x775.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7c2244a03ed0a12a3a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/SC02_11_025_G02_P01-1200x775.jpg"
+      "https://assets.siwasup.com/alpha_images/7c2244a03ed0a12a3a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พฤกษ์ลดา ราชพฤกษ์ – 345\nประเภททรัพย์: อื่นๆ\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 57 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: อยู่ติดถนนบางบัวทอง - บางคูวัด",
     "specs": {
@@ -143788,21 +143788,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางกรวย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2d8ebc239132baf894.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/SC02_11_005_G01_P13.jpg"
+      "https://assets.siwasup.com/alpha_images/2d8ebc239132baf894.jpg",
+      "https://assets.siwasup.com/alpha_images/da86728094810d84fd.jpg",
+      "https://assets.siwasup.com/alpha_images/c3f717fc94f135ae40.jpg",
+      "https://assets.siwasup.com/alpha_images/acc3c1d2ab9a0f2274.jpg",
+      "https://assets.siwasup.com/alpha_images/8c40ca1fb21def5bdb.jpg",
+      "https://assets.siwasup.com/alpha_images/a1aeafbe908eb95255.jpg",
+      "https://assets.siwasup.com/alpha_images/a5e2d6a60f4d450fb5.jpg",
+      "https://assets.siwasup.com/alpha_images/077ab799daa686fb0c.jpg",
+      "https://assets.siwasup.com/alpha_images/1a11994971d2954bc3.jpg",
+      "https://assets.siwasup.com/alpha_images/984d88f045a667e7e7.jpg",
+      "https://assets.siwasup.com/alpha_images/11c6eff74c44a87ad6.jpg",
+      "https://assets.siwasup.com/alpha_images/fad4b977f0c0d32993.jpg",
+      "https://assets.siwasup.com/alpha_images/42dd5575f02eb7f3e7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น วิลลาจจิโอ ปิ่นเกล้า-ศาลายา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางกรวย จ.นนทบุรี\nเนื้อที่ดิน: 51 ตร.ว.\nพื้นที่ใช้สอย: 136 ตร.ม.",
     "specs": {
@@ -143830,19 +143830,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไทรน้อย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/a575bce24f85aff28c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0660_G01_C001_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/L4_7_0660_G01_C001_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/L4_7_0660_G01_C001_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/L4_7_0660_G01_C001_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_7_0660_G01_C001_P10-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a575bce24f85aff28c.jpg",
+      "https://assets.siwasup.com/alpha_images/f2fe74829150587946.jpg",
+      "https://assets.siwasup.com/alpha_images/62fc6d93442343ff10.jpg",
+      "https://assets.siwasup.com/alpha_images/4f1c344e7637b9baea.jpg",
+      "https://assets.siwasup.com/alpha_images/73257d90db19d9973f.jpg",
+      "https://assets.siwasup.com/alpha_images/df89a3df9dec2b8b82.jpg",
+      "https://assets.siwasup.com/alpha_images/b8dba7d3facbb78ccb.jpg",
+      "https://assets.siwasup.com/alpha_images/798d473f1fc268e674.jpg",
+      "https://assets.siwasup.com/alpha_images/9f208717afed28609b.jpg",
+      "https://assets.siwasup.com/alpha_images/87b0ebfcb05e79a3ee.jpg",
+      "https://assets.siwasup.com/alpha_images/66f7366a8934827a59.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านพักอาศัย 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ไทรน้อย จ.นนทบุรี\nเนื้อที่ดิน: 100 ตร.ว.\nพื้นที่ใช้สอย: 379 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางบัวทอง-สุพรรณบุรี (ทล.340) ประมาณ 4.548 กม.",
     "specs": {
@@ -143870,20 +143870,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7f14001778d9148fa5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P05-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P06-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P07-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P09-1200x720.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P10-720x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_P11-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0450_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7f14001778d9148fa5.jpg",
+      "https://assets.siwasup.com/alpha_images/c9ea856db1a5a6b5ac.jpg",
+      "https://assets.siwasup.com/alpha_images/413577fc8138cd0fb7.jpg",
+      "https://assets.siwasup.com/alpha_images/37ba4f57ca328a20df.jpg",
+      "https://assets.siwasup.com/alpha_images/b81d891a4af4340e13.jpg",
+      "https://assets.siwasup.com/alpha_images/84d9b979b24fb79c69.jpg",
+      "https://assets.siwasup.com/alpha_images/48f653495a228b3fb0.jpg",
+      "https://assets.siwasup.com/alpha_images/7467d25f1766ed4d10.jpg",
+      "https://assets.siwasup.com/alpha_images/612096e58845bbb7e3.jpg",
+      "https://assets.siwasup.com/alpha_images/acec56cf5301e4e402.jpg",
+      "https://assets.siwasup.com/alpha_images/d45707f0c44de0b20c.jpg",
+      "https://assets.siwasup.com/alpha_images/e269dc57dc2e17477a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด สมาร์ทคอนโด วัชรพล\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.43 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนวัชรพล",
     "specs": {
@@ -143911,24 +143911,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตราชเทวี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/77bd96edf45b147559.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0005_G01_M01-1200x701.jpg"
+      "https://assets.siwasup.com/alpha_images/77bd96edf45b147559.jpg",
+      "https://assets.siwasup.com/alpha_images/b8eaf7397f32ca378e.jpg",
+      "https://assets.siwasup.com/alpha_images/036a26e2062c0e9e02.jpg",
+      "https://assets.siwasup.com/alpha_images/5e29833ce79adc7f16.jpg",
+      "https://assets.siwasup.com/alpha_images/fba87e591f3b563d05.jpg",
+      "https://assets.siwasup.com/alpha_images/7bdc5e721f63b69482.jpg",
+      "https://assets.siwasup.com/alpha_images/c54f54d9169725785f.jpg",
+      "https://assets.siwasup.com/alpha_images/507732ba4d48fcfd50.jpg",
+      "https://assets.siwasup.com/alpha_images/abbc028623bedf6973.jpg",
+      "https://assets.siwasup.com/alpha_images/40136977c6e13eb21f.jpg",
+      "https://assets.siwasup.com/alpha_images/a99619e5e14ef381d4.jpg",
+      "https://assets.siwasup.com/alpha_images/8155ab92f66197ee1c.jpg",
+      "https://assets.siwasup.com/alpha_images/c52ddce40f41ed1669.jpg",
+      "https://assets.siwasup.com/alpha_images/c7d08c6669bd73471a.jpg",
+      "https://assets.siwasup.com/alpha_images/476dcff52fa66ce6c2.jpg",
+      "https://assets.siwasup.com/alpha_images/899b9559695eb21695.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด อาคารใบหยก 2\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตราชเทวี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 21.12 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนราชปรารภ ประมาณ 150 เมตร",
     "specs": {
@@ -143954,12 +143954,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0637_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/dad5932f996398665a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0637_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0637_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0637_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0637_G01_S01-1200x447.jpg"
+      "https://assets.siwasup.com/alpha_images/dad5932f996398665a.jpg",
+      "https://assets.siwasup.com/alpha_images/d4f15f8fe3923228de.jpg",
+      "https://assets.siwasup.com/alpha_images/b3109a67c794263973.jpg",
+      "https://assets.siwasup.com/alpha_images/4096d9a3508d50f1f7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น วิลเลต ไลท์ รัตนาธิเบศร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 29.1 ตร.ว.\nพื้นที่ใช้สอย: 96.9 ตร.ม.",
     "specs": {
@@ -143987,20 +143987,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สามพราน • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P01-scaled.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bf7681c5f74e0021bd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P03-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P05-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P06-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P07-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0359_G01_M02-666x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/bf7681c5f74e0021bd.jpg",
+      "https://assets.siwasup.com/alpha_images/58ffb2364d77c4db7c.jpg",
+      "https://assets.siwasup.com/alpha_images/fdfa0c351b10dac61f.jpg",
+      "https://assets.siwasup.com/alpha_images/1b16b6ca5707291a1d.jpg",
+      "https://assets.siwasup.com/alpha_images/83248377a53b07d93a.jpg",
+      "https://assets.siwasup.com/alpha_images/71457d5c2107802901.jpg",
+      "https://assets.siwasup.com/alpha_images/0a5e05c4042e2aa387.jpg",
+      "https://assets.siwasup.com/alpha_images/a929862dc75d97f022.jpg",
+      "https://assets.siwasup.com/alpha_images/ed0fec256b5cf765a5.jpg",
+      "https://assets.siwasup.com/alpha_images/c43d0e0d583f105938.jpg",
+      "https://assets.siwasup.com/alpha_images/ef105d9d23b37240e5.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น พฤกษาวิลล์ 44\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.สามพราน จ.นครปฐม\nเนื้อที่ดิน: 35.5 ตร.ว.\nพื้นที่ใช้สอย: 162 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนปิ่นเกล้านครชัยศรี ประมาณ 400 เมตร",
     "specs": {
@@ -144028,18 +144028,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/194f2a848e50472fd7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P07-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0153_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/194f2a848e50472fd7.jpg",
+      "https://assets.siwasup.com/alpha_images/f79df45b1011a1df7b.jpg",
+      "https://assets.siwasup.com/alpha_images/855830975949683c73.jpg",
+      "https://assets.siwasup.com/alpha_images/3d640a5c75ebe829bd.jpg",
+      "https://assets.siwasup.com/alpha_images/b53ecfc7eaf5d41e5d.jpg",
+      "https://assets.siwasup.com/alpha_images/b255c2624bc4c1842d.jpg",
+      "https://assets.siwasup.com/alpha_images/b6e46db5627a752540.jpg",
+      "https://assets.siwasup.com/alpha_images/3b51e7ab88a2d55de1.jpg",
+      "https://assets.siwasup.com/alpha_images/6a0e306f5762ba17bf.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ ริเวอร์ปาร์ค โมเดิร์นเพลส\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 37.08 ตร.ม.",
     "specs": {
@@ -144067,29 +144067,29 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0a7c3c0e0ca201beb0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_P20-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0138_G01_S01-799x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0a7c3c0e0ca201beb0.jpg",
+      "https://assets.siwasup.com/alpha_images/6b5cc5ba4a6c105a82.jpg",
+      "https://assets.siwasup.com/alpha_images/5285e41d9c0d55edcd.jpg",
+      "https://assets.siwasup.com/alpha_images/57136b644ce359ae23.jpg",
+      "https://assets.siwasup.com/alpha_images/a26f9af89b10ab8504.jpg",
+      "https://assets.siwasup.com/alpha_images/f0490c3b11ff1ac7d4.jpg",
+      "https://assets.siwasup.com/alpha_images/a773ab0dd96a55cff3.jpg",
+      "https://assets.siwasup.com/alpha_images/0a0d94859103f39e22.jpg",
+      "https://assets.siwasup.com/alpha_images/233c1b319c709cf7d8.jpg",
+      "https://assets.siwasup.com/alpha_images/6a8631388e5a67b3ad.jpg",
+      "https://assets.siwasup.com/alpha_images/8f2b50ca81ef88c37b.jpg",
+      "https://assets.siwasup.com/alpha_images/dcabbde0eb91e6c2ee.jpg",
+      "https://assets.siwasup.com/alpha_images/7c10c435bbe90f607a.jpg",
+      "https://assets.siwasup.com/alpha_images/d3ca1d46d6d6fc60cf.jpg",
+      "https://assets.siwasup.com/alpha_images/3844760399b82c4ec6.jpg",
+      "https://assets.siwasup.com/alpha_images/65f96a2b977c2080bc.jpg",
+      "https://assets.siwasup.com/alpha_images/e9b3f469f54ec74f69.jpg",
+      "https://assets.siwasup.com/alpha_images/59e32a077d820c4584.jpg",
+      "https://assets.siwasup.com/alpha_images/6a058131708768c385.jpg",
+      "https://assets.siwasup.com/alpha_images/2308d76c6bfea80d01.jpg",
+      "https://assets.siwasup.com/alpha_images/5b44e38513e8478ba1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น ทูเดย์ ดอนเมือง\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 29.3 ตร.ว.\nพื้นที่ใช้สอย: 320 ตร.ม.",
     "specs": {
@@ -144117,39 +144117,39 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลำลูกกา • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2eb193ac1cfc66c9cd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P03-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P04-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P06-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809316-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809318-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809320-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809321-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809322-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809323-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809324-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809325-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809326-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809327-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809329-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809330-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809331-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809332-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809333-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809334-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809335-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809336-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/S__5809337-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0092_G02_M01-657x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/2eb193ac1cfc66c9cd.jpg",
+      "https://assets.siwasup.com/alpha_images/1f0ff89c73fa8473b4.jpg",
+      "https://assets.siwasup.com/alpha_images/9fdb13a6d58b9df836.jpg",
+      "https://assets.siwasup.com/alpha_images/cbde7aaaf64aa84c2d.jpg",
+      "https://assets.siwasup.com/alpha_images/ac4dd679e3cfd34d2a.jpg",
+      "https://assets.siwasup.com/alpha_images/1760b1fa96da386eff.jpg",
+      "https://assets.siwasup.com/alpha_images/be0e601065a83ba28c.jpg",
+      "https://assets.siwasup.com/alpha_images/59fe9aab93e49b2323.jpg",
+      "https://assets.siwasup.com/alpha_images/ad6a2a4070b9941a68.jpg",
+      "https://assets.siwasup.com/alpha_images/6a6576471d5fc6524f.jpg",
+      "https://assets.siwasup.com/alpha_images/0d5038fbe5f1e826eb.jpg",
+      "https://assets.siwasup.com/alpha_images/74847a122e183bcdf7.jpg",
+      "https://assets.siwasup.com/alpha_images/6ae330f7c0f223da95.jpg",
+      "https://assets.siwasup.com/alpha_images/9cc3ec26533229f6db.jpg",
+      "https://assets.siwasup.com/alpha_images/66aafe5ef5dd53d27c.jpg",
+      "https://assets.siwasup.com/alpha_images/bf166b81f98bf05373.jpg",
+      "https://assets.siwasup.com/alpha_images/9659fddfbc3aa77333.jpg",
+      "https://assets.siwasup.com/alpha_images/a6dcfd9e52d469fa14.jpg",
+      "https://assets.siwasup.com/alpha_images/3ea89510ed88deae6a.jpg",
+      "https://assets.siwasup.com/alpha_images/c3341f1e47219064bd.jpg",
+      "https://assets.siwasup.com/alpha_images/1b38633f7dc7b6a101.jpg",
+      "https://assets.siwasup.com/alpha_images/94a736e8c0d6345da1.jpg",
+      "https://assets.siwasup.com/alpha_images/ebbed289727b8ad950.jpg",
+      "https://assets.siwasup.com/alpha_images/372fc11b4374a4928f.jpg",
+      "https://assets.siwasup.com/alpha_images/e73d0af7277d322bed.jpg",
+      "https://assets.siwasup.com/alpha_images/933e0740134af3034c.jpg",
+      "https://assets.siwasup.com/alpha_images/295047de177ee892ab.jpg",
+      "https://assets.siwasup.com/alpha_images/d894843d54a01ce6c9.jpg",
+      "https://assets.siwasup.com/alpha_images/97dbe985abafb6479f.jpg",
+      "https://assets.siwasup.com/alpha_images/c20c8cfe0ceaf8fcd2.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3.5 ชั้น หมู่บ้านกิตติวรรณ (เฟสเก่า)\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ลำลูกกา จ.ปทุมธานี\nเนื้อที่ดิน: 46.2 ตร.ว.\nพื้นที่ใช้สอย: 396 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนิมิตรใหม่ ประมาณ 150 เมตร",
     "specs": {
@@ -144177,22 +144177,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/20d2cc4566152bbb04.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_S01-744x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0038_G01_M01-742x800.jpg"
+      "https://assets.siwasup.com/alpha_images/20d2cc4566152bbb04.jpg",
+      "https://assets.siwasup.com/alpha_images/866aaaae06e57b2dec.jpg",
+      "https://assets.siwasup.com/alpha_images/ffd65e0163f03f0005.jpg",
+      "https://assets.siwasup.com/alpha_images/48a9435bc471d28708.jpg",
+      "https://assets.siwasup.com/alpha_images/1902d9e1d42760abd6.jpg",
+      "https://assets.siwasup.com/alpha_images/f9a01fa29db791a7c6.jpg",
+      "https://assets.siwasup.com/alpha_images/11c8c808a512992ec3.jpg",
+      "https://assets.siwasup.com/alpha_images/2f7b65fc37370be939.jpg",
+      "https://assets.siwasup.com/alpha_images/6870aa6fac3b7ea10f.jpg",
+      "https://assets.siwasup.com/alpha_images/135c3bea9d42d4de11.jpg",
+      "https://assets.siwasup.com/alpha_images/85caa7d9739ecbbfcf.jpg",
+      "https://assets.siwasup.com/alpha_images/223eb63d4618e112ae.jpg",
+      "https://assets.siwasup.com/alpha_images/f0dfc372706bb4f2bd.jpg",
+      "https://assets.siwasup.com/alpha_images/775624d5f843d4e2e7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 22 ตร.ว.\nพื้นที่ใช้สอย: 336 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากห้าเเยกปากเกร็ดไปทางปทุมธานี ประมาณ 85 เมตร",
     "specs": {
@@ -144220,29 +144220,29 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางบอน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/66121b1c1d25c786c8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P17.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0194_G01_P20.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/66121b1c1d25c786c8.jpg",
+      "https://assets.siwasup.com/alpha_images/8302a8e06ce4181eba.jpg",
+      "https://assets.siwasup.com/alpha_images/abc491d4b94d811756.jpg",
+      "https://assets.siwasup.com/alpha_images/4348ac96493ffd182c.jpg",
+      "https://assets.siwasup.com/alpha_images/4616d1e29da1133127.jpg",
+      "https://assets.siwasup.com/alpha_images/d7c45793e74546c567.jpg",
+      "https://assets.siwasup.com/alpha_images/c9b04ec4ed0dee23b7.jpg",
+      "https://assets.siwasup.com/alpha_images/b0bed46b4f4632f9be.jpg",
+      "https://assets.siwasup.com/alpha_images/94b970c6f6a4e1e824.jpg",
+      "https://assets.siwasup.com/alpha_images/1ec48c9ea80bf2cee8.jpg",
+      "https://assets.siwasup.com/alpha_images/b9ebf398ba10c263f4.jpg",
+      "https://assets.siwasup.com/alpha_images/7b11f782ac512856e0.jpg",
+      "https://assets.siwasup.com/alpha_images/47bfe22c523ec3d6a9.jpg",
+      "https://assets.siwasup.com/alpha_images/474305781c6293c591.jpg",
+      "https://assets.siwasup.com/alpha_images/35b7b7e2856c562aff.jpg",
+      "https://assets.siwasup.com/alpha_images/bd3e042e2277a32c05.jpg",
+      "https://assets.siwasup.com/alpha_images/0e5350d08da939d378.jpg",
+      "https://assets.siwasup.com/alpha_images/9b34c77a1af2f789de.jpg",
+      "https://assets.siwasup.com/alpha_images/7c917d998bb90d3c7d.jpg",
+      "https://assets.siwasup.com/alpha_images/c3be835db08fc46c1d.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตบางบอน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 60 ตร.ว.\nพื้นที่ใช้สอย: 904 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเอกชัย ประมาณ 255 เมตร",
     "specs": {
@@ -144270,22 +144270,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P01-964x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/467e7ac543ded9752f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P01-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P03.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P04-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P05-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P06-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P07-864x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P09-939x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P10-909x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0286_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/467e7ac543ded9752f.jpg",
+      "https://assets.siwasup.com/alpha_images/7f1ccb98abd54b30b6.jpg",
+      "https://assets.siwasup.com/alpha_images/159272ee051b2f4fc0.jpg",
+      "https://assets.siwasup.com/alpha_images/30e58d4a74155e054f.jpg",
+      "https://assets.siwasup.com/alpha_images/a1906ffb53d099dae1.jpg",
+      "https://assets.siwasup.com/alpha_images/4836b2cbe9d29b0e2e.jpg",
+      "https://assets.siwasup.com/alpha_images/fd8ba1c9b4056720f8.jpg",
+      "https://assets.siwasup.com/alpha_images/579ff19f0927cda3fd.jpg",
+      "https://assets.siwasup.com/alpha_images/eb81febd0ec3e73e50.jpg",
+      "https://assets.siwasup.com/alpha_images/fd873a78ddcf5a61e4.jpg",
+      "https://assets.siwasup.com/alpha_images/f532d18bddb8521b19.jpg",
+      "https://assets.siwasup.com/alpha_images/7a8a4f5e35112817ac.jpg",
+      "https://assets.siwasup.com/alpha_images/96a9c1bdb1b106c9e9.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น จำนวน 2 คูหา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 36.4 ตร.ว.\nพื้นที่ใช้สอย: 416 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรังสิต-นครนายก ประมาณ 175 เมตร",
     "specs": {
@@ -144313,15 +144313,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8afd1c06ef984475a4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_P05-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_P06-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0073_G01_S01-802x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8afd1c06ef984475a4.jpg",
+      "https://assets.siwasup.com/alpha_images/89c170bfb4b4cd746f.jpg",
+      "https://assets.siwasup.com/alpha_images/c50ea5f4c08d49bd35.jpg",
+      "https://assets.siwasup.com/alpha_images/6183c5c6ea25c5414a.jpg",
+      "https://assets.siwasup.com/alpha_images/4aca35eef78339636d.jpg",
+      "https://assets.siwasup.com/alpha_images/1e4fa7986492668d69.jpg",
+      "https://assets.siwasup.com/alpha_images/c03727d7cee5e1bd3d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด บ้านร่มไม้ สนามบินน้ำ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 35.88 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนสนามบินน้ำ",
     "specs": {
@@ -144349,16 +144349,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2f2b8add863f632003.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_S01-688x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_S02-602x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0062_G01_M01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/2f2b8add863f632003.jpg",
+      "https://assets.siwasup.com/alpha_images/fabef883d69f94bd50.jpg",
+      "https://assets.siwasup.com/alpha_images/30c9733b47aad892a2.jpg",
+      "https://assets.siwasup.com/alpha_images/e628d1898f304d82ed.jpg",
+      "https://assets.siwasup.com/alpha_images/0cc893fb9be2388b45.jpg",
+      "https://assets.siwasup.com/alpha_images/7260de27321f85e12c.jpg",
+      "https://assets.siwasup.com/alpha_images/cbfaaab9bbbdbfd15e.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดิน 1 งาน 54 ตร.วา อ.เมืองนนทบุรี จ.นนทบุรี\nประเภททรัพย์: ที่ดิน\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 154 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนครอินทร์ ประมาณ 1,920 เมตร",
     "specs": {
@@ -144386,24 +144386,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a1ddf1e4ec729e307a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0041_G01_S01-765x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a1ddf1e4ec729e307a.jpg",
+      "https://assets.siwasup.com/alpha_images/de2058bd68c8eed168.jpg",
+      "https://assets.siwasup.com/alpha_images/fff41993641a63cc0d.jpg",
+      "https://assets.siwasup.com/alpha_images/bab11b86435aa6ff23.jpg",
+      "https://assets.siwasup.com/alpha_images/76c8fe7a4119f17e4c.jpg",
+      "https://assets.siwasup.com/alpha_images/3a5ef52845debf1254.jpg",
+      "https://assets.siwasup.com/alpha_images/8ac589d047bebf29b5.jpg",
+      "https://assets.siwasup.com/alpha_images/fc2b60dd542c78c20d.jpg",
+      "https://assets.siwasup.com/alpha_images/4c242c9f54ad8e09c0.jpg",
+      "https://assets.siwasup.com/alpha_images/d29b4543fbc4b3727c.jpg",
+      "https://assets.siwasup.com/alpha_images/5fdbc707aa0c1c6300.jpg",
+      "https://assets.siwasup.com/alpha_images/0c0c77a7984441ffd1.jpg",
+      "https://assets.siwasup.com/alpha_images/ed6676c2fccfb411a7.jpg",
+      "https://assets.siwasup.com/alpha_images/47ebca92ac3c9a5ca4.jpg",
+      "https://assets.siwasup.com/alpha_images/69b2769fda29328424.jpg",
+      "https://assets.siwasup.com/alpha_images/34336f2a3a3d16dd4d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น เดอะ แพลนท์ บางนา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 55 ตร.ว.\nพื้นที่ใช้สอย: 150.01 ตร.ม.",
     "specs": {
@@ -144431,19 +144431,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไทรน้อย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b8f7054556e7b5c120.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P03-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P04-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P05-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P06-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P07-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P08-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P09-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P0_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0649_G01_P10-1200x576.jpg"
+      "https://assets.siwasup.com/alpha_images/b8f7054556e7b5c120.jpg",
+      "https://assets.siwasup.com/alpha_images/d926646bec510cee5c.jpg",
+      "https://assets.siwasup.com/alpha_images/d2502099a28b40df7e.jpg",
+      "https://assets.siwasup.com/alpha_images/ac42be3299b3bdcce6.jpg",
+      "https://assets.siwasup.com/alpha_images/0b449900260364ba1a.jpg",
+      "https://assets.siwasup.com/alpha_images/92c85fdcc9292add19.jpg",
+      "https://assets.siwasup.com/alpha_images/90c538ca59858be64c.jpg",
+      "https://assets.siwasup.com/alpha_images/994e8d30f58dad881b.jpg",
+      "https://assets.siwasup.com/alpha_images/350e4cd97029d3d229.jpg",
+      "https://assets.siwasup.com/alpha_images/6bc893dcf655cbfc74.jpg",
+      "https://assets.siwasup.com/alpha_images/f699944eb70922331a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น เดอะ วิลเลจ กาญจนาภิเษก-ราชพฤกษ์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ไทรน้อย จ.นนทบุรี\nเนื้อที่ดิน: 32 ตร.ว.\nพื้นที่ใช้สอย: 85.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางกรวย-ไทรน้อย ประมาณ 572 เมตร",
     "specs": {
@@ -144471,11 +144471,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0113_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/f473ce7299586ade97.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0113_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0113_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0113_G01_S01-860x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f473ce7299586ade97.jpg",
+      "https://assets.siwasup.com/alpha_images/6c7907395fe58c3179.jpg",
+      "https://assets.siwasup.com/alpha_images/7fa8dec46bf2bfa6bb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 400 ตร.ว.\nพื้นที่ใช้สอย: 649.25 ตร.ม.",
     "specs": {
@@ -144503,41 +144503,41 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P01-ALPWS137-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/eeda941714db6ffda7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P01-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P02-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P03-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P04-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P05-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P06-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P07-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P08-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P08-1194x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P09-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P10-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P11-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P12-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P13-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_4_0060_G01_P14-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0060_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/eeda941714db6ffda7.jpg",
+      "https://assets.siwasup.com/alpha_images/aecb039ade661e7479.jpg",
+      "https://assets.siwasup.com/alpha_images/18809139bd7c22a778.jpg",
+      "https://assets.siwasup.com/alpha_images/79298f951b9e074420.jpg",
+      "https://assets.siwasup.com/alpha_images/0d612a49b388c5dc9f.jpg",
+      "https://assets.siwasup.com/alpha_images/ca4188fba7dc579dbf.jpg",
+      "https://assets.siwasup.com/alpha_images/0d8a73c2fe6ee16b66.jpg",
+      "https://assets.siwasup.com/alpha_images/02d25a620fb7b8ae32.jpg",
+      "https://assets.siwasup.com/alpha_images/fab6c84aaee4288712.jpg",
+      "https://assets.siwasup.com/alpha_images/f34f6da9ede7d971d6.jpg",
+      "https://assets.siwasup.com/alpha_images/3a17fa5bb20276359a.jpg",
+      "https://assets.siwasup.com/alpha_images/9b399f7fc8c3af3a17.jpg",
+      "https://assets.siwasup.com/alpha_images/47e1ed67515d2338c1.jpg",
+      "https://assets.siwasup.com/alpha_images/ace47a9c5faede9b20.jpg",
+      "https://assets.siwasup.com/alpha_images/3e8e70dae7e03183a4.jpg",
+      "https://assets.siwasup.com/alpha_images/e188deeba8c7d60aa9.jpg",
+      "https://assets.siwasup.com/alpha_images/9a3668d6d17a04c4d0.jpg",
+      "https://assets.siwasup.com/alpha_images/018b8190ffda7241ad.jpg",
+      "https://assets.siwasup.com/alpha_images/1cf8fd2ab80680106a.jpg",
+      "https://assets.siwasup.com/alpha_images/08e2470be23e36b9d1.jpg",
+      "https://assets.siwasup.com/alpha_images/6e5742b12ba14ba548.jpg",
+      "https://assets.siwasup.com/alpha_images/6c872ba471a0e48db5.jpg",
+      "https://assets.siwasup.com/alpha_images/8b37cc056ec3d88fe4.jpg",
+      "https://assets.siwasup.com/alpha_images/58471e5aaf3b79d9ee.jpg",
+      "https://assets.siwasup.com/alpha_images/48c5ad0cd8cf12be36.jpg",
+      "https://assets.siwasup.com/alpha_images/96533ccb0bcbe30056.jpg",
+      "https://assets.siwasup.com/alpha_images/0d71cbc91401d99ce0.jpg",
+      "https://assets.siwasup.com/alpha_images/e638a46e7cee0b6a2f.jpg",
+      "https://assets.siwasup.com/alpha_images/937ebf0718bcbbf9ba.jpg",
+      "https://assets.siwasup.com/alpha_images/29683dba240cb5864b.jpg",
+      "https://assets.siwasup.com/alpha_images/7402f3aaa5fc478ac0.jpg",
+      "https://assets.siwasup.com/alpha_images/1a74a42d77872f2d0c.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 งาน 44.6 ตร.วา อ.เมืองสมุทรปราการ จ.สมุทรปราการ บางปู ใหม่นคร เฟส 4\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 244.6 ตร.ว.\nพื้นที่ใช้สอย: 1419.8 ตร.ม.",
     "specs": {
@@ -144565,21 +144565,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหลักสี่ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/11eba786fc98f49294.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0050_G01_S01-680x800.jpg"
+      "https://assets.siwasup.com/alpha_images/11eba786fc98f49294.jpg",
+      "https://assets.siwasup.com/alpha_images/21e3fd333085cea764.jpg",
+      "https://assets.siwasup.com/alpha_images/5c922187a786ea39ce.jpg",
+      "https://assets.siwasup.com/alpha_images/510900b42ed450ddc3.jpg",
+      "https://assets.siwasup.com/alpha_images/7fdb1c88a2a9be95e4.jpg",
+      "https://assets.siwasup.com/alpha_images/942e9d530a8338c0d9.jpg",
+      "https://assets.siwasup.com/alpha_images/6ce0af7e703e7ee093.jpg",
+      "https://assets.siwasup.com/alpha_images/fc35e9e45842a6b967.jpg",
+      "https://assets.siwasup.com/alpha_images/e32a4e1a77b2399969.jpg",
+      "https://assets.siwasup.com/alpha_images/058aa9d74f5248f8fc.jpg",
+      "https://assets.siwasup.com/alpha_images/a1d8e5470aee449f38.jpg",
+      "https://assets.siwasup.com/alpha_images/ab52ab95c66334f154.jpg",
+      "https://assets.siwasup.com/alpha_images/32d159a28986a2a114.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 3.5 ชั้น  หมู่บ้านบ้านกลางเมืองวิภาวดี(วิภาวดี)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหลักสี่ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 20.6 ตร.ว.\nพื้นที่ใช้สอย: 171.5 ตร.ม.",
     "specs": {
@@ -144607,13 +144607,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0460_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/83388ed5788d29d82b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0460_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0460_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0460_G02_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0460_G02_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0460_G02_S01-729x800.jpg"
+      "https://assets.siwasup.com/alpha_images/83388ed5788d29d82b.jpg",
+      "https://assets.siwasup.com/alpha_images/fc345625a4f0667697.jpg",
+      "https://assets.siwasup.com/alpha_images/215ab983045253e60e.jpg",
+      "https://assets.siwasup.com/alpha_images/09777d9d754a67c91a.jpg",
+      "https://assets.siwasup.com/alpha_images/2a7dd1d50a5e3ca344.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เซ็นทริค สถานีติวานนท์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 32.33 ตร.ม.",
     "specs": {
@@ -144639,31 +144639,31 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสาทร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2f608205449a1952ce.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0290_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0290_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0290_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0290_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0290_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/L4_3_0290_G01_P20-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0290_G01_S02-718x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/2f608205449a1952ce.jpg",
+      "https://assets.siwasup.com/alpha_images/135006249673c3359e.jpg",
+      "https://assets.siwasup.com/alpha_images/5f8bb2b64c40f207d7.jpg",
+      "https://assets.siwasup.com/alpha_images/3e112b4fafac9febe4.jpg",
+      "https://assets.siwasup.com/alpha_images/e363d401c171479bfd.jpg",
+      "https://assets.siwasup.com/alpha_images/2fda544aa578e109dc.jpg",
+      "https://assets.siwasup.com/alpha_images/4687d1ffca198e28c1.jpg",
+      "https://assets.siwasup.com/alpha_images/6190bd6beb0ff2de2b.jpg",
+      "https://assets.siwasup.com/alpha_images/a6ad954358019bd2f7.jpg",
+      "https://assets.siwasup.com/alpha_images/ce9c32637e1ca25ab2.jpg",
+      "https://assets.siwasup.com/alpha_images/ceb8ad180291eedd61.jpg",
+      "https://assets.siwasup.com/alpha_images/b0cfc564420bf2115d.jpg",
+      "https://assets.siwasup.com/alpha_images/7e4604af4772b151f2.jpg",
+      "https://assets.siwasup.com/alpha_images/fe9c76e87c422ae8c5.jpg",
+      "https://assets.siwasup.com/alpha_images/88ed56536bd4efba9e.jpg",
+      "https://assets.siwasup.com/alpha_images/37088a29b23d3ffb4c.jpg",
+      "https://assets.siwasup.com/alpha_images/372f9d1fd7fe7a2180.jpg",
+      "https://assets.siwasup.com/alpha_images/0183a822f647201d4e.jpg",
+      "https://assets.siwasup.com/alpha_images/73a30375cca1691a23.jpg",
+      "https://assets.siwasup.com/alpha_images/8ab33e030bd00b6f7c.jpg",
+      "https://assets.siwasup.com/alpha_images/d9eb17da03e0143315.jpg",
+      "https://assets.siwasup.com/alpha_images/46bc5417aa697966d7.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 งาน 35.2 ตร.วา อ.สาทร จ.กรุงเทพมหานคร\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตสาทร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 135.2 ตร.ว.\nพื้นที่ใช้สอย: 824 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนจันทน์ ประมาณ 325 เมตร",
     "specs": {
@@ -144689,21 +144689,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a08f0c0745ff4762b1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0512_G01_M01-648x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/a08f0c0745ff4762b1.jpg",
+      "https://assets.siwasup.com/alpha_images/8b77b2be724f0950ad.jpg",
+      "https://assets.siwasup.com/alpha_images/aa7f3efdac8df21686.jpg",
+      "https://assets.siwasup.com/alpha_images/fa0f9c4ea287aa4582.jpg",
+      "https://assets.siwasup.com/alpha_images/138b6c683895875828.jpg",
+      "https://assets.siwasup.com/alpha_images/0a79c725e3db5673d1.jpg",
+      "https://assets.siwasup.com/alpha_images/d2d541aa0f78bbb92d.jpg",
+      "https://assets.siwasup.com/alpha_images/e618057b6a087d283b.jpg",
+      "https://assets.siwasup.com/alpha_images/6e0060d82efa25ad79.jpg",
+      "https://assets.siwasup.com/alpha_images/d71b4e5d6763b259b6.jpg",
+      "https://assets.siwasup.com/alpha_images/237afee1c7d513c136.jpg",
+      "https://assets.siwasup.com/alpha_images/52645d16837c2ca3bf.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 2.5 ชั้น  สุจิตรา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 21.9 ตร.ว.\nพื้นที่ใช้สอย: 152 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสายใยรัก ประมาณ 1.194 กม.",
     "specs": {
@@ -144729,12 +144729,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางแค • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0201_G01_C002_P01-2-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/06a18d457564cc9c36.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0201_G01_C002_P01-2-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0201_G01_C002_P01-2-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0201_G01_C002_S01-812x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/06a18d457564cc9c36.jpg",
+      "https://assets.siwasup.com/alpha_images/7d2085b784338982c1.jpg",
+      "https://assets.siwasup.com/alpha_images/fb7e2fd79bdb511b95.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ชัยมงคล\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางแค จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 128 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนาภิเษก ประมาณ 440 เมตร",
     "specs": {
@@ -144762,17 +144762,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/39fb4a7acd2e2187ee.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0129_G01_P09-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/39fb4a7acd2e2187ee.jpg",
+      "https://assets.siwasup.com/alpha_images/15525cf4abf2dd3df6.jpg",
+      "https://assets.siwasup.com/alpha_images/cba2e02965ef9d3d46.jpg",
+      "https://assets.siwasup.com/alpha_images/2a205b865fe59dd4ca.jpg",
+      "https://assets.siwasup.com/alpha_images/dd7ffe50b2093972f2.jpg",
+      "https://assets.siwasup.com/alpha_images/e4686ec70e566a2582.jpg",
+      "https://assets.siwasup.com/alpha_images/57118f978c96daa025.jpg",
+      "https://assets.siwasup.com/alpha_images/7f5e65291ff0cc095d.jpg",
+      "https://assets.siwasup.com/alpha_images/ec687920e0363a92f7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอ็มโซไซตี้คอนโดมีเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 50.49 ตร.ม.",
     "specs": {
@@ -144800,38 +144800,38 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0087_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/64b4c0e6a6e4bc4415.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0087_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0087_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0087_G01_P03-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0087_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P20-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P21-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P22-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P23-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P24-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P25-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P26-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P27-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P28-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0087_G01_P29-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0087_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/64b4c0e6a6e4bc4415.jpg",
+      "https://assets.siwasup.com/alpha_images/13e74b9418f1fc251f.jpg",
+      "https://assets.siwasup.com/alpha_images/71ef1e5fc72b733576.jpg",
+      "https://assets.siwasup.com/alpha_images/a842401a3c07eff483.jpg",
+      "https://assets.siwasup.com/alpha_images/a752a4c39e7a6dd229.jpg",
+      "https://assets.siwasup.com/alpha_images/9a7e381ae042ac7edc.jpg",
+      "https://assets.siwasup.com/alpha_images/c32c23c8984bc6580f.jpg",
+      "https://assets.siwasup.com/alpha_images/d405796360cd4bd16f.jpg",
+      "https://assets.siwasup.com/alpha_images/0650445c6e348ed0a1.jpg",
+      "https://assets.siwasup.com/alpha_images/f92457341d6e23e19e.jpg",
+      "https://assets.siwasup.com/alpha_images/1aaac5d1613f81d50b.jpg",
+      "https://assets.siwasup.com/alpha_images/ef522e35ea7e443f2a.jpg",
+      "https://assets.siwasup.com/alpha_images/1ffcbb006d8c2d0645.jpg",
+      "https://assets.siwasup.com/alpha_images/e36c95ed8267785644.jpg",
+      "https://assets.siwasup.com/alpha_images/7e25fa0e7a5fa2eefb.jpg",
+      "https://assets.siwasup.com/alpha_images/7a8d920110564c1f41.jpg",
+      "https://assets.siwasup.com/alpha_images/4d5a66f5949f1e4f70.jpg",
+      "https://assets.siwasup.com/alpha_images/ef0220c8335c71de84.jpg",
+      "https://assets.siwasup.com/alpha_images/2ed25a1c33d1738202.jpg",
+      "https://assets.siwasup.com/alpha_images/743301e1689c98cd83.jpg",
+      "https://assets.siwasup.com/alpha_images/438c22b35469b5d45a.jpg",
+      "https://assets.siwasup.com/alpha_images/c7bc56ec692121f843.jpg",
+      "https://assets.siwasup.com/alpha_images/685660fc8ff4a01f71.jpg",
+      "https://assets.siwasup.com/alpha_images/4f15a8b0ea40904911.jpg",
+      "https://assets.siwasup.com/alpha_images/cec06954b9b1c8970f.jpg",
+      "https://assets.siwasup.com/alpha_images/6896c5f4aeaa8046ad.jpg",
+      "https://assets.siwasup.com/alpha_images/c42521275a03dbbeb9.jpg",
+      "https://assets.siwasup.com/alpha_images/3cb49019de2c407905.jpg",
+      "https://assets.siwasup.com/alpha_images/2d441c511da54d6e48.jpg",
+      "https://assets.siwasup.com/alpha_images/52e18e5820c74709e4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น 2 คูหา ศรีทวีวิลล์ 3\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 36 ตร.ว.\nพื้นที่ใช้สอย: 405 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางบอน 5 ประมาณ 100 เมตร",
     "specs": {
@@ -144857,19 +144857,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางเลน • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0609_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f198528827bcef5d24.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0609_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0609_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0609_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0609_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0609_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0609_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0609_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0609_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0609_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0609_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/f198528827bcef5d24.jpg",
+      "https://assets.siwasup.com/alpha_images/f779bfbf2d88269ced.jpg",
+      "https://assets.siwasup.com/alpha_images/2becfa4d362008ee34.jpg",
+      "https://assets.siwasup.com/alpha_images/0076a62ef9aebb9d82.jpg",
+      "https://assets.siwasup.com/alpha_images/1edbce1aae286bd7de.jpg",
+      "https://assets.siwasup.com/alpha_images/dceb42f60206d3225b.jpg",
+      "https://assets.siwasup.com/alpha_images/e39646b2adcc1c412f.jpg",
+      "https://assets.siwasup.com/alpha_images/92a50f88f604a550cd.jpg",
+      "https://assets.siwasup.com/alpha_images/90ac776de16b17cfd4.jpg",
+      "https://assets.siwasup.com/alpha_images/c730e3fe5ae9b9a8ad.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัยตึก 1 ชั้น เนื้อที่ 1 งาน 47.8 ตร.วา อ.บางเลน จ.นครปฐม\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางเลน จ.นครปฐม\nเนื้อที่ดิน: 147.8 ตร.ว.\nพื้นที่ใช้สอย: 353.6 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบ้านบางระกำ-นราภิรมย์ ประมาณ 78 เมตร",
     "specs": {
@@ -144897,24 +144897,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6d0eb3b54bb61863b7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_S02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C002_M02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/6d0eb3b54bb61863b7.jpg",
+      "https://assets.siwasup.com/alpha_images/5a34a9eee63d727b64.jpg",
+      "https://assets.siwasup.com/alpha_images/ecc44ab191790087c5.jpg",
+      "https://assets.siwasup.com/alpha_images/87fbed45393ed05980.jpg",
+      "https://assets.siwasup.com/alpha_images/12b64bb8b0d0fbe42e.jpg",
+      "https://assets.siwasup.com/alpha_images/cedcfe5c7bc11127b7.jpg",
+      "https://assets.siwasup.com/alpha_images/1a541d3aeb96ea00b5.jpg",
+      "https://assets.siwasup.com/alpha_images/da3a624d4046bd48b9.jpg",
+      "https://assets.siwasup.com/alpha_images/e8f26f759cc8259395.jpg",
+      "https://assets.siwasup.com/alpha_images/2080850ed5165f390b.jpg",
+      "https://assets.siwasup.com/alpha_images/e56e2bda04bccbfc60.jpg",
+      "https://assets.siwasup.com/alpha_images/cfe48af9040eb4cd27.jpg",
+      "https://assets.siwasup.com/alpha_images/8c4f9cedd502b752b9.jpg",
+      "https://assets.siwasup.com/alpha_images/678a7dac37b79934b2.png",
+      "https://assets.siwasup.com/alpha_images/a47bb19d4d0a2cfe3a.png",
+      "https://assets.siwasup.com/alpha_images/c5b1ad5c90f87ec1d9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 3 ชั้น ทาวน์พลัส ประชาอุทิศ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 158.5 ตร.ม.",
     "specs": {
@@ -144942,19 +144942,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5ef4a320b446ee187b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P02-720x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P05-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0302_G01_C001_M02-635x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5ef4a320b446ee187b.jpg",
+      "https://assets.siwasup.com/alpha_images/10716a92ddadf7491c.jpg",
+      "https://assets.siwasup.com/alpha_images/b2f1978d8c93fd0a5f.jpg",
+      "https://assets.siwasup.com/alpha_images/e982879d6eef44bcd9.jpg",
+      "https://assets.siwasup.com/alpha_images/def882299f68454e81.jpg",
+      "https://assets.siwasup.com/alpha_images/c04f7f62a62d8b40de.jpg",
+      "https://assets.siwasup.com/alpha_images/05b928bf7809d24ef8.jpg",
+      "https://assets.siwasup.com/alpha_images/ff7f0dc8baec0c0328.jpg",
+      "https://assets.siwasup.com/alpha_images/347f147a5bf5f83f13.jpg",
+      "https://assets.siwasup.com/alpha_images/efcf538d64be0facd4.jpg",
+      "https://assets.siwasup.com/alpha_images/3d6e6b1dcfe201182a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 3 ชั้น ทาวน์พลัส ประชาอุทิศ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 158.5 ตร.ม.",
     "specs": {
@@ -144982,17 +144982,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางแค • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/fa1c79cdf3c1646b9c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0150_G01_S01-1164x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/fa1c79cdf3c1646b9c.jpg",
+      "https://assets.siwasup.com/alpha_images/4268f415a6816a2948.jpg",
+      "https://assets.siwasup.com/alpha_images/4ec6ad0354b9a3ffff.jpg",
+      "https://assets.siwasup.com/alpha_images/c609f97323ebab7894.jpg",
+      "https://assets.siwasup.com/alpha_images/5084846bf11b3e3f26.jpg",
+      "https://assets.siwasup.com/alpha_images/0239964a374232b0c1.jpg",
+      "https://assets.siwasup.com/alpha_images/64ab52e83f22dc3247.jpg",
+      "https://assets.siwasup.com/alpha_images/6576fe0898572d19db.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องแถว 1 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางแค จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 52.7 ตร.ว.\nพื้นที่ใช้สอย: 60.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทอดไท (พัฒนาการ) ประมาณ 18 เมตร",
     "specs": {
@@ -145020,15 +145020,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตราชเทวี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/76fcc5439be683eab1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0057_G01_P07-960x800.jpg"
+      "https://assets.siwasup.com/alpha_images/76fcc5439be683eab1.jpg",
+      "https://assets.siwasup.com/alpha_images/0827d4267bd92e6fdf.jpg",
+      "https://assets.siwasup.com/alpha_images/36f51137af945ce9eb.jpg",
+      "https://assets.siwasup.com/alpha_images/d9e295c51e2e5567cf.jpg",
+      "https://assets.siwasup.com/alpha_images/9cda2d8b0f8950f6f4.jpg",
+      "https://assets.siwasup.com/alpha_images/312819a7a28c85b2f8.jpg",
+      "https://assets.siwasup.com/alpha_images/0c4a68a78dd6d88759.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด อาคารใบหยก 2\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตราชเทวี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 24.59 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนราชปรารภ ประมาณ 150 เมตร",
     "specs": {
@@ -145054,22 +145054,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d2ffe32123579bfd05.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P08-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P09-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_S01-744x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G02_M02-1184x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d2ffe32123579bfd05.jpg",
+      "https://assets.siwasup.com/alpha_images/0edb61c0d2b74481a1.jpg",
+      "https://assets.siwasup.com/alpha_images/548bf2a0eebac12a82.jpg",
+      "https://assets.siwasup.com/alpha_images/8bf54014f1cb38ed0e.jpg",
+      "https://assets.siwasup.com/alpha_images/31e48ef414a1e280a5.jpg",
+      "https://assets.siwasup.com/alpha_images/5c089fb0d1b1e4fa90.jpg",
+      "https://assets.siwasup.com/alpha_images/af9e4119e6ff9a23bc.jpg",
+      "https://assets.siwasup.com/alpha_images/29352a4a2d77b992bf.jpg",
+      "https://assets.siwasup.com/alpha_images/d4fd96dbf3316183a3.jpg",
+      "https://assets.siwasup.com/alpha_images/93781b71ba9cf8969b.jpg",
+      "https://assets.siwasup.com/alpha_images/1968b11ba7a8f2aff3.jpg",
+      "https://assets.siwasup.com/alpha_images/d7bd149ece4b4889b0.jpg",
+      "https://assets.siwasup.com/alpha_images/862bbd67d3e74d8aed.jpg",
+      "https://assets.siwasup.com/alpha_images/35b1f1480295b40b5a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แอร์พอร์ทเรสซิเดนท์เชียล คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 100.38 ตร.ม.",
     "specs": {
@@ -145097,16 +145097,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bd693487d8c6fa0c06.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/SCB01_05_036_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L2_1011_G01_C001_P07-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bd693487d8c6fa0c06.jpg",
+      "https://assets.siwasup.com/alpha_images/2cfd2a1381a54a94e5.jpg",
+      "https://assets.siwasup.com/alpha_images/7435d2fb12d6635f3b.jpg",
+      "https://assets.siwasup.com/alpha_images/6361f86daa22bdcc6e.jpg",
+      "https://assets.siwasup.com/alpha_images/5f6d64287a5416b549.jpg",
+      "https://assets.siwasup.com/alpha_images/8d05e96c6f4e8d6852.jpg",
+      "https://assets.siwasup.com/alpha_images/f251fd9fc1878d9dbc.jpg",
+      "https://assets.siwasup.com/alpha_images/197e729f76eec06703.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แอร์พอร์ทเรสซิเดนท์เชียล คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 61 ตร.ม.",
     "specs": {
@@ -145134,18 +145134,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ef9a0ac30b53f8cd0b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C001_S01-794x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G01_C002_S01-794x800.jpg",
+      "https://assets.siwasup.com/alpha_images/ef9a0ac30b53f8cd0b.jpg",
+      "https://assets.siwasup.com/alpha_images/c4ec5622f07a7b931d.jpg",
+      "https://assets.siwasup.com/alpha_images/178c022370ad10b3c8.jpg",
+      "https://assets.siwasup.com/alpha_images/15cb36b5ef17a65109.jpg",
+      "https://assets.siwasup.com/alpha_images/ea8bc2efc8b9c8fd66.jpg",
+      "https://assets.siwasup.com/alpha_images/98894d1c18c4d970fb.jpg",
+      "https://assets.siwasup.com/alpha_images/cf37acddf415e42443.jpg",
+      "https://assets.siwasup.com/alpha_images/2d432218b455aebfe3.jpg",
+      "https://assets.siwasup.com/alpha_images/d7976f790614da3715.jpg",
+      "https://assets.siwasup.com/alpha_images/086a610d3d5b504fbd.jpg",
       "https://alphacapamc.com/wp-content/uploads/2025/11/L2_1011_G04_C001_M02-1184x800.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แอร์พอร์ทเรสซิเดนท์เชียล คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 61 ตร.ม.",
@@ -145174,10 +145174,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตประเวศ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB07_2_006_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ad7f85923edd46b75c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB07_2_006_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB07_2_006_G01_S01-971x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ad7f85923edd46b75c.jpg",
+      "https://assets.siwasup.com/alpha_images/929447e7c22e8d70ee.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น อิมพีเรียลพาร์ค\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตประเวศ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 60 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเฉลิมพระเกียรติ ร.9 ประมาณ 860 เมตร",
     "specs": {
@@ -145205,10 +145205,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB06_5_219_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d396d20215851987e3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB06_5_219_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB06_5_219_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/d396d20215851987e3.jpg",
+      "https://assets.siwasup.com/alpha_images/7eb0908caf4f9bdff3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ดิ เอเทรี่ยม พหลโยธิน – เพิ่มสิน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18.5 ตร.ว.\nพื้นที่ใช้สอย: 102.6 ตร.ม.",
     "specs": {
@@ -145236,11 +145236,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_214_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f6da8fb8966ddea7a2.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB06_5_214_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_214_G01_P02-1082x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_214_G01_S01-1169x800.jpg"
+      "https://assets.siwasup.com/alpha_images/f6da8fb8966ddea7a2.jpg",
+      "https://assets.siwasup.com/alpha_images/91b2fe9e9e14d42f02.jpg",
+      "https://assets.siwasup.com/alpha_images/9dd70eee095869e9f1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา 113 กรุงเทพ – ปทุมธานี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 105.4 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกรุงเทพ - ปทุมธานี (ทล.307) ประมาณ 300 เมตร",
     "specs": {
@@ -145268,28 +145268,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB06_5_212_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1a862243bd889e6d34.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB06_5_212_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB06_5_212_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB06_5_212_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/1a862243bd889e6d34.jpg",
+      "https://assets.siwasup.com/alpha_images/4f2c7a7c087f415b9b.jpg",
+      "https://assets.siwasup.com/alpha_images/7245f5851039f248cf.jpg",
+      "https://assets.siwasup.com/alpha_images/de12efc7a2ea31497a.jpg",
+      "https://assets.siwasup.com/alpha_images/83966bee768bc16cbc.jpg",
+      "https://assets.siwasup.com/alpha_images/6d4d43977f8cf0e623.jpg",
+      "https://assets.siwasup.com/alpha_images/59996ca95a85a14723.jpg",
+      "https://assets.siwasup.com/alpha_images/6bb450d9a1f627a997.jpg",
+      "https://assets.siwasup.com/alpha_images/ff7e95c46539318b04.jpg",
+      "https://assets.siwasup.com/alpha_images/bb6493b8181a4760dd.jpg",
+      "https://assets.siwasup.com/alpha_images/da83a52e67c269a5cb.jpg",
+      "https://assets.siwasup.com/alpha_images/52ccba9c79ee466be4.jpg",
+      "https://assets.siwasup.com/alpha_images/bc26f5c0bb9f511b83.jpg",
+      "https://assets.siwasup.com/alpha_images/4449347989f91be483.jpg",
+      "https://assets.siwasup.com/alpha_images/ab5874c2f4c8d58676.jpg",
+      "https://assets.siwasup.com/alpha_images/d33f5eb031215ce59a.jpg",
+      "https://assets.siwasup.com/alpha_images/9516ce9c8e25483fae.jpg",
+      "https://assets.siwasup.com/alpha_images/34dab5addfc180a994.jpg",
+      "https://assets.siwasup.com/alpha_images/78f697a804b6043c71.jpg",
+      "https://assets.siwasup.com/alpha_images/ac46894a54b4a54476.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น บริทาเนีย บางนา กม. 26\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 73.3 ตร.ว.\nพื้นที่ใช้สอย: 141 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนวัดบางบ่อ",
     "specs": {
@@ -145315,12 +145315,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_184_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/20a5f7b38ba47ec043.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_184_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB06_5_184_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_184_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_184_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/20a5f7b38ba47ec043.jpg",
+      "https://assets.siwasup.com/alpha_images/31d6032d892a83533e.jpg",
+      "https://assets.siwasup.com/alpha_images/0c2de388836f9102a4.jpg",
+      "https://assets.siwasup.com/alpha_images/4ee374977d2a57e3d1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น แลนซีโอ คริป เทพารักษ์ – ตำหรุ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 35 ตร.ว.\nพื้นที่ใช้สอย: 138.16 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนตำหรุ-บางพลี ประมาณ 1,240 เมตร",
     "specs": {
@@ -145348,11 +145348,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_181_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c1e5b7d5eac860bce5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_181_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB06_5_181_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB06_5_181_G01_S01-1078x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c1e5b7d5eac860bce5.jpg",
+      "https://assets.siwasup.com/alpha_images/375c76f7a863bf3250.jpg",
+      "https://assets.siwasup.com/alpha_images/2025a7b66b12e5394a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะทรี บาย นิรันดร์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 37.4 ตร.ว.\nพื้นที่ใช้สอย: 132.75 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนวัดศรีวารีน้อย ประมาณ 250 เมตร",
     "specs": {
@@ -145378,10 +145378,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB06_5_176_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a627701edf3b9886fa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB06_5_176_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB06_5_176_G01_S01-1140x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a627701edf3b9886fa.jpg",
+      "https://assets.siwasup.com/alpha_images/5352c3f43b645cd0b1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น อัมรินทร์นิเวศน์ 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 102 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนวมินทร์ 90 ประมาณ 140 เมตร",
     "specs": {
@@ -145409,21 +145409,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_174_G01__P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/55e689e5ca2dcc37ff.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_174_G01__P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_174_G01__P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_174_G01__P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_174_G01__P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P055.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB06_5_174_G01__P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB06_5_174_G01__P12-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/55e689e5ca2dcc37ff.jpg",
+      "https://assets.siwasup.com/alpha_images/38466acf65a67e7a3f.jpg",
+      "https://assets.siwasup.com/alpha_images/aecbac9623c3052dba.jpg",
+      "https://assets.siwasup.com/alpha_images/72c444b3e6c5e00598.jpg",
+      "https://assets.siwasup.com/alpha_images/10285f079311d1c12e.jpg",
+      "https://assets.siwasup.com/alpha_images/1f3356974c0fb499ed.jpg",
+      "https://assets.siwasup.com/alpha_images/23c41a6195acbde5f8.jpg",
+      "https://assets.siwasup.com/alpha_images/23fc74ddf5e53611c4.jpg",
+      "https://assets.siwasup.com/alpha_images/27dcce72f57ea8bd57.jpg",
+      "https://assets.siwasup.com/alpha_images/ca871c12aca2bd7f28.jpg",
+      "https://assets.siwasup.com/alpha_images/c690065a12656effa0.jpg",
+      "https://assets.siwasup.com/alpha_images/31af2084734482a7e1.jpg",
+      "https://assets.siwasup.com/alpha_images/ea11a003316fe0a870.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ดิ เอ็มเบรส จตุโชติ – รามอินทรา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 55.3 ตร.ว.\nพื้นที่ใช้สอย: 202.02 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนไทยรามัญ ประมาณ 325 เมตร",
     "specs": {
@@ -145449,10 +145449,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_163_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ced48322fa32a287c3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_163_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_163_G01_S01-905x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ced48322fa32a287c3.jpg",
+      "https://assets.siwasup.com/alpha_images/8267ceb0708d3ca17b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น นันทนา การ์เด้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 89.4 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทพารักษ์ ประมาณ 1,600 เมตร",
     "specs": {
@@ -145480,11 +145480,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบึงกุ่ม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_080_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/54c6eb04e2a90cc641.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_080_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_080_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_080_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/54c6eb04e2a90cc641.jpg",
+      "https://assets.siwasup.com/alpha_images/b5291fa5149f91689f.jpg",
+      "https://assets.siwasup.com/alpha_images/26b13a2ccb939e481d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้น ทาวน์ 2 ลาดพร้าว – เกษตร นวมินทร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบึงกุ่ม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 16.7 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนวมินทร์ ประมาณ 1.75 กิโลเมตร",
     "specs": {
@@ -145512,11 +145512,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_066_G01_P01-850x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/36e3159a16f4464b9d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_066_G01_P01-850x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_066_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_066_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/36e3159a16f4464b9d.jpg",
+      "https://assets.siwasup.com/alpha_images/2ac9e780dcb2083b18.jpg",
+      "https://assets.siwasup.com/alpha_images/7c3fd7ea5ad071d94b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ทรัพย์ทวี วิลเลจ ประชาอุทิศ 90\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 19.5 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนประชาอุทิศ 90 ประมาณ 1 กิโลเมตร",
     "specs": {
@@ -145544,12 +145544,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_055_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7e3e612cb4bae8a7d5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_055_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_055_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_055_G01_S02-688x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB06_5_055_G01_S03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7e3e612cb4bae8a7d5.jpg",
+      "https://assets.siwasup.com/alpha_images/8785d1a3e32b8355f0.jpg",
+      "https://assets.siwasup.com/alpha_images/695a7912e1a4854246.jpg",
+      "https://assets.siwasup.com/alpha_images/e7e69a69f5ba0b7f85.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เนเชอร่า เทรนด์ ศรีนครินทร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ\nเนื้อที่ดิน: 27.2 ตร.ว.\nพื้นที่ใช้สอย: 115.14 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนทรัพย์พัฒนา ประมาณ 462 เมตร",
     "specs": {
@@ -145575,11 +145575,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลาดหลุมแก้ว • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB06_5_033_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/66ff26b2a57ee5aa1c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB06_5_033_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB06_5_033_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB06_5_033_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/66ff26b2a57ee5aa1c.jpg",
+      "https://assets.siwasup.com/alpha_images/a18e0230c8bc605529.jpg",
+      "https://assets.siwasup.com/alpha_images/2de3ebd877e06ad968.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พาร์ควิลเลจ 4\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ลาดหลุมแก้ว จ.ปทุมธานี\nเนื้อที่ดิน: 51.7 ตร.ว.\nพื้นที่ใช้สอย: 141.9 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนาภิเษก ประมาณ 200 เมตร",
     "specs": {
@@ -145605,18 +145605,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/51a150f4fd6ef97ddd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_227_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/51a150f4fd6ef97ddd.jpg",
+      "https://assets.siwasup.com/alpha_images/dabd2ac779fe356d35.jpg",
+      "https://assets.siwasup.com/alpha_images/12997b523fa834654b.jpg",
+      "https://assets.siwasup.com/alpha_images/054638bd56e9c80440.jpg",
+      "https://assets.siwasup.com/alpha_images/d97acb9cf0a03c2293.jpg",
+      "https://assets.siwasup.com/alpha_images/c36455928b4ec202d3.jpg",
+      "https://assets.siwasup.com/alpha_images/c5cc778c7b14db038e.jpg",
+      "https://assets.siwasup.com/alpha_images/d9ff932c8c11679dd3.jpg",
+      "https://assets.siwasup.com/alpha_images/59ea60c4686e5be0d5.jpg",
+      "https://assets.siwasup.com/alpha_images/a41354ede737d0c4c6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษา 34\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 28 ตร.ว.\nพื้นที่ใช้สอย: 112.5 ตร.ม.",
     "specs": {
@@ -145644,10 +145644,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_222_G01_P01-1200x692.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/557172531637bd28b7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_222_G01_P01-1200x692.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_222_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/557172531637bd28b7.jpg",
+      "https://assets.siwasup.com/alpha_images/ea2eb76cd606751c81.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น สัมมากร ชัยพฤกษ์-วงแหวน 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 50.6 ตร.ว.\nพื้นที่ใช้สอย: 152.98 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทศบาล 2 แยกจากถนนบางบัวทอง - บางคูวัด ( ทล.345 ) ประมาณ 900 เมตร",
     "specs": {
@@ -145675,19 +145675,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_215_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/edffc27d06c6f2a556.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_215_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_215_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB05_02_215_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB05_02_215_G01_S01-1071x800.jpg"
+      "https://assets.siwasup.com/alpha_images/edffc27d06c6f2a556.jpg",
+      "https://assets.siwasup.com/alpha_images/9d53692e366a6315e9.jpg",
+      "https://assets.siwasup.com/alpha_images/5770fc9f87e3b5601a.jpg",
+      "https://assets.siwasup.com/alpha_images/c320ec1fcda0c8ce8a.jpg",
+      "https://assets.siwasup.com/alpha_images/7b04feb81cdb92d19a.jpg",
+      "https://assets.siwasup.com/alpha_images/c44f2d61d77c7ec75e.jpg",
+      "https://assets.siwasup.com/alpha_images/b25d54818d0d378315.jpg",
+      "https://assets.siwasup.com/alpha_images/0067e71b9b69862208.jpg",
+      "https://assets.siwasup.com/alpha_images/dc384f783989ccab42.jpg",
+      "https://assets.siwasup.com/alpha_images/ac8823effbb6734702.jpg",
+      "https://assets.siwasup.com/alpha_images/ae99af5d34c34f0162.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะ คัลเลอร์ส วงแหวน-รามอินทรา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17.5 ตร.ว.\nพื้นที่ใช้สอย: อาคาร 2 ชั้น\nจุดเด่น / การเดินทาง: ห่างจากถนนสุเหล่าคลองหนึ่ง ประมาณ 1.46 กิโลเมตร",
     "specs": {
@@ -145713,10 +145713,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_199_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/16410c8e80edd621da.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_199_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_199_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/16410c8e80edd621da.jpg",
+      "https://assets.siwasup.com/alpha_images/063e042abfaa6617ac.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พฤกษ์ลดา ราชพฤกษ์-345\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 67.9 ตร.ว.\nพื้นที่ใช้สอย: 174.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางบัวทอง - บางคูวัด (ทล.345) ประมาณ 300 เมตร",
     "specs": {
@@ -145744,18 +145744,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/40ab5bcc421abbc866.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_180_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/40ab5bcc421abbc866.jpg",
+      "https://assets.siwasup.com/alpha_images/2d49b3e18d44c82ef3.jpg",
+      "https://assets.siwasup.com/alpha_images/9070425a150d0b32f9.jpg",
+      "https://assets.siwasup.com/alpha_images/e37de6013e5a193b07.jpg",
+      "https://assets.siwasup.com/alpha_images/5bb44e00d718676a7e.jpg",
+      "https://assets.siwasup.com/alpha_images/7a100b9be646a88bfe.jpg",
+      "https://assets.siwasup.com/alpha_images/7ee51a0f320c0135f0.jpg",
+      "https://assets.siwasup.com/alpha_images/9c35b1722c09a467dc.jpg",
+      "https://assets.siwasup.com/alpha_images/a38c5b64be8b86da26.jpg",
+      "https://assets.siwasup.com/alpha_images/e5d8eb67182f6464ed.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น ธนทอง ซิตี้\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 44 ตร.ว.\nพื้นที่ใช้สอย: 240 ตร.ม.",
     "specs": {
@@ -145783,12 +145783,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไทรน้อย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_178_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c2fa407b4b64721b29.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_178_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_178_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB05_02_178_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_178_G01_S01-1200x675.jpg"
+      "https://assets.siwasup.com/alpha_images/c2fa407b4b64721b29.jpg",
+      "https://assets.siwasup.com/alpha_images/4e014a816bc2e13d49.jpg",
+      "https://assets.siwasup.com/alpha_images/8c3d73d8ce10ef37bc.jpg",
+      "https://assets.siwasup.com/alpha_images/61c89a7ab8d1e0f4c4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา 38/3 (ชัยพฤกษ์-วงแหวน)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ไทรน้อย จ.นนทบุรี\nเนื้อที่ดิน: 26.9 ตร.ว.\nพื้นที่ใช้สอย: 96.9 ตร.ม.\nจุดเด่น / การเดินทาง: อยู่ติดถนนบางกรวย-ไทรน้อย",
     "specs": {
@@ -145814,13 +145814,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบึงกุ่ม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_173_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0266a621708b44f188.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_173_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_173_G01_S01-1200x587.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_173_G01_S02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_173_G01_M01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/0266a621708b44f188.jpg",
+      "https://assets.siwasup.com/alpha_images/0b2437c571b716e84c.jpg",
+      "https://assets.siwasup.com/alpha_images/2450a13e843b1786ed.jpg",
+      "https://assets.siwasup.com/alpha_images/0a3a7edd6d5fec348b.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด นว ลิฟวิ่ง คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบึงกุ่ม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 26.14 ตร.ม.\nจุดเด่น / การเดินทาง: ซอยนวมินทร์ 75 แยกจากถนนนวมินทร์ ปาะมาณ 90 เมตร",
     "specs": {
@@ -145846,11 +145846,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_156_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/aa01cfb565893bc8c5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_156_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_156_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_156_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/aa01cfb565893bc8c5.jpg",
+      "https://assets.siwasup.com/alpha_images/4829a58ba6a3fa9a77.jpg",
+      "https://assets.siwasup.com/alpha_images/20a1e645458de479d6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 2 ชั้น เดอะเบลส\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 27 ตร.ว.\nพื้นที่ใช้สอย: 116 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนชัยพฤกษ์ ประมาณ 1.2 กิโลเมตร",
     "specs": {
@@ -145876,12 +145876,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_151_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/65fb4532e0623f5ab4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_151_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_151_G01_P02-1065x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB05_02_151_G01_P01-1086x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB05_02_151_G01_S01-1051x800.jpg"
+      "https://assets.siwasup.com/alpha_images/65fb4532e0623f5ab4.jpg",
+      "https://assets.siwasup.com/alpha_images/8e900d06586359e4d0.jpg",
+      "https://assets.siwasup.com/alpha_images/40da8a864a8483d46d.png",
+      "https://assets.siwasup.com/alpha_images/4014ffd193ee4e51dc.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะคอนเนค วงแหวน-รามอินทรา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 32.6 ตร.ว.\nพื้นที่ใช้สอย: 120 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกาญจนาภิเษก (ตะวันออก) ประมาณ 500 เมตร",
     "specs": {
@@ -145907,11 +145907,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางพลัด • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_119_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c2c0ab1107f4cd6431.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_119_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_119_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB05_02_119_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/c2c0ab1107f4cd6431.jpg",
+      "https://assets.siwasup.com/alpha_images/8649187dd643d9fb4e.jpg",
+      "https://assets.siwasup.com/alpha_images/c583506499b90dc4ab.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด พลัม คอนโด ปิ่นเกล้า สเตชั่น\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางพลัด จ.กรุงเทพมหานคร\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 27.56 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนปิ่นเกล้า 20 เมตร",
     "specs": {
@@ -145937,12 +145937,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_114_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3a3a4f2cfd21351e55.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_114_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_114_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_114_G01_S01-1200x660.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_114_G01_S02-1200x484.jpg"
+      "https://assets.siwasup.com/alpha_images/3a3a4f2cfd21351e55.jpg",
+      "https://assets.siwasup.com/alpha_images/bcc59aeb56edf596cc.jpg",
+      "https://assets.siwasup.com/alpha_images/000f6344a5c1c1e92d.jpg",
+      "https://assets.siwasup.com/alpha_images/791e7c752c3733979d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ดิ เอสเคป คอนโดมิเนียม อาคารเอ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 36.04 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนสุขุมวิท 101/1",
     "specs": {
@@ -145970,11 +145970,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_093_G01_P01-1200x647.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/80908439bceb7e5ca1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_093_G01_P01-1200x647.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_093_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB05_02_093_G01_S01-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/80908439bceb7e5ca1.jpg",
+      "https://assets.siwasup.com/alpha_images/81f7a3291de9595940.jpg",
+      "https://assets.siwasup.com/alpha_images/e23d671d332b0a6314.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 124 ตร.ม.",
     "specs": {
@@ -146000,11 +146000,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_037_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/34711e77401f364777.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_037_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_037_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB05_02_037_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/34711e77401f364777.jpg",
+      "https://assets.siwasup.com/alpha_images/caf3e415b5a82ff2b1.jpg",
+      "https://assets.siwasup.com/alpha_images/d220312518d30a6cbf.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น จำนวน 2 คูหา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 42 ตร.ว.\nพื้นที่ใช้สอย: 616 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนประชาอุทิศ ซอย 13",
     "specs": {
@@ -146030,10 +146030,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_8_007_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a9724bcc49772aa596.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_8_007_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_8_007_G01_S01-1200x558.jpg"
+      "https://assets.siwasup.com/alpha_images/a9724bcc49772aa596.jpg",
+      "https://assets.siwasup.com/alpha_images/70fedd625c4d13f357.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น บ้านคุณาภัทร 7\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 72 ตร.ว.\nพื้นที่ใช้สอย: อาคาร 2 ชั้น\nจุดเด่น / การเดินทาง: อยู่ติดถนนบ้านกล้วย - ไทรน้อย",
     "specs": {
@@ -146061,10 +146061,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_098_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/49f41a0ce12b17e374.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_098_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_2_098_G01_S01-692x800.jpg"
+      "https://assets.siwasup.com/alpha_images/49f41a0ce12b17e374.jpg",
+      "https://assets.siwasup.com/alpha_images/20d4b54d05060b8ca9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ทิวตะวัน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 55.1 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองลำโพ ประมาณ 100 เมตร",
     "specs": {
@@ -146092,9 +146092,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_093_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/43d408c9109d1cf2a1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_093_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/43d408c9109d1cf2a1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น มหาชัยเมืองทอง 1\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 24.7 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -146120,10 +146120,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_084_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c2e834360baa620402.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_084_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_084_G01_S01-809x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c2e834360baa620402.jpg",
+      "https://assets.siwasup.com/alpha_images/180ea38f6316e80514.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา พระราม 2-เอกชัย\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 32 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเอกชัย ประมาณ 1 กิโลเมตร",
     "specs": {
@@ -146149,20 +146149,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b5b11e67ffdf2f540d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_079_G01_P12-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b5b11e67ffdf2f540d.jpg",
+      "https://assets.siwasup.com/alpha_images/7ed5bfd743b9783a7a.jpg",
+      "https://assets.siwasup.com/alpha_images/fe98fd9c0b7069eb5f.jpg",
+      "https://assets.siwasup.com/alpha_images/ce70b014a53f2dcb2e.jpg",
+      "https://assets.siwasup.com/alpha_images/883a661275e87dd6af.jpg",
+      "https://assets.siwasup.com/alpha_images/fa46c5a078444bd19a.jpg",
+      "https://assets.siwasup.com/alpha_images/e4cb48813770084e98.jpg",
+      "https://assets.siwasup.com/alpha_images/8a315a18e4116b6572.jpg",
+      "https://assets.siwasup.com/alpha_images/389eab3140d4177fb3.jpg",
+      "https://assets.siwasup.com/alpha_images/20cf2bf76779815644.jpg",
+      "https://assets.siwasup.com/alpha_images/c268fb705e3c3810ed.jpg",
+      "https://assets.siwasup.com/alpha_images/3b3501cc005b29f98d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น อารียา โคโม่ วงแหวน – ราชพฤกษ์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 48.2 ตร.ว.\nพื้นที่ใช้สอย: 118 ตร.ม.",
     "specs": {
@@ -146188,10 +146188,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_2_077_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cc84e64a2b35bf8c1e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_2_077_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_2_077_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/cc84e64a2b35bf8c1e.jpg",
+      "https://assets.siwasup.com/alpha_images/fded39dbc7c57e349c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น พฤกษา 21\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 35.2 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองถนน ประมาณ 130 เมตร",
     "specs": {
@@ -146217,12 +146217,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_072_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0bb921f1bb0ec6ea1c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_072_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_072_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_072_G01_S01-688x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_072_G01_S02-1130x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0bb921f1bb0ec6ea1c.jpg",
+      "https://assets.siwasup.com/alpha_images/f44cb073ed9a054b86.jpg",
+      "https://assets.siwasup.com/alpha_images/800205de44ec4117fb.jpg",
+      "https://assets.siwasup.com/alpha_images/467f31383c8daf0216.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เนเจอร์พลัส พระราม 2 – ท่าข้าม\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 56.2 ตร.ว.\nพื้นที่ใช้สอย: 161 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนซอยอนามัยงามเจริญ ประมาณ 300 เมตร",
     "specs": {
@@ -146250,11 +146250,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจตุจักร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_062_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e8b0e733ef391aa3f4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_062_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_062_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_062_G01_S01-1200x728.jpg"
+      "https://assets.siwasup.com/alpha_images/e8b0e733ef391aa3f4.jpg",
+      "https://assets.siwasup.com/alpha_images/24c4db99ba729018bd.jpg",
+      "https://assets.siwasup.com/alpha_images/7de87da237c9b55704.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอลลิโอ เดล มอสส์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตจตุจักร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 34.9 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนพหลโยธิน ประมาณ 1 กิโลเมตร",
     "specs": {
@@ -146282,19 +146282,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_057_G01_P01-1146x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8cf108f560156e91eb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_057_G01_P01-1146x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_2_057_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_057_G01_S01-1100x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_057_G01_S02-1107x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8cf108f560156e91eb.jpg",
+      "https://assets.siwasup.com/alpha_images/3be6d10b9e9ebefa2a.jpg",
+      "https://assets.siwasup.com/alpha_images/00aa5d6c75e62d6ff5.jpg",
+      "https://assets.siwasup.com/alpha_images/f018b1dc97d5576bdf.jpg",
+      "https://assets.siwasup.com/alpha_images/1b5df03e2024f5d1a7.jpg",
+      "https://assets.siwasup.com/alpha_images/393af0920fdd944f8f.jpg",
+      "https://assets.siwasup.com/alpha_images/5026bb423670351e49.jpg",
+      "https://assets.siwasup.com/alpha_images/5c8749255edd690657.jpg",
+      "https://assets.siwasup.com/alpha_images/29a3833a0af5ecf59b.jpg",
+      "https://assets.siwasup.com/alpha_images/1433bc05361363041b.jpg",
+      "https://assets.siwasup.com/alpha_images/99f22e0968355a8c2b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พลีโน่ พหลโยธิน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 82.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนพหลโยธิน 54/1 ประมาณ 500 เมตร",
     "specs": {
@@ -146320,13 +146320,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_029_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4f159be10dd7ea7651.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_029_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_029_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_029_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_029_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_029_G01_S01-772x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4f159be10dd7ea7651.jpg",
+      "https://assets.siwasup.com/alpha_images/bb1977a3e97de5bffa.jpg",
+      "https://assets.siwasup.com/alpha_images/fdba9c2510ac9582c7.jpg",
+      "https://assets.siwasup.com/alpha_images/c92ff5bcce88f5112d.jpg",
+      "https://assets.siwasup.com/alpha_images/298f27c5b423f861a8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เสนาแกรนด์โฮม รังสิต\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 55.3 ตร.ว.\nพื้นที่ใช้สอย: 200 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางบัวทอง - บางพูน (ทล. 345) ประมาณ 720 เมตร",
     "specs": {
@@ -146354,13 +146354,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_001_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/848b3e8eec99e44c11.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_001_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_2_001_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_2_001_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_2_001_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_001_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/848b3e8eec99e44c11.jpg",
+      "https://assets.siwasup.com/alpha_images/2bebda612f85bb79d2.jpg",
+      "https://assets.siwasup.com/alpha_images/d1f318a0497bcba7ca.jpg",
+      "https://assets.siwasup.com/alpha_images/06fab9ba19ec4f3fb3.jpg",
+      "https://assets.siwasup.com/alpha_images/e3ab9d455d89e54e09.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 93 ตร.วา อ.บางกะปิ จ.กรุงเทพมหานคร นวธานี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 93 ตร.ว.\nพื้นที่ใช้สอย: 138 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเสรีไทย ประมาณ 300 เมตร",
     "specs": {
@@ -146388,23 +146388,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_096_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4111a874f98c12f22a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_096_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_096_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_096_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/4111a874f98c12f22a.jpg",
+      "https://assets.siwasup.com/alpha_images/814a937f3ad0d1d558.jpg",
+      "https://assets.siwasup.com/alpha_images/382b450a162b09cf6c.jpg",
+      "https://assets.siwasup.com/alpha_images/459164eff8fc38bba3.jpg",
+      "https://assets.siwasup.com/alpha_images/824a072c9dc5f3af0a.jpg",
+      "https://assets.siwasup.com/alpha_images/eeb7c26f8789306a25.jpg",
+      "https://assets.siwasup.com/alpha_images/b30118600bedae8b3b.jpg",
+      "https://assets.siwasup.com/alpha_images/bd9feebd543d321880.jpg",
+      "https://assets.siwasup.com/alpha_images/94bb8120bc810a6a7b.jpg",
+      "https://assets.siwasup.com/alpha_images/bd65b3b5e254db053f.jpg",
+      "https://assets.siwasup.com/alpha_images/c1c3e73ff504f90b13.jpg",
+      "https://assets.siwasup.com/alpha_images/8f8d56b7acde362e7c.jpg",
+      "https://assets.siwasup.com/alpha_images/1415637f1746858daf.jpg",
+      "https://assets.siwasup.com/alpha_images/01c94da651b5134c47.jpg",
+      "https://assets.siwasup.com/alpha_images/18d50a14c99e6daa21.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น ศุภาลัย เบลล่า กาญจนาภิเษก-ซ.กันตนา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 40.4 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางใหญ่ - บางคูลัด ประมาณ 264 เมตร",
     "specs": {
@@ -146432,9 +146432,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_066_G01_P01-1200x702.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4a6920d07d1291992d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_066_G01_P01-1200x702.jpg"
+      "https://assets.siwasup.com/alpha_images/4a6920d07d1291992d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น บ้านชิดลม\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 51.1 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางกรวย-ไทรน้อย (ทล. 3215) ประมาณ 1.7 กิโลเมตร",
     "specs": {
@@ -146462,10 +146462,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_063_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ded70ee15ec7c70709.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_063_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_063_G01_S01-1071x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ded70ee15ec7c70709.jpg",
+      "https://assets.siwasup.com/alpha_images/c23f68c87b347ba63e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น คุณาลัย ซิมโฟนี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 63.8 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบ้านกล้วย - ไทรน้อย (นบ.1013) ประมาณ 800 เมตร",
     "specs": {
@@ -146493,19 +146493,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/204266583a059de096.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P03-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P05-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P06-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P07-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P09-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_P10-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_058_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/204266583a059de096.jpg",
+      "https://assets.siwasup.com/alpha_images/48039ce3a07ace8295.jpg",
+      "https://assets.siwasup.com/alpha_images/75554eb217e295774b.jpg",
+      "https://assets.siwasup.com/alpha_images/a53fb55577f4ec5a5e.jpg",
+      "https://assets.siwasup.com/alpha_images/5ccbbe7fda177f7d2f.jpg",
+      "https://assets.siwasup.com/alpha_images/7b22aeb7455bbece0f.jpg",
+      "https://assets.siwasup.com/alpha_images/f6c055b51323b6aaa0.jpg",
+      "https://assets.siwasup.com/alpha_images/2fd7f6633d065a2db2.jpg",
+      "https://assets.siwasup.com/alpha_images/1f574c8c04554d83bd.jpg",
+      "https://assets.siwasup.com/alpha_images/505e585280ecc83a92.jpg",
+      "https://assets.siwasup.com/alpha_images/68251809c07fad1514.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เซนโทร พระราม 2 – พุทธบูชา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 50.2 ตร.ว.\nพื้นที่ใช้สอย: 155.5 ตร.ม.",
     "specs": {
@@ -146533,12 +146533,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางซื่อ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_057_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9d7232ca964b345b80.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_057_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_1_057_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_1_057_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_057_G01_S01-943x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9d7232ca964b345b80.jpg",
+      "https://assets.siwasup.com/alpha_images/9a06db504b77a2332c.jpg",
+      "https://assets.siwasup.com/alpha_images/40c1baf357b7a9ee8f.jpg",
+      "https://assets.siwasup.com/alpha_images/e80fae89bf41903960.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เมโทร สกาย ประชาชื่น\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางซื่อ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 38.62 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากสถานีรถไฟฟ้าบางซ่อน (สายสีแดง) มีระยะทางประมาณ 200 เมตร",
     "specs": {
@@ -146564,17 +146564,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตราษฎร์บูรณะ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/903a1b031cef2a1912.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P06.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P07.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P08.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_P09.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_050_G01_S01-767x800.jpg"
+      "https://assets.siwasup.com/alpha_images/903a1b031cef2a1912.jpg",
+      "https://assets.siwasup.com/alpha_images/8569251dba93739cfd.jpg",
+      "https://assets.siwasup.com/alpha_images/247ba8a0d3a27e9954.jpg",
+      "https://assets.siwasup.com/alpha_images/9557a83983d8ae839f.jpg",
+      "https://assets.siwasup.com/alpha_images/8629cb0d56e56e7e9a.png",
+      "https://assets.siwasup.com/alpha_images/6b0d51f37a17552ef3.png",
+      "https://assets.siwasup.com/alpha_images/a2749d46da5e8752cf.png",
+      "https://assets.siwasup.com/alpha_images/8fdf2b870ac80985c0.png",
+      "https://assets.siwasup.com/alpha_images/e7afa7bda420eb6836.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แชปเตอร์วัน โมเดิร์นดัชต์ อาคารซี\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตราษฎร์บูรณะ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 29.14 ตร.ม.",
     "specs": {
@@ -146600,12 +146600,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_023_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a1f6d248f2dd099b54.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_023_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_023_G01_S01-747x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_023_G01_S02-738x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_023_G01_S03-1127x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a1f6d248f2dd099b54.jpg",
+      "https://assets.siwasup.com/alpha_images/e3590f490b8d488448.jpg",
+      "https://assets.siwasup.com/alpha_images/558fbaa292f785d6f2.jpg",
+      "https://assets.siwasup.com/alpha_images/eeba8cb632cf140402.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พลีโน่ เวสต์เกต\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 26.6 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบ้านกล้วย - ไทรน้อย ประมาณ 410 เมตร",
     "specs": {
@@ -146633,19 +146633,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_020_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0b488ae4995b568356.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_020_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_020_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_020_G01_S01-1120x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0b488ae4995b568356.jpg",
+      "https://assets.siwasup.com/alpha_images/8cee8cf0033fc86328.jpg",
+      "https://assets.siwasup.com/alpha_images/3f7723562aa21f0e11.jpg",
+      "https://assets.siwasup.com/alpha_images/88cd01bc0ed9ea5180.jpg",
+      "https://assets.siwasup.com/alpha_images/6e2b5d86e62b08a9f5.jpg",
+      "https://assets.siwasup.com/alpha_images/9c05440119d2499eb8.jpg",
+      "https://assets.siwasup.com/alpha_images/5089e46d21a671450b.jpg",
+      "https://assets.siwasup.com/alpha_images/ed16e974e082acfe16.jpg",
+      "https://assets.siwasup.com/alpha_images/4924f44550ee52cd8b.jpg",
+      "https://assets.siwasup.com/alpha_images/39f0d8b30f1b5b2dad.jpg",
+      "https://assets.siwasup.com/alpha_images/654766eff70a1f5a70.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ศุภาลัย การ์เด้นวิลล์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 55.1 ตร.ว.\nพื้นที่ใช้สอย: 171.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนกรุงเทพ - ปทุมธานี (ทล.307) ประมาณ 900 เมตร",
     "specs": {
@@ -146671,10 +146671,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พุทธมณฑล • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB03_4_086_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/72b111558a2837531d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB03_4_086_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/72b111558a2837531d.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ซิตี้เซนส์ ศาลายา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.พุทธมณฑล จ.นครปฐม\nเนื้อที่ดิน: 25.4 ตร.ว.\nพื้นที่ใช้สอย: 95 ตร.ม.\nจุดเด่น / การเดินทาง: ติดกับถนนศาลายา-นครชัยศรี (นฐ.4006)",
     "specs": {
@@ -146702,32 +146702,32 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/763b3e18706080ed08.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P18-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_071_G01_P20-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB03_4_071_G01_P21-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB03_4_071_G01_P22-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB03_4_071_G01_P23-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB03_4_071_G01_P24-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/763b3e18706080ed08.jpg",
+      "https://assets.siwasup.com/alpha_images/489824d6ac46db03d2.jpg",
+      "https://assets.siwasup.com/alpha_images/2ec3cfcf6e25c1f9ff.jpg",
+      "https://assets.siwasup.com/alpha_images/8269b5ee0c1a34f76c.jpg",
+      "https://assets.siwasup.com/alpha_images/f9ed3f6fd5199935ee.jpg",
+      "https://assets.siwasup.com/alpha_images/60e10a843e81216e96.jpg",
+      "https://assets.siwasup.com/alpha_images/7ce55f8478f68434a7.jpg",
+      "https://assets.siwasup.com/alpha_images/9bf6956d96c1a97d4c.jpg",
+      "https://assets.siwasup.com/alpha_images/ee7b263a05419140eb.jpg",
+      "https://assets.siwasup.com/alpha_images/bb99f3230901849f45.jpg",
+      "https://assets.siwasup.com/alpha_images/cba3aa5cd6a727ff19.jpg",
+      "https://assets.siwasup.com/alpha_images/9468a41cc60f033932.jpg",
+      "https://assets.siwasup.com/alpha_images/c6ac15b0d04651b6bf.jpg",
+      "https://assets.siwasup.com/alpha_images/22fc74d31173f8a7fa.jpg",
+      "https://assets.siwasup.com/alpha_images/42cf0d192fe76318e9.jpg",
+      "https://assets.siwasup.com/alpha_images/41b92ebe29922131e6.jpg",
+      "https://assets.siwasup.com/alpha_images/8d2a2ea56b586edeba.jpg",
+      "https://assets.siwasup.com/alpha_images/fdd5889a7606cf4d60.jpg",
+      "https://assets.siwasup.com/alpha_images/e0a55579f0f1947833.jpg",
+      "https://assets.siwasup.com/alpha_images/906b5063d01953b468.jpg",
+      "https://assets.siwasup.com/alpha_images/d606473da75580ee8d.jpg",
+      "https://assets.siwasup.com/alpha_images/ceebfb9b39aecf57fb.jpg",
+      "https://assets.siwasup.com/alpha_images/fa2f5719d79a8875f0.jpg",
+      "https://assets.siwasup.com/alpha_images/fd049553f01951d882.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 1 ชั้น เคหะธานี 4\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 48 ตร.ว.\nพื้นที่ใช้สอย: 94.25 ตร.ม.",
     "specs": {
@@ -146753,24 +146753,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_064_G01_P01-1076x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cc77758dcc3144ea86.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_064_G01_P01-1076x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P02-1114x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_064_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_064_G01_S01-901x800.png"
+      "https://assets.siwasup.com/alpha_images/cc77758dcc3144ea86.jpg",
+      "https://assets.siwasup.com/alpha_images/f52e8adec2545cea82.jpg",
+      "https://assets.siwasup.com/alpha_images/b0ee0526a1b28ba860.jpg",
+      "https://assets.siwasup.com/alpha_images/0f0d8a02ce0242b86c.jpg",
+      "https://assets.siwasup.com/alpha_images/f76436628624fae02f.jpg",
+      "https://assets.siwasup.com/alpha_images/6e2684dc9b88ad9832.jpg",
+      "https://assets.siwasup.com/alpha_images/b5be7651f852fed458.jpg",
+      "https://assets.siwasup.com/alpha_images/0757bb1069087a829b.jpg",
+      "https://assets.siwasup.com/alpha_images/f0a1d8693cc1ee220b.jpg",
+      "https://assets.siwasup.com/alpha_images/76c03cbe0cfa5bee7e.jpg",
+      "https://assets.siwasup.com/alpha_images/e4ee8691ad0493023c.jpg",
+      "https://assets.siwasup.com/alpha_images/f5933bbd625a60464a.jpg",
+      "https://assets.siwasup.com/alpha_images/0b75bf496d6141d53c.jpg",
+      "https://assets.siwasup.com/alpha_images/c2c18dbe6d9b7ca23b.jpg",
+      "https://assets.siwasup.com/alpha_images/5eeba321d16fe6d604.jpg",
+      "https://assets.siwasup.com/alpha_images/4a3f8e4d6e7bfc531d.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พลีโน่ พหลโยธิน-วัชรพล 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18.6 ตร.ว.\nพื้นที่ใช้สอย: 88 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเพิ่มสิน 600 เมตร",
     "specs": {
@@ -146798,13 +146798,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_061_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/55dcb538e233acfbbd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_061_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_061_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_061_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_061_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_061_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/55dcb538e233acfbbd.jpg",
+      "https://assets.siwasup.com/alpha_images/7a798ba7d4d0273949.jpg",
+      "https://assets.siwasup.com/alpha_images/6dbffd2d4a6d95830a.jpg",
+      "https://assets.siwasup.com/alpha_images/b97b8801b6d0539a4c.jpg",
+      "https://assets.siwasup.com/alpha_images/30136640b828de837f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พลีโน่ บางใหญ่ 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 23.1 ตร.ว.\nพื้นที่ใช้สอย: 95 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองถนน 365 เมตร",
     "specs": {
@@ -146830,11 +146830,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_060_G01_P01-1082x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b9336dc69789a03a76.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_060_G01_P01-1082x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB03_4_060_G01_P02-1097x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_060_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b9336dc69789a03a76.jpg",
+      "https://assets.siwasup.com/alpha_images/5d4a04d5689a5c59ff.jpg",
+      "https://assets.siwasup.com/alpha_images/badd6f56858cbfe66d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ยูนิโอ ทาวน์ ประชาอุทิศ 76\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17.4 ตร.ว.\nพื้นที่ใช้สอย: 107.3 ตร.ม.",
     "specs": {
@@ -146862,17 +146862,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_057_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/26612e3c8530b0e2b4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_057_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_057_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_057_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_057_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_057_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB03_4_057_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB03_4_057_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB03_4_057_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB03_4_057_G01_P09.jpg"
+      "https://assets.siwasup.com/alpha_images/26612e3c8530b0e2b4.jpg",
+      "https://assets.siwasup.com/alpha_images/3d6456f7a809c57e36.jpg",
+      "https://assets.siwasup.com/alpha_images/671b631d27f4b7e89e.jpg",
+      "https://assets.siwasup.com/alpha_images/a76f20c6ac341e2022.jpg",
+      "https://assets.siwasup.com/alpha_images/f369b8e7f7baa1aecd.jpg",
+      "https://assets.siwasup.com/alpha_images/09a3ec49589ac35b8b.jpg",
+      "https://assets.siwasup.com/alpha_images/d47b1597bc02d1251b.jpg",
+      "https://assets.siwasup.com/alpha_images/c098af37c606a24790.jpg",
+      "https://assets.siwasup.com/alpha_images/6626382dddfc7f87d8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษาทาวน์ เน็กซ์ เพชรเกษม 81\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 19.2 ตร.ว.\nพื้นที่ใช้สอย: 96.9 ตร.ม.",
     "specs": {
@@ -146898,10 +146898,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองเตย • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_049_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a449c549e1156690e6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_049_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_049_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/a449c549e1156690e6.jpg",
+      "https://assets.siwasup.com/alpha_images/f73e0d6aefd92ee338.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด โอกะ เฮาส์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตคลองเตย จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 34.5 ตร.ม.",
     "specs": {
@@ -146927,11 +146927,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_046_G01_P01-1092x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5aee08e30ed658c118.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_046_G01_P01-1092x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_046_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_046_G01_S01-1128x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5aee08e30ed658c118.jpg",
+      "https://assets.siwasup.com/alpha_images/43043e9424858f9a33.jpg",
+      "https://assets.siwasup.com/alpha_images/bd91be4578a3284b52.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น ทรัพย์ธานี 5 รังสิต คลอง 9\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 36 ตร.ว.\nพื้นที่ใช้สอย: 199.5 ตร.ม.",
     "specs": {
@@ -146959,24 +146959,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB03_4_039_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1abd93a46aca0e93af.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB03_4_039_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB03_4_039_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB03_4_039_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/1abd93a46aca0e93af.jpg",
+      "https://assets.siwasup.com/alpha_images/be696e4245afb605f6.jpg",
+      "https://assets.siwasup.com/alpha_images/088db551964ad69a9a.jpg",
+      "https://assets.siwasup.com/alpha_images/ed53218b3119e7c23d.jpg",
+      "https://assets.siwasup.com/alpha_images/e94e2b09ddaae2030b.jpg",
+      "https://assets.siwasup.com/alpha_images/90987f0c344bab4750.jpg",
+      "https://assets.siwasup.com/alpha_images/10e5a8c94b7abf02ca.jpg",
+      "https://assets.siwasup.com/alpha_images/ec15edb18798b8c5f9.jpg",
+      "https://assets.siwasup.com/alpha_images/aa2c3d6fcceaae797f.jpg",
+      "https://assets.siwasup.com/alpha_images/e8c8b75f9e010c6a0c.jpg",
+      "https://assets.siwasup.com/alpha_images/051c994360e05f916c.jpg",
+      "https://assets.siwasup.com/alpha_images/a9f7f6365b015d302c.jpg",
+      "https://assets.siwasup.com/alpha_images/1d08683f07d5b000df.jpg",
+      "https://assets.siwasup.com/alpha_images/1a99d97c45176da385.jpg",
+      "https://assets.siwasup.com/alpha_images/fbc6002444c2758495.jpg",
+      "https://assets.siwasup.com/alpha_images/34ff84b60754d307d7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โอซากะ รามอินทรา-คู้บอน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 21.3 ตร.ว.\nพื้นที่ใช้สอย: 105.6 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนเลียบคลองสอง",
     "specs": {
@@ -147002,12 +147002,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_024_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c7d05c39cf44777267.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_024_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_024_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_024_G01_S01-1200x733.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_024_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/c7d05c39cf44777267.jpg",
+      "https://assets.siwasup.com/alpha_images/6cae6aa9a411836d0d.jpg",
+      "https://assets.siwasup.com/alpha_images/03c8b2b5497786817a.jpg",
+      "https://assets.siwasup.com/alpha_images/bd950aab24cb5c9dc8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น โมดิ วิลล่า ชัยพฤกษ์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 64.1 ตร.ว.\nพื้นที่ใช้สอย: 124 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนชัยพฤกษ์ประมาณ 1.19 กิโลเมตร",
     "specs": {
@@ -147033,22 +147033,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สามพราน • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/097b4d82dfea797b44.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB03_4_020_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB03_4_020_G01_S01-983x800.jpg"
+      "https://assets.siwasup.com/alpha_images/097b4d82dfea797b44.jpg",
+      "https://assets.siwasup.com/alpha_images/1092873f0c88448fd7.jpg",
+      "https://assets.siwasup.com/alpha_images/5667d3a7f42787e85a.jpg",
+      "https://assets.siwasup.com/alpha_images/974f1544a52f6a463b.jpg",
+      "https://assets.siwasup.com/alpha_images/02307496b2e6ba8375.jpg",
+      "https://assets.siwasup.com/alpha_images/71ffd24051e886199b.jpg",
+      "https://assets.siwasup.com/alpha_images/ccbcb7e67b6ad14e17.jpg",
+      "https://assets.siwasup.com/alpha_images/03806c67453bc11638.jpg",
+      "https://assets.siwasup.com/alpha_images/f639f48c89c6757bef.jpg",
+      "https://assets.siwasup.com/alpha_images/09604b85faf31988e9.jpg",
+      "https://assets.siwasup.com/alpha_images/18b8651fb48c5ca81a.jpg",
+      "https://assets.siwasup.com/alpha_images/a860dbca7830c90538.jpg",
+      "https://assets.siwasup.com/alpha_images/ba035e30eb4c55b71f.jpg",
+      "https://assets.siwasup.com/alpha_images/07099d1ccee5d372a4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะบาลานซ์ ซิกม่า (ปิ่นเกล้า – สาย 5)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สามพราน จ.นครปฐม\nเนื้อที่ดิน: 38.1 ตร.ว.\nพื้นที่ใช้สอย: 108.45 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางกระทึก 3 ประมาณ 75 เมตร",
     "specs": {
@@ -147074,9 +147074,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลาดหลุมแก้ว • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB03_4_007_G01_C003_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cd7991fda3f98712bc.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB03_4_007_G01_C003_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/cd7991fda3f98712bc.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เทอร์ร่า วิลล์ ลาดหลุดแก้ว\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ลาดหลุมแก้ว จ.ปทุมธานี\nเนื้อที่ดิน: 32.2 ตร.ว.\nพื้นที่ใช้สอย: 72 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนปทุมธานี - ลาดหลุดแก้ว (ทล. 346) ประมาณ 150 เมตร",
     "specs": {
@@ -147104,13 +147104,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_002_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d241095bd0dcf6ee8a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_002_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_002_G01_P02-1085x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_002_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_002_G01_S01-1200x764.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB03_4_002_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/d241095bd0dcf6ee8a.jpg",
+      "https://assets.siwasup.com/alpha_images/a24291968ba9cecd47.jpg",
+      "https://assets.siwasup.com/alpha_images/706097a52e4f08effc.jpg",
+      "https://assets.siwasup.com/alpha_images/cc08530cd433a86601.jpg",
+      "https://assets.siwasup.com/alpha_images/91968cc83fe4211c1f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ศิรินรัตน์ หทัยราษฎร์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 100.2 ตร.ว.\nพื้นที่ใช้สอย: 240 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนหทัยราษฎร์ ประมาณ 960 เมตร",
     "specs": {
@@ -147136,19 +147136,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สามพราน • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_136_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a5dbd11448e43c69f4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_136_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P02-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P01-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB02_4_136_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_136_G01_S01-924x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_136_G01_S02-927x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a5dbd11448e43c69f4.jpg",
+      "https://assets.siwasup.com/alpha_images/4b711bd5b9f59001ea.png",
+      "https://assets.siwasup.com/alpha_images/bda7303c21a567de4e.png",
+      "https://assets.siwasup.com/alpha_images/ab7b877e1960703c5c.jpg",
+      "https://assets.siwasup.com/alpha_images/e6b90cd4032f741bbb.jpg",
+      "https://assets.siwasup.com/alpha_images/516edda08a5ce5d342.jpg",
+      "https://assets.siwasup.com/alpha_images/c6ce8ec49de6348488.jpg",
+      "https://assets.siwasup.com/alpha_images/705f63df4fc90a1238.jpg",
+      "https://assets.siwasup.com/alpha_images/cad38a043ce7f07fcf.jpg",
+      "https://assets.siwasup.com/alpha_images/fda0c34c549f45b338.jpg",
+      "https://assets.siwasup.com/alpha_images/c3a3adfa17ef1098c8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เสนาวิลล์ บรมราชชนนี – สาย 5\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สามพราน จ.นครปฐม\nเนื้อที่ดิน: 57.8 ตร.ว.\nพื้นที่ใช้สอย: 140.7 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบรมราชชนนี ประมาณ 1,242 เมตร",
     "specs": {
@@ -147176,10 +147176,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_039_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cc649c81e2e7eea0d3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_039_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_039_G01_S01-1158x800.jpg"
+      "https://assets.siwasup.com/alpha_images/cc649c81e2e7eea0d3.jpg",
+      "https://assets.siwasup.com/alpha_images/d55518145eb53c9480.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ลัดดารมย์ วัชรพล\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 148 ตร.ว.\nพื้นที่ใช้สอย: 547.35 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนสุขาภิบาล 5",
     "specs": {
@@ -147205,12 +147205,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_072_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cac8efc03f83106893.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_072_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_072_G01_S01-720x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_072_G01_S02-715x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/cac8efc03f83106893.jpg",
+      "https://assets.siwasup.com/alpha_images/67c09df872ab23c12c.jpg",
+      "https://assets.siwasup.com/alpha_images/5c1792e27e3b4f4e79.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 3 งาน 94 ตร.วา อ.กระทุ่มแบน จ.สมุทรสาคร ทหารเรือ\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 394 ตร.ว.\nพื้นที่ใช้สอย: 1118 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเพชรเกษม 1 กิโลเมตร",
     "specs": {
@@ -147238,10 +147238,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_054_G02_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8c377837ea360afd0a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_054_G02_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_054_G02_S01-1003x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8c377837ea360afd0a.jpg",
+      "https://assets.siwasup.com/alpha_images/1119fb1329f5997c10.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 4 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 24 ตร.ว.\nพื้นที่ใช้สอย: 288.75 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนแจ้งวัฒนะ ประมาณ 600 เมตร",
     "specs": {
@@ -147269,10 +147269,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_054_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/09de25c6b7f9a69ae0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_054_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB02_4_054_G01_S01-1003x800.jpg"
+      "https://assets.siwasup.com/alpha_images/09de25c6b7f9a69ae0.jpg",
+      "https://assets.siwasup.com/alpha_images/386603810fe98a041b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 4 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 24 ตร.ว.\nพื้นที่ใช้สอย: 288.75 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนแจ้งวัฒนะ ประมาณ 600 เมตร",
     "specs": {
@@ -147300,17 +147300,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ded9f14dc1ce0d7452.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_166_G01_P09-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ded9f14dc1ce0d7452.jpg",
+      "https://assets.siwasup.com/alpha_images/6d5869b25b0fcae877.jpg",
+      "https://assets.siwasup.com/alpha_images/8515291bc51245f23f.jpg",
+      "https://assets.siwasup.com/alpha_images/2f5b69c76d1211a7be.jpg",
+      "https://assets.siwasup.com/alpha_images/6460bc15af0551a087.jpg",
+      "https://assets.siwasup.com/alpha_images/050c704b6e4e2e4330.jpg",
+      "https://assets.siwasup.com/alpha_images/6e45bde66d075def14.jpg",
+      "https://assets.siwasup.com/alpha_images/daa6173899fdd3dbd2.jpg",
+      "https://assets.siwasup.com/alpha_images/deb65c5fff1cc91336.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เซนโทร ประชาอุทิศ 90\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 65.8 ตร.ว.\nพื้นที่ใช้สอย: 195 ตร.ม.",
     "specs": {
@@ -147338,18 +147338,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครปฐม • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_155_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1fc85cd02b55934201.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_155_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_155_G01_P19-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/1fc85cd02b55934201.jpg",
+      "https://assets.siwasup.com/alpha_images/a7d26e58cc6268934d.jpg",
+      "https://assets.siwasup.com/alpha_images/cea856f08f47b70d93.jpg",
+      "https://assets.siwasup.com/alpha_images/f65fb58695c41560ad.jpg",
+      "https://assets.siwasup.com/alpha_images/3fef44fd138ee8bbc4.jpg",
+      "https://assets.siwasup.com/alpha_images/87b307b4e8422e8270.jpg",
+      "https://assets.siwasup.com/alpha_images/644f4e71fc01fe2a9c.jpg",
+      "https://assets.siwasup.com/alpha_images/1dff1d4b38d337b765.jpg",
+      "https://assets.siwasup.com/alpha_images/c22ced5661a286f873.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เดอะโค้ท ลำพยา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนครปฐม จ.นครปฐม\nเนื้อที่ดิน: 60 ตร.ว.\nพื้นที่ใช้สอย: 150.6 ตร.ม.",
     "specs": {
@@ -147377,10 +147377,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางเสาธง • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_017_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3d371ba381c93b2490.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_017_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_017_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3d371ba381c93b2490.jpg",
+      "https://assets.siwasup.com/alpha_images/a7d17a9c5f6a8ba783.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ชลลดา สุวรรณภูมิ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางเสาธง จ.สมุทรปราการ\nเนื้อที่ดิน: 61.6 ตร.ว.\nพื้นที่ใช้สอย: 112 ตร.ม.\nจุดเด่น / การเดินทาง: อยู่ติดถนนวัดศรีวารีน้อย",
     "specs": {
@@ -147408,10 +147408,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_016_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9f40f639f51726d24a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_016_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_016_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9f40f639f51726d24a.jpg",
+      "https://assets.siwasup.com/alpha_images/0a4f263b1b30cd655a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไวโอ แคราย\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 35.17 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรัตนาธิเบศร์ ประมาณ 30 เมตร",
     "specs": {
@@ -147439,12 +147439,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_015_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a5bc47ea0c867f62f8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_015_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_015_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_015_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_1_015_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a5bc47ea0c867f62f8.jpg",
+      "https://assets.siwasup.com/alpha_images/1c60103f11fc22399a.jpg",
+      "https://assets.siwasup.com/alpha_images/5b43238d1df90912bd.jpg",
+      "https://assets.siwasup.com/alpha_images/22113e1289722b2283.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะทรี หัวหมาก\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 42.53 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนรามคำแหง",
     "specs": {
@@ -147472,14 +147472,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_013_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/63bb012722b361d997.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_013_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_1_013_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_1_013_G02_P03-1135x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_013_G02_S01-984x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_013_G02_S02-977x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_013_G02_S03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/63bb012722b361d997.jpg",
+      "https://assets.siwasup.com/alpha_images/9162888d51167d5163.jpg",
+      "https://assets.siwasup.com/alpha_images/b724a38e4944f56779.jpg",
+      "https://assets.siwasup.com/alpha_images/7a0f9e660b268be03e.jpg",
+      "https://assets.siwasup.com/alpha_images/b8a45e869274e1dbac.jpg",
+      "https://assets.siwasup.com/alpha_images/8b2ce3dbfc71d591a1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4.5 ชั้น จำนวน 3 คูหา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 130 ตร.ว.\nพื้นที่ใช้สอย: 870 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนเสรีไทย",
     "specs": {
@@ -147507,10 +147507,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_009_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a807c15e09c0168f45.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_009_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_009_G01_S01-1200x645.jpg"
+      "https://assets.siwasup.com/alpha_images/a807c15e09c0168f45.jpg",
+      "https://assets.siwasup.com/alpha_images/272bbb901026aef320.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น อารียา เดอะคัลเลอร์ เฟส 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 37.5 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนติวานนท์ ประมาณ 100 เมตร",
     "specs": {
@@ -147536,12 +147536,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_002_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9ff2b983aafafe7791.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_002_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_002_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB04_1_002_G01_S02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/9ff2b983aafafe7791.jpg",
+      "https://assets.siwasup.com/alpha_images/f07230ac3aedc1778e.jpg",
+      "https://assets.siwasup.com/alpha_images/ec04b714e18b3b91e7.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น ลุมพินี ทาวน์ เพลส สุขุมวิท 62\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 32 ตร.ว.\nพื้นที่ใช้สอย: 244.53 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสุขุมวิท ประมาณ 92 เมตร",
     "specs": {
@@ -147569,18 +147569,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบึงกุ่ม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB03_4_114_G01_P01-1074x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2f2ba463567ec72f5e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB03_4_114_G01_P01-1074x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB03_4_114_G01_P10-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/2f2ba463567ec72f5e.jpg",
+      "https://assets.siwasup.com/alpha_images/fce7bdf7310557171f.jpg",
+      "https://assets.siwasup.com/alpha_images/ccb1d2fc67db019292.jpg",
+      "https://assets.siwasup.com/alpha_images/56d9bedac8a7425f20.jpg",
+      "https://assets.siwasup.com/alpha_images/2cd00f38b3db18dd42.jpg",
+      "https://assets.siwasup.com/alpha_images/a56b0037000146060c.jpg",
+      "https://assets.siwasup.com/alpha_images/3b0c050ccc76bea14f.jpg",
+      "https://assets.siwasup.com/alpha_images/02959348526e03b4f7.jpg",
+      "https://assets.siwasup.com/alpha_images/15996dbe29482644dd.jpg",
+      "https://assets.siwasup.com/alpha_images/aedfe8b474b8e7158d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ธนะสิน 9\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบึงกุ่ม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 112 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนวมินทร์ 86 ประมาณ 200 เมตร",
     "specs": {
@@ -147606,21 +147606,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_104_G03_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4e264b059272451d1d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_104_G03_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_104_G03_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_104_G03_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_104_G03_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_104_G03_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_104_G03_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_104_G03_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_104_G03_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_104_G03_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_104_G03_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_104_G03_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_104_G03_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_104_G03_S01-1138x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4e264b059272451d1d.jpg",
+      "https://assets.siwasup.com/alpha_images/937e4e4f986af0c603.jpg",
+      "https://assets.siwasup.com/alpha_images/e180325c0083f64734.jpg",
+      "https://assets.siwasup.com/alpha_images/e2506e785eb335ec15.jpg",
+      "https://assets.siwasup.com/alpha_images/ccfa526a53484cb9bb.jpg",
+      "https://assets.siwasup.com/alpha_images/2d21b60de2a9b68851.jpg",
+      "https://assets.siwasup.com/alpha_images/533d94016dc533e294.jpg",
+      "https://assets.siwasup.com/alpha_images/9964d753b3b231921a.jpg",
+      "https://assets.siwasup.com/alpha_images/c7d12d023e2b571d88.jpg",
+      "https://assets.siwasup.com/alpha_images/35c97d48316a483901.jpg",
+      "https://assets.siwasup.com/alpha_images/ca8b885f04f5b9b33b.jpg",
+      "https://assets.siwasup.com/alpha_images/be8a807f745f5662ad.jpg",
+      "https://assets.siwasup.com/alpha_images/6725c6a44d24428086.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เสนา วิลล่า วงแหวน – บางบัวทอง (เดิมชื่อหมู่บ้าน เจ วิลล่า)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 35.6 ตร.ว.\nพื้นที่ใช้สอย: 136.75 ตร.ม.\nจุดเด่น / การเดินทาง: หางจากถนนบางบัวทอง - สุพรรณบุรี (ทล.340) ประมาณ 400 เมตร",
     "specs": {
@@ -147648,28 +147648,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2a4e9c80e9b69a11d3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P17.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P18.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_S01-1200x635.jpg"
+      "https://assets.siwasup.com/alpha_images/2a4e9c80e9b69a11d3.jpg",
+      "https://assets.siwasup.com/alpha_images/3eb0c2262300b6fd9a.jpg",
+      "https://assets.siwasup.com/alpha_images/6fd0292195556298e3.jpg",
+      "https://assets.siwasup.com/alpha_images/7ba83d4955e57e08e6.jpg",
+      "https://assets.siwasup.com/alpha_images/77611b16e2ca2b5acd.jpg",
+      "https://assets.siwasup.com/alpha_images/941f6d8d6d305ac88c.jpg",
+      "https://assets.siwasup.com/alpha_images/9f3f9721eb5571cad8.jpg",
+      "https://assets.siwasup.com/alpha_images/788f0564a6107126e7.jpg",
+      "https://assets.siwasup.com/alpha_images/b5edb151cf5c4ff0a9.jpg",
+      "https://assets.siwasup.com/alpha_images/7c68728883bc7e677e.jpg",
+      "https://assets.siwasup.com/alpha_images/37f562f62f09a2ca07.jpg",
+      "https://assets.siwasup.com/alpha_images/acbd0b753ced117053.jpg",
+      "https://assets.siwasup.com/alpha_images/56e793127ec86e6f3f.jpg",
+      "https://assets.siwasup.com/alpha_images/2aada2776bb22164b9.jpg",
+      "https://assets.siwasup.com/alpha_images/093f62dd224b52d9e5.jpg",
+      "https://assets.siwasup.com/alpha_images/6af9306e9fe9d5c4d4.jpg",
+      "https://assets.siwasup.com/alpha_images/71420a0dcd65c58365.jpg",
+      "https://assets.siwasup.com/alpha_images/8db43aa86b49859d44.jpg",
+      "https://assets.siwasup.com/alpha_images/f115899ac04bd7d6cb.jpg",
+      "https://assets.siwasup.com/alpha_images/824030699230ac3d94.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 37.3 ตร.ว.\nพื้นที่ใช้สอย: 306 ตร.ม.",
     "specs": {
@@ -147697,28 +147697,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2fc171582c772b59c1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P17.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P18.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C001_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_098_G01_C002_S01-1200x635.jpg"
+      "https://assets.siwasup.com/alpha_images/2fc171582c772b59c1.jpg",
+      "https://assets.siwasup.com/alpha_images/8626819ade45c7d346.jpg",
+      "https://assets.siwasup.com/alpha_images/40f0f99421eceebd02.jpg",
+      "https://assets.siwasup.com/alpha_images/a8175211379b4004cd.jpg",
+      "https://assets.siwasup.com/alpha_images/3b547ad00baafd75e6.jpg",
+      "https://assets.siwasup.com/alpha_images/6762bf81381275ba73.jpg",
+      "https://assets.siwasup.com/alpha_images/887ca2176d31509b83.jpg",
+      "https://assets.siwasup.com/alpha_images/b1a28e46ec9ad8e0b4.jpg",
+      "https://assets.siwasup.com/alpha_images/e3582d4f13ad8681ca.jpg",
+      "https://assets.siwasup.com/alpha_images/405ff890988c6ea4c9.jpg",
+      "https://assets.siwasup.com/alpha_images/0172b6920565e148f4.jpg",
+      "https://assets.siwasup.com/alpha_images/b1f6ab0f0fe9a9acf7.jpg",
+      "https://assets.siwasup.com/alpha_images/ef6f96e8a4d713cb63.jpg",
+      "https://assets.siwasup.com/alpha_images/fa9c5d590e4c077bfb.jpg",
+      "https://assets.siwasup.com/alpha_images/92fc902fba9e1e39eb.jpg",
+      "https://assets.siwasup.com/alpha_images/2179679abf928144f1.jpg",
+      "https://assets.siwasup.com/alpha_images/54ee2df21915916154.jpg",
+      "https://assets.siwasup.com/alpha_images/70f6a8afbb0d6fe9d7.jpg",
+      "https://assets.siwasup.com/alpha_images/3f1b2a6967e861a080.jpg",
+      "https://assets.siwasup.com/alpha_images/824030699230ac3d94.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 40.1 ตร.ว.\nพื้นที่ใช้สอย: 306 ตร.ม.",
     "specs": {
@@ -147746,24 +147746,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a6f100f24a5775423e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_P15-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_070_G02_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a6f100f24a5775423e.jpg",
+      "https://assets.siwasup.com/alpha_images/9e9b5ea9836b605877.jpg",
+      "https://assets.siwasup.com/alpha_images/4df105d0a49ea6247d.jpg",
+      "https://assets.siwasup.com/alpha_images/a748a4979fa17d20ff.jpg",
+      "https://assets.siwasup.com/alpha_images/6d996135f4f83794d2.jpg",
+      "https://assets.siwasup.com/alpha_images/fa7433965ce61a5b1a.jpg",
+      "https://assets.siwasup.com/alpha_images/0307c590ce3b716440.jpg",
+      "https://assets.siwasup.com/alpha_images/e400887a106aa4385b.jpg",
+      "https://assets.siwasup.com/alpha_images/3ee9ee73ffb8a5f5fa.jpg",
+      "https://assets.siwasup.com/alpha_images/7ac831e1481972d307.jpg",
+      "https://assets.siwasup.com/alpha_images/f34f347338b746f8be.jpg",
+      "https://assets.siwasup.com/alpha_images/90db8beca42cd9f5ce.jpg",
+      "https://assets.siwasup.com/alpha_images/932291661037eb46c1.jpg",
+      "https://assets.siwasup.com/alpha_images/77c26e6d6ae32dd85d.jpg",
+      "https://assets.siwasup.com/alpha_images/0589b7befdf531f123.jpg",
+      "https://assets.siwasup.com/alpha_images/c987e356f5c669727d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น วิชั่นวิลล์ 4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 29.8 ตร.ว.\nพื้นที่ใช้สอย: 195 ตร.ม.",
     "specs": {
@@ -147791,10 +147791,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_2_058_G03_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4842c8e0e93e8a91a7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_2_058_G03_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_2_058_G03_S01-1010x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4842c8e0e93e8a91a7.jpg",
+      "https://assets.siwasup.com/alpha_images/d5fe96020fbc29e9d7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ชวนชื่น บางนา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 70.1 ตร.ว.\nพื้นที่ใช้สอย: 258 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเกียรติพิพัฒน์ธานี ประมาณ 460 เมตร",
     "specs": {
@@ -147822,10 +147822,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_2_058_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2d1c3ef4272f73d19a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_2_058_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_2_058_G02_S01-1003x800.jpg"
+      "https://assets.siwasup.com/alpha_images/2d1c3ef4272f73d19a.jpg",
+      "https://assets.siwasup.com/alpha_images/272f5794d15e860725.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ชวนชื่น บางนา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 60 ตร.ว.\nพื้นที่ใช้สอย: 230 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเกียรติพิพัฒน์ธานี ประมาณ 345 เมตร",
     "specs": {
@@ -147853,10 +147853,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_058_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3e2cc29ddea229a58d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_058_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_058_G01_S01-858x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3e2cc29ddea229a58d.jpg",
+      "https://assets.siwasup.com/alpha_images/21ea7fe538f3dd3eea.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัย 2 ชั้น ชวนชื่น บางนา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 107 ตร.ว.\nพื้นที่ใช้สอย: 670 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางนา-ตราด เข้ามาประมาณ 2 - 2.6 กิโลเมตร",
     "specs": {
@@ -147884,10 +147884,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G03_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8665b2757c1863e119.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G03_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G03_S01-991x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8665b2757c1863e119.jpg",
+      "https://assets.siwasup.com/alpha_images/ea0374d60be08238fa.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น จันทิมาธานี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 21 ตร.ว.\nพื้นที่ใช้สอย: 189.52 ตร.ม.",
     "specs": {
@@ -147913,11 +147913,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c652cc112df18aee5a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G02_S01-718x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c652cc112df18aee5a.jpg",
+      "https://assets.siwasup.com/alpha_images/7e5a8e31205ad78ab8.jpg",
+      "https://assets.siwasup.com/alpha_images/b5658c8f9fa72c790a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น จันทิมาธานี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 21 ตร.ว.\nพื้นที่ใช้สอย: 228.5 ตร.ม.",
     "specs": {
@@ -147943,14 +147943,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทวีวัฒนา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_2_055_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6acd8652a0531555d9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_2_055_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_2_055_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_055_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/6acd8652a0531555d9.jpg",
+      "https://assets.siwasup.com/alpha_images/9a61d3745310b2cd8d.jpg",
+      "https://assets.siwasup.com/alpha_images/13e3068a50bee52c8a.jpg",
+      "https://assets.siwasup.com/alpha_images/b3d399b07b2e22c673.jpg",
+      "https://assets.siwasup.com/alpha_images/f5968555dcd1b13fb7.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 3 ชั้น สินพัฒนาธานี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตทวีวัฒนา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 200 ตร.ว.\nพื้นที่ใช้สอย: 1269 ตร.ม.",
     "specs": {
@@ -147976,10 +147976,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กำแพงแสน • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_2_038_G01_P01-1150x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f8d78302f5a313b722.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_2_038_G01_P01-1150x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/f8d78302f5a313b722.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.กำแพงแสน จ.นครปฐม\nเนื้อที่ดิน: 72 ตร.ว.\nพื้นที่ใช้สอย: 692 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนมาลัยแมน ทล.321",
     "specs": {
@@ -148005,19 +148005,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สามพราน • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/20ba66410a2b964f53.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G02_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G02_S01-1161x800.jpg"
+      "https://assets.siwasup.com/alpha_images/20ba66410a2b964f53.jpg",
+      "https://assets.siwasup.com/alpha_images/0480b529ffe0af1dfb.jpg",
+      "https://assets.siwasup.com/alpha_images/f17284254f25ede952.jpg",
+      "https://assets.siwasup.com/alpha_images/eeb1cbce1b26f7ae38.jpg",
+      "https://assets.siwasup.com/alpha_images/83ca153d5308287877.jpg",
+      "https://assets.siwasup.com/alpha_images/e3d4ef292575e3ae45.jpg",
+      "https://assets.siwasup.com/alpha_images/030b96794b5a8ef24a.jpg",
+      "https://assets.siwasup.com/alpha_images/9e990c8b432720d276.jpg",
+      "https://assets.siwasup.com/alpha_images/4dc5140e96fa95e8dd.jpg",
+      "https://assets.siwasup.com/alpha_images/2fbe1e8e2bc79b5ded.jpg",
+      "https://assets.siwasup.com/alpha_images/0016e75e749cc2c48c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น กลาโหมนิเวศน์\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.สามพราน จ.นครปฐม\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 256 ตร.ม.",
     "specs": {
@@ -148045,19 +148045,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สามพราน • นครปฐม",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G01_P01-scaled.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ddaba2c0994c5b76e5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_2_018_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_018_G01_S01-1161x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ddaba2c0994c5b76e5.jpg",
+      "https://assets.siwasup.com/alpha_images/ccb0ebe0e98823c561.jpg",
+      "https://assets.siwasup.com/alpha_images/d3e998e0ee873a815b.jpg",
+      "https://assets.siwasup.com/alpha_images/489da6c3ed00cbb8a4.jpg",
+      "https://assets.siwasup.com/alpha_images/d3febe74c80b161470.jpg",
+      "https://assets.siwasup.com/alpha_images/9e0fba413d2f2a62b0.jpg",
+      "https://assets.siwasup.com/alpha_images/3998c67866c62e0922.jpg",
+      "https://assets.siwasup.com/alpha_images/8ada1b881ffa6c5c4c.jpg",
+      "https://assets.siwasup.com/alpha_images/86312f2d3fedc19461.jpg",
+      "https://assets.siwasup.com/alpha_images/4a316bce52727bd732.jpg",
+      "https://assets.siwasup.com/alpha_images/de13294a236e43f16d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น กลาโหมนิเวศน์\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.สามพราน จ.นครปฐม\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 256 ตร.ม.",
     "specs": {
@@ -148085,26 +148085,26 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/11420e3ef459ed02a1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P10-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P12-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P14-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P16-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_P17-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_010_G03_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/11420e3ef459ed02a1.jpg",
+      "https://assets.siwasup.com/alpha_images/686050ca9cf47fc01e.jpg",
+      "https://assets.siwasup.com/alpha_images/7d3c16999f85bb0e00.jpg",
+      "https://assets.siwasup.com/alpha_images/9458d0baf5dbf97163.jpg",
+      "https://assets.siwasup.com/alpha_images/b82ec6d79a4e653731.jpg",
+      "https://assets.siwasup.com/alpha_images/f0703b5b8ab44e61e7.jpg",
+      "https://assets.siwasup.com/alpha_images/db3586326b252a2fee.jpg",
+      "https://assets.siwasup.com/alpha_images/3af4ec305627efaa79.jpg",
+      "https://assets.siwasup.com/alpha_images/d106bdf6ee3a89ad51.jpg",
+      "https://assets.siwasup.com/alpha_images/3858207bdca70b71bf.jpg",
+      "https://assets.siwasup.com/alpha_images/c33f46acc2bbd3410e.jpg",
+      "https://assets.siwasup.com/alpha_images/5714b7fc9513295e01.jpg",
+      "https://assets.siwasup.com/alpha_images/fbdb150fae9c2e0a8c.jpg",
+      "https://assets.siwasup.com/alpha_images/83d7375ecfdc80bf37.jpg",
+      "https://assets.siwasup.com/alpha_images/29a749006148d66c25.jpg",
+      "https://assets.siwasup.com/alpha_images/11c5f2d90b61430eb7.jpg",
+      "https://assets.siwasup.com/alpha_images/0d3fb398b2e04a542a.jpg",
+      "https://assets.siwasup.com/alpha_images/afdb12a7d3ed99d9a1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 800 ตร.ว.\nพื้นที่ใช้สอย: 422 ตร.ม.",
     "specs": {
@@ -148132,13 +148132,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_183_G01_P01-1048x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/32077cdbe44bf193ce.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_183_G01_P01-1048x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_183_G01_P02-1057x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_183_G01_P03-1074x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_183_G01_P04-1100x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_183_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/32077cdbe44bf193ce.jpg",
+      "https://assets.siwasup.com/alpha_images/2e96c9194d113d2867.jpg",
+      "https://assets.siwasup.com/alpha_images/5aee08fff80929afe8.jpg",
+      "https://assets.siwasup.com/alpha_images/e2ff22f28f0c5c9179.jpg",
+      "https://assets.siwasup.com/alpha_images/d046b6fe515494e741.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะคอนเนค @ดอนเมือง สเตชั่น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18.2 ตร.ว.\nพื้นที่ใช้สอย: 79.8 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทิดราชัน ประมาณ 1 กิโลเมตร",
     "specs": {
@@ -148166,18 +148166,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b026b42c226a6030c3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_S01-975x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_161_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/b026b42c226a6030c3.jpg",
+      "https://assets.siwasup.com/alpha_images/73e1986df7fbb78050.jpg",
+      "https://assets.siwasup.com/alpha_images/1fbfac207ded4e2ce3.jpg",
+      "https://assets.siwasup.com/alpha_images/32ba506b23e0fb65e2.jpg",
+      "https://assets.siwasup.com/alpha_images/88110699a55c3e8d2a.jpg",
+      "https://assets.siwasup.com/alpha_images/bc74c81cc617d072d4.jpg",
+      "https://assets.siwasup.com/alpha_images/2dd351a22c837fd477.jpg",
+      "https://assets.siwasup.com/alpha_images/bce8aecbe99e70f19e.jpg",
+      "https://assets.siwasup.com/alpha_images/80ad945173be6354cf.jpg",
+      "https://assets.siwasup.com/alpha_images/66b6a97fdbd38c7615.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด นิช ไอดี แอท ปากเกร็ด สเตชั่น\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ปากเกร็ด จ.นนทบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 27.83 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนติวานนท์",
     "specs": {
@@ -148205,23 +148205,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรสาคร • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_158_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/fc5ffac73067d33574.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_158_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_158_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_158_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_158_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_158_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_158_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_158_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_158_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_158_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_158_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_158_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_158_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_158_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_158_G01_S02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_158_G01_S03-1028x800.jpg"
+      "https://assets.siwasup.com/alpha_images/fc5ffac73067d33574.jpg",
+      "https://assets.siwasup.com/alpha_images/3508b087203b0c12c3.jpg",
+      "https://assets.siwasup.com/alpha_images/8eea59263ce40287bc.jpg",
+      "https://assets.siwasup.com/alpha_images/9eb16444a065d97647.jpg",
+      "https://assets.siwasup.com/alpha_images/4eb8b5b31e2e1074c7.jpg",
+      "https://assets.siwasup.com/alpha_images/6c850ba99309c0022c.jpg",
+      "https://assets.siwasup.com/alpha_images/f70b7885be31dbcc30.jpg",
+      "https://assets.siwasup.com/alpha_images/08dc0111ef99ad4a5c.jpg",
+      "https://assets.siwasup.com/alpha_images/606d821cdee789965f.jpg",
+      "https://assets.siwasup.com/alpha_images/750cb8f70655ed1764.jpg",
+      "https://assets.siwasup.com/alpha_images/0ade25e114269afef3.jpg",
+      "https://assets.siwasup.com/alpha_images/ba4a74753b55a82b3b.jpg",
+      "https://assets.siwasup.com/alpha_images/935e8759b61f6ff9fb.jpg",
+      "https://assets.siwasup.com/alpha_images/32848f90dbc7022095.jpg",
+      "https://assets.siwasup.com/alpha_images/da20f4d593c4158427.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น เดอะ แพลนท์ ถนนศรษฐกิจ – มหาชัย (พระราม 2 – พุทธสาคร)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองสมุทรสาคร จ.สมุทรสาคร\nเนื้อที่ดิน: 35.4 ตร.ว.\nพื้นที่ใช้สอย: 114 ตร.ม.",
     "specs": {
@@ -148249,18 +148249,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระสมุทรเจดีย์ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/76532eb58a314a759e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_155_G01_P16.jpg"
+      "https://assets.siwasup.com/alpha_images/76532eb58a314a759e.jpg",
+      "https://assets.siwasup.com/alpha_images/dcbf646cc0ba438962.jpg",
+      "https://assets.siwasup.com/alpha_images/df5d59230df809cf2a.jpg",
+      "https://assets.siwasup.com/alpha_images/898b36a06fb4733aa8.jpg",
+      "https://assets.siwasup.com/alpha_images/5cba0d67d6451bb6e4.jpg",
+      "https://assets.siwasup.com/alpha_images/989106ed8cb577343f.jpg",
+      "https://assets.siwasup.com/alpha_images/5b67f90557d9bf2846.jpg",
+      "https://assets.siwasup.com/alpha_images/bb986b11f4d6d26751.jpg",
+      "https://assets.siwasup.com/alpha_images/6161c619df9ce94f04.jpg",
+      "https://assets.siwasup.com/alpha_images/dae3c03bb02effe27f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สิริ เพลส ประชาอุทิศ 90\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.พระสมุทรเจดีย์ จ.สมุทรปราการ\nเนื้อที่ดิน: 26.2 ตร.ว.\nพื้นที่ใช้สอย: 96.8 ตร.ม.",
     "specs": {
@@ -148288,14 +148288,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ลาดหลุมแก้ว • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_1_154_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0b9f833a2aa55579e5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_1_154_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_154_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_154_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_154_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_154_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/0b9f833a2aa55579e5.jpg",
+      "https://assets.siwasup.com/alpha_images/93b07a18d4528b4a60.jpg",
+      "https://assets.siwasup.com/alpha_images/18cdf964d648c2cea7.jpg",
+      "https://assets.siwasup.com/alpha_images/8cebddf2b5254eef8d.jpg",
+      "https://assets.siwasup.com/alpha_images/17eb6ff2d64107b88a.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: โกดัง 2 ชั้น\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.ลาดหลุมแก้ว จ.ปทุมธานี\nเนื้อที่ดิน: 101 ตร.ว.\nพื้นที่ใช้สอย: 495.3 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนปทุมธานี-ลาดหลุมแก้ว ประมาณ 4.3 Km.",
     "specs": {
@@ -148323,10 +148323,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_152_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a1e8e02ebcde0da2e3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_152_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_152_G01_S01-1149x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a1e8e02ebcde0da2e3.jpg",
+      "https://assets.siwasup.com/alpha_images/504e33d5ee656c0c20.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษาวิลล์ 28\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 38.6 ตร.ว.\nพื้นที่ใช้สอย: 125.25 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเทอดพระเกียรติ ประมาณ 250 เมตร",
     "specs": {
@@ -148354,18 +148354,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f5bbac5c84d9469efd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_150_G01_P10.jpg"
+      "https://assets.siwasup.com/alpha_images/f5bbac5c84d9469efd.jpg",
+      "https://assets.siwasup.com/alpha_images/6d4c3b529b0e208b40.jpg",
+      "https://assets.siwasup.com/alpha_images/e8f49cd024677936a8.jpg",
+      "https://assets.siwasup.com/alpha_images/08bc45c3dfe75b2328.jpg",
+      "https://assets.siwasup.com/alpha_images/5f0794f84570742455.jpg",
+      "https://assets.siwasup.com/alpha_images/0e05e0368b00ff0b2f.jpg",
+      "https://assets.siwasup.com/alpha_images/e3cbce9fe76551f607.jpg",
+      "https://assets.siwasup.com/alpha_images/1bcf31b7e68b49af9b.jpg",
+      "https://assets.siwasup.com/alpha_images/2c9f0d146ba4f8dc00.jpg",
+      "https://assets.siwasup.com/alpha_images/fde35a7de4f9f34808.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สิริ เพลส เพชรเกษม-สาย4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 16.2 ตร.ว.\nพื้นที่ใช้สอย: 75.92 ตร.ม.\nจุดเด่น / การเดินทาง: เข้าซอยพุทธสาคร ซอย 3 หรือ 5",
     "specs": {
@@ -148393,24 +148393,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9facf8a21885a49633.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_148_G01_P13-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_148_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_148_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_148_G01_P16-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9facf8a21885a49633.jpg",
+      "https://assets.siwasup.com/alpha_images/d47c77159d4175ca68.jpg",
+      "https://assets.siwasup.com/alpha_images/bcd98c6287f38a522a.jpg",
+      "https://assets.siwasup.com/alpha_images/0603a306469b9b73ca.jpg",
+      "https://assets.siwasup.com/alpha_images/16be50e587f6f6a8b6.jpg",
+      "https://assets.siwasup.com/alpha_images/f6a86cb26b65d93c03.jpg",
+      "https://assets.siwasup.com/alpha_images/4836c56ee61764b286.jpg",
+      "https://assets.siwasup.com/alpha_images/ddf418442388023110.jpg",
+      "https://assets.siwasup.com/alpha_images/201fbfb530f3744776.jpg",
+      "https://assets.siwasup.com/alpha_images/dcf85c94c4d16b8e40.jpg",
+      "https://assets.siwasup.com/alpha_images/c5aafd81176378069b.jpg",
+      "https://assets.siwasup.com/alpha_images/d91530470d7c76c3aa.jpg",
+      "https://assets.siwasup.com/alpha_images/b21ea4af7094577320.jpg",
+      "https://assets.siwasup.com/alpha_images/e77f0612d5360567e4.jpg",
+      "https://assets.siwasup.com/alpha_images/a4d9f0dac74dc615bc.jpg",
+      "https://assets.siwasup.com/alpha_images/4d661e709b3ba07312.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านลุมพินี ทาวน์วิลล์ (เพิ่มสิน-วัชรพล)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 26.7 ตร.ว.\nพื้นที่ใช้สอย: 90 ตร.ม.",
     "specs": {
@@ -148438,15 +148438,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_146_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8eec49b923ae71f2ea.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_146_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/12/KB01_1_146_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_146_G01_P01-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/12/KB01_1_146_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/12/KB01_1_146_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/12/KB01_1_146_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/12/KB01_1_146_G01_P06-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8eec49b923ae71f2ea.jpg",
+      "https://assets.siwasup.com/alpha_images/5517302c4bee16fb90.jpg",
+      "https://assets.siwasup.com/alpha_images/cf7fa0805c97095829.png",
+      "https://assets.siwasup.com/alpha_images/2f1af26c5e64ab494a.jpg",
+      "https://assets.siwasup.com/alpha_images/b2bac7056ba7284d08.jpg",
+      "https://assets.siwasup.com/alpha_images/d98e2e34229615c886.jpg",
+      "https://assets.siwasup.com/alpha_images/e652375bbcd9e19c8c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ชาโตว์ อินทาวน์ สุขุมวิท 64\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 28.19 ตร.ม.",
     "specs": {
@@ -148472,22 +148472,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บ้านแพ้ว • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_1_144_G01_P01-1097x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4e8d3bd2365c3e3a7b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_1_144_G01_P01-1097x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_144_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/4e8d3bd2365c3e3a7b.jpg",
+      "https://assets.siwasup.com/alpha_images/390992d8c5d4827766.jpg",
+      "https://assets.siwasup.com/alpha_images/69bdd5e509b9451688.jpg",
+      "https://assets.siwasup.com/alpha_images/d6b5d9cd8d9c9a88fa.jpg",
+      "https://assets.siwasup.com/alpha_images/99b318627519a624e3.jpg",
+      "https://assets.siwasup.com/alpha_images/c6e7798f5f7a44a36d.jpg",
+      "https://assets.siwasup.com/alpha_images/53a443dc9e41924131.jpg",
+      "https://assets.siwasup.com/alpha_images/ddc47ac15d3be8fd41.jpg",
+      "https://assets.siwasup.com/alpha_images/bec5313dc2d1e1f9ca.jpg",
+      "https://assets.siwasup.com/alpha_images/69328c99d152b7b2bf.jpg",
+      "https://assets.siwasup.com/alpha_images/b92b0070fdbe219feb.jpg",
+      "https://assets.siwasup.com/alpha_images/d9a5869d62116d06b3.jpg",
+      "https://assets.siwasup.com/alpha_images/c651e5270767ca88f5.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บ้านแพ้ว จ.สมุทรสาคร\nเนื้อที่ดิน: 200 ตร.ว.\nพื้นที่ใช้สอย: 190.5 ตร.ม.",
     "specs": {
@@ -148515,12 +148515,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตภาษีเจริญ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_143_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e4e58b9daf25a75f02.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_143_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_143_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_143_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_143_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/e4e58b9daf25a75f02.jpg",
+      "https://assets.siwasup.com/alpha_images/75daffa3770bf74c1c.jpg",
+      "https://assets.siwasup.com/alpha_images/b4e553c71818b9866f.jpg",
+      "https://assets.siwasup.com/alpha_images/1d7ea16b6af20fd4e0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แบงค์คอก เฟ’ลิช @สถานีบางแค\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตภาษีเจริญ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 39.4 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเพชรเกษมประมาณ 65 เมตร",
     "specs": {
@@ -148548,15 +148548,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตห้วยขวาง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_142_G01_P01-1200x800.png",
+    "main_image": "https://assets.siwasup.com/alpha_images/7f2370706fece66201.png",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_142_G01_P01-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_142_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_142_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_142_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_142_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_142_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_142_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7f2370706fece66201.png",
+      "https://assets.siwasup.com/alpha_images/f86fa138927f5f9797.jpg",
+      "https://assets.siwasup.com/alpha_images/b211450189a64210ec.jpg",
+      "https://assets.siwasup.com/alpha_images/62037cf7fc88bb8fa9.jpg",
+      "https://assets.siwasup.com/alpha_images/59ab449930ac99e7b9.jpg",
+      "https://assets.siwasup.com/alpha_images/abd40487afce7973aa.jpg",
+      "https://assets.siwasup.com/alpha_images/36e20c80cfe3e7c670.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไรส์ พระราม 9\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตห้วยขวาง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.42 ตร.ม.",
     "specs": {
@@ -148582,10 +148582,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_140_S1_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d6e5d698b58120c6f9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_140_S1_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_140_S1_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d6e5d698b58120c6f9.jpg",
+      "https://assets.siwasup.com/alpha_images/8b6959bca476342db0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 งาน 45 ตร.วา อ.หนองจอก จ.กรุงเทพมหานคร โรยัล ปาร์ค วิลล์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 145 ตร.ว.\nพื้นที่ใช้สอย: 231.65 ตร.ม.",
     "specs": {
@@ -148613,10 +148613,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_138_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/253ccd51a305ab472e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_138_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_138_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/253ccd51a305ab472e.jpg",
+      "https://assets.siwasup.com/alpha_images/d3095ea59c02a58589.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สิริเพลส บางใหญ่\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 18.5 ตร.ว.\nพื้นที่ใช้สอย: 96 ตร.ม.",
     "specs": {
@@ -148644,12 +148644,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_136_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/33f9aa86a543fa9db1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_136_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_136_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_136_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_136_G01_P04.jpg"
+      "https://assets.siwasup.com/alpha_images/33f9aa86a543fa9db1.jpg",
+      "https://assets.siwasup.com/alpha_images/2c3c764f72ca61e8a7.jpg",
+      "https://assets.siwasup.com/alpha_images/6fd876ebfe76d81b26.jpg",
+      "https://assets.siwasup.com/alpha_images/b522bc5f00af21bc67.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น เอ็ม ไนน์ อเวนิว\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 21.9 ตร.ว.\nพื้นที่ใช้สอย: 165.6 ตร.ม.",
     "specs": {
@@ -148677,19 +148677,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางใหญ่ • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/02b9c930da2809a87d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_131_G01_S01-714x800.jpg"
+      "https://assets.siwasup.com/alpha_images/02b9c930da2809a87d.jpg",
+      "https://assets.siwasup.com/alpha_images/f93ea84e2abfc7a3e4.jpg",
+      "https://assets.siwasup.com/alpha_images/75663de96242beb802.jpg",
+      "https://assets.siwasup.com/alpha_images/5ad1d2f5e4ee11766f.jpg",
+      "https://assets.siwasup.com/alpha_images/2b66accb403a6cce23.jpg",
+      "https://assets.siwasup.com/alpha_images/c45d982674814b2998.jpg",
+      "https://assets.siwasup.com/alpha_images/167e2115be4459df2d.jpg",
+      "https://assets.siwasup.com/alpha_images/655bd0529b3f18e95f.jpg",
+      "https://assets.siwasup.com/alpha_images/9b1cdcf768f25685e1.jpg",
+      "https://assets.siwasup.com/alpha_images/9ad2c0932827ffe903.jpg",
+      "https://assets.siwasup.com/alpha_images/dab5076629d1e56d4f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น พฤกษา 112\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางใหญ่ จ.นนทบุรี\nเนื้อที่ดิน: 25.5 ตร.ว.\nพื้นที่ใช้สอย: 90 ตร.ม.",
     "specs": {
@@ -148715,18 +148715,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองปทุมธานี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_130_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/25d6e7178732e72213.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_130_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_130_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_130_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_130_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_130_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_130_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_130_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_130_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_130_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_130_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/25d6e7178732e72213.jpg",
+      "https://assets.siwasup.com/alpha_images/6441a0176c512254cd.jpg",
+      "https://assets.siwasup.com/alpha_images/d92d2bf8170791af67.jpg",
+      "https://assets.siwasup.com/alpha_images/bdb3828a0326ce1178.jpg",
+      "https://assets.siwasup.com/alpha_images/27fdd2aed268f8e4c1.jpg",
+      "https://assets.siwasup.com/alpha_images/7a28f8cef0b2eebc26.jpg",
+      "https://assets.siwasup.com/alpha_images/d48223472dc5e84ca9.jpg",
+      "https://assets.siwasup.com/alpha_images/ad10ef94c8e1736b87.jpg",
+      "https://assets.siwasup.com/alpha_images/5ff136af618214ebc6.jpg",
+      "https://assets.siwasup.com/alpha_images/d8fd260994bb6fe0be.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เอสเกต กรุงเทพฯ–ปทุมธานี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองปทุมธานี จ.ปทุมธานี\nเนื้อที่ดิน: 47.4 ตร.ว.\nพื้นที่ใช้สอย: 108.3 ตร.ม.",
     "specs": {
@@ -148754,12 +148754,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบึงกุ่ม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_129_G01_P01-1085x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/772562036a32b4f225.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_129_G01_P01-1085x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_129_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_129_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_129_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/772562036a32b4f225.jpg",
+      "https://assets.siwasup.com/alpha_images/c426aedc91e926996f.jpg",
+      "https://assets.siwasup.com/alpha_images/f7c38ee183bdcb81b7.jpg",
+      "https://assets.siwasup.com/alpha_images/4601b21ba53ce44148.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น เดอะวิชั่น ลาดพร้าว-นวมินทร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบึงกุ่ม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 23.4 ตร.ว.\nพื้นที่ใช้สอย: 189.75 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนวมินทร์ ประมาณ 875 เมตร",
     "specs": {
@@ -148787,17 +148787,17 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_126_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d7f702a9f0a0c43b8e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_126_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_126_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_126_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_126_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_126_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_126_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_126_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_126_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_126_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/d7f702a9f0a0c43b8e.jpg",
+      "https://assets.siwasup.com/alpha_images/27718fd0e0b2d896e8.jpg",
+      "https://assets.siwasup.com/alpha_images/fd2606f81672a633ca.jpg",
+      "https://assets.siwasup.com/alpha_images/10c052c09670df7270.jpg",
+      "https://assets.siwasup.com/alpha_images/274ca13deefcc6eaaf.jpg",
+      "https://assets.siwasup.com/alpha_images/3d9635bf77bbfe25a4.jpg",
+      "https://assets.siwasup.com/alpha_images/70f25aad737d2f6711.jpg",
+      "https://assets.siwasup.com/alpha_images/ae8b29ab7f0fecc326.jpg",
+      "https://assets.siwasup.com/alpha_images/12728997554025d08f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ดีน่า (ลภาวัน 23)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 21.9 ตร.ว.\nพื้นที่ใช้สอย: 99 ตร.ม.",
     "specs": {
@@ -148825,19 +148825,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/23942d867fb86a659a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_125_G01_P11-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/23942d867fb86a659a.jpg",
+      "https://assets.siwasup.com/alpha_images/f20e9fffd3c5116eeb.jpg",
+      "https://assets.siwasup.com/alpha_images/f521730aa2f084a5da.jpg",
+      "https://assets.siwasup.com/alpha_images/72e5229fb169354a82.jpg",
+      "https://assets.siwasup.com/alpha_images/ff0b009d72346885e0.jpg",
+      "https://assets.siwasup.com/alpha_images/28f044fefa62453a6a.jpg",
+      "https://assets.siwasup.com/alpha_images/e5a85024a146d6516a.jpg",
+      "https://assets.siwasup.com/alpha_images/f4f34dfb37f6914483.jpg",
+      "https://assets.siwasup.com/alpha_images/5f9a6a1b695e731608.jpg",
+      "https://assets.siwasup.com/alpha_images/7bffef22207bfd477f.jpg",
+      "https://assets.siwasup.com/alpha_images/f4efcfb3843951af9c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไอดีโอ พระรามเก้าตัดใหม่\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 25.98 ตร.ม.",
     "specs": {
@@ -148865,19 +148865,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7e2df496d59b519f25.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_120_G01_P11-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7e2df496d59b519f25.jpg",
+      "https://assets.siwasup.com/alpha_images/aef7c107f318751f56.jpg",
+      "https://assets.siwasup.com/alpha_images/975eb44cc1b6a18777.jpg",
+      "https://assets.siwasup.com/alpha_images/85977fb05750165c63.jpg",
+      "https://assets.siwasup.com/alpha_images/18477b02234afe178a.jpg",
+      "https://assets.siwasup.com/alpha_images/4ed7e952d0b4a1ee5a.jpg",
+      "https://assets.siwasup.com/alpha_images/c806846059b08d638c.jpg",
+      "https://assets.siwasup.com/alpha_images/68ef8664a0e0df55d2.jpg",
+      "https://assets.siwasup.com/alpha_images/2d9dc422e2f47cf00f.jpg",
+      "https://assets.siwasup.com/alpha_images/bd643e499501dfe0a1.jpg",
+      "https://assets.siwasup.com/alpha_images/c077e4df0f73dac0a9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น พฤกษาวิลล์ ประชาอุทิศ-สุขสวัสดิ์ 78\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 24.6 ตร.ว.\nพื้นที่ใช้สอย: 85.5 ตร.ม.",
     "specs": {
@@ -148905,13 +148905,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_116_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ce9060ff68028a3ee1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_116_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_116_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_116_G01_S02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_116_G01_S03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_116_G01_S04-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ce9060ff68028a3ee1.jpg",
+      "https://assets.siwasup.com/alpha_images/b4ebcb531706746d56.jpg",
+      "https://assets.siwasup.com/alpha_images/3fff14aac78c5c155b.jpg",
+      "https://assets.siwasup.com/alpha_images/51e685b71947ceb44d.jpg",
+      "https://assets.siwasup.com/alpha_images/7e16edcf62bcbdd85c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น สัมมากร ชัยพฤกษ์-วงแหวน 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 75.2 ตร.ว.\nพื้นที่ใช้สอย: 166.75 ตร.ม.",
     "specs": {
@@ -148937,9 +148937,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_111_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/356da5e85dfdad2ee9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_111_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/356da5e85dfdad2ee9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น คู่ขวัญหรรษา 3-4\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 25.3 ตร.ว.\nพื้นที่ใช้สอย: 136.8 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเฉลิมพระเกียรติ ประมาณ 600 เมตร",
     "specs": {
@@ -148967,24 +148967,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_100_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/78838b37170352e722.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_100_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_100_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_100_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_100_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_100_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P07-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P09-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P10-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P11-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P12-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P13-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P15-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_100_G01_P16-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/78838b37170352e722.jpg",
+      "https://assets.siwasup.com/alpha_images/ebd20f7481961fa507.jpg",
+      "https://assets.siwasup.com/alpha_images/9c8d269cc229787f03.jpg",
+      "https://assets.siwasup.com/alpha_images/76ab32132dd7bf595d.jpg",
+      "https://assets.siwasup.com/alpha_images/2bbeb00b30942058c2.jpg",
+      "https://assets.siwasup.com/alpha_images/32f2cbaf8619425704.jpg",
+      "https://assets.siwasup.com/alpha_images/afa8e5d3c1192ed0af.jpg",
+      "https://assets.siwasup.com/alpha_images/a556af72a3716e1b20.jpg",
+      "https://assets.siwasup.com/alpha_images/93d6706ab47a894f5e.jpg",
+      "https://assets.siwasup.com/alpha_images/869a937a87e51d44b2.jpg",
+      "https://assets.siwasup.com/alpha_images/7ffd048c3a7cbaea84.jpg",
+      "https://assets.siwasup.com/alpha_images/68d4cc63cfae8a389b.jpg",
+      "https://assets.siwasup.com/alpha_images/2d3ab22222e385a085.jpg",
+      "https://assets.siwasup.com/alpha_images/4c1fc50b7c086435c2.jpg",
+      "https://assets.siwasup.com/alpha_images/cb01b5cca0c636a7a2.jpg",
+      "https://assets.siwasup.com/alpha_images/f98761c3b2e0f9746f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะคอนเนค พระราม5-นครอินทร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 31.7 ตร.ว.\nพื้นที่ใช้สอย: 102.6 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนนครอินทร์ ประมาณ 830 เมตร",
     "specs": {
@@ -149012,20 +149012,20 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.คลองหลวง • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/26815e57b0c04718f9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P05-1186x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_097_G01_P11-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_097_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/26815e57b0c04718f9.jpg",
+      "https://assets.siwasup.com/alpha_images/9b27aec771f7843127.jpg",
+      "https://assets.siwasup.com/alpha_images/028be987b22ca11f15.jpg",
+      "https://assets.siwasup.com/alpha_images/a170d9129b3f1e7274.jpg",
+      "https://assets.siwasup.com/alpha_images/91a734581128619fb4.jpg",
+      "https://assets.siwasup.com/alpha_images/bb024298daaa4e38b0.jpg",
+      "https://assets.siwasup.com/alpha_images/f9efb1d1a87d116a78.jpg",
+      "https://assets.siwasup.com/alpha_images/fee3d275eecf5a4b77.jpg",
+      "https://assets.siwasup.com/alpha_images/73d48db32c6a44f787.jpg",
+      "https://assets.siwasup.com/alpha_images/1a7b8c0ef4bd4283d8.jpg",
+      "https://assets.siwasup.com/alpha_images/dfdf616735fefd51e9.jpg",
+      "https://assets.siwasup.com/alpha_images/687284f39c8f202ec7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น อินนิซิโอ รังสิต คลอง 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.คลองหลวง จ.ปทุมธานี\nเนื้อที่ดิน: 58 ตร.ว.\nพื้นที่ใช้สอย: 173.6 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบคลองสาม ประมาณ 2 กิโลเมตร",
     "specs": {
@@ -149053,25 +149053,25 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสะพานสูง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_091_G01_P01-1137x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/688a30ae7b4c1a65d6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_091_G01_P01-1137x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P04-1183x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P06-1199x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P07-1197x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P12-1097x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_091_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_091_G01_S01-707x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/688a30ae7b4c1a65d6.jpg",
+      "https://assets.siwasup.com/alpha_images/f76a073103628da138.jpg",
+      "https://assets.siwasup.com/alpha_images/8de4c1a5c3bd8eddd1.jpg",
+      "https://assets.siwasup.com/alpha_images/5deaccc1c19e074e44.jpg",
+      "https://assets.siwasup.com/alpha_images/4789e8e43f85d0be9f.jpg",
+      "https://assets.siwasup.com/alpha_images/e692fc3dcb56573f86.jpg",
+      "https://assets.siwasup.com/alpha_images/e40dd568ab3c1128c4.jpg",
+      "https://assets.siwasup.com/alpha_images/3dcd4a3d9afa65df62.jpg",
+      "https://assets.siwasup.com/alpha_images/4295df7d720da4adcb.jpg",
+      "https://assets.siwasup.com/alpha_images/18a187dd0ed0152662.jpg",
+      "https://assets.siwasup.com/alpha_images/25ef30b232c8425735.jpg",
+      "https://assets.siwasup.com/alpha_images/33c5c6ec43f04031ff.jpg",
+      "https://assets.siwasup.com/alpha_images/e52f3ba29718a47c53.jpg",
+      "https://assets.siwasup.com/alpha_images/5b8082ccecaf191952.jpg",
+      "https://assets.siwasup.com/alpha_images/5fef76a650b6189def.jpg",
+      "https://assets.siwasup.com/alpha_images/d2299280bfa4961345.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะแพลนท์ รามคำแหง – วงแหวน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตสะพานสูง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 29.4 ตร.ว.\nพื้นที่ใช้สอย: 110.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเคหะร่มเกล้า ประมาณ 11 กิโลเมตร",
     "specs": {
@@ -149099,10 +149099,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_087_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/873fe8e878c6770459.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_087_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_087_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/873fe8e878c6770459.jpg",
+      "https://assets.siwasup.com/alpha_images/880dc75293a0f20229.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น คิวบิส 2 (ติวานนท์ 45)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 36.4 ตร.ว.\nพื้นที่ใช้สอย: 178 ตร.ม.",
     "specs": {
@@ -149128,13 +149128,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตภาษีเจริญ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_1_085_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ab0fd00752f1cf1de6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_1_085_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_085_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_085_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_085_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB01_1_085_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ab0fd00752f1cf1de6.jpg",
+      "https://assets.siwasup.com/alpha_images/ce5be4bb700df5efb6.jpg",
+      "https://assets.siwasup.com/alpha_images/c01c888c3e14c5c6d6.jpg",
+      "https://assets.siwasup.com/alpha_images/6bb52d82abdaa719be.jpg",
+      "https://assets.siwasup.com/alpha_images/63571a0338bf6e06ec.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ โพรดิจี้ เอ็มอาร์ที บางแค (อาคาร บี)\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตภาษีเจริญ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 34.63 ตร.ม.\nจุดเด่น / การเดินทาง: อยู่ติดถนนเพชรเกษม และ ห่างจาก MRT สถานีบางแค ประมาณ 350 เมตร",
     "specs": {
@@ -149160,22 +149160,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_083_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d59162228974cdda2d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_083_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_083_G01_P14-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d59162228974cdda2d.jpg",
+      "https://assets.siwasup.com/alpha_images/67ba7157a41e891f74.jpg",
+      "https://assets.siwasup.com/alpha_images/9a09ab6815430eaddf.jpg",
+      "https://assets.siwasup.com/alpha_images/843116611265ec0ee6.jpg",
+      "https://assets.siwasup.com/alpha_images/f0c88846bc880e7f37.jpg",
+      "https://assets.siwasup.com/alpha_images/60720693610fbf592b.jpg",
+      "https://assets.siwasup.com/alpha_images/32a95d3963d6c4ec4e.jpg",
+      "https://assets.siwasup.com/alpha_images/ae4a03879644a73375.jpg",
+      "https://assets.siwasup.com/alpha_images/6e42815e2b679b4939.jpg",
+      "https://assets.siwasup.com/alpha_images/f3dfd37147a69dabab.jpg",
+      "https://assets.siwasup.com/alpha_images/582834755b36291cf4.jpg",
+      "https://assets.siwasup.com/alpha_images/74147f7ec9659caf8e.jpg",
+      "https://assets.siwasup.com/alpha_images/896177af78595c4e7e.jpg",
+      "https://assets.siwasup.com/alpha_images/83e329b69e439c837b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เดอะไพร์ม ชัยพฤกษ์ – วงแหวน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 52.1 ตร.ว.\nพื้นที่ใช้สอย: 133.7 ตร.ม.",
     "specs": {
@@ -149203,14 +149203,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบ่อ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_082_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/36a1adf552c89b260d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_082_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_082_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_082_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_082_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_082_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_082_G01_P06-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/36a1adf552c89b260d.jpg",
+      "https://assets.siwasup.com/alpha_images/d045f1a3739672a722.jpg",
+      "https://assets.siwasup.com/alpha_images/d469bdd9ac82a21849.jpg",
+      "https://assets.siwasup.com/alpha_images/2adf0246e7b2b9f96d.jpg",
+      "https://assets.siwasup.com/alpha_images/f60f8745f099d73e36.jpg",
+      "https://assets.siwasup.com/alpha_images/65636b2943523a7f40.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น คณาสิริ บางนา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบ่อ จ.สมุทรปราการ\nเนื้อที่ดิน: 50 ตร.ว.\nพื้นที่ใช้สอย: 125 ตร.ม.",
     "specs": {
@@ -149236,19 +149236,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไทรน้อย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d1df4bd5fe801ed878.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_081_G01_S01-724x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d1df4bd5fe801ed878.jpg",
+      "https://assets.siwasup.com/alpha_images/5b681dd2fafb8f156c.jpg",
+      "https://assets.siwasup.com/alpha_images/82e36ca3fce059a819.jpg",
+      "https://assets.siwasup.com/alpha_images/f0aa7da3471cc107d6.jpg",
+      "https://assets.siwasup.com/alpha_images/b51d438b82d08e5f66.jpg",
+      "https://assets.siwasup.com/alpha_images/3ce0594b6f52b42366.jpg",
+      "https://assets.siwasup.com/alpha_images/da8938524cb7cec453.jpg",
+      "https://assets.siwasup.com/alpha_images/a4e6a8e21a1a8437a4.jpg",
+      "https://assets.siwasup.com/alpha_images/a7f984e62421398723.jpg",
+      "https://assets.siwasup.com/alpha_images/da01ff0a000ae732c5.jpg",
+      "https://assets.siwasup.com/alpha_images/e418f1baf40daf88c5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น  เดอะเพลส กาญจนภิเษก-ราชพฤกษ์ 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ไทรน้อย จ.นนทบุรี\nเนื้อที่ดิน: 25.4 ตร.ว.\nพื้นที่ใช้สอย: 101.47 ตร.ม.",
     "specs": {
@@ -149276,11 +149276,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางบัวทอง • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_080_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c8e84cbb7535127147.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_080_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_080_G01_S01-1174x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_080_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c8e84cbb7535127147.jpg",
+      "https://assets.siwasup.com/alpha_images/a46e7a57142cf48ba9.jpg",
+      "https://assets.siwasup.com/alpha_images/0346e5e7d83c903fa8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น คุณาลัย จอย\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางบัวทอง จ.นนทบุรี\nเนื้อที่ดิน: 52.5 ตร.ว.\nพื้นที่ใช้สอย: 128 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบ้านกล้วย-ไทรน้อย ประมาณ 1 กิโลเมตร",
     "specs": {
@@ -149308,10 +149308,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตทุ่งครุ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_079_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/581f4c655198ac77c2.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_079_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_079_G01_S01-748x800.jpg"
+      "https://assets.siwasup.com/alpha_images/581f4c655198ac77c2.jpg",
+      "https://assets.siwasup.com/alpha_images/aaaac981dbab786bdd.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โนวา อาร์ท ประชาอุทิศ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตทุ่งครุ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 19.3 ตร.ว.\nพื้นที่ใช้สอย: 126.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนประชาอุทิศ ประมาณ 400 เมตร",
     "specs": {
@@ -149339,28 +149339,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/41dcf33fcb959eaeff.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P17-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P18-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P19-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_076_G01_P20-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/41dcf33fcb959eaeff.jpg",
+      "https://assets.siwasup.com/alpha_images/3444ada94711b92b4d.jpg",
+      "https://assets.siwasup.com/alpha_images/2fb59f23a6068a7a9a.jpg",
+      "https://assets.siwasup.com/alpha_images/c9c80447ca883de780.jpg",
+      "https://assets.siwasup.com/alpha_images/68a716ac7db68709c6.jpg",
+      "https://assets.siwasup.com/alpha_images/6aee0f842019859583.jpg",
+      "https://assets.siwasup.com/alpha_images/aca6eada28cfc7bc2d.jpg",
+      "https://assets.siwasup.com/alpha_images/1ce18126694f49bc44.jpg",
+      "https://assets.siwasup.com/alpha_images/944cdb7d29d316a50a.jpg",
+      "https://assets.siwasup.com/alpha_images/8b90b85611370da4a2.jpg",
+      "https://assets.siwasup.com/alpha_images/f493f37c64dcd197c5.jpg",
+      "https://assets.siwasup.com/alpha_images/01d56bb89f734f0caf.jpg",
+      "https://assets.siwasup.com/alpha_images/ee0facd980bec4047c.jpg",
+      "https://assets.siwasup.com/alpha_images/dad6779e08ae39693b.jpg",
+      "https://assets.siwasup.com/alpha_images/2a500d3c1b1f4a92dc.jpg",
+      "https://assets.siwasup.com/alpha_images/4dea7b790c908a635b.jpg",
+      "https://assets.siwasup.com/alpha_images/2c18f68654083b0e9d.jpg",
+      "https://assets.siwasup.com/alpha_images/132631cad23ff6930a.jpg",
+      "https://assets.siwasup.com/alpha_images/b13950d2e535760dc1.jpg",
+      "https://assets.siwasup.com/alpha_images/d1b404ac866cdd2163.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้น ทาวน์ รามอินทรา-คู้บอน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 29.1 ตร.ว.\nพื้นที่ใช้สอย: 114 ตร.ม.",
     "specs": {
@@ -149388,28 +149388,28 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคันนายาว • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0d8da5f2545095cabf.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P10-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P12-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P13-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P14-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P15-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P16-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P17-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_P18-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_075_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0d8da5f2545095cabf.jpg",
+      "https://assets.siwasup.com/alpha_images/7e3dce8d049dbed274.jpg",
+      "https://assets.siwasup.com/alpha_images/5e4428f56f18dc9670.jpg",
+      "https://assets.siwasup.com/alpha_images/a9d6f85c1f20ab340b.jpg",
+      "https://assets.siwasup.com/alpha_images/8a7a16094eaf824b2f.jpg",
+      "https://assets.siwasup.com/alpha_images/a8f7e01c26be0b08c2.jpg",
+      "https://assets.siwasup.com/alpha_images/bb7829dcd036688aed.jpg",
+      "https://assets.siwasup.com/alpha_images/57e7fd969e29258e78.jpg",
+      "https://assets.siwasup.com/alpha_images/002271efaab68ae373.jpg",
+      "https://assets.siwasup.com/alpha_images/82edc4c43042995358.jpg",
+      "https://assets.siwasup.com/alpha_images/805698bfbd2212793f.jpg",
+      "https://assets.siwasup.com/alpha_images/c74465f4b3c1b63bc0.jpg",
+      "https://assets.siwasup.com/alpha_images/b52a9e6fcd8dd9f29b.jpg",
+      "https://assets.siwasup.com/alpha_images/ede99b0e8ebe718ca1.jpg",
+      "https://assets.siwasup.com/alpha_images/628c5bebc2cc058bae.jpg",
+      "https://assets.siwasup.com/alpha_images/b23c502580a9054754.jpg",
+      "https://assets.siwasup.com/alpha_images/ec3b8d602c5e861fd9.jpg",
+      "https://assets.siwasup.com/alpha_images/c9f8019e5e68ced83d.jpg",
+      "https://assets.siwasup.com/alpha_images/dd7fa23232ee7e9ac0.jpg",
+      "https://assets.siwasup.com/alpha_images/66279d16159372ed7a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ไลฟ์ บางกอก บูเลอวาร์ด รามอินทรา 65\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตคันนายาว จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 50.3 ตร.ว.\nพื้นที่ใช้สอย: 179 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรามอินทรา ประมาณ 1.2 กิโลเมตร",
     "specs": {
@@ -149437,9 +149437,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสาน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_071_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/605edbea7fae3ef5aa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_071_G02_P01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/605edbea7fae3ef5aa.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แบงค์คอก เฟ’ลิซ สาทร-ตากสิน\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตคลองสาน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 29.57 ตร.ม.",
     "specs": {
@@ -149465,21 +149465,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองเตย • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8edc5e296adbcc7e6a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P04-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P05-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P06-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P09-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_071_G01_S01-1200x692.jpg"
+      "https://assets.siwasup.com/alpha_images/8edc5e296adbcc7e6a.jpg",
+      "https://assets.siwasup.com/alpha_images/9f4aa44b50a9fbc216.jpg",
+      "https://assets.siwasup.com/alpha_images/6d29a9fbf19c98f751.jpg",
+      "https://assets.siwasup.com/alpha_images/97f1400ac591c8596f.png",
+      "https://assets.siwasup.com/alpha_images/a005e5943cf4349413.png",
+      "https://assets.siwasup.com/alpha_images/a7ba993e4fc6bf70e8.png",
+      "https://assets.siwasup.com/alpha_images/d8770d34cc4d2313f2.jpg",
+      "https://assets.siwasup.com/alpha_images/aa611d9ef2067ff119.jpg",
+      "https://assets.siwasup.com/alpha_images/0f7757ad6ceef81c3e.jpg",
+      "https://assets.siwasup.com/alpha_images/f23e0bfbf91a536c2e.jpg",
+      "https://assets.siwasup.com/alpha_images/6ea73303d521547b92.jpg",
+      "https://assets.siwasup.com/alpha_images/be598659b3c6e0f3c3.jpg",
+      "https://assets.siwasup.com/alpha_images/4e8cdc41ab2fdf5232.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ริธึ่ม สุขุมวิท 36-38\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตคลองเตย จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 23.87 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสุขุมวิทประมาณ 370 เมตร",
     "specs": {
@@ -149505,9 +149505,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_069_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/63e53b85bc440c495f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_069_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/63e53b85bc440c495f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ดีไลท์ แอทซีน วัชรพล-จตุโชติ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 52.6 ตร.ว.\nพื้นที่ใช้สอย: 166.8 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนจตุโชติ ประมาณ 560 เมตร",
     "specs": {
@@ -149535,11 +149535,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตคลองสามวา • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_062_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/865a2d5ba2e6cb508f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_062_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_062_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB01_1_062_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/865a2d5ba2e6cb508f.jpg",
+      "https://assets.siwasup.com/alpha_images/a615e0d4dde6d17dbc.jpg",
+      "https://assets.siwasup.com/alpha_images/c4b017cb941bee78f1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น รื่นฤดี 7 รามอินทรา-หทัยราษฎร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตคลองสามวา จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 22.9 ตร.ว.\nพื้นที่ใช้สอย: 117.84 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนหทัยราษฎร์",
     "specs": {
@@ -149567,24 +149567,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางพลี • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b20229f74fc2a5c901.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_054_01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P10-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_P13-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_1_054_G01_P20.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_054_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b20229f74fc2a5c901.jpg",
+      "https://assets.siwasup.com/alpha_images/8b9773a0fc56f48d57.jpg",
+      "https://assets.siwasup.com/alpha_images/98c0b1a38a4116a840.jpg",
+      "https://assets.siwasup.com/alpha_images/ef111e336b9a380439.jpg",
+      "https://assets.siwasup.com/alpha_images/a744fd9ba92d6f2058.jpg",
+      "https://assets.siwasup.com/alpha_images/6b65afea48557995af.jpg",
+      "https://assets.siwasup.com/alpha_images/24c1d9d325e43ab08e.jpg",
+      "https://assets.siwasup.com/alpha_images/9c2189c34d04f032fa.jpg",
+      "https://assets.siwasup.com/alpha_images/f8a49dcfebf703c8ec.jpg",
+      "https://assets.siwasup.com/alpha_images/a53faf3747d9af0c35.jpg",
+      "https://assets.siwasup.com/alpha_images/41ce8919ea42d1d130.jpg",
+      "https://assets.siwasup.com/alpha_images/661240bc70b0c17048.jpg",
+      "https://assets.siwasup.com/alpha_images/a603f7d68f7648f5c7.jpg",
+      "https://assets.siwasup.com/alpha_images/19cd72c704394e92b3.jpg",
+      "https://assets.siwasup.com/alpha_images/9c81d04879242a2fce.jpg",
+      "https://assets.siwasup.com/alpha_images/c7c90b64d26db51cbf.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น อินดี้-ศรีนครินทร์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางพลี จ.สมุทรปราการ\nเนื้อที่ดิน: 18.1 ตร.ว.\nพื้นที่ใช้สอย: 85 ตร.ม.",
     "specs": {
@@ -149612,26 +149612,26 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/248ecb4271b19f0944.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_051_G01_P17-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/248ecb4271b19f0944.jpg",
+      "https://assets.siwasup.com/alpha_images/46fad84838f98462b4.jpg",
+      "https://assets.siwasup.com/alpha_images/dd99ecfcba7610b5aa.jpg",
+      "https://assets.siwasup.com/alpha_images/ff3fe5ceaace1711f1.jpg",
+      "https://assets.siwasup.com/alpha_images/9492dd8fe1155187f2.jpg",
+      "https://assets.siwasup.com/alpha_images/e63107faab5ef3b430.jpg",
+      "https://assets.siwasup.com/alpha_images/c4dbe38c84a432363d.jpg",
+      "https://assets.siwasup.com/alpha_images/f93777ebb99deeabf4.jpg",
+      "https://assets.siwasup.com/alpha_images/ed8547f799afcc138e.jpg",
+      "https://assets.siwasup.com/alpha_images/7fc4e2050dbe23f7e6.jpg",
+      "https://assets.siwasup.com/alpha_images/52b8b9ef980e9e7602.jpg",
+      "https://assets.siwasup.com/alpha_images/e196bd2ad414418cdc.jpg",
+      "https://assets.siwasup.com/alpha_images/a2099eb45994645184.jpg",
+      "https://assets.siwasup.com/alpha_images/a82261b928cdef5d44.jpg",
+      "https://assets.siwasup.com/alpha_images/e62588a2c50ca2ba3f.jpg",
+      "https://assets.siwasup.com/alpha_images/df69d5cb49d33d5704.jpg",
+      "https://assets.siwasup.com/alpha_images/0069e24205d6311c60.jpg",
+      "https://assets.siwasup.com/alpha_images/19b998db5e3f1289c6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สินทวี ท่าข้าม 1\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 21 ตร.ว.\nพื้นที่ใช้สอย: 114 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนอนามัยงามเจริญ ประมาณ 200 เมตร",
     "specs": {
@@ -149659,13 +149659,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_050_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c267b6b322b39d91d6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_050_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_050_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_050_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_050_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_050_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/c267b6b322b39d91d6.jpg",
+      "https://assets.siwasup.com/alpha_images/eecb6f636c60aee224.jpg",
+      "https://assets.siwasup.com/alpha_images/34c8a952fab5e0bdf5.jpg",
+      "https://assets.siwasup.com/alpha_images/bdd930416e1c6d8706.jpg",
+      "https://assets.siwasup.com/alpha_images/d317d2b8d900be3b4b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ เบส การ์เดน – พระราม 9\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.3 ตร.ม.",
     "specs": {
@@ -149693,12 +149693,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไทรน้อย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_048_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/92cc0161a322125631.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_048_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_048_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_048_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_048_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/92cc0161a322125631.jpg",
+      "https://assets.siwasup.com/alpha_images/49366b59d38aaf2dad.jpg",
+      "https://assets.siwasup.com/alpha_images/39ae8ec24df2c69dd6.jpg",
+      "https://assets.siwasup.com/alpha_images/472e633eac974c139c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัยตึก 1 ชั้น เนื้อที่ 1 งาน อ.ไทรน้อย จ.นนทบุรี สวนเกษตรปิ่นทองแลนด์ 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ไทรน้อย จ.นนทบุรี\nเนื้อที่ดิน: 100 ตร.ว.\nพื้นที่ใช้สอย: 60 ตร.ม.",
     "specs": {
@@ -149724,18 +149724,18 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจตุจักร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/72bd9f67410ba51313.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_044_G01_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_044_G01_P11-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_044_G01_P12-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_044_G01_P13-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/72bd9f67410ba51313.jpg",
+      "https://assets.siwasup.com/alpha_images/d9fea125de448e6fa7.jpg",
+      "https://assets.siwasup.com/alpha_images/fa7e3aedb3618263b9.jpg",
+      "https://assets.siwasup.com/alpha_images/2f74fb84e1f08fc33e.jpg",
+      "https://assets.siwasup.com/alpha_images/2b4265a512dd103d01.jpg",
+      "https://assets.siwasup.com/alpha_images/6945ded01883e88950.jpg",
+      "https://assets.siwasup.com/alpha_images/ff86fddd79c61757eb.jpg",
+      "https://assets.siwasup.com/alpha_images/31e0e968da376eb7cb.jpg",
+      "https://assets.siwasup.com/alpha_images/2d0da98a687c490c65.jpg",
+      "https://assets.siwasup.com/alpha_images/54e3762d34251aa118.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด พรีมิโอ วีโทร\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตจตุจักร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 40.54 ตร.ม.",
     "specs": {
@@ -149761,11 +149761,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางพลัด • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_042_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5b4e68eb3d59b0dc7f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_042_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_042_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_042_G01_S02.jpg"
+      "https://assets.siwasup.com/alpha_images/5b4e68eb3d59b0dc7f.jpg",
+      "https://assets.siwasup.com/alpha_images/b144ffebafbeea91fd.jpg",
+      "https://assets.siwasup.com/alpha_images/71de8022d63a6b57a5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ชาโตว์ อินทาวน์ จรัญสนิทวงศ์ 96/2\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางพลัด จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 44.59 ตร.ม.",
     "specs": {
@@ -149793,13 +149793,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตห้วยขวาง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_037_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9a536ec8316e942abc.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_037_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_037_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_037_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_037_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_037_G01_S01-951x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9a536ec8316e942abc.jpg",
+      "https://assets.siwasup.com/alpha_images/af44a04bd465269389.jpg",
+      "https://assets.siwasup.com/alpha_images/91fdf712211fb879d0.jpg",
+      "https://assets.siwasup.com/alpha_images/c94ceb35626e762106.jpg",
+      "https://assets.siwasup.com/alpha_images/720b413393d45e997b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ทรูทองหล่อ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตห้วยขวาง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.88 ตร.ม.",
     "specs": {
@@ -149825,12 +149825,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_035_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bb53b4b13afa61098c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_035_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_035_G01_P02-1019x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_035_G01_S01-1051x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/Frame-539-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/bb53b4b13afa61098c.jpg",
+      "https://assets.siwasup.com/alpha_images/52021be47852046704.jpg",
+      "https://assets.siwasup.com/alpha_images/163c20769a53e04cfd.jpg",
+      "https://assets.siwasup.com/alpha_images/c6186926f07c95c657.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น จำนวน 3 คูหา –\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 48 ตร.ว.\nพื้นที่ใช้สอย: 720 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนเรวดี",
     "specs": {
@@ -149858,15 +149858,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตธนบุรี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/dbd17ad62c110554a5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_P03-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_032_G02_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/dbd17ad62c110554a5.jpg",
+      "https://assets.siwasup.com/alpha_images/950192f777bc7b1f19.jpg",
+      "https://assets.siwasup.com/alpha_images/9b28d4b99e3e813f16.jpg",
+      "https://assets.siwasup.com/alpha_images/8ab3e610860d856225.jpg",
+      "https://assets.siwasup.com/alpha_images/3b8b5ff10ee08cb6ad.jpg",
+      "https://assets.siwasup.com/alpha_images/6d8ca25e1687e0a2ab.jpg",
+      "https://assets.siwasup.com/alpha_images/43ac08c644ce6b20e0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตธนบุรี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 15 ตร.ว.\nพื้นที่ใช้สอย: 216 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนราชพฤกษ์ ประมาณ 300 เมตร",
     "specs": {
@@ -149892,16 +149892,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางกรวย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_028_G01_P01-ALPWS137-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3488b8dfc3cd3f4da8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_028_G01_P01-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_028_G01_P02-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_028_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_028_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_028_G01_P03-ALPWS137-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_028_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_028_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_028_G01_S01-1200x771.jpg"
+      "https://assets.siwasup.com/alpha_images/3488b8dfc3cd3f4da8.jpg",
+      "https://assets.siwasup.com/alpha_images/56536e7f1a30739fba.jpg",
+      "https://assets.siwasup.com/alpha_images/5f819579c1044bdaae.jpg",
+      "https://assets.siwasup.com/alpha_images/a8209677ed769ba646.jpg",
+      "https://assets.siwasup.com/alpha_images/36a936b67cced6c26a.jpg",
+      "https://assets.siwasup.com/alpha_images/f940661fb7474dc47e.jpg",
+      "https://assets.siwasup.com/alpha_images/9614bb2eb6457d68c7.jpg",
+      "https://assets.siwasup.com/alpha_images/762bf4a6bf64ab0e81.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น คณาสิริ ศาลายา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางกรวย จ.นนทบุรี\nเนื้อที่ดิน: 61 ตร.ว.\nพื้นที่ใช้สอย: 158.7 ตร.ม.\nจุดเด่น / การเดินทาง: ติดถนนสำเร็จพัฒนา (นบ.1011)",
     "specs": {
@@ -149929,26 +149929,26 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ธัญบุรี • ปทุมธานี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_025_G01_P01-1106x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/883b6a1f6fc376a11e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_025_G01_P01-1106x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_025_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_025_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_025_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_025_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_025_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_025_G01_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_025_G01_P17-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_025_G01_S01-1060x800.jpg"
+      "https://assets.siwasup.com/alpha_images/883b6a1f6fc376a11e.jpg",
+      "https://assets.siwasup.com/alpha_images/ee283e05a643904c7b.jpg",
+      "https://assets.siwasup.com/alpha_images/b120f0cf878eac5528.jpg",
+      "https://assets.siwasup.com/alpha_images/a131b1c551c9e65d45.jpg",
+      "https://assets.siwasup.com/alpha_images/71880f1215efd5a123.jpg",
+      "https://assets.siwasup.com/alpha_images/e738f3406b3a5cb84b.jpg",
+      "https://assets.siwasup.com/alpha_images/a257e4deb88d9e69c5.jpg",
+      "https://assets.siwasup.com/alpha_images/58281b7122cd304c1b.jpg",
+      "https://assets.siwasup.com/alpha_images/634de74ad371897d62.jpg",
+      "https://assets.siwasup.com/alpha_images/00535a9fe12a37a6fe.jpg",
+      "https://assets.siwasup.com/alpha_images/f45448cf9e44993b3e.jpg",
+      "https://assets.siwasup.com/alpha_images/1eaaff56da85182c5a.jpg",
+      "https://assets.siwasup.com/alpha_images/336de20819927d5367.jpg",
+      "https://assets.siwasup.com/alpha_images/6fd4b3e6c1c05d6646.jpg",
+      "https://assets.siwasup.com/alpha_images/13565aa7f5878587b6.jpg",
+      "https://assets.siwasup.com/alpha_images/711a311d5aab7227e1.jpg",
+      "https://assets.siwasup.com/alpha_images/eb7ac23d81fda01205.jpg",
+      "https://assets.siwasup.com/alpha_images/344293c065b29b5cee.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เวนิว โฟล์ รังสิต\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ธัญบุรี จ.ปทุมธานี\nเนื้อที่ดิน: 61.5 ตร.ว.\nพื้นที่ใช้สอย: 176 ตร.ม.",
     "specs": {
@@ -149976,11 +149976,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C003_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0d81b4cd38e7bcb2fc.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C003_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_021_G01_C003_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C003_S01-559x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0d81b4cd38e7bcb2fc.jpg",
+      "https://assets.siwasup.com/alpha_images/189f36b3379fb21266.jpg",
+      "https://assets.siwasup.com/alpha_images/b1a63b59c3f25e2de4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น วิสต้า อเวนิว\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 24.6 ตร.ว.\nพื้นที่ใช้สอย: 130 ตร.ม.",
     "specs": {
@@ -150008,16 +150008,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C002_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/65422780cc32c276f3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C002_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C002_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C002_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_021_G01_C002_P04-1091x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_021_G01_C002_P05-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_021_G01_C002_P06-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_1_021_G01_C002_P07-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C002_S01-631x800.jpg"
+      "https://assets.siwasup.com/alpha_images/65422780cc32c276f3.jpg",
+      "https://assets.siwasup.com/alpha_images/3a3775d67d5633d137.jpg",
+      "https://assets.siwasup.com/alpha_images/8cd8e591dcc307eee1.jpg",
+      "https://assets.siwasup.com/alpha_images/9ecb97db1e007f2602.jpg",
+      "https://assets.siwasup.com/alpha_images/e2ee257035f8eb0f1d.jpg",
+      "https://assets.siwasup.com/alpha_images/794d63933317cf11e6.jpg",
+      "https://assets.siwasup.com/alpha_images/d406d831d0c0e66fb8.jpg",
+      "https://assets.siwasup.com/alpha_images/ae28555bdc4822373f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น วิสต้า อเวนิว\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 35.8 ตร.ว.\nพื้นที่ใช้สอย: 130 ตร.ม.",
     "specs": {
@@ -150043,10 +150043,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองแขม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C001_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4951febe01c861d8d3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C001_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_021_G01_C001_S01-559x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4951febe01c861d8d3.jpg",
+      "https://assets.siwasup.com/alpha_images/11052478b1d8e281b6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น วิสต้า อเวนิว\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตหนองแขม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 23.9 ตร.ว.\nพื้นที่ใช้สอย: 130 ตร.ม.",
     "specs": {
@@ -150074,25 +150074,25 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2e9778552b99c5981c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_018_G02_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_018_G02_P16-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_018_G02_P17-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/2e9778552b99c5981c.jpg",
+      "https://assets.siwasup.com/alpha_images/99a137e81e972bd7fc.jpg",
+      "https://assets.siwasup.com/alpha_images/1295424778d3ca3869.jpg",
+      "https://assets.siwasup.com/alpha_images/d8268698a428de9866.jpg",
+      "https://assets.siwasup.com/alpha_images/91846f10ef2984103b.jpg",
+      "https://assets.siwasup.com/alpha_images/e1d2276f9cea9f7190.jpg",
+      "https://assets.siwasup.com/alpha_images/dd2a60ce93c9eba619.jpg",
+      "https://assets.siwasup.com/alpha_images/279f447c722d140018.jpg",
+      "https://assets.siwasup.com/alpha_images/bf56348f8847839d27.jpg",
+      "https://assets.siwasup.com/alpha_images/ef3ac01c96975c1d5d.jpg",
+      "https://assets.siwasup.com/alpha_images/e76131aff239418c3e.jpg",
+      "https://assets.siwasup.com/alpha_images/c5fc1acbfca74775e9.jpg",
+      "https://assets.siwasup.com/alpha_images/7afda770407e1f5e6c.jpg",
+      "https://assets.siwasup.com/alpha_images/7ce0c665549163012f.jpg",
+      "https://assets.siwasup.com/alpha_images/9bd42f7cd93b4bc3b3.jpg",
+      "https://assets.siwasup.com/alpha_images/bc231510b40f731dab.jpg",
+      "https://assets.siwasup.com/alpha_images/c33ebd1ccd586a25a8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น สิรีนเฮ้าส์ รัตนาธิเบศร์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 47.3 ตร.ว.\nพื้นที่ใช้สอย: 137 ตร.ม.",
     "specs": {
@@ -150120,15 +150120,15 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.กระทุ่มแบน • สมุทรสาคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_012_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/91c7df726e9841d75e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_012_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_012_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_012_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_012_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_012_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB01_1_012_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_012_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/91c7df726e9841d75e.jpg",
+      "https://assets.siwasup.com/alpha_images/d37c76aca0a00b731d.jpg",
+      "https://assets.siwasup.com/alpha_images/f1e3cb310bbd6147e6.jpg",
+      "https://assets.siwasup.com/alpha_images/589ac7a5b7d6f7c047.jpg",
+      "https://assets.siwasup.com/alpha_images/4522b1b6abfb52aa68.jpg",
+      "https://assets.siwasup.com/alpha_images/917e66a5ea642cb666.jpg",
+      "https://assets.siwasup.com/alpha_images/63f49c86226178467f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สิวารัตน์ 3\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.กระทุ่มแบน จ.สมุทรสาคร\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 104 ตร.ม.",
     "specs": {
@@ -150156,11 +150156,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_005_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cdad2986b89ae0b51a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_005_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_005_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_005_G02_S01-975x800.jpg"
+      "https://assets.siwasup.com/alpha_images/cdad2986b89ae0b51a.jpg",
+      "https://assets.siwasup.com/alpha_images/195a6bcf411366c7ed.jpg",
+      "https://assets.siwasup.com/alpha_images/b01322ae5ceaff338f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 15 ตร.ว.\nพื้นที่ใช้สอย: 189 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนลาดพร้าว ประมาณ 1,200 เมตร",
     "specs": {
@@ -150188,21 +150188,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกอกใหญ่ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_181_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/eebd4aeb5725774a36.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_181_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_181_G01_P02-ALPWS172-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_181_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_181_G01_P03-ALPWS172-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_1_181_G01_P04-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P05-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P06-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P07-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P08-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P09-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P10-917x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P11-903x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_181_G01_P12-964x800.jpg"
+      "https://assets.siwasup.com/alpha_images/eebd4aeb5725774a36.jpg",
+      "https://assets.siwasup.com/alpha_images/87f64ed31e8ab941f5.jpg",
+      "https://assets.siwasup.com/alpha_images/990cc9669d8f80c59e.jpg",
+      "https://assets.siwasup.com/alpha_images/35271cb20f6a70db8c.jpg",
+      "https://assets.siwasup.com/alpha_images/8ec33ca08991b3fa74.jpg",
+      "https://assets.siwasup.com/alpha_images/171c5c8ab3be5e4227.jpg",
+      "https://assets.siwasup.com/alpha_images/02c1fada3a4ad7354f.jpg",
+      "https://assets.siwasup.com/alpha_images/6543f67069c7b00177.jpg",
+      "https://assets.siwasup.com/alpha_images/e92d04f1ab6c094e60.jpg",
+      "https://assets.siwasup.com/alpha_images/0773eab35aea1681dc.jpg",
+      "https://assets.siwasup.com/alpha_images/bf8aa5e6d670d99c3b.jpg",
+      "https://assets.siwasup.com/alpha_images/133b32968200c9bd65.jpg",
+      "https://assets.siwasup.com/alpha_images/eb4ca016db56ab62d6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะไพรเวซี่ ท่าพระ อินเตอร์เชนจ์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกอกใหญ่ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 25.02 ตร.ม.",
     "specs": {
@@ -150228,23 +150228,23 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_180_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/eec211725e9d02cd33.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_180_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_180_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_180_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_180_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_180_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/eec211725e9d02cd33.jpg",
+      "https://assets.siwasup.com/alpha_images/bac67ca9b9ffbac076.jpg",
+      "https://assets.siwasup.com/alpha_images/7a0ba612767dc53a92.jpg",
+      "https://assets.siwasup.com/alpha_images/9233c666a51c925740.jpg",
+      "https://assets.siwasup.com/alpha_images/ece706e083f369f79a.jpg",
+      "https://assets.siwasup.com/alpha_images/4375c5a9ee86dae8ff.jpg",
+      "https://assets.siwasup.com/alpha_images/3162f63a14018df2fa.jpg",
+      "https://assets.siwasup.com/alpha_images/68a48fec00fa8718d7.jpg",
+      "https://assets.siwasup.com/alpha_images/cf0707d759d8fc5b74.jpg",
+      "https://assets.siwasup.com/alpha_images/6c759e91f4aa9d6560.jpg",
+      "https://assets.siwasup.com/alpha_images/0cefcad691f4d472aa.jpg",
+      "https://assets.siwasup.com/alpha_images/144f7e090d88e46966.jpg",
+      "https://assets.siwasup.com/alpha_images/350f3d957233ac5c5f.jpg",
+      "https://assets.siwasup.com/alpha_images/db7e228b365031fc51.jpg",
+      "https://assets.siwasup.com/alpha_images/74176fd27b6aaa70cd.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น ดิ เอ็กซ์เทนโซ เลียบวารี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 62.9 ตร.ว.\nพื้นที่ใช้สอย: 209 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนเลียบวารี ประมาณ 323 เมตร",
     "specs": {
@@ -150272,24 +150272,24 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_179_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/71c625b761f5e87dc0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_179_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_179_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P14-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_179_G01_P15-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_179_G01_S01-845x800.jpg"
+      "https://assets.siwasup.com/alpha_images/71c625b761f5e87dc0.jpg",
+      "https://assets.siwasup.com/alpha_images/4817a7a3a135e41afd.jpg",
+      "https://assets.siwasup.com/alpha_images/6a9d6169374091ee3d.jpg",
+      "https://assets.siwasup.com/alpha_images/2899fee164efe1002a.jpg",
+      "https://assets.siwasup.com/alpha_images/92eb9dc78d068694aa.jpg",
+      "https://assets.siwasup.com/alpha_images/259d111d2713573265.jpg",
+      "https://assets.siwasup.com/alpha_images/b6f0fbe4263bd8fd73.jpg",
+      "https://assets.siwasup.com/alpha_images/ff3aa38591ac7482a2.jpg",
+      "https://assets.siwasup.com/alpha_images/46ebf5ba1fdbd34f19.jpg",
+      "https://assets.siwasup.com/alpha_images/03df076876990d509d.jpg",
+      "https://assets.siwasup.com/alpha_images/67ba7f0bc1d0255238.jpg",
+      "https://assets.siwasup.com/alpha_images/c25b1106ebb3fa2b6b.jpg",
+      "https://assets.siwasup.com/alpha_images/e1aad9d607ef2f3409.jpg",
+      "https://assets.siwasup.com/alpha_images/68bbcd876ea2d16647.jpg",
+      "https://assets.siwasup.com/alpha_images/32f5fa5b6ede4644fa.jpg",
+      "https://assets.siwasup.com/alpha_images/adb6886270c0f2c743.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น ไพลิน ท่าอิฐ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 195 ตร.ม.",
     "specs": {
@@ -150317,14 +150317,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกอกใหญ่ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_178_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b94888c3ad6671c261.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_178_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_178_G01_P02-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_178_G01_P03-908x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_178_G01_P04-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_178_G01_P05-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_178_G01_P06-964x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b94888c3ad6671c261.jpg",
+      "https://assets.siwasup.com/alpha_images/d3252018bf89b591cc.jpg",
+      "https://assets.siwasup.com/alpha_images/6f11c774e6a611287a.jpg",
+      "https://assets.siwasup.com/alpha_images/5a1d7017c2a974238f.jpg",
+      "https://assets.siwasup.com/alpha_images/befad9c5e689268a55.jpg",
+      "https://assets.siwasup.com/alpha_images/c7bcf71fc22775fa3c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะไพรเวซี่ ท่าพระ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตบางกอกใหญ่ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 25.02 ตร.ม.",
     "specs": {
@@ -150350,12 +150350,12 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_173_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bdcc1172e564c08cec.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_173_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_173_G01_P01-scaled.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_173_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_1_173_G01_S02-821x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bdcc1172e564c08cec.jpg",
+      "https://assets.siwasup.com/alpha_images/969fe4c99dcd60096f.jpg",
+      "https://assets.siwasup.com/alpha_images/da9d36ff37315eecce.jpg",
+      "https://assets.siwasup.com/alpha_images/fcc489e81d08216f11.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น พาทิโอ รามอินทรา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 31 ตร.ว.\nพื้นที่ใช้สอย: 181.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนวัชรพล ประมาณ 247 เมตร",
     "specs": {
@@ -150383,10 +150383,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางเขน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_172_G01_P01.png",
+    "main_image": "https://assets.siwasup.com/alpha_images/8230e04cbdaf5de27e.png",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_172_G01_P01.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_172_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/8230e04cbdaf5de27e.png",
+      "https://assets.siwasup.com/alpha_images/1a012fcbd6687c2dae.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น ซีเนกซ์ พหลโยธิน-รามอินทรา 5\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: เขตบางเขน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 24.6 ตร.ว.\nพื้นที่ใช้สอย: 220 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนรามอินทรา ประมาณ 1.5 กิโลเมตร",
     "specs": {
@@ -150414,10 +150414,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตจตุจักร • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_169_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8bc38b29c661c84a0b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_169_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_169_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/8bc38b29c661c84a0b.jpg",
+      "https://assets.siwasup.com/alpha_images/5d311640422ef9d070.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะพรีเว่ รัชดาภิเษก 30\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตจตุจักร จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 30.07 ตร.ม.",
     "specs": {
@@ -150443,22 +150443,22 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P02-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d5a7a71efa1a2c07df.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_167_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P11-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P12-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_167_G01_P13-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_1_167_G01_S01-996x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d5a7a71efa1a2c07df.jpg",
+      "https://assets.siwasup.com/alpha_images/aab88bc145215aec59.jpg",
+      "https://assets.siwasup.com/alpha_images/7a522b966c6e3d0723.jpg",
+      "https://assets.siwasup.com/alpha_images/568e21a93deb0b1a62.jpg",
+      "https://assets.siwasup.com/alpha_images/feabb13d25f8f3111a.jpg",
+      "https://assets.siwasup.com/alpha_images/ead43725636edf19a8.jpg",
+      "https://assets.siwasup.com/alpha_images/fa75de7ae085384bb2.jpg",
+      "https://assets.siwasup.com/alpha_images/22ad6ba81aadc0a38c.jpg",
+      "https://assets.siwasup.com/alpha_images/25792fdb2f0c4588a6.jpg",
+      "https://assets.siwasup.com/alpha_images/fc13c17eafd4240e15.jpg",
+      "https://assets.siwasup.com/alpha_images/d5de34f3f34ed25aab.jpg",
+      "https://assets.siwasup.com/alpha_images/de13da877d0af39595.jpg",
+      "https://assets.siwasup.com/alpha_images/87ddd29bcdd9c14ef0.jpg",
+      "https://assets.siwasup.com/alpha_images/9bca01565332fc3094.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น บ้านกลางเมืองวัชรพล\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตสายไหม จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 142.5 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนสุขาภิบาล 5 ประมาณ 260 เมตร",
     "specs": {
@@ -150486,13 +150486,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางกรวย • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_166_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e235cd5d693ed07737.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_166_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_166_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_166_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_166_G01_S01-1180x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_166_G01_S02-1107x800.jpg"
+      "https://assets.siwasup.com/alpha_images/e235cd5d693ed07737.jpg",
+      "https://assets.siwasup.com/alpha_images/6588144e0e1a8158c5.jpg",
+      "https://assets.siwasup.com/alpha_images/6671d036b04e11acaf.jpg",
+      "https://assets.siwasup.com/alpha_images/5df1e1a4d246c37f05.jpg",
+      "https://assets.siwasup.com/alpha_images/dff38085fe068d47ec.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น แลนซีโอ คริป ปิ่นเกล้า-พระราม 5\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางกรวย จ.นนทบุรี\nเนื้อที่ดิน: 59 ตร.ว.\nพื้นที่ใช้สอย: 105.6 ตร.ม.\nจุดเด่น / การเดินทาง: ห่างจากถนนบางม่วง-บางคูรัด ประมาณ 600 เมตร",
     "specs": {
@@ -150520,16 +150520,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตพระโขนง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_164_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0b0dfb591a5372c133.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_164_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_164_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_164_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_164_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_164_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_164_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_164_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_164_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/0b0dfb591a5372c133.jpg",
+      "https://assets.siwasup.com/alpha_images/1564d3e9028c69f854.jpg",
+      "https://assets.siwasup.com/alpha_images/db234f67fa5f869e9a.jpg",
+      "https://assets.siwasup.com/alpha_images/5654ff6dd105ab6618.jpg",
+      "https://assets.siwasup.com/alpha_images/1c77e72c7f87e5f34d.jpg",
+      "https://assets.siwasup.com/alpha_images/78cf6966dacc7b6366.jpg",
+      "https://assets.siwasup.com/alpha_images/e9499d4cb8b2e06d6b.jpg",
+      "https://assets.siwasup.com/alpha_images/1b8429a85a94ce92c4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ชาโตว์ อินทาวน์ สุขุมวิท 64\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตพระโขนง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 41.39 ตร.ม.",
     "specs": {
@@ -150555,16 +150555,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางกะปิ • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_005_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/fd70da60c4d9871756.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_005_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_1_005_G01__22_-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_005_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_005_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_005_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_005_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_1_005_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_005_G01_P07-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/fd70da60c4d9871756.jpg",
+      "https://assets.siwasup.com/alpha_images/d241c82295b34a6c84.jpg",
+      "https://assets.siwasup.com/alpha_images/f752f3899f81f9202b.jpg",
+      "https://assets.siwasup.com/alpha_images/69bff20906b98cf5fa.jpg",
+      "https://assets.siwasup.com/alpha_images/bc8477108ea25580f5.jpg",
+      "https://assets.siwasup.com/alpha_images/79ad0d2200e21745f5.jpg",
+      "https://assets.siwasup.com/alpha_images/c871c9afd52df012a8.jpg",
+      "https://assets.siwasup.com/alpha_images/2afaad5e1e3c7698db.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 3.5 ชั้น การ์เด้นท์ เทเรซ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางกะปิ จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 52.7 ตร.ว.\nพื้นที่ใช้สอย: 364 ตร.ม.",
     "specs": {
@@ -150592,11 +150592,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_001_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/59023fe9c4ab0b8df1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_001_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_001_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_1_001_G01_P01-scaled.jpg"
+      "https://assets.siwasup.com/alpha_images/59023fe9c4ab0b8df1.jpg",
+      "https://assets.siwasup.com/alpha_images/db2325bf7228ce5135.jpg",
+      "https://assets.siwasup.com/alpha_images/1119ee83dac28b246e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตบางขุนเทียน จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 23 ตร.ว.\nพื้นที่ใช้สอย: 192 ตร.ม.",
     "specs": {
@@ -150624,21 +150624,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตหนองจอก • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4e12fba688f48b4805.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_S02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ICB_38_G01_S03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4e12fba688f48b4805.jpg",
+      "https://assets.siwasup.com/alpha_images/17536ecf00d2cb4a81.jpg",
+      "https://assets.siwasup.com/alpha_images/8892aba499cf14ecfb.jpg",
+      "https://assets.siwasup.com/alpha_images/97a583b3c1c893ba15.jpg",
+      "https://assets.siwasup.com/alpha_images/a175c90d58437703ce.jpg",
+      "https://assets.siwasup.com/alpha_images/ed4df0cdf7bc53745b.jpg",
+      "https://assets.siwasup.com/alpha_images/1795be47b60ca6a6bc.jpg",
+      "https://assets.siwasup.com/alpha_images/e7c1c8c4bb8fa8f3db.jpg",
+      "https://assets.siwasup.com/alpha_images/27b8a0ffb5cdd90641.jpg",
+      "https://assets.siwasup.com/alpha_images/a01a8de7d5a8e2a2b1.jpg",
+      "https://assets.siwasup.com/alpha_images/3c7d867e059df337db.jpg",
+      "https://assets.siwasup.com/alpha_images/a96abc3a49c4a36120.jpg",
+      "https://assets.siwasup.com/alpha_images/ae8f90fa16226ce90c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 ไร่ 1 งาน 32 ตร.วา อ.หนองจอก จ.กรุงเทพมหานคร\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: เขตหนองจอก จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 532 ตร.ว.\nพื้นที่ใช้สอย: 279 ตร.ม.",
     "specs": {
@@ -150666,16 +150666,16 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตราชเทวี • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/672f3ae77f6da3b8f6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_P04-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_P05-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_P06-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_S01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_108_G01_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/672f3ae77f6da3b8f6.jpg",
+      "https://assets.siwasup.com/alpha_images/5401485159cca0e769.jpg",
+      "https://assets.siwasup.com/alpha_images/fd924d86a868c552fe.jpg",
+      "https://assets.siwasup.com/alpha_images/38a18c24ffee82235e.jpg",
+      "https://assets.siwasup.com/alpha_images/7fdac10b96ddce9489.jpg",
+      "https://assets.siwasup.com/alpha_images/e6b2e97fa2242a2ee5.jpg",
+      "https://assets.siwasup.com/alpha_images/5d4a370dd2839acf6d.jpg",
+      "https://assets.siwasup.com/alpha_images/16b4be03d8d8ed87c8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด อาคารใบหยก 2\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: เขตราชเทวี จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 37.46 ตร.ม.",
     "specs": {
@@ -150703,29 +150703,29 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "เขตดอนเมือง • กรุงเทพมหานคร",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f0eac2d26da4e3d632.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P04.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P05.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P06.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P07.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P08.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P09.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P10.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P11.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P12.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P13.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P14.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P15.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P16.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P17.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P18.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P19.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYD_038_G01_P20.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/BYD_038_G01_P21.jpg"
+      "https://assets.siwasup.com/alpha_images/f0eac2d26da4e3d632.jpg",
+      "https://assets.siwasup.com/alpha_images/5036fb8866aca748c5.jpg",
+      "https://assets.siwasup.com/alpha_images/330aebaf47d2e6c311.jpg",
+      "https://assets.siwasup.com/alpha_images/1f7f09f6abac1f6b7d.jpg",
+      "https://assets.siwasup.com/alpha_images/466d1861d74619afad.jpg",
+      "https://assets.siwasup.com/alpha_images/03c699327d89fa0575.jpg",
+      "https://assets.siwasup.com/alpha_images/e044a0578966bf1097.jpg",
+      "https://assets.siwasup.com/alpha_images/b81e1a31a9c36b1ad3.jpg",
+      "https://assets.siwasup.com/alpha_images/90fd528e36feebe6ec.jpg",
+      "https://assets.siwasup.com/alpha_images/04a819ea8c87af22e4.jpg",
+      "https://assets.siwasup.com/alpha_images/0b5047fc0d7a5ded15.jpg",
+      "https://assets.siwasup.com/alpha_images/38d7c3360d8d79cb27.jpg",
+      "https://assets.siwasup.com/alpha_images/e488ffd08e38232cc2.jpg",
+      "https://assets.siwasup.com/alpha_images/65c4e377ff1545945f.jpg",
+      "https://assets.siwasup.com/alpha_images/45f2cc891a2b82a158.jpg",
+      "https://assets.siwasup.com/alpha_images/6ee60e748c5fa83d84.jpg",
+      "https://assets.siwasup.com/alpha_images/ec6ef4dc7fd12a7339.jpg",
+      "https://assets.siwasup.com/alpha_images/6bf49db31b82f6232c.jpg",
+      "https://assets.siwasup.com/alpha_images/6dc67e58feb5b9e4fd.jpg",
+      "https://assets.siwasup.com/alpha_images/cddc3ed348781444f4.jpg",
+      "https://assets.siwasup.com/alpha_images/b0127f5becd313b849.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 4 ชั้น การ์เด้น ซิตี้ ลากูน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: เขตดอนเมือง จ.กรุงเทพมหานคร\nเนื้อที่ดิน: 31.7 ตร.ว.\nพื้นที่ใช้สอย: 261 ตร.ม.",
     "specs": {
@@ -150753,19 +150753,19 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนนทบุรี • นนทบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bc1a4905578119fb48.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P08-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P10-1200x576.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYC_213_G01_P11-1200x576.jpg"
+      "https://assets.siwasup.com/alpha_images/bc1a4905578119fb48.jpg",
+      "https://assets.siwasup.com/alpha_images/b71a02b0de44da6492.jpg",
+      "https://assets.siwasup.com/alpha_images/8560cc6518a101c9b6.jpg",
+      "https://assets.siwasup.com/alpha_images/f940d85e367dec9c0c.jpg",
+      "https://assets.siwasup.com/alpha_images/f3bb3bce5c0af00dbe.jpg",
+      "https://assets.siwasup.com/alpha_images/1150439877b3661b02.jpg",
+      "https://assets.siwasup.com/alpha_images/afa5c29754543c64d5.jpg",
+      "https://assets.siwasup.com/alpha_images/192c15de79844b03c0.jpg",
+      "https://assets.siwasup.com/alpha_images/81d5d01cafee5c816d.jpg",
+      "https://assets.siwasup.com/alpha_images/17c0729877ac8aed4f.jpg",
+      "https://assets.siwasup.com/alpha_images/ee9f2bed40e0889185.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น เจดับเบิลยู คาซ่า\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนนทบุรี จ.นนทบุรี\nเนื้อที่ดิน: 38 ตร.ว.\nพื้นที่ใช้สอย: 113 ตร.ม.",
     "specs": {
@@ -150793,21 +150793,21 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5f9ce8d66c04dd76e1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P04-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P06-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P08-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P09-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/BYC_020_G01_P10-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/BYC_020_G01_P10_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/BYC_020_G01_P10_S02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/BYC_020_G01_P10_S03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5f9ce8d66c04dd76e1.jpg",
+      "https://assets.siwasup.com/alpha_images/9ef89e9666b95d7c59.jpg",
+      "https://assets.siwasup.com/alpha_images/0d91ba8d1cccc9d6e6.jpg",
+      "https://assets.siwasup.com/alpha_images/338963812bdd2b8321.jpg",
+      "https://assets.siwasup.com/alpha_images/f38865224a8b1330ad.jpg",
+      "https://assets.siwasup.com/alpha_images/10d802f669f9579f70.jpg",
+      "https://assets.siwasup.com/alpha_images/bb3dcea726fe9f1d95.jpg",
+      "https://assets.siwasup.com/alpha_images/badd26494b3427d891.jpg",
+      "https://assets.siwasup.com/alpha_images/bf2d8fcb4c86af79b6.jpg",
+      "https://assets.siwasup.com/alpha_images/3bef1a8b64f774f7fc.jpg",
+      "https://assets.siwasup.com/alpha_images/9d9483dd286944adb0.jpg",
+      "https://assets.siwasup.com/alpha_images/d3a6f35e5c5504f0ab.jpg",
+      "https://assets.siwasup.com/alpha_images/c6a5e0ff6994c11dfd.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 ไร่ อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองสมุทรปราการ จ.สมุทรปราการ\nเนื้อที่ดิน: 400 ตร.ว.\nพื้นที่ใช้สอย: 210 ตร.ม.",
     "specs": {
@@ -308526,11 +308526,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_152_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4f45c87fd79c737efa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_152_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_152_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_152_G01_S01-736x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4f45c87fd79c737efa.jpg",
+      "https://assets.siwasup.com/alpha_images/516e62b70086c9cd97.jpg",
+      "https://assets.siwasup.com/alpha_images/d169d7a79c6f30d951.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ร้อยหลัง\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 16.3 ตร.ว.\nพื้นที่ใช้สอย: 78 ตร.ม.",
     "specs": {
@@ -308556,11 +308556,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_148_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3a6e4fe8b827dc1a9c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_148_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_148_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_148_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/3a6e4fe8b827dc1a9c.jpg",
+      "https://assets.siwasup.com/alpha_images/bc8a4dd5e25ce3db78.jpg",
+      "https://assets.siwasup.com/alpha_images/cdf330c00896a8b541.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 1 ชั้น เมืองทองแลนด์แอนด์เฮ้ส์ 6\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 28.9 ตร.ว.\nพื้นที่ใช้สอย: 75 ตร.ม.",
     "specs": {
@@ -308586,11 +308586,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_117_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6345d0f25d8f95e5cb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_117_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_117_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_117_G01_S01-675x800.jpg"
+      "https://assets.siwasup.com/alpha_images/6345d0f25d8f95e5cb.jpg",
+      "https://assets.siwasup.com/alpha_images/fa421a30428b5eb0e2.jpg",
+      "https://assets.siwasup.com/alpha_images/3adbc205d76eacf510.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะ เน็กซ์ ทาว์โฮม ศรีราชา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 93.8 ตร.ม.",
     "specs": {
@@ -308618,11 +308618,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_092_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3b38e6dd0ef52df98b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_092_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_092_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_092_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/3b38e6dd0ef52df98b.jpg",
+      "https://assets.siwasup.com/alpha_images/4497b147cdd7a7afb3.jpg",
+      "https://assets.siwasup.com/alpha_images/3c78713c1345a38ae3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ดอนเจริญวิลล่า เฟส 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 25 ตร.ว.\nพื้นที่ใช้สอย: 162 ตร.ม.",
     "specs": {
@@ -308648,11 +308648,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/TMB01_056_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/eed6b5639f97b6da7d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/TMB01_056_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/TMB01_056_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/TMB01_056_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/eed6b5639f97b6da7d.jpg",
+      "https://assets.siwasup.com/alpha_images/d992a3ef4966378dc0.jpg",
+      "https://assets.siwasup.com/alpha_images/c93a1760aec47ce0c3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ปาล์ม วิลเลจ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 19.7 ตร.ว.\nพื้นที่ใช้สอย: 117.8 ตร.ม.",
     "specs": {
@@ -308678,11 +308678,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_043_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4a6e3e75bd201c523e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_043_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/TMB01_043_G01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_043_G01_S01-719x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4a6e3e75bd201c523e.jpg",
+      "https://assets.siwasup.com/alpha_images/52a97348cb33f0eacb.jpg",
+      "https://assets.siwasup.com/alpha_images/fbbcf4c5f9c78bf326.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 1 ชั้น อยู่สบาย เฟส 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 39.2 ตร.ว.\nพื้นที่ใช้สอย: 76.5 ตร.ม.",
     "specs": {
@@ -308710,10 +308710,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปลวกแดง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0393_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6f1d2d76e289ac5dfb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0393_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0393_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/6f1d2d76e289ac5dfb.jpg",
+      "https://assets.siwasup.com/alpha_images/4b77f27deff5ca8384.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 1 ชั้น สมาร์ทแลนด์ กรีนพาร์ค\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ปลวกแดง จ.ระยอง\nเนื้อที่ดิน: 54.2 ตร.ว.\nพื้นที่ใช้สอย: 126.63 ตร.ม.",
     "specs": {
@@ -308741,14 +308741,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองภูเก็ต • ภูเก็ต",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0615_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4698377fa3040294cd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0615_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0615_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0615_G01_M01-719x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/4698377fa3040294cd.jpg",
+      "https://assets.siwasup.com/alpha_images/c466bdc401fe0d7aed.jpg",
+      "https://assets.siwasup.com/alpha_images/c9cd382522d218628e.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ธารทอง วิลล่า 7\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองภูเก็ต จ.ภูเก็ต\nเนื้อที่ดิน: 34 ตร.ว.\nพื้นที่ใช้สอย: 156.1 ตร.ม.",
     "specs": {
@@ -308774,11 +308774,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_026_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/324ab439b7c53750d5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_026_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_026_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_026_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/324ab439b7c53750d5.jpg",
+      "https://assets.siwasup.com/alpha_images/a3b100b03d04ccdea1.jpg",
+      "https://assets.siwasup.com/alpha_images/6abca52a8f04f4c760.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านพฤกษา อมตะ-บายพาส\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 24.5 ตร.ว.\nพื้นที่ใช้สอย: 78.67 ตร.ม.",
     "specs": {
@@ -308804,9 +308804,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_042_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e47119d584371a96a1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_042_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/e47119d584371a96a1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เดอะ มิกซ์ ชาเล่ต์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 34.7 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -308832,11 +308832,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พระทองคำ • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0360_G01_C002_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/16d945f877779ea83a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0360_G01_C002_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0360_G01_C002_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0360_G01_C002_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/16d945f877779ea83a.jpg",
+      "https://assets.siwasup.com/alpha_images/c294d07f2cf4257284.jpg",
+      "https://assets.siwasup.com/alpha_images/0d93e0ec7dedb99144.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินว่างเปล่า บ้านโคกมะค่าเหนือ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พระทองคำ จ.นครราชสีมา\nเนื้อที่ดิน: 400 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -308864,11 +308864,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองระยอง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_017_G01_P01-1087x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c22f382453a6d19e44.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_017_G01_P01-1087x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_017_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_017_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c22f382453a6d19e44.jpg",
+      "https://assets.siwasup.com/alpha_images/8fbafa058689959d8b.jpg",
+      "https://assets.siwasup.com/alpha_images/aa8516c4c09425dd67.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น โมเดิร์นซิตี้\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองระยอง จ.ระยอง\nเนื้อที่ดิน: 80.2 ตร.ว.\nพื้นที่ใช้สอย: 140 ตร.ม.",
     "specs": {
@@ -308896,11 +308896,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_032_G02_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/861349f42e9dbe4731.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_032_G02_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_032_G02_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_032_G02_P03-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/861349f42e9dbe4731.jpg",
+      "https://assets.siwasup.com/alpha_images/7770f1727e9193bf4c.jpg",
+      "https://assets.siwasup.com/alpha_images/744b794b23991ebd93.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 152 ตร.ว.\nพื้นที่ใช้สอย: 345.34 ตร.ม.",
     "specs": {
@@ -308926,11 +308926,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บ้านบึง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_031_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6876f709c11828a83b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_031_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZC_031_G02_G03-977x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_031_G02_P02.jpg"
+      "https://assets.siwasup.com/alpha_images/6876f709c11828a83b.jpg",
+      "https://assets.siwasup.com/alpha_images/55160b76b5478a7ccd.jpg",
+      "https://assets.siwasup.com/alpha_images/17075cad2721d2b375.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง อาคารโรงงานชั้นเดียว  โอทีเอส\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.บ้านบึง จ.ชลบุรี\nเนื้อที่ดิน: 496 ตร.ว.\nพื้นที่ใช้สอย: 915 ตร.ม.",
     "specs": {
@@ -308958,11 +308958,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_055_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c36e3cb0e397b57694.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_055_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB04_2_055_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_2_055_G01_P03-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c36e3cb0e397b57694.jpg",
+      "https://assets.siwasup.com/alpha_images/0a7ed54ecce5c3b1d0.jpg",
+      "https://assets.siwasup.com/alpha_images/b2de70bf99e7e49325.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แอคควาคอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 49.13 ตร.ม.",
     "specs": {
@@ -308990,11 +308990,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB02_4_135_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4e6ef5e35f0e52a144.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB02_4_135_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB02_4_135_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB02_4_135_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4e6ef5e35f0e52a144.jpg",
+      "https://assets.siwasup.com/alpha_images/36981c2b457236d384.jpg",
+      "https://assets.siwasup.com/alpha_images/b6fc744e0e9386faf9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น เพชรไพลิน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 145 ตร.ว.\nพื้นที่ใช้สอย: 177 ตร.ม.",
     "specs": {
@@ -309020,11 +309020,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.นิคมพัฒนา • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_052_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/878ff081fd2161224d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_052_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_052_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB02_4_052_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/878ff081fd2161224d.jpg",
+      "https://assets.siwasup.com/alpha_images/1b19ef688162ad8410.jpg",
+      "https://assets.siwasup.com/alpha_images/27653cff2e22196b91.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 งาน 98.2 ตร.วา อ.นิคมพัฒนา จ.ระยอง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.นิคมพัฒนา จ.ระยอง\nเนื้อที่ดิน: 298.2 ตร.ว.\nพื้นที่ใช้สอย: 344.55 ตร.ม.",
     "specs": {
@@ -309052,14 +309052,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สารภี • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_181_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/35756b304a543369ee.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_181_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_181_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_181_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/35756b304a543369ee.jpg",
+      "https://assets.siwasup.com/alpha_images/1d68c51bf437d07aeb.jpg",
+      "https://assets.siwasup.com/alpha_images/8cdaea6803910e01ee.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สารภี จ.เชียงใหม่\nเนื้อที่ดิน: 100 ตร.ว.\nพื้นที่ใช้สอย: 141.25 ตร.ม.",
     "specs": {
@@ -309085,10 +309085,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/L4_3_0627_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a9809dd508baca6773.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_3_0627_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0627_G01_S01-980x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a9809dd508baca6773.jpg",
+      "https://assets.siwasup.com/alpha_images/eb3bbe3860123f71fb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น วรุณนิเวศน์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 46.3 ตร.ว.\nพื้นที่ใช้สอย: 177 ตร.ม.",
     "specs": {
@@ -309116,10 +309116,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สัตหีบ • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_1_022_G01_P01-1200x800.png",
+    "main_image": "https://assets.siwasup.com/alpha_images/c63f10cf48319641fa.png",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_1_022_G01_P01-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/KB04_1_022_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c63f10cf48319641fa.png",
+      "https://assets.siwasup.com/alpha_images/dcd5263d59d3e9d15e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เวล มารีน่า คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.สัตหีบ จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 48.14 ตร.ม.",
     "specs": {
@@ -309147,11 +309147,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_2_089_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/73552bc0030316f254.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_2_089_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_2_089_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_2_089_G01_S01-1089x800.jpg"
+      "https://assets.siwasup.com/alpha_images/73552bc0030316f254.jpg",
+      "https://assets.siwasup.com/alpha_images/55e00bed3ad0c36cb6.jpg",
+      "https://assets.siwasup.com/alpha_images/ab6d4b4e93e3a4df1b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ทรอปิคอล การ์เด้น\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 37.19 ตร.ม.",
     "specs": {
@@ -309179,10 +309179,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_8_002_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6ee45ab448f9342332.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_8_002_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB04_8_002_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/6ee45ab448f9342332.jpg",
+      "https://assets.siwasup.com/alpha_images/9a881ece0701aa6ba8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น อราดา วิลล์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 35.2 ตร.ว.\nพื้นที่ใช้สอย: 127.5 ตร.ม.",
     "specs": {
@@ -309210,11 +309210,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/07/KB02_4_065_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bb6890b3cb0997f59f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB02_4_065_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB02_4_065_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB02_4_065_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/bb6890b3cb0997f59f.jpg",
+      "https://assets.siwasup.com/alpha_images/f02a17e8fe4f4cd3a8.jpg",
+      "https://assets.siwasup.com/alpha_images/267e93b3d34fa46d5f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น หมู่บ้านอุ่นเรือน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 27 ตร.ว.\nพื้นที่ใช้สอย: 126 ตร.ม.",
     "specs": {
@@ -309242,10 +309242,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_078_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2016535037756cb8b7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_078_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_078_G01_P02.jpg"
+      "https://assets.siwasup.com/alpha_images/2016535037756cb8b7.jpg",
+      "https://assets.siwasup.com/alpha_images/c806a0ef04101cf301.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องแถว 1 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 200 ตร.ว.\nพื้นที่ใช้สอย: 312 ตร.ม.",
     "specs": {
@@ -309273,11 +309273,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_117_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3b91f804648c1a4b06.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_117_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_117_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_117_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/3b91f804648c1a4b06.jpg",
+      "https://assets.siwasup.com/alpha_images/589b0461ec591fb519.jpg",
+      "https://assets.siwasup.com/alpha_images/0d377710ca94988d56.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 1 ชั้น เซนสิริทาวน์ แหลมฉบัง\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 115.2 ตร.ว.\nพื้นที่ใช้สอย: 70 ตร.ม.",
     "specs": {
@@ -309305,11 +309305,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_179_G01_P01-1166x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7a66f6790ad383790f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_179_G01_P01-1166x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_179_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_179_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/7a66f6790ad383790f.jpg",
+      "https://assets.siwasup.com/alpha_images/564d91a671c8aa2c3a.jpg",
+      "https://assets.siwasup.com/alpha_images/47db3aa38aee3f649c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น โกลเด้น วัลเล่ย์ อัญสัมชัญ ศรีราชา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 49.4 ตร.ว.\nพื้นที่ใช้สอย: 167.5 ตร.ม.",
     "specs": {
@@ -309335,11 +309335,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปลวกแดง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_169_G01_P01-673x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d8756617a220e83f5d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_169_G01_P01-673x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_169_G01_S01-1080x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_169_G01_S02-1076x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d8756617a220e83f5d.jpg",
+      "https://assets.siwasup.com/alpha_images/38c7db17a92221b844.jpg",
+      "https://assets.siwasup.com/alpha_images/e45eb910b0fef970eb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น ตลาดสะพานสี่ พลาซ่า\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ปลวกแดง จ.ระยอง\nเนื้อที่ดิน: 21 ตร.ว.\nพื้นที่ใช้สอย: 198 ตร.ม.",
     "specs": {
@@ -309367,11 +309367,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันทราย • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_127_G01_P01-1096x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1f2971a237fd2f491e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_127_G01_P01-1096x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_127_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/06/KB01_2_127_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/1f2971a237fd2f491e.jpg",
+      "https://assets.siwasup.com/alpha_images/b57f00b9fa448e4660.jpg",
+      "https://assets.siwasup.com/alpha_images/3fbe270568c534d700.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น อรสิริน 11\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สันทราย จ.เชียงใหม่\nเนื้อที่ดิน: 78.2 ตร.ว.\nพื้นที่ใช้สอย: 180 ตร.ม.",
     "specs": {
@@ -309399,11 +309399,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันป่าตอง • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_101_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e40929bd694891a47d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_101_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_101_G01_P03-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB01_2_101_G01_P04-1200x800.png"
+      "https://assets.siwasup.com/alpha_images/e40929bd694891a47d.jpg",
+      "https://assets.siwasup.com/alpha_images/fe53c650d4f3323a42.png",
+      "https://assets.siwasup.com/alpha_images/3a941dfd983ef831df.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 งาน 74 ตร.วา อ.สันป่าตอง จ.เชียงใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สันป่าตอง จ.เชียงใหม่\nเนื้อที่ดิน: 174 ตร.ว.\nพื้นที่ใช้สอย: 313 ตร.ม.",
     "specs": {
@@ -309429,11 +309429,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_023_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bbeb2bc2f4c6b83d99.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_023_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_2_023_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/KB01_2_023_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bbeb2bc2f4c6b83d99.jpg",
+      "https://assets.siwasup.com/alpha_images/30ecb19cec153580d0.jpg",
+      "https://assets.siwasup.com/alpha_images/6b2a0a7fffaa83c48c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น มงฟอร์ค วิลล่า\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 72 ตร.ว.\nพื้นที่ใช้สอย: 284 ตร.ม.",
     "specs": {
@@ -309461,10 +309461,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันทราย • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_119_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f1e9a49f3fe6a10938.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_119_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_1_119_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/f1e9a49f3fe6a10938.jpg",
+      "https://assets.siwasup.com/alpha_images/caf36ed767ddd35bda.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โครงการกาญจน์กนกทาวน์ 4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.สันทราย จ.เชียงใหม่\nเนื้อที่ดิน: 39.2 ตร.ว.\nพื้นที่ใช้สอย: 102.5 ตร.ม.",
     "specs": {
@@ -309492,11 +309492,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บ้านบึง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_055_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/36afcb0ad71a9d5ce1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_055_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_055_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_055_G01_P03-964x800.jpg"
+      "https://assets.siwasup.com/alpha_images/36afcb0ad71a9d5ce1.jpg",
+      "https://assets.siwasup.com/alpha_images/42ba885db90deb8055.jpg",
+      "https://assets.siwasup.com/alpha_images/f586880f81cd4bf3e6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 2 ชั้น พฤกษาสมหวัง\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บ้านบึง จ.ชลบุรี\nเนื้อที่ดิน: 62.7 ตร.ว.\nพื้นที่ใช้สอย: 277 ตร.ม.",
     "specs": {
@@ -309524,11 +309524,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บ้านฉาง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_032_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/95eca2454f433c3bc4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_032_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_032_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_032_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/95eca2454f433c3bc4.jpg",
+      "https://assets.siwasup.com/alpha_images/ed16e3713db872ffec.jpg",
+      "https://assets.siwasup.com/alpha_images/7e8f75b23d7ab816a3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 1 ชั้น พาเซ็นโต้\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บ้านฉาง จ.ระยอง\nเนื้อที่ดิน: 40.5 ตร.ว.\nพื้นที่ใช้สอย: 67.74 ตร.ม.",
     "specs": {
@@ -309556,11 +309556,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_084_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a100b28bcf7996d247.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_084_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_084_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_084_G01_P03-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a100b28bcf7996d247.jpg",
+      "https://assets.siwasup.com/alpha_images/193d533d431cf7a415.jpg",
+      "https://assets.siwasup.com/alpha_images/6847ade017037c9f5f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 12 ตร.ว.\nพื้นที่ใช้สอย: 188 ตร.ม.",
     "specs": {
@@ -309588,11 +309588,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_081_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/11afa90bbc68e1c11d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_081_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/ZF_081_G01_P02-1079x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/ZF_081_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/11afa90bbc68e1c11d.jpg",
+      "https://assets.siwasup.com/alpha_images/6d716ff67c8f0f8062.jpg",
+      "https://assets.siwasup.com/alpha_images/0b15301101ebfd997f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น ศุขประยูรนคร 2\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 54 ตร.ว.\nพื้นที่ใช้สอย: 472 ตร.ม.",
     "specs": {
@@ -309620,11 +309620,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_079_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/13dbb102b93660c09c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_079_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_079_G01_P02-573x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZF_079_G01_P03-573x800.jpg"
+      "https://assets.siwasup.com/alpha_images/13dbb102b93660c09c.jpg",
+      "https://assets.siwasup.com/alpha_images/53a1970fe0f6543afa.jpg",
+      "https://assets.siwasup.com/alpha_images/0d04ee21cf89cad013.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 152 ตร.ม.",
     "specs": {
@@ -309652,11 +309652,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_108_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/835d9d032a9b6aa180.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_108_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_108_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_108_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/835d9d032a9b6aa180.jpg",
+      "https://assets.siwasup.com/alpha_images/99902148f18d918d77.jpg",
+      "https://assets.siwasup.com/alpha_images/64ed81273192fd319f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น เดอะคอมพลีท\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 53.1 ตร.ว.\nพื้นที่ใช้สอย: 217.33 ตร.ม.",
     "specs": {
@@ -309684,11 +309684,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_106_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/81e7d6e575e6b78133.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_106_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_106_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_106_G01_P03-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/81e7d6e575e6b78133.jpg",
+      "https://assets.siwasup.com/alpha_images/5fdc7cdfbcff914069.jpg",
+      "https://assets.siwasup.com/alpha_images/63a228b6ef388834e5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 2.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 132 ตร.ม.",
     "specs": {
@@ -309716,11 +309716,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางปะกง • ฉะเชิงเทรา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_072_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/54431668f879a01f8a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_072_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_072_G01_P02-1109x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_072_G01_P03-1109x800.jpg"
+      "https://assets.siwasup.com/alpha_images/54431668f879a01f8a.jpg",
+      "https://assets.siwasup.com/alpha_images/f3f2d3f2a64f3188ed.jpg",
+      "https://assets.siwasup.com/alpha_images/8a0ab0e64bbe984363.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น วิจิตราธานี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางปะกง จ.ฉะเชิงเทรา\nเนื้อที่ดิน: 67.5 ตร.ว.\nพื้นที่ใช้สอย: 250.5 ตร.ม.",
     "specs": {
@@ -309748,11 +309748,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปลวกแดง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_061_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b43d18dda52f62246f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_061_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_061_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_061_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b43d18dda52f62246f.jpg",
+      "https://assets.siwasup.com/alpha_images/4e801bfb99771bab92.jpg",
+      "https://assets.siwasup.com/alpha_images/276c3659846d650a56.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น ศศิธร 26\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ปลวกแดง จ.ระยอง\nเนื้อที่ดิน: 55.9 ตร.ว.\nพื้นที่ใช้สอย: 97 ตร.ม.",
     "specs": {
@@ -309780,11 +309780,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_038_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/510d0888f364a39cd5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_038_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_038_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_038_G01_P03-960x800.jpg"
+      "https://assets.siwasup.com/alpha_images/510d0888f364a39cd5.jpg",
+      "https://assets.siwasup.com/alpha_images/bac1d1d1598d86a53e.jpg",
+      "https://assets.siwasup.com/alpha_images/5aeba2ddb721336e91.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ เบย์ ซีพอร์ท\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 33.09 ตร.ม.",
     "specs": {
@@ -309812,14 +309812,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_014_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/d9e5224a15f8805da6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_014_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_014_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_014_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/d9e5224a15f8805da6.jpg",
+      "https://assets.siwasup.com/alpha_images/67ae0805b21786f97d.jpg",
+      "https://assets.siwasup.com/alpha_images/117d7da1aca97d2f5a.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด เอสวัน เอสเซ็ท คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.99 ตร.ม.",
     "specs": {
@@ -309847,11 +309847,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_012_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e2964ce8feaa520981.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_012_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_012_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZE_012_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/e2964ce8feaa520981.jpg",
+      "https://assets.siwasup.com/alpha_images/0dcbe0da3f2ed0f541.jpg",
+      "https://assets.siwasup.com/alpha_images/807db2f04051284eba.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น สวนทอง 6\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 45 ตร.ว.\nพื้นที่ใช้สอย: 326 ตร.ม.",
     "specs": {
@@ -309879,11 +309879,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/ZC_006_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/906cffca48c106fdb2.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZC_006_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZC_006_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZC_006_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/906cffca48c106fdb2.jpg",
+      "https://assets.siwasup.com/alpha_images/205bf61026b375fe96.jpg",
+      "https://assets.siwasup.com/alpha_images/23089702bfbf2a3ffc.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง อาคารโรงงานชั้นเดียว\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 293 ตร.ว.\nพื้นที่ใช้สอย: 672 ตร.ม.",
     "specs": {
@@ -309911,11 +309911,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สัตหีบ • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_004_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/78299166ff1c122574.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_004_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_004_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZC_004_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/78299166ff1c122574.jpg",
+      "https://assets.siwasup.com/alpha_images/c4eebdaf9c469e5203.jpg",
+      "https://assets.siwasup.com/alpha_images/0770077a64c2c90deb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 ไร่ 2 งาน 69 ตร.วา อ.สัตหีบ จ.ชลบุรี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สัตหีบ จ.ชลบุรี\nเนื้อที่ดิน: 669 ตร.ว.\nพื้นที่ใช้สอย: 1211.66 ตร.ม.",
     "specs": {
@@ -309943,11 +309943,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_129_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a5df3530da209bfd07.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_129_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_129_G01_S01-691x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_129_G01_S02-686x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a5df3530da209bfd07.jpg",
+      "https://assets.siwasup.com/alpha_images/d07c443b7753eeb6c1.jpg",
+      "https://assets.siwasup.com/alpha_images/393e35defe1b8586c4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 3 ชั้น ไฮบริด บิสซิเนส พาร์ค\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 21.9 ตร.ว.\nพื้นที่ใช้สอย: 120 ตร.ม.",
     "specs": {
@@ -309973,11 +309973,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_128_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1d60087260fb113b2d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_128_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_128_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_128_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/1d60087260fb113b2d.jpg",
+      "https://assets.siwasup.com/alpha_images/368139717c3dfa5548.jpg",
+      "https://assets.siwasup.com/alpha_images/d1080cde043778212c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น จำนวน 2 คูหา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 68.5 ตร.ว.\nพื้นที่ใช้สอย: 408.5 ตร.ม.",
     "specs": {
@@ -310003,14 +310003,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_073_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d6aa2afe40501da7ef.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_073_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_073_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_073_G02_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/d6aa2afe40501da7ef.jpg",
+      "https://assets.siwasup.com/alpha_images/8d6a49c8965dc0c629.jpg",
+      "https://assets.siwasup.com/alpha_images/3feb08b31dd3800ab9.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านแฝด 2 ชั้น เดอะวิลเลจ บางแสน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 35 ตร.ว.\nพื้นที่ใช้สอย: 121.5 ตร.ม.",
     "specs": {
@@ -310038,11 +310038,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_073_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8c59e316a7a7e83573.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_073_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_073_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZB_073_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8c59e316a7a7e83573.jpg",
+      "https://assets.siwasup.com/alpha_images/15aca7d262d56ce1e8.jpg",
+      "https://assets.siwasup.com/alpha_images/36b7b2de7495d4b13f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 4 ชั้น พรธนา ทาวน์โฮม\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 20.3 ตร.ว.\nพื้นที่ใช้สอย: 238 ตร.ม.",
     "specs": {
@@ -310070,11 +310070,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_031_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/44602a360c83070c99.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_031_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_031_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZB_031_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/44602a360c83070c99.jpg",
+      "https://assets.siwasup.com/alpha_images/a47bf16337bc0e0944.jpg",
+      "https://assets.siwasup.com/alpha_images/3bc51be3331b7a4b72.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น 2 คูหา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 35 ตร.ว.\nพื้นที่ใช้สอย: 336 ตร.ม.",
     "specs": {
@@ -310102,11 +310102,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองภูเก็ต • ภูเก็ต",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/35ad350c2932a1ca10.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G02_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/35ad350c2932a1ca10.jpg",
+      "https://assets.siwasup.com/alpha_images/4b37b9411a6d300d11.jpg",
+      "https://assets.siwasup.com/alpha_images/31a24f8d8d418084c0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ วายด์ คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองภูเก็ต จ.ภูเก็ต\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 63.55 ตร.ม.",
     "specs": {
@@ -310134,11 +310134,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองภูเก็ต • ภูเก็ต",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/48ab8afae5b39b5020.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_159_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/48ab8afae5b39b5020.jpg",
+      "https://assets.siwasup.com/alpha_images/b6b49420bc1131c217.jpg",
+      "https://assets.siwasup.com/alpha_images/227c73b1b7772201b2.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ วายด์ คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองภูเก็ต จ.ภูเก็ต\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 64.55 ตร.ม.",
     "specs": {
@@ -310166,11 +310166,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_138_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/45b438a1f534fd3726.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_138_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_138_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_138_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/45b438a1f534fd3726.jpg",
+      "https://assets.siwasup.com/alpha_images/2b7d3b6d29cb490bcb.jpg",
+      "https://assets.siwasup.com/alpha_images/aae44a4190a143b163.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น  กรีนพาร์ค เอเวนิว\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 47.2 ตร.ว.\nพื้นที่ใช้สอย: 158.98 ตร.ม.",
     "specs": {
@@ -310198,10 +310198,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/ZA_135_G01_P01-1200x570.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/05c205edb63332b552.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZA_135_G01_P01-1200x570.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB02_4_134_G02_S01-1200x639.jpg"
+      "https://assets.siwasup.com/alpha_images/05c205edb63332b552.jpg",
+      "https://assets.siwasup.com/alpha_images/472929a417065625d7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น พานาปาร์ค เฟส 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 60 ตร.ว.\nพื้นที่ใช้สอย: 157.71 ตร.ม.",
     "specs": {
@@ -310229,11 +310229,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_108_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2334fe2b9a5db106dd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_108_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_108_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_108_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/2334fe2b9a5db106dd.jpg",
+      "https://assets.siwasup.com/alpha_images/d7d489ea847ef249f1.jpg",
+      "https://assets.siwasup.com/alpha_images/394a6b18fa4535459e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด วิสด้อม เบิร์ก คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 45.28 ตร.ม.",
     "specs": {
@@ -310261,11 +310261,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_101_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/437cc370ab3f29e907.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_101_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_101_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_101_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/437cc370ab3f29e907.jpg",
+      "https://assets.siwasup.com/alpha_images/02bed928914e3e826e.jpg",
+      "https://assets.siwasup.com/alpha_images/671932562ab7b77234.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 1 ชั้น อีสเทิร์น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 50.9 ตร.ว.\nพื้นที่ใช้สอย: 86.1 ตร.ม.",
     "specs": {
@@ -310293,11 +310293,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_099_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8451e31705eb3d9a2b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_099_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_099_G01_P02-843x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_099_G01_P03-798x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8451e31705eb3d9a2b.jpg",
+      "https://assets.siwasup.com/alpha_images/d923e7a65bd11e5a88.jpg",
+      "https://assets.siwasup.com/alpha_images/ca806b63495bb48808.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอสวัน เอสเซ็ท คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 32.13 ตร.ม.",
     "specs": {
@@ -310325,11 +310325,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_088_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/8a9cb908977d848b9d.webp",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_088_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_088_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_088_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8a9cb908977d848b9d.webp",
+      "https://assets.siwasup.com/alpha_images/29c5589c74e5a65107.jpg",
+      "https://assets.siwasup.com/alpha_images/1aa09d83bef7897ae1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด เอสวัน เอสเซ็ท คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.99 ตร.ม.",
     "specs": {
@@ -310357,11 +310357,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_080_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d6b902f81f06364066.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_080_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_080_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/ZA_080_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/d6b902f81f06364066.jpg",
+      "https://assets.siwasup.com/alpha_images/d5249cb98d7ba911de.jpg",
+      "https://assets.siwasup.com/alpha_images/e5c8d7ed74a175ab1c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอสวัน เอสเซ็ท คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 32.13 ตร.ม.",
     "specs": {
@@ -310389,11 +310389,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_065_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/deb7090cec6615698c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_065_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZA_065_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/ZA_065_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/deb7090cec6615698c.jpg",
+      "https://assets.siwasup.com/alpha_images/0a3504b29b45510ff1.jpg",
+      "https://assets.siwasup.com/alpha_images/362cc12fa62d53c3d2.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะทรัสต์ คอนโด (อมตะ-ชลบุรี)\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 29.7 ตร.ม.",
     "specs": {
@@ -310421,11 +310421,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_043_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/134067bbbb55ea3718.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_043_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_043_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_043_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/134067bbbb55ea3718.jpg",
+      "https://assets.siwasup.com/alpha_images/32d6527e6bcf6f990c.jpg",
+      "https://assets.siwasup.com/alpha_images/f0563012e98331a1c7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะกั้มคอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 37.05 ตร.ม.",
     "specs": {
@@ -310453,11 +310453,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_020_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/55744987d38b219a6f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_020_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_020_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/09/ZA_020_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/55744987d38b219a6f.jpg",
+      "https://assets.siwasup.com/alpha_images/8cee474bb30dcebbe1.jpg",
+      "https://assets.siwasup.com/alpha_images/5afaa6308d91d6acbb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด สุนิสาพลัส\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.4 ตร.ม.",
     "specs": {
@@ -310485,11 +310485,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_016_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/16d03d330a9aaa0d90.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_016_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_016_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_016_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/16d03d330a9aaa0d90.jpg",
+      "https://assets.siwasup.com/alpha_images/37e46e23ac66c57125.jpg",
+      "https://assets.siwasup.com/alpha_images/b50db1f0a81ca82e0c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น อีสเทิร์น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 68 ตร.ม.",
     "specs": {
@@ -310517,14 +310517,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_012_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bb7e91fcea627f5608.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_012_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_012_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/ZA_012_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/bb7e91fcea627f5608.jpg",
+      "https://assets.siwasup.com/alpha_images/80bb18ed0537ff7368.jpg",
+      "https://assets.siwasup.com/alpha_images/d81939be25fb773e69.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ ไรส์ คอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 34.94 ตร.ม.",
     "specs": {
@@ -310552,11 +310552,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/08/VC_42_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9d181c7f42d0ced516.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/08/VC_42_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/VC_42_G02_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/VC_42_G02_P03.JPG"
+      "https://assets.siwasup.com/alpha_images/9d181c7f42d0ced516.jpg",
+      "https://assets.siwasup.com/alpha_images/cef8a8c3ab9c88175d.jpg",
+      "https://assets.siwasup.com/alpha_images/52dc2d1fa97a6077f6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น นี โอ พาร์ค\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 114 ตร.ว.\nพื้นที่ใช้สอย: 319.75 ตร.ม.",
     "specs": {
@@ -310584,11 +310584,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/05/VC_07_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1ac3a2db1b856ceb79.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/05/VC_07_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/VC_07_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/VC_07_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/1ac3a2db1b856ceb79.jpg",
+      "https://assets.siwasup.com/alpha_images/6aa89a5ca2141ff44d.jpg",
+      "https://assets.siwasup.com/alpha_images/cd62f6259e0f5e0416.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น หมู่บ้านเวิลด์วิลล่า\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 168 ตร.ว.\nพื้นที่ใช้สอย: 563 ตร.ม.",
     "specs": {
@@ -310614,11 +310614,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สีคิ้ว • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/VC_05_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/38d8d69cb8fcb39104.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/VC_05_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/VC_05_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/VC_05_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/38d8d69cb8fcb39104.jpg",
+      "https://assets.siwasup.com/alpha_images/22e2a436fec6365401.jpg",
+      "https://assets.siwasup.com/alpha_images/19f59b323fd48874d9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดินพร้อมสิ่งปลูกสร้าง อาคารโรงงาน 1 ชั้น\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.สีคิ้ว จ.นครราชสีมา\nเนื้อที่ดิน: 1234 ตร.ว.\nพื้นที่ใช้สอย: 3321.45 ตร.ม.",
     "specs": {
@@ -310644,11 +310644,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_165_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f6e507abc4b1975040.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_165_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_165_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_165_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/f6e507abc4b1975040.jpg",
+      "https://assets.siwasup.com/alpha_images/f41291eb8dd0e5271f.jpg",
+      "https://assets.siwasup.com/alpha_images/e1ec1c2bba4a85ee47.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 64 ตร.ม.",
     "specs": {
@@ -310674,11 +310674,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_161_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0433a6b66fd39830ad.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_161_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_161_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_161_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0433a6b66fd39830ad.jpg",
+      "https://assets.siwasup.com/alpha_images/72cb92c35a5edae6f3.jpg",
+      "https://assets.siwasup.com/alpha_images/3be70b77f8d6293966.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 1 ชั้น นิรันดร์ วิลเลจ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 23.8 ตร.ว.\nพื้นที่ใช้สอย: 89 ตร.ม.",
     "specs": {
@@ -310704,11 +310704,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_157_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/27e5149ee083fdbced.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_157_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_157_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_157_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/27e5149ee083fdbced.jpg",
+      "https://assets.siwasup.com/alpha_images/576828ae7126ba34b3.jpg",
+      "https://assets.siwasup.com/alpha_images/ac84e31c81cbe59a45.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น อีสเทิร์น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 68 ตร.ม.",
     "specs": {
@@ -310736,14 +310736,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_156_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e5c862579089e352d6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_156_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_156_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_156_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/e5c862579089e352d6.jpg",
+      "https://assets.siwasup.com/alpha_images/47af5257b2a3a50d81.jpg",
+      "https://assets.siwasup.com/alpha_images/c062c1d0ce0841f796.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น อีสเทิร์น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 68 ตร.ม.",
     "specs": {
@@ -310769,11 +310769,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_155_G01_P01-1115x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9c7744b6efaf4375e7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_155_G01_P01-1115x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_155_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_155_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/9c7744b6efaf4375e7.jpg",
+      "https://assets.siwasup.com/alpha_images/c2ee961ef1266501b0.jpg",
+      "https://assets.siwasup.com/alpha_images/3299f9976e894d0475.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น เชื่อมไมตรี\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 24 ตร.ว.\nพื้นที่ใช้สอย: 96 ตร.ม.",
     "specs": {
@@ -310799,11 +310799,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_150_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7179161cca45dc35d7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_150_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_150_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_150_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/7179161cca45dc35d7.jpg",
+      "https://assets.siwasup.com/alpha_images/24042f4ad6fb6648b9.jpg",
+      "https://assets.siwasup.com/alpha_images/cfa4b3821229e371cc.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น อีสเทิร์น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 67.2 ตร.ม.",
     "specs": {
@@ -310829,11 +310829,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_147_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b63ebed7d4ac040065.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_147_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_147_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_147_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/b63ebed7d4ac040065.jpg",
+      "https://assets.siwasup.com/alpha_images/adf2bec011aa0de948.jpg",
+      "https://assets.siwasup.com/alpha_images/94966b53ecbfe90c06.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น ฉัตรทองวิลล่า บ่อวิน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 18.7 ตร.ว.\nพื้นที่ใช้สอย: 64.8 ตร.ม.",
     "specs": {
@@ -310859,11 +310859,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_138_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1e4955a58b8c4e6f5e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_138_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_138_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_138_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/1e4955a58b8c4e6f5e.jpg",
+      "https://assets.siwasup.com/alpha_images/a845926f6b32ec94e8.jpg",
+      "https://assets.siwasup.com/alpha_images/357fc669d5ab1752a0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัยตึก 1 ชั้น เนื้อที่ 90 ตร.วา อ.บางละมุง จ.ชลบุรี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 90 ตร.ว.\nพื้นที่ใช้สอย: 161.75 ตร.ม.",
     "specs": {
@@ -310889,11 +310889,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_125_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e33358a35eb5756405.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_125_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_125_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_125_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/e33358a35eb5756405.jpg",
+      "https://assets.siwasup.com/alpha_images/4dbc46691df3544e9f.jpg",
+      "https://assets.siwasup.com/alpha_images/b48069d270d60f91ea.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 1 ชั้น บ้านบูรพา บ่อวิน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 25.5 ตร.ว.\nพื้นที่ใช้สอย: 84 ตร.ม.",
     "specs": {
@@ -310919,11 +310919,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_111_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a9c50703f1ca8181ad.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_111_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_111_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_111_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a9c50703f1ca8181ad.jpg",
+      "https://assets.siwasup.com/alpha_images/c19293f14fd6b545e9.jpg",
+      "https://assets.siwasup.com/alpha_images/68e3ac2bdaa3037089.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น สมาร์ทแลนด์ นิวสไตล์\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 16.5 ตร.ว.\nพื้นที่ใช้สอย: 112 ตร.ม.",
     "specs": {
@@ -310951,11 +310951,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_110_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c6a78547f85e62c2ec.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_110_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_110_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_110_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/c6a78547f85e62c2ec.jpg",
+      "https://assets.siwasup.com/alpha_images/01e46d18b3112df0a9.jpg",
+      "https://assets.siwasup.com/alpha_images/f4716fc951c732346a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 1 ชั้น เดอะเน็กซ์ทาวน์โฮม บึง2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 26.2 ตร.ว.\nพื้นที่ใช้สอย: 72.75 ตร.ม.",
     "specs": {
@@ -310981,11 +310981,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_108_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/01a7c536fca183cfe3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_108_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_108_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_108_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/01a7c536fca183cfe3.jpg",
+      "https://assets.siwasup.com/alpha_images/712fdc347dcb8ab208.jpg",
+      "https://assets.siwasup.com/alpha_images/e7a64d1a5ed7fd0702.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 1 ชั้น ชาญสมร\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 37.1 ตร.ว.\nพื้นที่ใช้สอย: 89.25 ตร.ม.",
     "specs": {
@@ -311013,11 +311013,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_101_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/795635a9879915d9b7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_101_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_101_G01_P02-1200x590.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_101_G01_P03-1200x590.jpg"
+      "https://assets.siwasup.com/alpha_images/795635a9879915d9b7.jpg",
+      "https://assets.siwasup.com/alpha_images/7b0d7f939fb3c08eb4.jpg",
+      "https://assets.siwasup.com/alpha_images/39be26d72a86aba475.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 1 ชั้น บูรพา (พันเสด็จใน)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 35.2 ตร.ว.\nพื้นที่ใช้สอย: 112.8 ตร.ม.",
     "specs": {
@@ -311045,11 +311045,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_087_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2c5ab110c6d8162c43.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_087_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_087_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_087_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/2c5ab110c6d8162c43.jpg",
+      "https://assets.siwasup.com/alpha_images/c50ffad2b7022d72d3.jpg",
+      "https://assets.siwasup.com/alpha_images/e944b65665e4a1c03e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น แฟมิลี่ ปาร์ค\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 140 ตร.ม.",
     "specs": {
@@ -311075,11 +311075,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สีคิ้ว • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_078_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/dcbd4502b490354a2f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_078_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_078_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_078_G01_P03-1109x800.jpg"
+      "https://assets.siwasup.com/alpha_images/dcbd4502b490354a2f.jpg",
+      "https://assets.siwasup.com/alpha_images/e1da84ce71f83d3397.jpg",
+      "https://assets.siwasup.com/alpha_images/ae6b32fa4c780a3c92.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.สีคิ้ว จ.นครราชสีมา\nเนื้อที่ดิน: 22.8 ตร.ว.\nพื้นที่ใช้สอย: 100 ตร.ม.",
     "specs": {
@@ -311107,11 +311107,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_060_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/6b2459ccba9d99f0a8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_060_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_060_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_060_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/6b2459ccba9d99f0a8.jpg",
+      "https://assets.siwasup.com/alpha_images/8ea8aa5619172b1f37.jpg",
+      "https://assets.siwasup.com/alpha_images/3bd6d87eeb5ccd1c26.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านสวนกษิรา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 96 ตร.ม.",
     "specs": {
@@ -311139,11 +311139,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_059_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f501fe10b98ded7ce4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_059_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_059_G01_P02-1200x590.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_059_G01_P03-1200x590.jpg"
+      "https://assets.siwasup.com/alpha_images/f501fe10b98ded7ce4.jpg",
+      "https://assets.siwasup.com/alpha_images/4262b57550dcc5b245.jpg",
+      "https://assets.siwasup.com/alpha_images/03a3ad817e6ce57e7a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น เทพประทานพร 10\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 22.5 ตร.ว.\nพื้นที่ใช้สอย: 157 ตร.ม.",
     "specs": {
@@ -311169,11 +311169,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_057_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1a66c5d4ea10dc2638.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_057_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_057_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_057_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/1a66c5d4ea10dc2638.jpg",
+      "https://assets.siwasup.com/alpha_images/bcf0451aaec41d9e8b.jpg",
+      "https://assets.siwasup.com/alpha_images/435da78b5155d356b4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น เอ มัสท์ (บ่อวิน)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 18.8 ตร.ว.\nพื้นที่ใช้สอย: 109.2 ตร.ม.",
     "specs": {
@@ -311199,11 +311199,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_055_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b9bd919e268a97f907.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_055_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_055_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_055_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/b9bd919e268a97f907.jpg",
+      "https://assets.siwasup.com/alpha_images/558243cff16c635015.jpg",
+      "https://assets.siwasup.com/alpha_images/3297eba1cc02b31e15.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านพักอาศัยตึก 1 ชั้น เนื้อที่ 40 ตร.วา อ.เมืองนครราชสีมา จ.นครราชสีมา อันธิยา(บ้านบุ-บ้านราษฎร์ประสงค์)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 40 ตร.ว.\nพื้นที่ใช้สอย: 104 ตร.ม.",
     "specs": {
@@ -311229,11 +311229,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_048_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/393b41e06cd92a9206.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_048_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_048_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_048_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/393b41e06cd92a9206.jpg",
+      "https://assets.siwasup.com/alpha_images/ef18adcef5c505c697.jpg",
+      "https://assets.siwasup.com/alpha_images/2d454f59727d6d552f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บูรพา บ่อวิน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 25.5 ตร.ว.\nพื้นที่ใช้สอย: 146.1 ตร.ม.",
     "specs": {
@@ -311259,14 +311259,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_041_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5a43f9adc5fd124a09.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_041_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_041_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_041_G01_P03.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/5a43f9adc5fd124a09.jpg",
+      "https://assets.siwasup.com/alpha_images/13d1e333d9b2fe1945.jpg",
+      "https://assets.siwasup.com/alpha_images/2406b703813aad683e.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 1 ชั้น สมาร์ทแลนด์ วิลเลจ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 54.8 ตร.ว.\nพื้นที่ใช้สอย: 70 ตร.ม.",
     "specs": {
@@ -311292,11 +311292,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_040_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/62f7976f5458b520bb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_040_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_040_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_040_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/62f7976f5458b520bb.jpg",
+      "https://assets.siwasup.com/alpha_images/e11462935ddf5a88dc.jpg",
+      "https://assets.siwasup.com/alpha_images/7cc08f595190cf249d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 1 ชั้น จักรไพศาล 18\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 45.5 ตร.ว.\nพื้นที่ใช้สอย: 92 ตร.ม.",
     "specs": {
@@ -311322,11 +311322,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_037_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/97383120e478877ab5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_037_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_037_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/TMB01_037_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/97383120e478877ab5.jpg",
+      "https://assets.siwasup.com/alpha_images/f32cd65c7fe78bd533.jpg",
+      "https://assets.siwasup.com/alpha_images/023d1b9b86e0f0e36d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านบูรพา บ่อวิน\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 29.8 ตร.ว.\nพื้นที่ใช้สอย: 140.4 ตร.ม.",
     "specs": {
@@ -311352,11 +311352,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_032_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/54f153a3f0139e5b55.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_032_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_032_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_032_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/54f153a3f0139e5b55.jpg",
+      "https://assets.siwasup.com/alpha_images/e02d07a4dc996b618a.jpg",
+      "https://assets.siwasup.com/alpha_images/eeca72126f94337188.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 1 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 50 ตร.ว.\nพื้นที่ใช้สอย: 99.6 ตร.ม.",
     "specs": {
@@ -311384,11 +311384,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_031_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3e441b898ba8b11eb1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_031_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_031_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_031_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/3e441b898ba8b11eb1.jpg",
+      "https://assets.siwasup.com/alpha_images/b4e91abdcf4367c2f3.jpg",
+      "https://assets.siwasup.com/alpha_images/e7ae63cf6c3c35dbe4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น โกลเด้นโฮม 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 27.4 ตร.ว.\nพื้นที่ใช้สอย: 118 ตร.ม.",
     "specs": {
@@ -311414,11 +311414,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_026_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bd952198d9811be452.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_026_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_026_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_026_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/bd952198d9811be452.jpg",
+      "https://assets.siwasup.com/alpha_images/e2624f2fc56e879ade.jpg",
+      "https://assets.siwasup.com/alpha_images/978a97176e99a1f651.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น เอช ลีฟวิ่ง สเปซ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 21.7 ตร.ว.\nพื้นที่ใช้สอย: 140 ตร.ม.",
     "specs": {
@@ -311444,11 +311444,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/TMB01_014_G01-_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/87e1f1aba60cb791c5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/TMB01_014_G01-_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/TMB01_014_G01_P01.png",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/TMB01_014_G01_S01-1062x800.png"
+      "https://assets.siwasup.com/alpha_images/87e1f1aba60cb791c5.jpg",
+      "https://assets.siwasup.com/alpha_images/e9052d1420115a7140.png",
+      "https://assets.siwasup.com/alpha_images/8db965c0b2e8cd6fbd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น นารา วิลล์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 58 ตร.ว.\nพื้นที่ใช้สอย: 102 ตร.ม.",
     "specs": {
@@ -311476,11 +311476,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_012_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2d5a1ddc5fb1e70abb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_012_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_012_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_012_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/2d5a1ddc5fb1e70abb.jpg",
+      "https://assets.siwasup.com/alpha_images/57f579dc7a255a0b21.jpg",
+      "https://assets.siwasup.com/alpha_images/f759c5734bbcd1dc5b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น เดอะ พราวด์ พัทยา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 26.3 ตร.ว.\nพื้นที่ใช้สอย: 173.25 ตร.ม.",
     "specs": {
@@ -311506,11 +311506,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_008_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9f15ef9fb935141b1d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_008_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_008_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/TMB01_008_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9f15ef9fb935141b1d.jpg",
+      "https://assets.siwasup.com/alpha_images/f49b92560d175c5dd6.jpg",
+      "https://assets.siwasup.com/alpha_images/f90abf4bcfbce13639.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น อภิชัยแลนด์ 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 70 ตร.ว.\nพื้นที่ใช้สอย: 101 ตร.ม.",
     "specs": {
@@ -311536,11 +311536,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/STA_037_G02_S1_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/9871e4a799931c2426.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/STA_037_G02_S1_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/STA_037_G02_S1_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/STA_037_G02_S1_P03.JPG"
+      "https://assets.siwasup.com/alpha_images/9871e4a799931c2426.jpg",
+      "https://assets.siwasup.com/alpha_images/3167fc5485a6331fdc.jpg",
+      "https://assets.siwasup.com/alpha_images/9b5eadba1ccf69427f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอสอาร์คอมเพล็กซ์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 663.38 ตร.ม.",
     "specs": {
@@ -311568,11 +311568,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0265_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/17ad9f20f49edec763.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0265_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0265_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0265_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/17ad9f20f49edec763.jpg",
+      "https://assets.siwasup.com/alpha_images/dda936800de9a58ea5.jpg",
+      "https://assets.siwasup.com/alpha_images/e6af0d154c9e22add4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 งาน 56 ตร.วา อ.เมืองนครราชสีมา จ.นครราชสีมา บ้านหนองปลิง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 156 ตร.ว.\nพื้นที่ใช้สอย: 413.7 ตร.ม.",
     "specs": {
@@ -311600,11 +311600,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0630_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0028e26b47a0067e79.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0630_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0630_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/L4_8_0630_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0028e26b47a0067e79.jpg",
+      "https://assets.siwasup.com/alpha_images/60905830841e931d56.jpg",
+      "https://assets.siwasup.com/alpha_images/7edb29b94f7c7a078d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ภัทรซิตี้ เพลส\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 33.46 ตร.ม.",
     "specs": {
@@ -311632,11 +311632,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองระยอง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0593_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b225313aba5d385848.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0593_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0593_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0593_G01_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/b225313aba5d385848.jpg",
+      "https://assets.siwasup.com/alpha_images/e9f4c7469577682dee.jpg",
+      "https://assets.siwasup.com/alpha_images/9e91288be92a1e52e1.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น แลนซีโอ คริป\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองระยอง จ.ระยอง\nเนื้อที่ดิน: 57.5 ตร.ว.\nพื้นที่ใช้สอย: 104.78 ตร.ม.",
     "specs": {
@@ -311664,11 +311664,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปลวกแดง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0584_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/7254a2b0286403a4fa.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0584_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0584_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0584_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/7254a2b0286403a4fa.jpg",
+      "https://assets.siwasup.com/alpha_images/43e2c41ae5acffbbe0.jpg",
+      "https://assets.siwasup.com/alpha_images/5bc8817271f52719e6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ไลโอ นอฟ (ระยอง – ปลวกแดง)\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ปลวกแดง จ.ระยอง\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 82.5 ตร.ม.",
     "specs": {
@@ -311696,14 +311696,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พร้าว • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0506_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4239b9813f32641aa5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0506_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0506_G01_P02-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_8_0506_G01_P03-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/4239b9813f32641aa5.jpg",
+      "https://assets.siwasup.com/alpha_images/c08b81e28c44a904fb.jpg",
+      "https://assets.siwasup.com/alpha_images/fb91d62f928e3205f7.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัยตึก 1 ชั้น เนื้อที่ 1 งาน 89.2 ตร.วา อ.พร้าว จ.เชียงใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พร้าว จ.เชียงใหม่\nเนื้อที่ดิน: 189.2 ตร.ว.\nพื้นที่ใช้สอย: 137.25 ตร.ม.",
     "specs": {
@@ -311731,11 +311731,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองภูเก็ต • ภูเก็ต",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0039_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ed199fe0a071fb2836.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0039_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0039_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_8_0039_G01_P03-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ed199fe0a071fb2836.jpg",
+      "https://assets.siwasup.com/alpha_images/4a0cadc8ebdb5f8ebf.jpg",
+      "https://assets.siwasup.com/alpha_images/cb38f4e22f7e2a3022.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองภูเก็ต จ.ภูเก็ต\nเนื้อที่ดิน: 62 ตร.ว.\nพื้นที่ใช้สอย: 678.6 ตร.ม.",
     "specs": {
@@ -311763,11 +311763,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0646_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4ef8fcd150dc94e162.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0646_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0646_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0646_G01_M01-581x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4ef8fcd150dc94e162.jpg",
+      "https://assets.siwasup.com/alpha_images/8b499ee0d59252a78d.jpg",
+      "https://assets.siwasup.com/alpha_images/7ce72241020e512fcb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เลอ เจ็น คอนโด อมตะนคร ชลบุรี\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.73 ตร.ม.",
     "specs": {
@@ -311795,11 +311795,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0642_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/417715be32e72420da.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0642_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0642_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0642_G01_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/417715be32e72420da.jpg",
+      "https://assets.siwasup.com/alpha_images/fdc4352238b9a7be3b.jpg",
+      "https://assets.siwasup.com/alpha_images/c68cb7abc25ae1df93.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 4 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 51 ตร.ว.\nพื้นที่ใช้สอย: 800 ตร.ม.",
     "specs": {
@@ -311827,11 +311827,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันกำแพง • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0441_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0dcbfdbfe4e8c3ba4f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0441_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0441_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0441_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0dcbfdbfe4e8c3ba4f.jpg",
+      "https://assets.siwasup.com/alpha_images/c9f417b85ef8de9361.jpg",
+      "https://assets.siwasup.com/alpha_images/edb26204288dff9ec7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น จำนวน 2 หลัง สันติ\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.สันกำแพง จ.เชียงใหม่\nเนื้อที่ดิน: 71.1 ตร.ว.\nพื้นที่ใช้สอย: 306 ตร.ม.",
     "specs": {
@@ -311859,11 +311859,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0080_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2449b3f7065b37fbf0.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0080_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0080_G01_P07-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_7_0080_G01_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/2449b3f7065b37fbf0.jpg",
+      "https://assets.siwasup.com/alpha_images/f0b165c146d74bd686.jpg",
+      "https://assets.siwasup.com/alpha_images/3fa15f004634c87fc6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัย 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 17 ตร.ว.\nพื้นที่ใช้สอย: 90 ตร.ม.",
     "specs": {
@@ -311891,11 +311891,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0035_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/48a61aa898c20d77c9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0035_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0035_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0035_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/48a61aa898c20d77c9.jpg",
+      "https://assets.siwasup.com/alpha_images/23d9e05b71ab2cbffe.jpg",
+      "https://assets.siwasup.com/alpha_images/17489910cda9bf9e33.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 ไร่ 2 งาน อ.เมืองชลบุรี จ.ชลบุรี\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 600 ตร.ว.\nพื้นที่ใช้สอย: 951.95 ตร.ม.",
     "specs": {
@@ -311923,11 +311923,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.โนนไทย • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0563_G01_P01-1200x720.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ab7de47037fe1a1938.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0563_G01_P01-1200x720.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0563_G01_P02-1200x680.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0563_G01_P03-1200x720.jpg"
+      "https://assets.siwasup.com/alpha_images/ab7de47037fe1a1938.jpg",
+      "https://assets.siwasup.com/alpha_images/3baafe08af28f4c9ac.jpg",
+      "https://assets.siwasup.com/alpha_images/706df51c0fc5138ec8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดิน 5 ไร่ อ.โนนไทย จ.นครราชสีมา\nประเภททรัพย์: ที่ดิน\nทำเลที่ตั้ง: อ.โนนไทย จ.นครราชสีมา\nเนื้อที่ดิน: 2000 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -311955,11 +311955,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองระยอง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0560_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d5b869f2906672f2a2.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0560_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0560_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0560_G01_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/d5b869f2906672f2a2.jpg",
+      "https://assets.siwasup.com/alpha_images/b0f98ae51f586237ff.jpg",
+      "https://assets.siwasup.com/alpha_images/3533e903dc071820e4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองระยอง จ.ระยอง\nเนื้อที่ดิน: 56.1 ตร.ว.\nพื้นที่ใช้สอย: 255 ตร.ม.",
     "specs": {
@@ -311987,11 +311987,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0282_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/426feb0fc9b102096d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0282_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0282_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_7_0282_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/426feb0fc9b102096d.jpg",
+      "https://assets.siwasup.com/alpha_images/6464fe7e5eab2bd86d.jpg",
+      "https://assets.siwasup.com/alpha_images/9193c81d615b94cbe3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 2 ชั้น จำนวน 4 คูหา ศิลากร กรีนวิลล์\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 96 ตร.ว.\nพื้นที่ใช้สอย: 576 ตร.ม.",
     "specs": {
@@ -312019,11 +312019,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0029_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/fbd0f15167312dfa75.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0029_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0029_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0029_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/fbd0f15167312dfa75.jpg",
+      "https://assets.siwasup.com/alpha_images/55379746d2a47b2c2e.jpg",
+      "https://assets.siwasup.com/alpha_images/1f73e664e1b50cd072.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 75 ตร.ว.\nพื้นที่ใช้สอย: 432 ตร.ม.",
     "specs": {
@@ -312049,11 +312049,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0295_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/1e46f4454dc781d16d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0295_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0295_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0295_G01_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/1e46f4454dc781d16d.jpg",
+      "https://assets.siwasup.com/alpha_images/4f1fd3c0a4534704b1.jpg",
+      "https://assets.siwasup.com/alpha_images/a2618c78bf1d05f68a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด ธนาบุรีเรสซิเด้นซ์ เอแอนด์บี\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 28.79 ตร.ม.",
     "specs": {
@@ -312081,9 +312081,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0272_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5e9f159a7db8a5c317.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0272_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/5e9f159a7db8a5c317.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น อยู่สบาย\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 50 ตร.ว.\nพื้นที่ใช้สอย: 57.6 ตร.ม.",
     "specs": {
@@ -312111,11 +312111,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองระยอง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/L4_6_0156_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/62c79820d3e0ac8d5b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_6_0156_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_6_0156_G02_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/L4_6_0156_G02_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/62c79820d3e0ac8d5b.jpg",
+      "https://assets.siwasup.com/alpha_images/3ef8713a6842eef11d.jpg",
+      "https://assets.siwasup.com/alpha_images/b2f7a5d51938c63a0f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองระยอง จ.ระยอง\nเนื้อที่ดิน: 17.4 ตร.ว.\nพื้นที่ใช้สอย: 151.56 ตร.ม.",
     "specs": {
@@ -312141,14 +312141,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองระยอง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0156_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/22d4540dc0b5d5fd31.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0156_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0156_G01_P02-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_6_0156_G01_M01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/22d4540dc0b5d5fd31.jpg",
+      "https://assets.siwasup.com/alpha_images/4fb8f4d0b1f727da10.jpg",
+      "https://assets.siwasup.com/alpha_images/1701ba627485a6f7e3.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองระยอง จ.ระยอง\nเนื้อที่ดิน: 19 ตร.ว.\nพื้นที่ใช้สอย: 169.56 ตร.ม.",
     "specs": {
@@ -312174,11 +312174,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0283_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/a2d0a1b3d8ed95b95e.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0283_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0283_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0283_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/a2d0a1b3d8ed95b95e.jpg",
+      "https://assets.siwasup.com/alpha_images/60bfe57916f2cf6f8b.jpg",
+      "https://assets.siwasup.com/alpha_images/60673deccb2d563f22.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 16 ตร.ว.\nพื้นที่ใช้สอย: 156 ตร.ม.",
     "specs": {
@@ -312206,11 +312206,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/11/L4_5_0257_G01_P01-960x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c591a95cfbda4c0a49.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_5_0257_G01_P01-960x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_5_0257_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_5_0257_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c591a95cfbda4c0a49.jpg",
+      "https://assets.siwasup.com/alpha_images/af4713812fb168e8dc.jpg",
+      "https://assets.siwasup.com/alpha_images/5790c15f61edfeb1ca.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ทาวน์เฮ้าส์ 2 ชั้น พรเทพการ์เด้นท์โฮม 7\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 18 ตร.ว.\nพื้นที่ใช้สอย: 136 ตร.ม.",
     "specs": {
@@ -312236,11 +312236,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พร้าว • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0202_G01_P01-964x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bd5512cfa1b49aa32b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0202_G01_P01-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0202_G01_P02-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0202_G01_P03-964x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bd5512cfa1b49aa32b.jpg",
+      "https://assets.siwasup.com/alpha_images/a170cc232ab328d770.jpg",
+      "https://assets.siwasup.com/alpha_images/454d677e716ae9cd2c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 1 ไร่ 2 งาน 41 ตร.วา อ.พร้าว จ.เชียงใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พร้าว จ.เชียงใหม่\nเนื้อที่ดิน: 641 ตร.ว.\nพื้นที่ใช้สอย: 925 ตร.ม.",
     "specs": {
@@ -312266,11 +312266,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไชยปราการ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0187_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/946c76a1d764b812e5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0187_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0187_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_5_0187_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/946c76a1d764b812e5.jpg",
+      "https://assets.siwasup.com/alpha_images/63174f76445dd82c56.jpg",
+      "https://assets.siwasup.com/alpha_images/206ef331857a5051c0.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 4 ไร่ 6 ตร.วา อ.ไชยปราการ จ.เชียงใหม่\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.ไชยปราการ จ.เชียงใหม่\nเนื้อที่ดิน: 1606 ตร.ว.\nพื้นที่ใช้สอย: 3766.75 ตร.ม.",
     "specs": {
@@ -312298,11 +312298,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันทราย • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0578_G01_C002_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cde156c97d9914385d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0578_G01_C002_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0578_G01_C002_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0578_G01_C002_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/cde156c97d9914385d.jpg",
+      "https://assets.siwasup.com/alpha_images/da67ebda1c56b8d642.jpg",
+      "https://assets.siwasup.com/alpha_images/46f38dfb56ff8f9ee9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัยตึก 1 ชั้น เนื้อที่ 1 งาน 12 ตร.วา อ.สันทราย จ.เชียงใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สันทราย จ.เชียงใหม่\nเนื้อที่ดิน: 112 ตร.ว.\nพื้นที่ใช้สอย: 149 ตร.ม.",
     "specs": {
@@ -312330,11 +312330,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0487_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/339cb27ebdddf1a19c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0487_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0487_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0487_G01_P03.JPG"
+      "https://assets.siwasup.com/alpha_images/339cb27ebdddf1a19c.jpg",
+      "https://assets.siwasup.com/alpha_images/56930882366d1f0aa5.jpg",
+      "https://assets.siwasup.com/alpha_images/f6a6189f319c7d12dc.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะไพร์ดพัทยา สาย 2\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 85.76 ตร.ม.",
     "specs": {
@@ -312362,11 +312362,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันกำแพง • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0653_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/068b6dc5da27e7af16.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0653_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0653_G01_P05.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0653_G01_P06.JPG"
+      "https://assets.siwasup.com/alpha_images/068b6dc5da27e7af16.jpg",
+      "https://assets.siwasup.com/alpha_images/8ae27f3b6035f7ab6f.jpg",
+      "https://assets.siwasup.com/alpha_images/fade8f2785ffc33fd9.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น เปี่ยมสุข พลาซ่า\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.สันกำแพง จ.เชียงใหม่\nเนื้อที่ดิน: 17.1 ตร.ว.\nพื้นที่ใช้สอย: 156 ตร.ม.",
     "specs": {
@@ -312394,14 +312394,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ครบุรี • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0273_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/60f42cae786642187b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0273_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0273_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_4_0273_G01_M01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/60f42cae786642187b.jpg",
+      "https://assets.siwasup.com/alpha_images/a1f4d15af1f9b9491e.jpg",
+      "https://assets.siwasup.com/alpha_images/aeefe5fb08affe7633.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านพักอาศัยครึ่งตึกครึ่งไม้ 2 ชั้นและบ้านพักอาศัยชั้นเดียว บ้านเฉลียงโคก\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ครบุรี จ.นครราชสีมา\nเนื้อที่ดิน: 154 ตร.ว.\nพื้นที่ใช้สอย: 322.44 ตร.ม.",
     "specs": {
@@ -312429,11 +312429,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0610_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/433c23f8617a709e68.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0610_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0610_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0610_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/433c23f8617a709e68.jpg",
+      "https://assets.siwasup.com/alpha_images/f219b795a15a4497b4.jpg",
+      "https://assets.siwasup.com/alpha_images/24a79cca262157ecd7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 1 ชั้น บ้านสวนกษิรา\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 80 ตร.ม.",
     "specs": {
@@ -312461,11 +312461,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0547_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/35e9057cd3188db470.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0547_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0547_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0547_G01_M01-767x800.jpg"
+      "https://assets.siwasup.com/alpha_images/35e9057cd3188db470.jpg",
+      "https://assets.siwasup.com/alpha_images/ae6257dc35cba4e148.jpg",
+      "https://assets.siwasup.com/alpha_images/93d0a166c8e5ae8caf.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 2 ชั้น เดอะ เน็กซ์ ทาวน์โฮม ศรีราชา\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 49.3 ตร.ว.\nพื้นที่ใช้สอย: 143.96 ตร.ม.",
     "specs": {
@@ -312491,10 +312491,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีเชียงใหม่ • หนองคาย",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/09/L4_3_0022_G01_P01-1200x800.png",
+    "main_image": "https://assets.siwasup.com/alpha_images/9bf152c054ac63067e.png",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/09/L4_3_0022_G01_P01-1200x800.png",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_3_0022_G01_M01-721x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9bf152c054ac63067e.png",
+      "https://assets.siwasup.com/alpha_images/e77850283f05b588e3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดินพร้อมสิ่งปลูกสร้าง โรงเรือนเลี้ยงสัตว์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีเชียงใหม่ จ.หนองคาย\nเนื้อที่ดิน: 4913 ตร.ว.\nพื้นที่ใช้สอย: 638 ตร.ม.",
     "specs": {
@@ -312522,11 +312522,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สัตหีบ • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0653_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9e94ea116955c2619f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0653_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0653_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0653_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9e94ea116955c2619f.jpg",
+      "https://assets.siwasup.com/alpha_images/7798f850993ab11da6.jpg",
+      "https://assets.siwasup.com/alpha_images/84e221b39526c17be4.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 1 ชั้น โชคชัย 3\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สัตหีบ จ.ชลบุรี\nเนื้อที่ดิน: 120 ตร.ว.\nพื้นที่ใช้สอย: 272.19 ตร.ม.",
     "specs": {
@@ -312554,14 +312554,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0608_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c6b8dcac9d4c9bb13a.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0608_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/L4_2_0608_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/L4_2_0608_G01_P03-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/c6b8dcac9d4c9bb13a.jpg",
+      "https://assets.siwasup.com/alpha_images/e93487b99af3d1ceb1.jpg",
+      "https://assets.siwasup.com/alpha_images/fee91c13bdc4649cae.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ลุมพินี คอนโดทาวน์ ชลบุรี-สุขุมวิท เฟส 2\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 21.4 ตร.ม.",
     "specs": {
@@ -312589,11 +312589,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0596_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/84f127014c85c38fcb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0596_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0596_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0596_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/84f127014c85c38fcb.jpg",
+      "https://assets.siwasup.com/alpha_images/e44038d14016198003.jpg",
+      "https://assets.siwasup.com/alpha_images/07fafa422d90f0fda5.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด สุขฤทัยคอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 31.4 ตร.ม.",
     "specs": {
@@ -312621,11 +312621,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/L4_2_0569_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d4a83d8d1787396b9b.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L4_2_0569_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L4_2_0569_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/L4_2_0569_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/d4a83d8d1787396b9b.jpg",
+      "https://assets.siwasup.com/alpha_images/ea95f259b7204182f6.jpg",
+      "https://assets.siwasup.com/alpha_images/198485039940c4c4cd.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 2 ชั้นพร้อมชั้นลอย และ ทาวน์เฮ้าส์ 2 ชั้น บ้านเกาะราษฎร์สามัคคี\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 39.8 ตร.ว.\nพื้นที่ใช้สอย: 272 ตร.ม.",
     "specs": {
@@ -312653,11 +312653,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0396_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/986aa7bf8df4dbbee9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0396_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0396_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0396_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/986aa7bf8df4dbbee9.jpg",
+      "https://assets.siwasup.com/alpha_images/ec0b9e15a88d95b479.jpg",
+      "https://assets.siwasup.com/alpha_images/fddb9f43744f47a58d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น เดอะ เมาท์เท่น วิลเลจ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 79.2 ตร.ว.\nพื้นที่ใช้สอย: 237 ตร.ม.",
     "specs": {
@@ -312685,11 +312685,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0153_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/8ae6bc9375a9ee7fdf.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0153_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_2_0153_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2026/11/L4_2_0153_G01_P03-960x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8ae6bc9375a9ee7fdf.jpg",
+      "https://assets.siwasup.com/alpha_images/ea0157650494bac556.jpg",
+      "https://assets.siwasup.com/alpha_images/86b774817b2e06d6da.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น กุลพันธ์วิลล์ 5\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 105.4 ตร.ว.\nพื้นที่ใช้สอย: 487.37 ตร.ม.",
     "specs": {
@@ -312717,11 +312717,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0665_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/ec61315c3101c1e838.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0665_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0665_G01_P02-1110x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0665_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/ec61315c3101c1e838.jpg",
+      "https://assets.siwasup.com/alpha_images/abeb0c457e4fc604db.jpg",
+      "https://assets.siwasup.com/alpha_images/62cba4ad2d59c15417.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 55 ตร.ว.\nพื้นที่ใช้สอย: 277 ตร.ม.",
     "specs": {
@@ -312749,11 +312749,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.แม่อาย • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0659_G02_P01-964x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9c2c562243d247ce5f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0659_G02_P01-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0659_G02_P02-964x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/L4_1_0659_G02_M01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9c2c562243d247ce5f.jpg",
+      "https://assets.siwasup.com/alpha_images/f1fc345353baeadfa6.jpg",
+      "https://assets.siwasup.com/alpha_images/b6b1aa34cd05aaf6b6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ที่ดิน 4 ไร่ 2 งาน 51.3 ตร.วา อ.แม่อาย จ.เชียงใหม่ แม่ฮ่าง\nประเภททรัพย์: ที่ดิน\nทำเลที่ตั้ง: อ.แม่อาย จ.เชียงใหม่\nเนื้อที่ดิน: 1851.3 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -312781,11 +312781,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.แม่อาย • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0659_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/304b769a0db9dc1685.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0659_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0659_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0659_G01_M01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/304b769a0db9dc1685.jpg",
+      "https://assets.siwasup.com/alpha_images/b5c5eace9f431ef463.jpg",
+      "https://assets.siwasup.com/alpha_images/a39d7d6802b1b1cf3d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 3 งาน 73.5 ตร.วา อ.แม่อาย จ.เชียงใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.แม่อาย จ.เชียงใหม่\nเนื้อที่ดิน: 373.5 ตร.ว.\nพื้นที่ใช้สอย: 86 ตร.ม.",
     "specs": {
@@ -312813,11 +312813,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันป่าตอง • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0656_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c91661ab96ce30daa6.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0656_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0656_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0656_G01_M01-1148x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c91661ab96ce30daa6.jpg",
+      "https://assets.siwasup.com/alpha_images/a4e28aed1770c8c317.jpg",
+      "https://assets.siwasup.com/alpha_images/829c2d0f514fb1122a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 1 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สันป่าตอง จ.เชียงใหม่\nเนื้อที่ดิน: 100 ตร.ว.\nพื้นที่ใช้สอย: 142.1 ตร.ม.",
     "specs": {
@@ -312845,11 +312845,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองเชียงใหม่ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0623_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/abd938dd23fb605560.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0623_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0623_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0623_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/abd938dd23fb605560.jpg",
+      "https://assets.siwasup.com/alpha_images/a551d8d915a77d8685.jpg",
+      "https://assets.siwasup.com/alpha_images/d2333897b7c661f44a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น หมู่บ้านชลดาล้านนาไลฟ์ (ม.วงศ์สว่างล้านนาวิลล์)\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองเชียงใหม่ จ.เชียงใหม่\nเนื้อที่ดิน: 116 ตร.ว.\nพื้นที่ใช้สอย: 373 ตร.ม.",
     "specs": {
@@ -312877,11 +312877,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0579_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/42ddad1cd8cdbbf3cb.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0579_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0579_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0579_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/42ddad1cd8cdbbf3cb.jpg",
+      "https://assets.siwasup.com/alpha_images/a26d01370161708e3a.jpg",
+      "https://assets.siwasup.com/alpha_images/ecf08638026e4ea6d3.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 92 ตร.ว.\nพื้นที่ใช้สอย: 464 ตร.ม.",
     "specs": {
@@ -312909,11 +312909,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0568_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8b9dcf10ec76d05af1.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0568_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0568_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0568_G01_M01.jpg"
+      "https://assets.siwasup.com/alpha_images/8b9dcf10ec76d05af1.jpg",
+      "https://assets.siwasup.com/alpha_images/0f6f0ca302c01c8bf5.jpg",
+      "https://assets.siwasup.com/alpha_images/e69a12b6d29603be1a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 3 ชั้น ตลาดอ่าวอุดม\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 21.7 ตร.ว.\nพื้นที่ใช้สอย: 164 ตร.ม.",
     "specs": {
@@ -312941,11 +312941,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองระยอง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0552_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0b4d2e36b9c4021630.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0552_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0552_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0552_G01_M01-705x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0b4d2e36b9c4021630.jpg",
+      "https://assets.siwasup.com/alpha_images/d8bb6f1e6d53070aa5.jpg",
+      "https://assets.siwasup.com/alpha_images/e40f3e273849502033.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น ดิ ไอโคนิค\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองระยอง จ.ระยอง\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 120.9 ตร.ม.",
     "specs": {
@@ -312973,11 +312973,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปลวกแดง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0465_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/abb5101908311138a5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0465_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0465_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/L4_1_0465_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/abb5101908311138a5.jpg",
+      "https://assets.siwasup.com/alpha_images/3267ef99859e273cec.jpg",
+      "https://assets.siwasup.com/alpha_images/c4853c8f720107afb2.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | อาคารพาณิชย์ 2 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ปลวกแดง จ.ระยอง\nเนื้อที่ดิน: 20.8 ตร.ว.\nพื้นที่ใช้สอย: 131.2 ตร.ม.",
     "specs": {
@@ -313003,11 +313003,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_8_005_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b97b6b5e002ecc9c6d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_8_005_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_8_005_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_8_005_G01_S01-1200x603.jpg"
+      "https://assets.siwasup.com/alpha_images/b97b6b5e002ecc9c6d.jpg",
+      "https://assets.siwasup.com/alpha_images/a13243a4deebdd687a.jpg",
+      "https://assets.siwasup.com/alpha_images/718fa1fc4730c518f8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด ไนท์บริดจ์ ดิ โอเชี่ยน ศรีราชา\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: -\nพื้นที่ใช้สอย: 56.69 ตร.ม.",
     "specs": {
@@ -313033,11 +313033,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พนัสนิคม • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_076_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/cd2abb8082ba56d8a3.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_076_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_076_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_2_076_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/cd2abb8082ba56d8a3.jpg",
+      "https://assets.siwasup.com/alpha_images/086ef789ca969e54ba.jpg",
+      "https://assets.siwasup.com/alpha_images/43d70bcac5cfa6d918.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 1 ชั้น กานต์สินี ซิตี้ 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.พนัสนิคม จ.ชลบุรี\nเนื้อที่ดิน: 59.2 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -313063,10 +313063,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_069_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/889c432001ccdc5b9c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_069_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB04_2_069_G01_P02.jpg"
+      "https://assets.siwasup.com/alpha_images/889c432001ccdc5b9c.jpg",
+      "https://assets.siwasup.com/alpha_images/c57719da3cafb16b0a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด จี คอนโด เฟส 1\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 43.12 ตร.ม.",
     "specs": {
@@ -313094,11 +313094,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_019_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3ff4e5b5c5391a08b8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_2_019_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_2_019_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_2_019_G02_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3ff4e5b5c5391a08b8.jpg",
+      "https://assets.siwasup.com/alpha_images/14fdfd47ae0b8b0879.jpg",
+      "https://assets.siwasup.com/alpha_images/aa968dbc039e6a18d7.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะเซนจ์ รีแลกซ์ คอนโด\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 95.23 ตร.ม.",
     "specs": {
@@ -313126,11 +313126,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_094_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e05e639aa2ab7b7f18.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_094_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_094_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB04_1_094_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/e05e639aa2ab7b7f18.jpg",
+      "https://assets.siwasup.com/alpha_images/a8062cfa726e7631c9.jpg",
+      "https://assets.siwasup.com/alpha_images/82e7e3efa23f75c42d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น บ้านสกายวิลล์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 61 ตร.ว.\nพื้นที่ใช้สอย: 93.8 ตร.ม.",
     "specs": {
@@ -313156,10 +313156,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_1_065_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/76bce27deecce445f2.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_1_065_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_1_065_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/76bce27deecce445f2.jpg",
+      "https://assets.siwasup.com/alpha_images/b8b2126023f82ea212.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด คีน ศรีราชา\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 35.05 ตร.ม.",
     "specs": {
@@ -313187,10 +313187,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_062_G01_P01-1108x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b6d33d250880437614.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_062_G01_P01-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB04_1_062_G01_P02-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b6d33d250880437614.jpg",
+      "https://assets.siwasup.com/alpha_images/9388a465cd082ddfa6.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น บ้านสวนบางละมุง 4\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 22.8 ตร.ว.\nพื้นที่ใช้สอย: 120.3 ตร.ม.",
     "specs": {
@@ -313218,9 +313218,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.พานทอง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_047_G01_P01-988x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2facd4ddc0b9409c20.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB04_1_047_G01_P01-988x800.jpg"
+      "https://assets.siwasup.com/alpha_images/2facd4ddc0b9409c20.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น กษิราวิลล์ อมตะ-หนองตำลึง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.พานทอง จ.ชลบุรี\nเนื้อที่ดิน: 58.1 ตร.ว.\nพื้นที่ใช้สอย: 116.65 ตร.ม.",
     "specs": {
@@ -313246,11 +313246,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_1_033_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9dddc39ef154089bf7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB04_1_033_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_033_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB04_1_033_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9dddc39ef154089bf7.jpg",
+      "https://assets.siwasup.com/alpha_images/911bcfd8a783871576.jpg",
+      "https://assets.siwasup.com/alpha_images/03ad1b126e69f0bc35.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น ธาดาทาวน์ ออร่า ศรีราชา หนองค้อ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 54.8 ตร.ว.\nพื้นที่ใช้สอย: 181.47 ตร.ม.",
     "specs": {
@@ -313278,10 +313278,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บ้านบึง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/01/KB02_4_134_G02_S1_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9462f239cbd982f5ce.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB02_4_134_G02_S1_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/01/KB02_4_134_G02_S1_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9462f239cbd982f5ce.jpg",
+      "https://assets.siwasup.com/alpha_images/4dcd9c977f3894af8e.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพักอาศัย 1 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บ้านบึง จ.ชลบุรี\nเนื้อที่ดิน: 88 ตร.ว.\nพื้นที่ใช้สอย: 300 ตร.ม.",
     "specs": {
@@ -313309,11 +313309,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สูงเนิน • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/12/KB02_4_127_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/86d0e292b564e2a282.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB02_4_127_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB02_4_127_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB02_4_127_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/86d0e292b564e2a282.jpg",
+      "https://assets.siwasup.com/alpha_images/ddd394ae98f5ab5c5d.jpg",
+      "https://assets.siwasup.com/alpha_images/016d14cdc2b8cee99d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น มีสุข วิลเลจ\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สูงเนิน จ.นครราชสีมา\nเนื้อที่ดิน: 48 ตร.ว.\nพื้นที่ใช้สอย: 110.25 ตร.ม.",
     "specs": {
@@ -313341,13 +313341,13 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_115_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8712c6a5b8ed780e86.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_115_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_115_G01_S01-1141x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/8712c6a5b8ed780e86.jpg",
+      "https://assets.siwasup.com/alpha_images/086c98e8fff7b446dd.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น เศรษฐีในฝัน\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 32 ตร.ว.\nพื้นที่ใช้สอย: 110 ตร.ม.",
     "specs": {
@@ -313373,11 +313373,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองระยอง • ระยอง",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_032_G01_P01-1070x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ea433ed5c107b689a9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_032_G01_P01-1070x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_032_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_032_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ea433ed5c107b689a9.jpg",
+      "https://assets.siwasup.com/alpha_images/5f48783f0d5ffe1e06.jpg",
+      "https://assets.siwasup.com/alpha_images/ea7c04a9c5ae4aff98.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองระยอง จ.ระยอง\nเนื้อที่ดิน: 27.4 ตร.ว.\nพื้นที่ใช้สอย: 393.75 ตร.ม.",
     "specs": {
@@ -313403,9 +313403,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_023_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c136a5cf0b44ff5e7f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_023_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/c136a5cf0b44ff5e7f.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 2 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 20 ตร.ว.\nพื้นที่ใช้สอย: 96 ตร.ม.",
     "specs": {
@@ -313433,10 +313433,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_010_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/d74c89295e31c9087d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_010_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_010_G01_S01-1121x800.jpg"
+      "https://assets.siwasup.com/alpha_images/d74c89295e31c9087d.jpg",
+      "https://assets.siwasup.com/alpha_images/c98602e25177e59f79.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 1 ชั้น สากรวิลล่า\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 26.2 ตร.ว.\nพื้นที่ใช้สอย: 99.57 ตร.ม.",
     "specs": {
@@ -313464,11 +313464,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เวียงแหง • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/34a6b08f440b751b31.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G02_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_005_G02_S01-1004x800.jpg"
+      "https://assets.siwasup.com/alpha_images/34a6b08f440b751b31.jpg",
+      "https://assets.siwasup.com/alpha_images/1aa539ad5485fdbf01.jpg",
+      "https://assets.siwasup.com/alpha_images/a415eb379a4f1d8bcb.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 ไร่ 41 ตร.วา อ.เวียงแหง จ.เชียงใหม่\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.เวียงแหง จ.เชียงใหม่\nเนื้อที่ดิน: 841 ตร.ว.\nพื้นที่ใช้สอย: 702.25 ตร.ม.",
     "specs": {
@@ -313494,10 +313494,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_177_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/850cbd2b1b69a6f2fc.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_177_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_177_G01_S01-766x800.jpg"
+      "https://assets.siwasup.com/alpha_images/850cbd2b1b69a6f2fc.jpg",
+      "https://assets.siwasup.com/alpha_images/f80f5a6a6ae2c4a376.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น ดิไอวี่ เอ็มเพอเรอร์\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 52.5 ตร.ว.\nพื้นที่ใช้สอย: 140.45 ตร.ม.",
     "specs": {
@@ -313525,11 +313525,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_104_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4ae44e134db7223cb9.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_104_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_104_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_104_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4ae44e134db7223cb9.jpg",
+      "https://assets.siwasup.com/alpha_images/bcab22e226cc0cf6e4.jpg",
+      "https://assets.siwasup.com/alpha_images/b375e375a6959c9f71.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ทาวน์เฮ้าส์ 2 ชั้น สิริภัสสร วิลเลจ 2\nประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 22 ตร.ว.\nพื้นที่ใช้สอย: 132 ตร.ม.",
     "specs": {
@@ -313555,10 +313555,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ดอยสะเก็ด • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB02_4_095_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/3c331191ea39a06708.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB02_4_095_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB02_4_095_G01_P02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/3c331191ea39a06708.jpg",
+      "https://assets.siwasup.com/alpha_images/4ab4aae4aa0dfaa1e8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น อรสิริน 6\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ดอยสะเก็ด จ.เชียงใหม่\nเนื้อที่ดิน: 84.2 ตร.ว.\nพื้นที่ใช้สอย: 251.75 ตร.ม.",
     "specs": {
@@ -313586,11 +313586,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันกำแพง • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_087_G01_P01.JPG",
+    "main_image": "https://assets.siwasup.com/alpha_images/30e3ec51bbb7b5fa4c.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_087_G01_P01.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB02_4_087_G01_P02.JPG",
-      "https://alphacapamc.com/wp-content/uploads/2026/10/KB02_4_087_G01_P03.jpg"
+      "https://assets.siwasup.com/alpha_images/30e3ec51bbb7b5fa4c.jpg",
+      "https://assets.siwasup.com/alpha_images/7fd306d576f78f6820.jpg",
+      "https://assets.siwasup.com/alpha_images/e0b59efbdbe6c931c8.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น โฮมอินทาวน์ 2\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สันกำแพง จ.เชียงใหม่\nเนื้อที่ดิน: 88 ตร.ว.\nพื้นที่ใช้สอย: 172.75 ตร.ม.",
     "specs": {
@@ -313616,11 +313616,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_163_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/0a882f69918a6a13e4.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_163_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_2_163_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/05/KB01_2_163_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/0a882f69918a6a13e4.jpg",
+      "https://assets.siwasup.com/alpha_images/d1c9787acbb98f737c.jpg",
+      "https://assets.siwasup.com/alpha_images/8290f54edf3252d21a.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 79 ตร.ว.\nพื้นที่ใช้สอย: 120 ตร.ม.",
     "specs": {
@@ -313648,10 +313648,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_162_G01_P01-785x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bc22ebe23eda0d8398.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_162_G01_P01-785x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_162_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bc22ebe23eda0d8398.jpg",
+      "https://assets.siwasup.com/alpha_images/e8a9af5c6a9bf56571.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด นอตติ้ง ฮิลล์ แหลมฉบัง-ศรีราชา\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 46.92 ตร.ม.",
     "specs": {
@@ -313677,11 +313677,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางปะกง • ฉะเชิงเทรา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_159_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/303a1afad139d296cd.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_159_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_159_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_159_G01_P03-960x800.jpg"
+      "https://assets.siwasup.com/alpha_images/303a1afad139d296cd.jpg",
+      "https://assets.siwasup.com/alpha_images/7a864c6772d27bb589.jpg",
+      "https://assets.siwasup.com/alpha_images/4c438e9760e21b6aee.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 1 ชั้น เอ็ม วิลเลจ บางปะกง\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.บางปะกง จ.ฉะเชิงเทรา\nเนื้อที่ดิน: 56.1 ตร.ว.\nพื้นที่ใช้สอย: 114.6 ตร.ม.",
     "specs": {
@@ -313709,11 +313709,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_157_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/5dd6ea427bdf34135f.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_157_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB01_2_157_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/KB01_2_157_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/5dd6ea427bdf34135f.jpg",
+      "https://assets.siwasup.com/alpha_images/aedddf9d120f519997.jpg",
+      "https://assets.siwasup.com/alpha_images/fda86a4fc764577422.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านแฝด 2 ชั้น โฮมทาวน์ ศรีราชา\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 46 ตร.ว.\nพื้นที่ใช้สอย: 197.75 ตร.ม.",
     "specs": {
@@ -313741,11 +313741,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_1_003_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/bf4ebd0360a8371936.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_1_003_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_1_003_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB04_1_003_G01_S01-937x800.jpg"
+      "https://assets.siwasup.com/alpha_images/bf4ebd0360a8371936.jpg",
+      "https://assets.siwasup.com/alpha_images/aad3a55c1e67bb2064.jpg",
+      "https://assets.siwasup.com/alpha_images/68479aa9f0bc286f2c.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 100 ตร.ว.\nพื้นที่ใช้สอย: 422.75 ตร.ม.",
     "specs": {
@@ -313771,9 +313771,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บางละมุง • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_144_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/179c0663f1d9845d64.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_144_G01_P01.jpg"
+      "https://assets.siwasup.com/alpha_images/179c0663f1d9845d64.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เอ็กซ์ซีด ทุ่งกราด คอนโดมิเนียม เอฟ\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.บางละมุง จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 39.98 ตร.ม.",
     "specs": {
@@ -313799,11 +313799,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บ้านโพธิ์ • ฉะเชิงเทรา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_124_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/edb0e3fc58ed05c902.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_124_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_124_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_124_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/edb0e3fc58ed05c902.jpg",
+      "https://assets.siwasup.com/alpha_images/d7f99c4d4496b5d425.jpg",
+      "https://assets.siwasup.com/alpha_images/be1339495f95bc028b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น เจ.เอส.พี.ซิตี้\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บ้านโพธิ์ จ.ฉะเชิงเทรา\nเนื้อที่ดิน: 25 ตร.ว.\nพื้นที่ใช้สอย: 200 ตร.ม.",
     "specs": {
@@ -313831,11 +313831,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สัตหีบ • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_103_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/2f2e80d0ab4ae73cea.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_103_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/12/KB01_2_103_G01_P05-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/12/KB01_2_103_G01_P06.jpg"
+      "https://assets.siwasup.com/alpha_images/2f2e80d0ab4ae73cea.jpg",
+      "https://assets.siwasup.com/alpha_images/39cb778bfc7ee709f9.jpg",
+      "https://assets.siwasup.com/alpha_images/07d003d9595aeac796.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เวเนเชี่ยน ซิกเนเจอร์ ดอนโด รีสอร์ท พัทยา\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.สัตหีบ จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 32.09 ตร.ม.",
     "specs": {
@@ -313863,11 +313863,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_082_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/b92979095636a165d2.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_082_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_082_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_082_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/b92979095636a165d2.jpg",
+      "https://assets.siwasup.com/alpha_images/528c6b681f8b19cbef.jpg",
+      "https://assets.siwasup.com/alpha_images/5758cd95a6d4a4811b.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 2 ไร่ 18 ตร.วา อ.เมืองชลบุรี จ.ชลบุรี\nประเภททรัพย์: โกดัง\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 818 ตร.ว.\nพื้นที่ใช้สอย: 906.45 ตร.ม.",
     "specs": {
@@ -313893,11 +313893,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันทราย • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_081_G01_P01-1155x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/60a3d5a11193ed5718.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_081_G01_P01-1155x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_081_G01_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_081_G01_S02-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/60a3d5a11193ed5718.jpg",
+      "https://assets.siwasup.com/alpha_images/51b1c42047694a7083.jpg",
+      "https://assets.siwasup.com/alpha_images/1f4b6c399dae4127c2.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น ฟิฟธ์อเวนิว แม่จ๊อก เชียงใหม่\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.สันทราย จ.เชียงใหม่\nเนื้อที่ดิน: 20.6 ตร.ว.\nพื้นที่ใช้สอย: 200 ตร.ม.",
     "specs": {
@@ -313925,11 +313925,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.บัวใหญ่ • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_077_S1_P01-812x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/4972905643ee8fe674.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_077_S1_P01-812x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/12/KB01_2_077_S1_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_077_S1_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/4972905643ee8fe674.jpg",
+      "https://assets.siwasup.com/alpha_images/150007441eb6b831b1.jpg",
+      "https://assets.siwasup.com/alpha_images/b954fe3695aec6c4ba.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3 ชั้น\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.บัวใหญ่ จ.นครราชสีมา\nเนื้อที่ดิน: 15 ตร.ว.\nพื้นที่ใช้สอย: 144 ตร.ม.",
     "specs": {
@@ -313957,9 +313957,9 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองนครราชสีมา • นครราชสีมา",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_071_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/8e3a9a2d3c95603e34.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/02/KB01_2_071_G02_P01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/8e3a9a2d3c95603e34.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: อาคารพาณิชย์ 3.5 ชั้น จำนวน 2 คูหา โบ๊เบ๊ มาร์เก็ต\nประเภททรัพย์: อาคารพาณิชย์\nทำเลที่ตั้ง: อ.เมืองนครราชสีมา จ.นครราชสีมา\nเนื้อที่ดิน: 36 ตร.ว.\nพื้นที่ใช้สอย: 344 ตร.ม.",
     "specs": {
@@ -313987,10 +313987,10 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_064_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/f3132963e385041970.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_064_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_064_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/f3132963e385041970.jpg",
+      "https://assets.siwasup.com/alpha_images/8aa6170f2b39e1d641.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านเดี่ยว 2 ชั้น แกรนด์ชล เลค แอนด์ การ์เด้น\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.เมืองชลบุรี จ.ชลบุรี\nเนื้อที่ดิน: 113.6 ตร.ว.\nพื้นที่ใช้สอย: 245.15 ตร.ม.",
     "specs": {
@@ -314016,11 +314016,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G02_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/691d5d43073a16e4a8.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G02_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G02_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G02_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/691d5d43073a16e4a8.jpg",
+      "https://assets.siwasup.com/alpha_images/d63e2c5d3202add002.jpg",
+      "https://assets.siwasup.com/alpha_images/7a800dbdc799316300.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แหลมฉบังทาวเวอร์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 61 ตร.ม.",
     "specs": {
@@ -314046,11 +314046,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/79ab93e4e9a2290568.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G01_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_044_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/79ab93e4e9a2290568.jpg",
+      "https://assets.siwasup.com/alpha_images/aa5c04a2cfb1f0618c.jpg",
+      "https://assets.siwasup.com/alpha_images/076bd02c0981a07631.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด แหลมฉบังทาวเวอร์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.ศรีราชา จ.ชลบุรี\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 61 ตร.ม.",
     "specs": {
@@ -314078,11 +314078,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.เมืองภูเก็ต • ภูเก็ต",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_042_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/86b041761324d757e7.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_042_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_042_G01_P02-1108x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_042_G01_P03-1108x800.jpg"
+      "https://assets.siwasup.com/alpha_images/86b041761324d757e7.jpg",
+      "https://assets.siwasup.com/alpha_images/1f8eebfe288aed63bf.jpg",
+      "https://assets.siwasup.com/alpha_images/45ec8a98e0fd1f983d.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ห้องชุด เดอะ ปาล์ม เรซิเด้นท์\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.เมืองภูเก็ต จ.ภูเก็ต\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 67.04 ตร.ม.",
     "specs": {
@@ -314110,11 +314110,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไชยปราการ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G04_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/c83eabb0412dbb5835.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G04_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_020_G04_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/04/KB01_2_020_G04_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/c83eabb0412dbb5835.jpg",
+      "https://assets.siwasup.com/alpha_images/61437a91b897b6a66e.jpg",
+      "https://assets.siwasup.com/alpha_images/bb5562217951eeee39.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดิน 2 ไร่ อ.ไชยปราการ จ.เชียงใหม่\nประเภททรัพย์: ที่ดิน\nทำเลที่ตั้ง: อ.ไชยปราการ จ.เชียงใหม่\nเนื้อที่ดิน: 800 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -314142,14 +314142,14 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไชยปราการ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G02_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/e650bf3030c544b7bf.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G02_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G02_S01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G02_S02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/6th_Ad_june_desktop-banner.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Banner-for-website_desktop-1-1.png",
-      "https://alphacapamc.com/wp-content/uploads/2026/07/Resize_2000x845-1.png"
+      "https://assets.siwasup.com/alpha_images/e650bf3030c544b7bf.jpg",
+      "https://assets.siwasup.com/alpha_images/9747e43620a97ecdaf.jpg",
+      "https://assets.siwasup.com/alpha_images/1ba6b7fbb3bc950a70.jpg",
+      "https://assets.siwasup.com/alpha_images/362ebdeade7ad58df2.png",
+      "https://assets.siwasup.com/alpha_images/7aaea82afd91aea3e2.png",
+      "https://assets.siwasup.com/alpha_images/d84c7512f03f536afd.png"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดิน 1 ไร่ 1 งาน อ.ไชยปราการ จ.เชียงใหม่\nประเภททรัพย์: ที่ดิน\nทำเลที่ตั้ง: อ.ไชยปราการ จ.เชียงใหม่\nเนื้อที่ดิน: 500 ตร.ว.\nพื้นที่ใช้สอย: 0 ตร.ม.",
     "specs": {
@@ -314177,11 +314177,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ไชยปราการ • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G01_P01-1200x558.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/68c9f08a3847736aac.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G01_P01-1200x558.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/08/KB01_2_020_G01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_020_G01_S01.jpg"
+      "https://assets.siwasup.com/alpha_images/68c9f08a3847736aac.jpg",
+      "https://assets.siwasup.com/alpha_images/5c8ef2cda217b508dd.jpg",
+      "https://assets.siwasup.com/alpha_images/b97971a896e0ad23ef.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 4 ไร่ 23.7 ตร.วา อ.ไชยปราการ จ.เชียงใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ไชยปราการ จ.เชียงใหม่\nเนื้อที่ดิน: 1623.7 ตร.ว.\nพื้นที่ใช้สอย: 872.25 ตร.ม.",
     "specs": {
@@ -314209,11 +314209,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สันป่าตอง • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_001_G01_P01-1200x800.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/842610e09ac76bf853.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_001_G01_P01-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_001_G01_P02-1200x800.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_001_G01_P03-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/842610e09ac76bf853.jpg",
+      "https://assets.siwasup.com/alpha_images/45aae9cb4665e386f6.jpg",
+      "https://assets.siwasup.com/alpha_images/ccc539a3f5838393ca.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 3 ไร่ 2 งาน 96.3 ตร.วา อ.สันป่าตอง จ.เชียงใหม่\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.สันป่าตอง จ.เชียงใหม่\nเนื้อที่ดิน: 1496.3 ตร.ว.\nพื้นที่ใช้สอย: 780.75 ตร.ม.",
     "specs": {
@@ -314241,11 +314241,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.สารภี • เชียงใหม่",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/BYB_05_G01_C003_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/ea050383c285a1522d.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYB_05_G01_C003_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYB_05_G01_C003_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/BYB_05_G01_C003_M01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/ea050383c285a1522d.jpg",
+      "https://assets.siwasup.com/alpha_images/b48f5b29e1ad96cddb.jpg",
+      "https://assets.siwasup.com/alpha_images/1e8e80364b15c7df24.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ดีลส่งท้ายปี | ห้องชุด 103 เซ็นทรัลคอนโดมิเนียม\nประเภททรัพย์: คอนโดมีเนียม\nทำเลที่ตั้ง: อ.สารภี จ.เชียงใหม่\nเนื้อที่ดิน: 0 ตร.ว.\nพื้นที่ใช้สอย: 226.51 ตร.ม.",
     "specs": {
@@ -319803,11 +319803,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.โพธาราม • ราชบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2026/03/KB02_4_144_G01_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/9eb8c80c0b15bd7713.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB02_4_144_G01_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB02_4_144_G01__P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2026/03/KB02_4_144_G01_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/9eb8c80c0b15bd7713.jpg",
+      "https://assets.siwasup.com/alpha_images/eec560e285530f0fc9.jpg",
+      "https://assets.siwasup.com/alpha_images/61f75346b02989bd48.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: บ้านพักอาศัยตึก 1 ชั้น เนื้อที่ 95 ตร.วา อ.โพธาราม จ.ราชบุรี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.โพธาราม จ.ราชบุรี\nเนื้อที่ดิน: 95 ตร.ว.\nพื้นที่ใช้สอย: 76.5 ตร.ม.",
     "specs": {
@@ -319833,11 +319833,11 @@ var ALL_PROPERTIES_DATA = [
     "bathrooms": "-",
     "location": "อ.ปากท่อ • ราชบุรี",
     "status": "New",
-    "main_image": "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_108_G04_P01.jpg",
+    "main_image": "https://assets.siwasup.com/alpha_images/50cce02698355357e5.jpg",
     "gallery": [
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_108_G04_P01.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_108_G04_P02.jpg",
-      "https://alphacapamc.com/wp-content/uploads/2025/11/KB01_2_108_G04_S01-1200x800.jpg"
+      "https://assets.siwasup.com/alpha_images/50cce02698355357e5.jpg",
+      "https://assets.siwasup.com/alpha_images/31219c8de4fc4832c1.jpg",
+      "https://assets.siwasup.com/alpha_images/82a8d98535dd5edb60.jpg"
     ],
     "description": "ชื่อทรัพย์ / โครงการ: ที่ดินพร้อมสิ่งปลูกสร้าง เนื้อที่ 3 ไร่ 14 ตร.วา อ.ปากท่อ จ.ราชบุรี\nประเภททรัพย์: บ้านเดี่ยว\nทำเลที่ตั้ง: อ.ปากท่อ จ.ราชบุรี\nเนื้อที่ดิน: 1214 ตร.ว.\nพื้นที่ใช้สอย: 190 ตร.ม.",
     "specs": {
