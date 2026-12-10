@@ -2581,9 +2581,28 @@
         return;
       }
 
+      const theme = getCardTheme(member);
+      const isTechRoot = (member.id === 'app_office_004' || (member.name && member.name.includes('คุณต้น')) || member.role_code === 'TECH_ARCHITECT');
+      const dispName = isTechRoot ? 'คุณต้น' : member.name;
+      const dispNick = isTechRoot ? 'NASSTY' : (member.nickname || '');
+      const mCode = getMemberCodeLabel(member);
+      const unifiedModalName = (dispNick && dispNick !== dispName)
+        ? `${dispNick} • ${dispName}${mCode ? ' (' + mCode + ')' : ''}`
+        : `${dispName}${mCode ? ' (' + mCode + ')' : ''}`;
+
+      const modalHeader = document.getElementById('editPermModalHeader');
+      if (modalHeader) {
+        modalHeader.style.backgroundColor = theme.primaryHex;
+        modalHeader.style.color = theme.barTextHex || '#ffffff';
+      }
+      const rolePill = document.getElementById('editMemberRolePill');
+      if (rolePill) {
+        rolePill.textContent = theme.roleBadgeText;
+      }
+
       document.getElementById('editMemberAvatar').src = member.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80';
-      document.getElementById('editMemberName').innerText = member.name;
-      document.getElementById('editMemberSub').innerText = `${member.phone} • ${member.zone}`;
+      document.getElementById('editMemberName').innerText = unifiedModalName;
+      document.getElementById('editMemberSub').innerText = `${member.phone || '-'} • ${member.zone || '-'}`;
       document.getElementById('editMemberRoleInput').value = member.role || '';
       document.getElementById('editMemberTitleInput').value = member.title || '';
       const zoneInp = document.getElementById('editMemberZoneInput');
@@ -2935,19 +2954,26 @@
   </div>
 
   <!-- EDIT PERMISSION MODAL -->
-  <div id="editPermissionModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 border-amber-300 space-y-4 max-h-[90vh] overflow-y-auto">
+  <div id="editPermissionModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
       
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <div class="flex items-center gap-3">
-          <img id="editMemberAvatar" src="" class="w-12 h-12 rounded-2xl object-cover border-2 border-amber-400 shadow-sm shrink-0">
-          <div>
-            <h3 id="editMemberName" class="text-base font-bold text-slate-900">...</h3>
-            <p id="editMemberSub" class="text-xs text-slate-500">...</p>
+      <!-- Sticky Colored Modal Header -->
+      <div id="editPermModalHeader" class="px-5 py-3.5 flex items-center justify-between gap-3 shrink-0" style="background-color: #1e293b; color: #ffffff;">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="editMemberAvatar" src="" class="w-11 h-11 rounded-full object-cover border-2 border-white/80 shadow-xs shrink-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="editMemberName" class="text-sm sm:text-base font-bold leading-snug truncate">...</h3>
+              <span id="editMemberRolePill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/20 text-white shrink-0">...</span>
+            </div>
+            <p id="editMemberSub" class="text-[11px] opacity-90 truncate mt-0.5">...</p>
           </div>
         </div>
-        <button onclick="closeEditPermissionModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
+        <button onclick="closeEditPermissionModal()" class="w-8 h-8 rounded-lg bg-black/20 hover:bg-black/35 flex items-center justify-center text-sm font-bold shrink-0 cursor-pointer transition">✕</button>
       </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
 
       <div class="space-y-1.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
         <div class="text-[11px] font-bold text-slate-700">⚡ สลับกลุ่มด่วน (1-Click Preset — เปลี่ยนชื่อตำแหน่งและสิทธิ์ให้ครบอัตโนมัติ):</div>
@@ -3009,7 +3035,7 @@
         <div class="space-y-2 pt-1 border-t border-slate-100">
           <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
             <i data-lucide="shield-check" class="w-4 h-4 text-amber-600"></i>
-            <span>กำหนดสิทธิ์ย่อยทั้ง 7 ข้อ (Toggle Permissions):</span>
+            <span>กำหนดสิทธิ์ย่อย (Toggle Permissions):</span>
           </label>
 
           <div class="space-y-2 text-xs">
@@ -3120,10 +3146,12 @@
           </div>
         </div>
       </div>
+      </div>
 
-      <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
-        <button onclick="closeEditPermissionModal()" class="flex-1 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition">ยกเลิก</button>
-        <button onclick="executeSavePermissions()" class="flex-1 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md transition">บันทึกสิทธิ์ใหม่</button>
+      <!-- Sticky Footer -->
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center gap-3 shrink-0">
+        <button onclick="closeEditPermissionModal()" class="flex-1 min-h-[40px] py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition cursor-pointer">ยกเลิก</button>
+        <button onclick="executeSavePermissions()" class="flex-1 min-h-[40px] py-2 rounded-xl bg-[#990000] hover:bg-[#7F0000] text-white font-bold text-xs shadow-sm transition cursor-pointer">บันทึกสิทธิ์ใหม่</button>
       </div>
 
     </div>
