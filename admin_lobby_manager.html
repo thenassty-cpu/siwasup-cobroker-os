@@ -14,15 +14,15 @@
   <style>
     body {
       font-family: 'Prompt', 'Tahoma', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #F8FAFC;
+      color: #0F172A;
       word-break: keep-all;
       overflow-wrap: break-word;
     }
     .card-light {
-      background: #ffffff;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
     }
     .gold-gradient-text {
       background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
@@ -82,119 +82,176 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 lg:p-8">
+<body class="min-h-screen flex flex-col justify-between bg-[#F8FAFC] text-[#0F172A]">
 
-  <!-- TOP HEADER (Red Logo + Correct Spelling + Red & Gold Light Theme) -->
-  <header class="max-w-7xl w-full mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-slate-200">
-    <div class="flex items-center gap-3 w-full md:w-auto md:shrink-0 min-w-0">
-      <!-- Official Red Siwasup Logo -->
-      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-red-200 p-1.5 shadow-sm flex items-center justify-center shrink-0">
-        <img src="https://assets.siwasup.com/siwasup_logo.svg" alt="ศิวาทรัพย์" class="w-full h-full object-contain">
-      </div>
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-          <h1 class="text-base sm:text-xl font-bold text-slate-900 tracking-wide flex items-center gap-1.5 flex-wrap">
-            <span class="red-gradient-text font-black text-lg sm:text-2xl">ศิวาทรัพย์</span>
-            <span class="gold-gradient-text font-black text-sm sm:text-lg">LOBBY APPROVAL CENTER</span>
+  <!-- TOP NAVIGATION BAR (Crimson #990000 & Satin Gold #C2A460) -->
+  <header class="w-full bg-[#990000] border-b-2 border-[#C2A460] text-white sm:sticky sm:top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+      <!-- Left: Brand Logo & Title -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1 lg:flex-initial">
+        <img src="assets/daimond.svg" onerror="this.src='https://assets.siwasup.com/assets/daimond.svg'" alt="ศิวาทรัพย์" class="h-9 sm:h-10 w-auto shrink-0 object-contain">
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-sm font-extrabold text-white tracking-wide leading-tight truncate">
+            ศิวาทรัพย์ <span class="font-black">CO-BROKER OS</span>
           </h1>
-          <span class="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full bg-red-50 text-[#ed1c24] font-bold border border-red-200 shadow-2xs whitespace-nowrap">
-            ห้องอนุมัติสิทธิ์กลาง
-          </span>
+          <p class="text-[10px] text-white/85 leading-tight mt-0.5 truncate">
+            Lobby Approval Center • ระบบจัดการสิทธิ์และสมาชิก
+          </p>
         </div>
-        <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight sm:leading-normal">
-          ศูนย์ควบคุมการจัดสรรสิทธิ์ทีมงาน 5 เสาหลัก & พันธมิตร Co-Broker • ควบคุมโดย <strong class="text-slate-800">คุณเจี๊ยบ(กูล) & คุณบัว</strong>
-        </p>
       </div>
-    </div>
 
-    <div class="flex flex-wrap items-center justify-start md:justify-end gap-2 w-full md:w-auto">
-      <a href="https://assets.siwasup.com/admin_content_hub.html" target="_blank" class="flex-1 sm:flex-initial justify-center px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-pink-50 hover:bg-pink-100 text-[11px] sm:text-xs font-semibold text-pink-700 border border-pink-200 flex items-center gap-1.5 shadow-sm transition whitespace-nowrap">
-        <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-pink-600"></i>
-        <span>ศูนย์คอนเทนต์ (Poppy)</span>
-      </a>
-      <a href="https://assets.siwasup.com/agent_onboarding_qr.html" target="_blank" class="flex-1 sm:flex-initial justify-center px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-white hover:bg-slate-50 text-[11px] sm:text-xs font-semibold text-slate-700 border border-slate-300 flex items-center gap-1.5 shadow-sm transition whitespace-nowrap">
-        <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-600"></i>
-        <span>ป้ายสแกน QR หน้างาน</span>
-      </a>
-      <a href="https://assets.siwasup.com/agent_registration.html" target="_blank" class="flex-1 sm:flex-initial justify-center px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-blue-50 hover:bg-blue-100 text-[11px] sm:text-xs font-semibold text-blue-700 border border-blue-200 flex items-center gap-1.5 shadow-sm transition whitespace-nowrap">
-        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-blue-600"></i>
-        <span>เปิดจอมือถือผู้สมัคร</span>
-      </a>
-      <button onclick="fetchCloudLobby().then(() => showToastAlert('🔄 อัปเดตข้อมูลล่าสุดจาก Cloud แล้ว', 'success'))" class="flex-1 sm:flex-initial justify-center px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[11px] sm:text-xs font-semibold text-emerald-700 border border-emerald-200 flex items-center gap-1.5 shadow-sm transition active:scale-95 whitespace-nowrap">
-        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-600"></i>
-        <span>รีเฟรช</span>
-      </button>
-      <a href="https://assets.siwasup.com/admin_bank_rates.html" target="_blank" class="flex-1 sm:flex-initial justify-center px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-amber-50 hover:bg-amber-100 text-[11px] sm:text-xs font-bold text-amber-900 border border-amber-300 flex items-center gap-1.5 shadow-sm transition whitespace-nowrap">
-        <i data-lucide="percent" class="w-3.5 h-3.5 text-amber-600"></i>
-        <span>ตารางคอมฯ ธนาคาร</span>
-      </a>
-      <a href="https://assets.siwasup.com/client_tracking.html" target="_blank" class="flex-1 sm:flex-initial justify-center px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[11px] sm:text-xs font-bold text-emerald-900 border border-emerald-300 flex items-center gap-1.5 shadow-sm transition whitespace-nowrap">
-        <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-600"></i>
-        <span>เช็กลูกค้า</span>
-      </a>
-      <a href="https://assets.siwasup.com/gool_executive_dashboard.html" class="w-full sm:w-auto justify-center px-2.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-xl bg-amber-50 hover:bg-amber-100 text-[11px] sm:text-xs font-bold text-amber-800 border border-amber-300 flex items-center gap-1.5 shadow-sm transition whitespace-nowrap">
-        <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-amber-600"></i>
-        <span>Executive Dashboard</span>
-      </a>
+      <!-- Center: 4-Step Progress Indicator -->
+      <div class="hidden lg:flex items-center justify-center gap-2 flex-1 max-w-xl mx-auto">
+        <div class="text-center whitespace-nowrap px-1.5">
+          <div class="text-[11px] font-bold text-white/90 leading-tight">Step 1</div>
+          <div class="flex items-center justify-center gap-1 text-[10px] text-white/80 mt-0.5">
+            <span>เชื่อม LINE</span>
+            <svg class="w-3 h-3 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+        </div>
+        <div class="flex-1 flex items-center min-w-[16px]">
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
+        </div>
+        <div class="text-center whitespace-nowrap px-1.5">
+          <div class="text-[11px] font-bold text-white/90 leading-tight">Step 2</div>
+          <div class="flex items-center justify-center gap-1 text-[10px] text-white/80 mt-0.5">
+            <span>ข้อมูลส่วนตัว</span>
+            <svg class="w-3 h-3 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+        </div>
+        <div class="flex-1 flex items-center min-w-[16px]">
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
+        </div>
+        <div class="text-center whitespace-nowrap px-1.5">
+          <div class="text-[11px] font-bold text-white/90 leading-tight">Step 3</div>
+          <div class="flex items-center justify-center gap-1 text-[10px] text-white/80 mt-0.5">
+            <span>เลือกโซนงาน</span>
+            <svg class="w-3 h-3 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+        </div>
+        <div class="flex-1 flex items-center min-w-[16px]">
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
+        </div>
+        <div class="text-center whitespace-nowrap px-1.5 pb-0.5 border-b-2 border-[#C2A460]">
+          <div class="text-[11px] font-extrabold text-white leading-tight">Step 4</div>
+          <div class="text-[10px] font-semibold text-[#FFE08A] mt-0.5">ระบบจัดการสิทธิ์</div>
+        </div>
+      </div>
+
+      <!-- Right: Quick Nav + QR + Refresh -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://assets.siwasup.com/agent_onboarding_qr.html" target="_blank" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-black/20 hover:bg-black/30 text-white border border-[#C2A460]/70 text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="qr-code" class="w-4 h-4 text-[#C2A460]"></i>
+          <span>ยื่น QR</span>
+        </a>
+        <button onclick="fetchCloudLobby().then(() => showToastAlert('อัปเดตข้อมูลล่าสุดจาก Cloud แล้ว', 'success'))" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-black/20 hover:bg-black/30 text-white border border-[#C2A460]/70 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-[#C2A460]"></i>
+          <span class="hidden sm:inline">รีเฟรช</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
-  <main class="max-w-7xl w-full mx-auto py-6 sm:py-8 space-y-8 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 flex-1">
 
-    <!-- KPI STATS CARDS (Red & Gold Accents) -->
+    <!-- PAGE HEADER & QUICK ADMIN LINKS -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">Lobby Approval Center</h2>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#990000] font-semibold border border-red-200">
+            ห้องอนุมัติสิทธิ์กลาง
+          </span>
+        </div>
+        <p class="text-xs text-[#64748B] mt-1">
+          ศูนย์ควบคุมการจัดสรรสิทธิ์ทีมงาน 5 เสาหลัก &amp; พันธมิตร Co-Broker • ควบคุมโดย <strong class="text-[#0F172A]">คุณเจี๊ยบ(กูล) &amp; คุณบัว</strong>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://assets.siwasup.com/agent_registration.html" target="_blank" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition whitespace-nowrap">
+          <i data-lucide="user-plus" class="w-4 h-4 text-[#990000]"></i>
+          <span>เชิญสมาชิกใหม่</span>
+        </a>
+        <a href="https://assets.siwasup.com/admin_content_hub.html" target="_blank" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition whitespace-nowrap">
+          <i data-lucide="pen-tool" class="w-4 h-4 text-[#C2A460]"></i>
+          <span>ศูนย์คอนเทนต์ (Poppy)</span>
+        </a>
+        <a href="https://assets.siwasup.com/admin_bank_rates.html" target="_blank" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition whitespace-nowrap">
+          <i data-lucide="percent" class="w-4 h-4 text-[#C2A460]"></i>
+          <span>ตารางคอมฯ ธนาคาร</span>
+        </a>
+        <a href="https://assets.siwasup.com/client_tracking.html" target="_blank" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition whitespace-nowrap">
+          <i data-lucide="activity" class="w-4 h-4 text-[#047857]"></i>
+          <span>เช็กลูกค้า</span>
+        </a>
+        <a href="https://assets.siwasup.com/gool_executive_dashboard.html" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#990000] hover:bg-[#7F0000] text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition whitespace-nowrap">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-[#C2A460]"></i>
+          <span>Executive Dashboard</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- KPI STATS CARDS (Jewel-Tone Top Borders) -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       
       <!-- Card 1: Pending Lobby -->
-      <div class="card-light rounded-2xl p-4 border-2 border-red-300 space-y-1 relative overflow-hidden bg-gradient-to-br from-red-50/40 via-white to-amber-50/30 shadow-sm">
-        <div class="flex items-center justify-between text-slate-500 text-xs">
-          <span class="font-bold text-red-900">รอใน Lobby ตอนนี้</span>
-          <span class="w-2.5 h-2.5 rounded-full bg-[#ed1c24] animate-ping"></span>
+      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#990000] space-y-1 relative overflow-hidden">
+        <div class="flex items-center justify-between text-[#64748B] text-xs">
+          <span class="font-semibold text-[#0F172A]">รอใน Lobby ตอนนี้</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#990000] animate-ping"></span>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-[#ed1c24] flex items-baseline gap-1.5">
+        <div class="text-2xl sm:text-3xl font-black text-[#990000] flex items-baseline gap-1.5">
           <span id="kpiPendingCount">0</span>
-          <span class="text-xs font-normal text-slate-500">ท่าน (รอมอบสิทธิ์)</span>
+          <span class="text-xs font-normal text-[#64748B]">ท่าน (รอมอบสิทธิ์)</span>
         </div>
-        <div class="text-[10px] text-red-700 font-medium">สแกน QR แล้วมารอในห้องรับรอง</div>
+        <div class="text-[11px] text-[#64748B]">สแกน QR แล้วมารอในห้องรับรอง</div>
       </div>
 
       <!-- Card 2: Active Members -->
-      <div class="card-light rounded-2xl p-4 border border-amber-300 space-y-1 relative overflow-hidden bg-gradient-to-br from-amber-50/40 to-white shadow-sm">
-        <div class="flex items-center justify-between text-slate-500 text-xs">
-          <span class="font-bold text-amber-900">สมาชิกที่อนุมัติแล้ว</span>
-          <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i>
+      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#047857] space-y-1 relative overflow-hidden">
+        <div class="flex items-center justify-between text-[#64748B] text-xs">
+          <span class="font-semibold text-[#0F172A]">สมาชิกที่อนุมัติแล้ว</span>
+          <i data-lucide="user-check" class="w-4 h-4 text-[#047857]"></i>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-amber-700 flex items-baseline gap-1.5">
+        <div class="text-2xl sm:text-3xl font-black text-[#047857] flex items-baseline gap-1.5">
           <span id="kpiApprovedCount">5</span>
-          <span class="text-xs font-normal text-slate-500">คน (Active)</span>
+          <span class="text-xs font-normal text-[#64748B]">คน (Active)</span>
         </div>
-        <div class="text-[10px] text-amber-700 font-medium">ทีมงาน 5 เสาหลักพร้อมปฏิบัติงาน</div>
+        <div class="text-[11px] text-[#64748B]">ทีมงาน 5 เสาหลักพร้อมปฏิบัติงาน</div>
       </div>
 
       <!-- Card 3: Price Authority -->
-      <div class="card-light rounded-2xl p-4 border border-rose-300 space-y-1 relative overflow-hidden bg-gradient-to-br from-rose-50/40 to-white shadow-sm">
-        <div class="flex items-center justify-between text-slate-500 text-xs">
-          <span class="font-bold text-rose-900">อำนาจเคาะราคาบ้าน</span>
-          <i data-lucide="lock" class="w-4 h-4 text-rose-600"></i>
+      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#C2A460] space-y-1 relative overflow-hidden">
+        <div class="flex items-center justify-between text-[#64748B] text-xs">
+          <span class="font-semibold text-[#0F172A]">อำนาจเคาะราคาบ้าน</span>
+          <i data-lucide="lock" class="w-4 h-4 text-[#C2A460]"></i>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-rose-700 flex items-baseline gap-1.5">
+        <div class="text-2xl sm:text-3xl font-black text-[#8A6D2F] flex items-baseline gap-1.5">
           <span>3</span>
-          <span class="text-xs font-normal text-slate-500">ท่านสูงสุด</span>
+          <span class="text-xs font-normal text-[#64748B]">ท่านสูงสุด</span>
         </div>
-        <div class="text-[10px] text-rose-700 font-medium">เจี๊ยบ(กูล) • บัว • ต้น (ล็อกสิทธิ์เข้มงวด)</div>
+        <div class="text-[11px] text-[#64748B]">เจี๊ยบ(กูล) • บัว • ต้น (ล็อกสิทธิ์เข้มงวด)</div>
       </div>
 
       <!-- Card 4: Keybox Custodians -->
-      <div class="card-light rounded-2xl p-4 border border-blue-300 space-y-1 relative overflow-hidden bg-gradient-to-br from-blue-50/40 to-white shadow-sm">
-        <div class="flex items-center justify-between text-slate-500 text-xs">
-          <span class="font-bold text-blue-900">ผู้คุมกุญแจ OTP ท่าข้าม</span>
-          <i data-lucide="key" class="w-4 h-4 text-blue-600"></i>
+      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#1E40AF] space-y-1 relative overflow-hidden">
+        <div class="flex items-center justify-between text-[#64748B] text-xs">
+          <span class="font-semibold text-[#0F172A]">ผู้คุมกุญแจ OTP ท่าข้าม</span>
+          <i data-lucide="key" class="w-4 h-4 text-[#1E40AF]"></i>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-blue-700 flex items-baseline gap-1.5">
+        <div class="text-2xl sm:text-3xl font-black text-[#1E40AF] flex items-baseline gap-1.5">
           <span>พี่ลิลลี่</span>
-          <span class="text-xs font-normal text-slate-500">(หลัก 100%)</span>
+          <span class="text-xs font-normal text-[#64748B]">(หลัก 100%)</span>
         </div>
-        <div class="text-[10px] text-blue-700 font-medium">อนุมัติ OTP สด 5 นาที / เลื่อนนัดฉุกเฉิน</div>
+        <div class="text-[11px] text-[#64748B]">อนุมัติ OTP สด 5 นาที / เลื่อนนัดฉุกเฉิน</div>
       </div>
 
     </div>
@@ -236,9 +293,9 @@
       </div>
 
       <!-- ============================================================== -->
-      <!-- DRAG & DROP ROLE STATION (กล่องรับการลากวาง 8 กล่อง) -->
+      <!-- DRAG & DROP ROLE STATION (กล่องรับการลากวาง - ซ่อนบนมือถือ) -->
       <!-- ============================================================== -->
-      <div class="pt-2 border-t border-slate-200 space-y-2.5">
+      <div class="hidden md:block pt-2 border-t border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between">
           <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
             <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[#ed1c24]"></i>
@@ -449,8 +506,8 @@
 
       </div>
 
-      <!-- EXECUTIVE PRIVILEGE DRAG & DROP DOCK (For [NASSTY], Bua, Gool) -->
-      <div id="execBadgeDock" class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-md border border-slate-700/80 space-y-2.5">
+      <!-- EXECUTIVE PRIVILEGE DRAG & DROP DOCK (Hidden on Mobile) -->
+      <div id="execBadgeDock" class="hidden md:block rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-md border border-slate-700/80 space-y-2.5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center font-bold shrink-0">
@@ -544,8 +601,8 @@
       </div>
 
       <!-- APPROVED ROSTER: RESPONSIVE DISPLAY -->
-      <!-- VIEW 1: EXECUTIVE CARDS GRID (4 Columns on PC >= xl:grid-cols-4 for compact pro dashboard view) -->
-      <div id="approvedCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4.5 px-2 sm:px-0">
+      <!-- VIEW 1: JEWEL-TONED MEMBER CARDS GRID -->
+      <div id="approvedCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <!-- Rendered dynamically via JavaScript -->
       </div>
 
@@ -572,41 +629,48 @@
     <!-- ============================================================== -->
     <!-- SECTION 3: AUDIT TRAIL & HUMAN ERROR ROLLBACK CENTER -->
     <!-- ============================================================== -->
-    <div class="card-light rounded-3xl p-5 sm:p-7 border-2 border-slate-200 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 border border-amber-300 flex items-center justify-center font-bold shadow-2xs">
-              <i data-lucide="history" class="w-4.5 h-4.5"></i>
-            </div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-              <span>Audit Trail &amp; บันทึกคำสั่งฉุกเฉิน (Human Error Rollback Center)</span>
-            </h2>
+    <div class="card-light rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-[#FDFBF7] text-[#C2A460] border border-[#C2A460]/40 flex items-center justify-center shrink-0">
+            <i data-lucide="history" class="w-4 h-4"></i>
           </div>
-          <p class="text-xs text-slate-500 mt-1">
-            เก็บบันทึกประวัติคำสั่งทุกรายการ (อนุมัติ, เพิกถอนสิทธิ์, สำรองข้อมูล) หากคลิกผิดพลาด สามารถกด <strong>"กู้คืน (Rollback)"</strong> สิทธิ์กลับมาได้ทันที
-          </p>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">Audit Trail &amp; บันทึกคำสั่งฉุกเฉิน</h2>
+            <p class="text-[11px] text-[#64748B]">หากคลิกผิดพลาด สามารถกด "กู้คืนรายการล่าสุด" ได้ทันที</p>
+          </div>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button onclick="rollbackLastAction()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition active:scale-95">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>กู้คืนรายการล่าสุด (Undo/Rollback)</span>
-          </button>
-          <button id="btnBackupSnapshot" onclick="createBackupSnapshot()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-slate-300 shadow-2xs flex items-center gap-1.5 transition-all active:scale-95">
-            <i data-lucide="save" class="w-3.5 h-3.5 text-blue-600"></i>
-            <span>สำรองข้อมูล (Backup)</span>
-          </button>
-          <button id="btnExportLogJson" onclick="exportAuditLogJson()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-slate-300 shadow-2xs flex items-center gap-1.5 transition-all active:scale-95">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span>Export Log (.json)</span>
-          </button>
-        </div>
+        <button onclick="rollbackLastAction()" class="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#990000] hover:bg-[#7F0000] text-white font-semibold text-xs shadow-2xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer shrink-0">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#C2A460]"></i>
+          <span>กู้คืนรายการล่าสุด (Undo/Rollback)</span>
+        </button>
       </div>
 
-      <!-- AUDIT TRAIL LIST -->
-      <div id="auditLogContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-        <!-- Dynamically populated via JS -->
-      </div>
+      <details id="auditTrailDetails" class="group border-t border-slate-100 pt-3">
+        <summary class="list-none cursor-pointer flex items-center justify-between text-xs font-semibold text-[#475569] hover:text-[#0F172A] py-1 select-none">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#C2A460] transition-transform group-open:rotate-90"></i>
+            <span>ดูบันทึกประวัติ (Audit Log) &amp; เครื่องมือสำรองข้อมูล</span>
+          </span>
+          <span class="text-[11px] text-[#64748B]">คลิกเพื่อเปิด/ปิด</span>
+        </summary>
+        <div class="pt-3 space-y-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnBackupSnapshot" onclick="createBackupSnapshot()" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs border border-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="save" class="w-4 h-4 text-[#1E40AF]"></i>
+              <span>สำรองข้อมูล (Backup)</span>
+            </button>
+            <button id="btnExportLogJson" onclick="exportAuditLogJson()" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs border border-slate-200 flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="download" class="w-4 h-4 text-[#047857]"></i>
+              <span>Export Log (.json)</span>
+            </button>
+          </div>
+          <!-- AUDIT TRAIL LIST -->
+          <div id="auditLogContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </details>
     </div>
 
   </main>
@@ -1032,9 +1096,9 @@
         const btn = document.getElementById('filterBtn_' + k);
         if (!btn) return;
         if (k === filter) {
-          btn.className = "roster-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-2xs bg-slate-900 text-white";
+          btn.className = "roster-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-2xs bg-[#0F172A] text-white inline-flex items-center gap-1.5";
         } else {
-          btn.className = "roster-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+          btn.className = "roster-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200 inline-flex items-center gap-1.5";
         }
       });
       renderApprovedRoster();
@@ -1438,153 +1502,177 @@
       const perms = item.permissions || {};
       const name = (item.name || "").toLowerCase();
 
-      // 1) Tech Architect / Super Tech (คุณต้น / NASSTY) -> ดำ-เทา ตามสั่งผู้ใช้!
+      // 1) Tech Architect -> นิลกาฬ Onyx (#0F172A / tint #F1F5F9)
       if (perms.systemAdmin || role.includes("tech") || title.includes("tech") || name.includes("nassty") || name.includes("ต้น") || item.id === 'app_office_004') {
         return {
           key: 'tech',
           roleBadgeText: 'Tech Architect',
           icon: 'laptop',
-          primaryHex: '#1e293b',
-          bannerHex: '#1e293b',       // Dark Charcoal
-          badgeBg: '#1e293b',
-          badgeBorder: '#0f172a',
-          badgeTextColor: '#ffffff',
-          badgeIconBg: '#0f172a',
-          badgeIconColor: '#94a3b8',
-          titleColor: '#0f172a',
-          bottomBarHex: '#1e293b',
+          primaryHex: '#0F172A',
+          bannerHex: '#0F172A',
+          badgeBg: '#0F172A',
+          badgeBorder: '#0F172A',
+          badgeTextColor: '#FFFFFF',
+          badgeIconBg: '#0F172A',
+          badgeIconColor: '#C2A460',
+          titleColor: '#0F172A',
+          bottomBarHex: '#0F172A',
+          tintBg: '#F1F5F9',
+          tintText: '#0F172A',
+          tintBorder: '#CBD5E1',
           isLocked: true
         };
       }
 
-      // 2) Supreme EXE (เจี๊ยบ, บัว / CEO & Executive Partner) -> ส้มแดง/Terracotta (#e15b42) ตาม admin_001_Supreme EXE.jpg
+      // 2) Supreme EXE -> ทับทิม Ruby (#990000 / tint #FEF2F2)
       if (role.includes("ceo") || (role.includes("partner") && !role.includes("free agent") && !title.includes("free agent")) || role.includes("supreme") || perms.executiveAuthority || item.is_leader) {
         return {
           key: 'supreme',
           roleBadgeText: 'Supreme EXE',
           icon: 'crown',
-          primaryHex: '#e15b42',
-          bannerHex: '#e15b42',
-          badgeBg: '#e15b42',         // Matched Warm Coral Terracotta
-          badgeBorder: '#c2410c',     // Darker shade
-          badgeTextColor: '#ffffff',
-          badgeIconBg: '#c2410c',     // Accent box
-          badgeIconColor: '#ffffff',
-          titleColor: '#e15b42',
-          bottomBarHex: '#e15b42',
+          primaryHex: '#990000',
+          bannerHex: '#990000',
+          badgeBg: '#990000',
+          badgeBorder: '#990000',
+          badgeTextColor: '#FFFFFF',
+          badgeIconBg: '#7F0000',
+          badgeIconColor: '#FFFFFF',
+          titleColor: '#990000',
+          bottomBarHex: '#990000',
+          tintBg: '#FEF2F2',
+          tintText: '#990000',
+          tintBorder: '#FECACA',
           isLocked: false
         };
       }
 
-      // 3) Key Master (พี่ลิลลี่ / Head of Viewing & Keys) -> สีกรมท่า/น้ำเงินเข้ม (#014576) ตาม admin_001_Key master.jpg
+      // 3) Key Master -> ไพลิน Royal Sapphire (#1E40AF / tint #EFF6FF)
       if (perms.keyboxAdmin || role.includes("viewing") || role.includes("กุญแจ") || role.includes("key") || item.is_keybox) {
         return {
           key: 'keymaster',
           roleBadgeText: 'Key Master',
           icon: 'key',
-          primaryHex: '#014576',
-          bannerHex: '#014576',
-          badgeBg: '#014576',
-          badgeBorder: '#00335a',
-          badgeTextColor: '#ffffff',
-          badgeIconBg: '#00335a',
-          badgeIconColor: '#ffffff',
-          titleColor: '#014576',
-          bottomBarHex: '#014576',
+          primaryHex: '#1E40AF',
+          bannerHex: '#1E40AF',
+          badgeBg: '#1E40AF',
+          badgeBorder: '#1E40AF',
+          badgeTextColor: '#FFFFFF',
+          badgeIconBg: '#1E3A8A',
+          badgeIconColor: '#FFFFFF',
+          titleColor: '#1E40AF',
+          bottomBarHex: '#1E40AF',
+          tintBg: '#EFF6FF',
+          tintText: '#1E40AF',
+          tintBorder: '#BFDBFE',
           isLocked: false
         };
       }
 
-      // 4) Administrator (เจ้าหน้าที่ซัพพอร์ต / Office Admin) -> สีมิ้นต์/Aqua Teal (#68c4b6) ตาม admin_001_Administrator.jpg
+      // 4) Administrator -> มรกต Emerald (#047857 / tint #ECFDF5)
       if (perms.standardAdmin || role.includes("admin") || role.includes("ซัพพอร์ต") || role.includes("office")) {
         return {
           key: 'admin',
           roleBadgeText: 'Administrator',
           icon: 'shield-check',
-          primaryHex: '#68c4b6',
-          bannerHex: '#68c4b6',
-          badgeBg: '#68c4b6',
-          badgeBorder: '#4faea0',
-          badgeTextColor: '#ffffff',
-          badgeIconBg: '#54ab9e',
-          badgeIconColor: '#ffffff',
-          titleColor: '#2d8b7d',
-          bottomBarHex: '#68c4b6',
+          primaryHex: '#047857',
+          bannerHex: '#047857',
+          badgeBg: '#047857',
+          badgeBorder: '#047857',
+          badgeTextColor: '#FFFFFF',
+          badgeIconBg: '#065F46',
+          badgeIconColor: '#FFFFFF',
+          titleColor: '#047857',
+          bottomBarHex: '#047857',
+          tintBg: '#ECFDF5',
+          tintText: '#047857',
+          tintBorder: '#A7F3D0',
           isLocked: false
         };
       }
 
-      // 5) VIP Client (ลูกค้า VIP) -> สีทองแชมเปญ Champagne Gold (#C2A460)
+      // 5) VIP Client -> อเมทิสต์ Amethyst (#6D28D9 / tint #F5F3FF)
       if (isVipClientItem(item)) {
         return {
           key: 'vip_client',
           roleBadgeText: 'VIP Client',
           icon: 'crown',
-          primaryHex: '#C2A460',
-          bannerHex: '#C2A460',
-          badgeBg: '#E5CF94',
-          badgeBorder: '#C2A460',
-          badgeTextColor: '#4A3711',
-          badgeIconBg: '#C2A460',
-          badgeIconColor: '#ffffff',
-          titleColor: '#9A7B38',
-          bottomBarHex: '#C2A460',
+          primaryHex: '#6D28D9',
+          bannerHex: '#6D28D9',
+          badgeBg: '#6D28D9',
+          badgeBorder: '#6D28D9',
+          badgeTextColor: '#FFFFFF',
+          badgeIconBg: '#5B21B6',
+          badgeIconColor: '#FFFFFF',
+          titleColor: '#6D28D9',
+          bottomBarHex: '#6D28D9',
+          tintBg: '#F5F3FF',
+          tintText: '#6D28D9',
+          tintBorder: '#DDD6FE',
           isLocked: false
         };
       }
 
-      // 6) Seller (ลูกค้าฝากขายบ้าน) -> สีเขียว Teal (#0d9488)
+      // 6) Seller -> อำพัน Warm Amber (#B45309 / tint #FFFBEB)
       if (isSellerItem(item)) {
         return {
           key: 'seller',
           roleBadgeText: 'Seller (ฝากขาย)',
           icon: 'home',
-          primaryHex: '#0d9488',
-          bannerHex: '#0d9488',
-          badgeBg: '#0d9488',
-          badgeBorder: '#0f766e',
-          badgeTextColor: '#ffffff',
-          badgeIconBg: '#0f766e',
-          badgeIconColor: '#ffffff',
-          titleColor: '#0f766e',
-          bottomBarHex: '#0d9488',
+          primaryHex: '#B45309',
+          bannerHex: '#B45309',
+          badgeBg: '#B45309',
+          badgeBorder: '#B45309',
+          badgeTextColor: '#FFFFFF',
+          badgeIconBg: '#92400E',
+          badgeIconColor: '#FFFFFF',
+          titleColor: '#B45309',
+          bottomBarHex: '#B45309',
+          tintBg: '#FFFBEB',
+          tintText: '#B45309',
+          tintBorder: '#FDE68A',
           isLocked: false
         };
       }
 
-      // 7) Contract Agent (ตัวแทนสัญญาสังกัด) -> สีชมพู Pink Sand (#ffa8B6)
+      // 7) Contract Agent -> บุษราคัม Citrine Gold (#C2A460 / tint #FDFBF7)
       if (isContractAgentItem(item)) {
         return {
           key: 'contract_agent',
           roleBadgeText: 'Contract Agent',
           icon: 'award',
-          primaryHex: '#ffa8b6',
-          bannerHex: '#ffa8b6',
-          badgeBg: '#ffa8b6',
-          badgeBorder: '#e58e9c',
-          badgeTextColor: '#ffffff',
-          badgeIconBg: '#e58e9c',
-          badgeIconColor: '#ffffff',
-          titleColor: '#d46a7e',
-          bottomBarHex: '#ffa8b6',
+          primaryHex: '#C2A460',
+          bannerHex: '#C2A460',
+          badgeBg: '#C2A460',
+          badgeBorder: '#C2A460',
+          badgeTextColor: '#FFFFFF',
+          badgeIconBg: '#A88944',
+          badgeIconColor: '#FFFFFF',
+          titleColor: '#8A6D2F',
+          bottomBarHex: '#C2A460',
+          tintBg: '#FDFBF7',
+          tintText: '#8A6D2F',
+          tintBorder: '#E5D3A3',
           isLocked: false
         };
       }
 
-      // 6) Free Agent (ตัวแทนอิสระ / พันธมิตร) -> สีม่วง Kimberly (#786ea1)
+      // 8) Free Agent -> โทแพซ Blue Topaz (#0369A1 / tint #F0F9FF)
       return {
         key: 'free_agent',
         roleBadgeText: 'Free Agent',
         icon: 'handshake',
-        primaryHex: '#786ea1',
-        bannerHex: '#786ea1',
-        badgeBg: '#786ea1',
-        badgeBorder: '#5e5485',
-        badgeTextColor: '#ffffff',
-        badgeIconBg: '#5e5485',
-        badgeIconColor: '#ffffff',
-        titleColor: '#786ea1',
-        bottomBarHex: '#786ea1',
+        primaryHex: '#0369A1',
+        bannerHex: '#0369A1',
+        badgeBg: '#0369A1',
+        badgeBorder: '#0369A1',
+        badgeTextColor: '#FFFFFF',
+        badgeIconBg: '#075985',
+        badgeIconColor: '#FFFFFF',
+        titleColor: '#0369A1',
+        bottomBarHex: '#0369A1',
+        tintBg: '#F0F9FF',
+        tintText: '#0369A1',
+        tintBorder: '#BAE6FD',
         isLocked: false
       };
     }
@@ -1623,18 +1711,19 @@
                     <span class="font-mono font-black text-[10px] px-2 py-0.5 rounded-md bg-slate-900 text-[#E5C985] border border-[#C2A460]/50">
                       ${item.code || item.legacy_code || 'รอออกรหัส (SA/SW)'}
                     </span>
-                    <span class="text-[10px] px-2 py-0.5 rounded-md bg-red-50 text-[#ed1c24] font-bold border border-red-200">
-                      🟡 รอจัดสรรสิทธิ์
+                    <span class="text-[10px] px-2 py-0.5 rounded-md bg-[#FEF2F2] text-[#990000] font-semibold border border-red-200 inline-flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#990000]"></span>
+                      <span>รอจัดสรรสิทธิ์</span>
                     </span>
-                    <span class="text-[10px] text-slate-400 hidden sm:inline">🖐️ ลากการ์ดนี้ไปปล่อยด้านล่างได้</span>
+                    <span class="text-[10px] text-slate-400 hidden md:inline">ลากการ์ดนี้ไปปล่อยด้านล่างได้</span>
                   </div>
                   <div class="text-xs text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
                     <span>โทร: <strong class="text-slate-800">${item.phone}</strong></span>
                     <span>•</span>
                     <span>โซน: <strong class="text-slate-800">${item.zone}</strong></span>
                     <span>•</span>
-                    <span class="text-amber-800 font-medium">${item.affiliation_label || 'ขอสมัครทั่วไป'}</span>
-                    ${item.is_legacy_agent ? `<span>•</span><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">🏷️ รหัสเดิม: ${item.legacy_code || '-'} (${item.legacy_match_status || ''})</span>` : ''}
+                    <span class="text-[#8A6D2F] font-medium">${item.affiliation_label || 'ขอสมัครทั่วไป'}</span>
+                    ${item.is_legacy_agent ? `<span>•</span><span class="px-1.5 py-0.5 rounded bg-[#FDFBF7] border border-[#C2A460]/40 text-[#8A6D2F] font-semibold text-[10px]">รหัสเดิม: ${item.legacy_code || '-'} (${item.legacy_match_status || ''})</span>` : ''}
                     <span>•</span>
                     <span class="text-slate-400">${item.submitted_at || 'เมื่อสักครู่'}</span>
                   </div>
@@ -1643,28 +1732,28 @@
 
               <div>
                 ${isCurrentLobbyApprover() ? `
-                <button onclick="rejectApplicant('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold border border-red-200 transition flex items-center gap-1 shadow-2xs">
+                <button onclick="rejectApplicant('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold border border-red-200 transition flex items-center gap-1 shadow-2xs cursor-pointer">
                   <i data-lucide="user-x" class="w-3.5 h-3.5"></i>
                   <span>ปฏิเสธ</span>
-                </button>` : `<span class="text-[10px] px-2 py-1 rounded-lg bg-slate-100 text-slate-500 font-semibold">🔒 เฉพาะ บัว/พี่ลิลลี่/ผู้บริหาร</span>`}
+                </button>` : `<span class="text-[10px] px-2 py-1 rounded-lg bg-slate-100 text-slate-500 font-semibold inline-flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>เฉพาะ บัว/พี่ลิลลี่/ผู้บริหาร</span>`}
               </div>
             </div>
 
             <!-- Sales Scope Selector (NPA / Consignment / Both) -->
             <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-              <span class="font-bold text-slate-700">🎯 สิทธิ์กลุ่มทรัพย์ที่ขายได้:</span>
-              <select id="salesScope-${item.id}" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-amber-500">
-                <option value="both">🏠🏦 ทั้ง NPA + ฝากขาย (Both)</option>
-                <option value="npa_only">🏦 เฉพาะบ้านแบงก์ (NPA Only)</option>
-                <option value="consign_only">🏠 เฉพาะทรัพย์ฝากขาย (Consignment Only)</option>
+              <span class="font-semibold text-slate-700 inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5 text-[#C2A460]"></i>สิทธิ์กลุ่มทรัพย์ที่ขายได้:</span>
+              <select id="salesScope-${item.id}" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#C2A460]">
+                <option value="both">ทั้ง NPA + ฝากขาย (Both)</option>
+                <option value="npa_only">เฉพาะบ้านแบงก์ (NPA Only)</option>
+                <option value="consign_only">เฉพาะทรัพย์ฝากขาย (Consignment Only)</option>
               </select>
             </div>
 
             <!-- Mobile Safe Action Button (prevents accidental 1-tap while scrolling) -->
             <div class="sm:hidden pt-1 flex items-center justify-between gap-2 ${isCurrentLobbyApprover() ? '' : 'hidden'}">
-              <button onclick="openRolePickerModal('${item.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm active:scale-95 transition flex items-center justify-center gap-1.5">
-                <i data-lucide="user-check" class="w-4 h-4"></i>
-                <span>🎯 เลือกกลุ่ม & อนุมัติ...</span>
+              <button onclick="openRolePickerModal('${item.id}')" class="flex-1 min-h-[42px] py-2.5 px-4 rounded-xl bg-[#990000] hover:bg-[#7F0000] text-white text-xs font-bold shadow-sm active:scale-95 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="user-check" class="w-4 h-4 text-[#C2A460]"></i>
+                <span>เลือกกลุ่ม &amp; อนุมัติ...</span>
               </button>
             </div>
 
@@ -1672,48 +1761,48 @@
             <div class="hidden ${isCurrentLobbyApprover() ? 'sm:block' : ''} space-y-1.5 pt-1">
               <div class="flex items-center justify-between text-[11px] text-slate-600 font-bold">
                 <span class="flex items-center gap-1.5">
-                  <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600"></i>
+                  <i data-lucide="zap" class="w-3.5 h-3.5 text-[#C2A460]"></i>
                   <span>เลือกกลุ่มแต่งตั้ง (มีหน้าต่างยืนยันกันพลาด):</span>
                 </span>
                 <span class="text-[10px] text-slate-400 font-normal">แตะเลือกหรือลากการ์ดด้านบนไปปล่อยก็ได้</span>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs">
-                <button onclick="approveWithPreset('${item.id}', 'gool')" class="p-2 rounded-xl bg-slate-50 hover:bg-amber-50 hover:border-amber-400 border border-slate-200 text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-amber-900">👑 เจี๊ยบ(กูล)</div>
-                  <div class="text-[9px] text-slate-500">CEO / เคาะราคา</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2 text-xs">
+                <button onclick="approveWithPreset('${item.id}', 'gool')" class="p-2 rounded-xl bg-white hover:bg-[#FEF2F2] hover:border-[#990000] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#990000] flex items-center gap-1"><i data-lucide="crown" class="w-3.5 h-3.5"></i><span>เจี๊ยบ(กูล)</span></div>
+                  <div class="text-[10px] text-slate-500">CEO / เคาะราคา</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'bua')" class="p-2 rounded-xl bg-slate-50 hover:bg-amber-50 hover:border-amber-400 border border-slate-200 text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-amber-900">👑 คุณบัว</div>
-                  <div class="text-[9px] text-slate-500">แทนเจี๊ยบ 100%</div>
+                <button onclick="approveWithPreset('${item.id}', 'bua')" class="p-2 rounded-xl bg-white hover:bg-[#FEF2F2] hover:border-[#990000] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#990000] flex items-center gap-1"><i data-lucide="crown" class="w-3.5 h-3.5"></i><span>คุณบัว</span></div>
+                  <div class="text-[10px] text-slate-500">แทนเจี๊ยบ 100%</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'lily')" class="p-2 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:border-emerald-400 border border-slate-200 text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-emerald-900">🔑 พี่ลิลลี่</div>
-                  <div class="text-[9px] text-slate-500">คุมกุญแจ OTP 100%</div>
+                <button onclick="approveWithPreset('${item.id}', 'lily')" class="p-2 rounded-xl bg-white hover:bg-[#EFF6FF] hover:border-[#1E40AF] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#1E40AF] flex items-center gap-1"><i data-lucide="key" class="w-3.5 h-3.5"></i><span>พี่ลิลลี่</span></div>
+                  <div class="text-[10px] text-slate-500">คุมกุญแจ OTP 100%</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'ton')" class="p-2 rounded-xl bg-slate-50 hover:bg-rose-50 hover:border-rose-400 border border-slate-200 text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-rose-900">💻 คุณต้น</div>
-                  <div class="text-[9px] text-slate-500">Tech Lead / สิทธิ์เต็ม</div>
+                <button onclick="approveWithPreset('${item.id}', 'ton')" class="p-2 rounded-xl bg-white hover:bg-slate-100 hover:border-[#0F172A] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#0F172A] flex items-center gap-1"><i data-lucide="laptop" class="w-3.5 h-3.5"></i><span>คุณต้น</span></div>
+                  <div class="text-[10px] text-slate-500">Tech Lead / สิทธิ์เต็ม</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'support')" class="p-2 rounded-xl bg-slate-50 hover:bg-blue-50 hover:border-blue-400 border border-slate-200 text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-blue-900">🏢 ซัพพอร์ต</div>
-                  <div class="text-[9px] text-slate-500">Standard Admin</div>
+                <button onclick="approveWithPreset('${item.id}', 'support')" class="p-2 rounded-xl bg-white hover:bg-[#ECFDF5] hover:border-[#047857] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#047857] flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>ซัพพอร์ต</span></div>
+                  <div class="text-[10px] text-slate-500">Standard Admin</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'contract_agent')" class="p-2 rounded-xl bg-[#ffa8b6]/15 hover:bg-[#ffa8b6]/30 border border-[#ffa8b6] text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-[#9e3b4f]">📑 Contract Agent</div>
-                  <div class="text-[9px] text-[#b84a60]">ตัวแทนสัญญาสังกัด</div>
+                <button onclick="approveWithPreset('${item.id}', 'contract_agent')" class="p-2 rounded-xl bg-white hover:bg-[#FDFBF7] hover:border-[#C2A460] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#8A6D2F] flex items-center gap-1"><i data-lucide="award" class="w-3.5 h-3.5"></i><span>Contract Agent</span></div>
+                  <div class="text-[10px] text-slate-500">ตัวแทนสัญญาสังกัด</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'free_agent')" class="p-2 rounded-xl bg-[#786ea1]/15 hover:bg-[#786ea1]/25 border border-[#786ea1] text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-[#4a4269]">🤝 Free Agent</div>
-                  <div class="text-[9px] text-[#5e5485]">ตัวแทนอิสระ</div>
+                <button onclick="approveWithPreset('${item.id}', 'free_agent')" class="p-2 rounded-xl bg-white hover:bg-[#F0F9FF] hover:border-[#0369A1] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#0369A1] flex items-center gap-1"><i data-lucide="handshake" class="w-3.5 h-3.5"></i><span>Free Agent</span></div>
+                  <div class="text-[10px] text-slate-500">ตัวแทนอิสระ</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'vip_client')" class="p-2 rounded-xl bg-[#FAF7F0] hover:bg-[#F3ECD8] border border-[#C2A460] text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-[#7A5E22]">👑 VIP Client</div>
-                  <div class="text-[9px] text-[#9A7B38]">ลูกค้า VIP</div>
+                <button onclick="approveWithPreset('${item.id}', 'vip_client')" class="p-2 rounded-xl bg-white hover:bg-[#F5F3FF] hover:border-[#6D28D9] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#6D28D9] flex items-center gap-1"><i data-lucide="crown" class="w-3.5 h-3.5"></i><span>VIP Client</span></div>
+                  <div class="text-[10px] text-slate-500">ลูกค้า VIP</div>
                 </button>
-                <button onclick="approveWithPreset('${item.id}', 'seller')" class="p-2 rounded-xl bg-teal-50/80 hover:bg-teal-100/80 border border-teal-400 text-left transition space-y-0.5 shadow-2xs active:scale-95">
-                  <div class="font-bold text-teal-900">🏠 Seller</div>
-                  <div class="text-[9px] text-teal-700">ลูกค้าฝากขายบ้าน</div>
+                <button onclick="approveWithPreset('${item.id}', 'seller')" class="p-2 rounded-xl bg-white hover:bg-[#FFFBEB] hover:border-[#B45309] border border-slate-200 text-left transition space-y-0.5 active:scale-95 cursor-pointer">
+                  <div class="font-bold text-[#B45309] flex items-center gap-1"><i data-lucide="home" class="w-3.5 h-3.5"></i><span>Seller</span></div>
+                  <div class="text-[10px] text-slate-500">ลูกค้าฝากขายบ้าน</div>
                 </button>
               </div>
             </div>
@@ -1737,6 +1826,18 @@
         else if (s.includes('บัตร')) icon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>';
         return `<span class="inline-flex items-center gap-1">${icon}<span>${clean}</span></span>`;
       }
+
+      function toggleCardMenu(id, ev) {
+        if (ev) ev.stopPropagation();
+        document.querySelectorAll('[id^="cardMenu-"]').forEach(el => {
+          if (el.id !== 'cardMenu-' + id) el.classList.add('hidden');
+        });
+        const target = document.getElementById('cardMenu-' + id);
+        if (target) target.classList.toggle('hidden');
+      }
+      document.addEventListener('click', () => {
+        document.querySelectorAll('[id^="cardMenu-"]').forEach(el => el.classList.add('hidden'));
+      });
 
       function renderApprovedRoster() {
         const approvedCardsGrid = document.getElementById('approvedCardsGrid');
@@ -1775,176 +1876,155 @@
           } else {
             approvedCardsGrid.innerHTML = displayList.map(item => {
               const theme = getCardTheme(item);
-              const displayName = (item.id === 'app_office_004' || (item.name && item.name.includes('คุณต้น')) || item.role_code === 'TECH_ARCHITECT') ? '[NASSTY]' : item.name;
-              const displayNickname = (item.id === 'app_office_004' || (item.name && item.name.includes('คุณต้น')) || item.role_code === 'TECH_ARCHITECT') ? 'NASSTY' : (item.nickname || 'Nickname');
+              const isTechRoot = (item.id === 'app_office_004' || (item.name && item.name.includes('คุณต้น')) || item.role_code === 'TECH_ARCHITECT');
+              const displayName = isTechRoot ? 'คุณต้น (NASSTY)' : item.name;
+              const displayNickname = isTechRoot ? 'NASSTY' : (item.nickname || '');
               const memberCode = getMemberCodeLabel(item);
+              const isProtected = Boolean(item.id === 'app_office_004' || item.is_tech || (item.permissions && item.permissions.systemAdmin) || theme.isLocked);
+              const safeId = String(item.id || '').replace(/[^A-Za-z0-9_-]/g, '');
               const sc = (item.permissions || {}).salesScope || 'both';
-              const scopeBadge = sc === 'npa_only' ? '<span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">🏦 NPA</span>'
-                : (sc === 'consign_only' ? '<span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200">🏠 ฝากขาย</span>' : '');
-              return `
-                <div class="bg-white rounded-3xl border-2 border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-                  
-                  <div class="p-3.5 sm:p-4 space-y-2.5 flex-1">
-                    <!-- TOP ROW: Name + Code Pill + Zone on Left | Pill Badge + Online on Right -->
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                          <h3 class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-snug truncate" title="${displayName}">
-                            ${displayName}
-                          </h3>
-                          ${memberCode ? `<span class="font-mono font-black text-[11px] px-2 py-0.5 rounded-md bg-slate-900 text-[#E5C985] border border-[#C2A460]/50 shrink-0">${memberCode}</span>` : ''}
-                          ${scopeBadge}
-                        </div>
-                        <div class="text-xs sm:text-[13px] font-bold mt-0.5 truncate" style="color: ${theme.titleColor};">
-                          ${item.title || item.role}
-                        </div>
-                        <div class="flex items-center gap-1 text-[11px] text-slate-400 font-medium mt-0.5">
-                          <i data-lucide="map-pin" class="w-3 h-3 text-slate-400 shrink-0"></i>
-                          <span class="truncate">${item.zone}</span>
-                        </div>
-                        ${(item.owner_agent_name || item.owner_agent_ref) ? `
-                        <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-300 text-[11px] font-bold text-emerald-800 max-w-full">
-                          <span class="truncate">🔒 ลูกค้าของ: ${String(item.owner_agent_name || item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))}${item.owner_agent_ref ? ' (' + String(item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])) + ')' : ''}</span>
-                        </div>
-                        ` : ''}
-                      </div>
+              const scopeBadge = sc === 'npa_only'
+                ? '<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200"><i data-lucide="landmark" class="w-3 h-3"></i>NPA</span>'
+                : (sc === 'consign_only' ? '<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200"><i data-lucide="home" class="w-3 h-3"></i>ฝากขาย</span>' : '');
 
-                      <!-- Right: Pill Badge + ONLINE -->
-                      <div class="shrink-0 flex flex-col items-end">
-                        <div class="inline-flex items-stretch rounded-xl sm:rounded-2xl overflow-hidden shadow-2xs border text-white font-bold" 
-                             style="background-color: ${theme.badgeBg}; border-color: ${theme.badgeBorder};">
-                          <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-bold tracking-tight flex items-center" 
-                                style="color: ${theme.badgeTextColor};">
-                            ${theme.roleBadgeText}
+              const unifiedIdentity = (displayNickname && displayNickname !== displayName)
+                ? `${displayNickname} &bull; ${displayName}${memberCode ? ' (' + memberCode + ')' : ''}`
+                : `${displayName}${memberCode ? ' (' + memberCode + ')' : ''}`;
+
+              return `
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden border-t-4 flex flex-col justify-between relative" style="border-top-color: ${theme.primaryHex};">
+                  
+                  <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <!-- CARD HEADER: Role Badge (Left) + Presence & Ellipsis Menu (Right) -->
+                      <div class="flex items-center justify-between gap-2 pb-3">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-3 py-1 rounded-full text-[11px] font-bold text-white inline-flex items-center gap-1.5" style="background-color: ${theme.primaryHex};">
+                            <i data-lucide="${theme.icon}" class="w-3.5 h-3.5"></i>
+                            <span>${theme.roleBadgeText}</span>
                           </span>
-                          <div class="w-6 sm:w-7 flex items-center justify-center border-l border-white/20" 
-                               style="background-color: ${theme.badgeIconBg}; color: ${theme.badgeIconColor};">
-                            <i data-lucide="${theme.icon}" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+                          ${scopeBadge}
+                          ${formatPresence(item)}
+                        </div>
+
+                        ${isProtected ? `
+                        <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 shrink-0" title="บัญชีสถาปัตยกรรมระบบสูงสุด ได้รับการคุ้มครอง">
+                          <i data-lucide="shield-check" class="w-3 h-3 text-[#0F172A]"></i>
+                          <span>Root</span>
+                        </span>
+                        ` : `
+                        <div class="relative shrink-0">
+                          <button type="button" onclick="toggleCardMenu('${safeId}', event)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center transition cursor-pointer" title="ตัวเลือกเพิ่มเติม">
+                            <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                          </button>
+                          <div id="cardMenu-${safeId}" class="hidden absolute right-0 top-9 z-30 w-44 bg-white border border-slate-200 rounded-xl shadow-lg py-1 text-xs">
+                            <button type="button" onclick="toggleCardMenu('${safeId}'); suspendMember('${safeId}')" class="w-full px-3 py-2 text-left text-amber-800 hover:bg-amber-50 flex items-center gap-2 font-medium cursor-pointer">
+                              <i data-lucide="pause-circle" class="w-4 h-4"></i>
+                              <span>พักงาน (ย้ายกลับ Pending)</span>
+                            </button>
+                            <button type="button" onclick="toggleCardMenu('${safeId}'); openRevokeModal('${safeId}')" class="w-full px-3 py-2 text-left text-red-700 hover:bg-red-50 flex items-center gap-2 font-medium cursor-pointer">
+                              <i data-lucide="user-x" class="w-4 h-4"></i>
+                              <span>Remove (เพิกถอนสิทธิ์)</span>
+                            </button>
                           </div>
                         </div>
-
-                        ${formatPresence(item)}
-                      </div>
-                    </div>
-
-                    <!-- MIDDLE ROW: Phone Ribbon + Darker Nickname (50% darker) + Big Round Avatar -->
-                    <div class="flex items-center justify-between gap-2 pt-0.5">
-                      <div class="flex-1 min-w-0 space-y-1">
-                        <!-- Phone Ribbon -->
-                        <div class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md font-mono font-bold tracking-wider text-xs sm:text-[13px] text-white shadow-2xs" 
-                             style="background-color: ${theme.bannerHex};">
-                          <a href="tel:${item.phone}" class="text-white hover:underline">
-                            ${formatPhoneSpaced(item.phone)}
-                          </a>
-                        </div>
-                        <!-- Nickname (Darkened by ~50% from text-slate-200 to text-slate-400) -->
-                        <div class="text-2xl sm:text-3xl font-black text-slate-400/90 tracking-tight leading-none pt-0.5 select-none truncate">
-                          ${displayNickname}
-                        </div>
+                        `}
                       </div>
 
-                      <!-- Avatar -->
-                      <div class="shrink-0">
+                      <!-- MAIN INFO ROW: Circular Avatar + Unified Identity + Zone & Phone -->
+                      <div class="flex items-center gap-3.5">
                         <img src="${item.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80'}" 
-                             class="w-14 h-14 sm:w-18 sm:h-18 xl:w-20 xl:h-20 rounded-full object-cover border-3 border-white shadow-md">
+                             alt="${displayName}"
+                             class="w-14 h-14 rounded-full object-cover border-2 border-slate-100 shadow-xs shrink-0">
+                        <div class="min-w-0 flex-1">
+                          <h3 class="text-base font-bold text-[#0F172A] leading-snug break-words" title="${displayName}">
+                            ${unifiedIdentity}
+                          </h3>
+                          <div class="text-xs text-[#64748B] mt-0.5 leading-relaxed">
+                            <span>โซน: ${item.zone}</span>
+                            <span class="mx-1 text-slate-300">|</span>
+                            <span>เบอร์: <a href="tel:${item.phone}" class="font-mono text-[#475569] hover:text-[#990000] hover:underline">${formatPhoneSpaced(item.phone)}</a></span>
+                          </div>
+                          ${(item.owner_agent_name || item.owner_agent_ref) ? `
+                          <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-800 max-w-full">
+                            <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
+                            <span class="truncate">ลูกค้าของ: ${String(item.owner_agent_name || item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))}${item.owner_agent_ref ? ' (' + String(item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])) + ')' : ''}</span>
+                          </div>
+                          ` : ''}
+                        </div>
                       </div>
-                    </div>
 
-                    <!-- DIVIDER -->
-                    <div class="border-t border-slate-200/80 pt-1.5"></div>
-
-                    <!-- BADGES (Granted Badges - Droppable Area & Draggable Pills) -->
-                    <div class="space-y-1">
-                      <div class="card-badges-drop-zone p-1.5 rounded-xl border-2 border-dashed border-transparent transition min-h-[38px] flex flex-wrap gap-1 items-center"
-                           ondragover="handleCardBadgeDragOver(event)"
-                           ondragleave="handleCardBadgeDragLeave(event)"
-                           ondrop="handleCardBadgeDrop(event, '${item.id}')"
-                           title="ปล่อยสิทธิ์ที่นี่เพื่อมอบสิทธิ์ทันที">
-                        ${(item.badges || []).map(b => {
-                          let badgeCls = 'bg-slate-100 text-slate-700 border border-slate-200';
-                          if (b.includes('สัญญา')) badgeCls = 'bg-[#ffa8b6]/25 text-[#9e3b4f] border-2 border-[#ffa8b6] font-bold';
-                          else if (b.includes('เคาะราคา')) badgeCls = 'bg-amber-50 text-amber-900 border-2 border-amber-300 font-bold';
-                          else if (b.includes('กุญแจ')) badgeCls = 'bg-emerald-50 text-emerald-900 border-2 border-emerald-300 font-bold';
-                          else if (b.includes('Technical') || b.includes('Tech')) badgeCls = 'bg-rose-50 text-rose-900 border-2 border-rose-300 font-bold';
-                          
-                          const isDraggable = !(item.id === 'app_office_004' && b.includes('Technical'));
-                          return `
-                            <span draggable="${isDraggable}" 
-                                  ondragstart="handleCardBadgeDragStart(event, '${item.id}', '${b.replace(/'/g, "\\'")}')" 
-                                  class="text-[10px] px-2 py-0.5 rounded-lg shadow-2xs cursor-grab active:cursor-grabbing select-none hover:scale-105 transition flex items-center gap-1 ${badgeCls}"
-                                  title="ลากไปปล่อยที่ถังขยะเพื่อถอดสิทธิ์นี้">
-                              <span>${renderLobbyBadgeLabel(b)}</span>
-                              <i data-lucide="grip-vertical" class="w-2.5 h-2.5 opacity-40"></i>
-                            </span>
-                          `;
-                        }).join('')}
+                      <!-- SUB-BADGES (10%-tint Jewel-Toned Pills + Droppable Area) -->
+                      <div class="mt-3">
+                        <div class="card-badges-drop-zone p-1 -m-1 rounded-xl border border-dashed border-transparent transition min-h-[30px] flex flex-wrap gap-1.5 items-center"
+                             ondragover="handleCardBadgeDragOver(event)"
+                             ondragleave="handleCardBadgeDragLeave(event)"
+                             ondrop="handleCardBadgeDrop(event, '${item.id}')"
+                             title="ปล่อยสิทธิ์ที่นี่เพื่อมอบสิทธิ์ทันที">
+                          ${(item.badges || []).map(b => {
+                            const isDraggable = !(item.id === 'app_office_004' && b.includes('Technical'));
+                            return `
+                              <span draggable="${isDraggable}" 
+                                    ondragstart="handleCardBadgeDragStart(event, '${item.id}', '${b.replace(/'/g, "\\'")}')" 
+                                    class="text-[11px] font-medium px-2.5 py-0.5 rounded-md border cursor-grab active:cursor-grabbing select-none inline-flex items-center gap-1 transition"
+                                    style="background-color: ${theme.tintBg}; color: ${theme.tintText}; border-color: ${theme.tintBorder};"
+                                    title="ลากไปปล่อยที่ถังขยะเพื่อถอดสิทธิ์นี้">
+                                ${renderLobbyBadgeLabel(b)}
+                              </span>
+                            `;
+                          }).join('')}
+                        </div>
                       </div>
+
+                      <!-- TAP-TO-ASSIGN ROLE (Primary role switcher on mobile & touchscreens) -->
+                      ${!isProtected ? `
+                      <div class="mt-3">
+                        <select onchange="if(this.value){ assignApprovedPreset('${item.id}', this.value); this.value=''; }" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-[#475569] focus:bg-white focus:outline-none focus:border-[#C2A460] cursor-pointer">
+                          <option value="">แตะเพื่อเปลี่ยนบทบาท (Tap-to-Assign)...</option>
+                          <option value="gool">เจี๊ยบ(กูล) — CEO / เคาะราคา</option>
+                          <option value="bua">บัว — Executive Partner</option>
+                          <option value="lily">พี่ลิลลี่ — Head of Viewing</option>
+                          <option value="support">เจ้าหน้าที่ซัพพอร์ตออฟฟิศ</option>
+                          <option value="contract_agent">Contract Agent (ตัวแทนสัญญา)</option>
+                          <option value="free_agent">Free Agent (ตัวแทนอิสระ)</option>
+                          <option value="vip_client">VIP Client (ลูกค้า VIP)</option>
+                          <option value="seller">Seller (เจ้าของทรัพย์ฝากขาย)</option>
+                        </select>
+                      </div>
+                      ` : ''}
                     </div>
-                    <!-- MOBILE TAP-TO-ASSIGN ROLE (replaces Drag & Drop on touchscreens) -->
-                    ${!(item.id === 'app_office_004' || item.is_tech || (item.permissions && item.permissions.systemAdmin) || theme.isLocked) ? `
-                    <div class="pt-1">
-                      <select onchange="if(this.value){ assignApprovedPreset('${item.id}', this.value); this.value=''; }" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-[11px] font-bold text-slate-700 focus:outline-none focus:border-amber-500">
-                        <option value="">แตะเพื่อเปลี่ยนบทบาท (Tap-to-Assign)...</option>
-                        <option value="gool">เจี๊ยบ(กูล) — CEO / เคาะราคา</option>
-                        <option value="bua">บัว — Executive Partner</option>
-                        <option value="lily">พี่ลิลลี่ — Head of Viewing</option>
-                        <option value="support">เจ้าหน้าที่ซัพพอร์ตออฟฟิศ</option>
-                        <option value="contract_agent">Contract Agent (ตัวแทนสัญญา)</option>
-                        <option value="free_agent">Free Agent (ตัวแทนอิสระ)</option>
-                        <option value="vip_client">VIP Client (ลูกค้า VIP)</option>
-                        <option value="seller">Seller (เจ้าของทรัพย์ฝากขาย)</option>
-                      </select>
+
+                    <!-- CARD FOOTER: 3 Safe Equal Buttons -->
+                    <div class="border-t border-slate-100 pt-3 mt-4 grid grid-cols-3 gap-2">
+                      <a href="https://assets.siwasup.com/agent_profile.html?id=${encodeURIComponent(item.id || '')}&name=${encodeURIComponent(item.name)}&phone=${encodeURIComponent(item.phone)}&zone=${encodeURIComponent(item.zone)}&title=${encodeURIComponent(item.title || '')}&mode=client${(item.avatar && item.avatar.startsWith('http')) ? '&avatar=' + encodeURIComponent(item.avatar) : ''}" 
+                         target="_blank"
+                         class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition whitespace-nowrap">
+                        <i data-lucide="credit-card" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                        <span>View Card</span>
+                      </a>
+
+                      <button type="button" onclick="openAgentProfileVaultModal('${item.id}')" 
+                              class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition whitespace-nowrap cursor-pointer"
+                              title="ดู/แก้ไขโปรไฟล์และคลังเอกสารใช้ซ้ำ">
+                        <i data-lucide="user" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                        <span>Profile / คลัง${(item.vault_docs && item.vault_docs.length) ? ` (${item.vault_docs.length})` : ''}</span>
+                      </button>
+
+                      ${isProtected ? `
+                      <div class="bg-slate-50 border border-slate-200 text-slate-500 text-xs font-medium py-2 px-1 rounded-lg flex items-center justify-center gap-1 select-none whitespace-nowrap" title="บัญชีถูกล็อกถาวร">
+                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                        <span>Root Locked</span>
+                      </div>
+                      ` : `
+                      <button type="button" onclick="openEditPermissionModal('${safeId}')" 
+                              class="bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] text-xs font-semibold py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition whitespace-nowrap cursor-pointer">
+                        <i data-lucide="lock" class="w-4 h-4 text-[#0F172A] shrink-0"></i>
+                        <span>Permissions</span>
+                      </button>
+                      `}
                     </div>
-                    ` : ''}
+
                   </div>
-
-                  <!-- BOTTOM ACTION BAR: View Card / Permissions / Remove -->
-                  <div class="flex items-stretch text-white text-xs divide-x divide-white/20 select-none shadow-inner" 
-                       style="background-color: ${theme.bottomBarHex};">
-                    
-                    <a href="https://assets.siwasup.com/agent_profile.html?id=${encodeURIComponent(item.id || '')}&name=${encodeURIComponent(item.name)}&phone=${encodeURIComponent(item.phone)}&zone=${encodeURIComponent(item.zone)}&title=${encodeURIComponent(item.title || '')}&mode=client${(item.avatar && item.avatar.startsWith('http')) ? '&avatar=' + encodeURIComponent(item.avatar) : ''}" 
-                       target="_blank"
-                       class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 hover:bg-black/15 transition active:scale-95">
-                      <i data-lucide="credit-card" class="w-4 h-4"></i>
-                      <span class="text-[10px] font-bold">View Card</span>
-                    </a>
-
-                    <button onclick="openAgentProfileVaultModal('${item.id}')" 
-                            class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 hover:bg-black/15 transition active:scale-95"
-                            title="ดู/แก้ไขโปรไฟล์และคลังเอกสารใช้ซ้ำ">
-                      <i data-lucide="folder-key" class="w-4 h-4"></i>
-                      <span class="text-[10px] font-bold">Profile/คลัง${(item.vault_docs && item.vault_docs.length) ? ` (${item.vault_docs.length})` : ''}</span>
-                    </button>
-
-                    ${(item.id === 'app_office_004' || item.is_tech || (item.permissions && item.permissions.systemAdmin) || theme.isLocked) ? `
-                    <div class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 text-emerald-300 select-none bg-black/25" title="บัญชีสถาปัตยกรรมระบบสูงสุด ได้รับการคุ้มครอง ห้ามผู้อื่นแก้ไขสิทธิ์">
-                      <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-                      <span class="text-[10px] font-bold">Root Protected</span>
-                    </div>
-                    <div class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 text-rose-300 select-none bg-black/40" title="บัญชีถูกล็อกถาวร ห้ามคัดออก">
-                      <i data-lucide="lock" class="w-4 h-4 text-rose-400"></i>
-                      <span class="text-[10px] font-bold">Root Locked</span>
-                    </div>
-                    ` : `
-                    <button onclick="openEditPermissionModal('${String(item.id || '').replace(/[^A-Za-z0-9_-]/g, '')}')" 
-                            class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 hover:bg-black/15 transition active:scale-95">
-                      <i data-lucide="sliders" class="w-4 h-4"></i>
-                      <span class="text-[10px] font-bold">Permissions</span>
-                    </button>
-                    <button onclick="suspendMember('${String(item.id || '').replace(/[^A-Za-z0-9_-]/g, '')}')" 
-                            class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 hover:bg-amber-950/20 transition active:scale-95"
-                            title="พักงานชั่วคราว (ย้ายกลับ Pending)">
-                      <i data-lucide="pause-circle" class="w-4 h-4"></i>
-                      <span class="text-[10px] font-bold">พักงาน</span>
-                    </button>
-                    <button onclick="openRevokeModal('${String(item.id || '').replace(/[^A-Za-z0-9_-]/g, '')}')" 
-                            class="flex-1 py-2.5 flex flex-col items-center justify-center gap-0.5 hover:bg-red-950/25 transition active:scale-95">
-                      <i data-lucide="user-x" class="w-4 h-4"></i>
-                      <span class="text-[10px] font-bold">Remove</span>
-                    </button>
-                    `}
-                  </div>
-
                 </div>
               `;
             }).join('');
