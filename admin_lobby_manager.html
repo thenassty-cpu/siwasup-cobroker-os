@@ -680,6 +680,10 @@
               <span>Export Log (.json)</span>
             </button>
           </div>
+          <!-- UX USAGE STATS BAR (Click vs Drag & Drop) -->
+          <div id="uxMethodStatsBar" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-2">
+            <!-- Dynamically populated by renderUxStatsBar() -->
+          </div>
           <!-- AUDIT TRAIL LIST -->
           <div id="auditLogContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1">
             <!-- Dynamically populated via JS -->
@@ -756,8 +760,11 @@
       if (!applicantId) return;
 
       if (targetRole === 'reject') {
+        trackAdminInteraction('drag_role', 'drag');
         rejectApplicant(applicantId);
       } else {
+        window._lastApproveMethod = 'drag_role';
+        trackAdminInteraction('drag_role', 'drag');
         approveWithPreset(applicantId, targetRole);
       }
     }
@@ -1344,6 +1351,61 @@
       }
     }
 
+    const UX_STATS_KEY = 'siwasup_lobby_ux_stats_v1';
+    function getUxStats() {
+      try {
+        const raw = localStorage.getItem(UX_STATS_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === 'object') return p;
+        }
+      } catch(e) {}
+      return { click: 0, drag: 0, mobile: 0, desktop: 0, byMethod: { perm_modal: 0, tap_assign: 0, quick_btn: 0, drag_role: 0, drag_badge: 0, drag_trash: 0 } };
+    }
+    function trackAdminInteraction(method, category) {
+      try {
+        const s = getUxStats();
+        if (category === 'drag') s.drag = (s.drag || 0) + 1;
+        else s.click = (s.click || 0) + 1;
+        if (window.innerWidth < 768) s.mobile = (s.mobile || 0) + 1;
+        else s.desktop = (s.desktop || 0) + 1;
+        s.byMethod = s.byMethod || {};
+        s.byMethod[method] = (s.byMethod[method] || 0) + 1;
+        localStorage.setItem(UX_STATS_KEY, JSON.stringify(s));
+        renderUxStatsBar();
+      } catch(e) {}
+    }
+    function resetUxStats() {
+      try { localStorage.removeItem(UX_STATS_KEY); } catch(e) {}
+      renderUxStatsBar();
+    }
+    function renderUxStatsBar() {
+      const el = document.getElementById('uxMethodStatsBar');
+      if (!el) return;
+      const s = getUxStats();
+      const total = (s.click || 0) + (s.drag || 0);
+      const clickPct = total > 0 ? Math.round((s.click / total) * 100) : 0;
+      const dragPct = total > 0 ? 100 - clickPct : 0;
+      const bm = s.byMethod || {};
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="bar-chart-2" class="w-4 h-4 text-[#990000]"></i>
+            <span>สถิติความถนัด: ติ๊ก/กดปุ่ม vs ลากวาง (${total} ครั้ง)</span>
+          </div>
+          <button type="button" onclick="resetUxStats()" class="text-[11px] text-slate-500 hover:text-[#990000] underline cursor-pointer">รีเซ็ตสถิติ</button>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden flex">
+          <div class="bg-[#047857] h-full transition-all duration-300" style="width: ${total ? clickPct : 50}%"></div>
+          <div class="bg-[#C2A460] h-full transition-all duration-300" style="width: ${total ? dragPct : 50}%"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+          <span class="font-semibold text-[#047857]">ติ๊ก/กดปุ่ม: ${clickPct}% (${s.click || 0} ครั้ง — Modal ${bm.perm_modal || 0} • Tap ${bm.tap_assign || 0} • อนุมัติ ${bm.quick_btn || 0})</span>
+          <span class="font-semibold text-[#8A6D2F]">ลากวาง: ${dragPct}% (${s.drag || 0} ครั้ง — บทบาท ${bm.drag_role || 0} • สิทธิ์ ${bm.drag_badge || 0} • ถังขยะ ${bm.drag_trash || 0})</span>
+        </div>
+      `;
+    }
+
     async function handleCardBadgeDrop(e, targetMemberId) {
       e.preventDefault();
       e.currentTarget.classList.remove('border-amber-400', 'bg-amber-50/50');
@@ -1351,6 +1413,7 @@
       if (!draggedPaletteBadge) return;
       const badgeToAdd = draggedPaletteBadge;
       draggedPaletteBadge = null;
+      trackAdminInteraction('drag_badge', 'drag');
 
       const member = (lobbyData.approved || []).find(m => m.id === targetMemberId);
       if (!member) return;
@@ -1406,6 +1469,7 @@
       if (!draggedCardBadge) return;
       const { memberId, badgeName } = draggedCardBadge;
       draggedCardBadge = null;
+      trackAdminInteraction('drag_trash', 'drag');
 
       const member = (lobbyData.approved || []).find(m => m.id === memberId);
       if (!member) return;
@@ -1905,7 +1969,7 @@
                     <!-- TAP-TO-ASSIGN ROLE -->
                     ${!isProtected ? `
                     <div>
-                      <select onchange="if(this.value){ assignApprovedPreset('${item.id}', this.value); this.value=''; }" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-[#C2A460] cursor-pointer">
+                      <select onchange="if(this.value){ trackAdminInteraction('tap_assign','click'); assignApprovedPreset('${item.id}', this.value); this.value=''; }" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-[#C2A460] cursor-pointer">
                         <option value="">แตะเพื่อเปลี่ยนบทบาท (Tap-to-Assign)...</option>
                         <option value="gool">เจี๊ยบ(กูล) — CEO / เคาะราคา</option>
                         <option value="bua">บัว — Executive Partner</option>
@@ -2128,7 +2192,10 @@
       lobbyData.pending.splice(idx, 1);
       lobbyData.approved.unshift(approvedMember);
       lobbyData.audit_log = lobbyData.audit_log || [];
-      lobbyData.audit_log.unshift(`[${new Date().toLocaleString('th-TH')}] 🟢 อนุมัติสิทธิ์: ${applicant.name} (${preset.role})`);
+      const _usedMethod = window._lastApproveMethod === 'drag_role' ? 'drag_role' : 'quick_btn';
+      window._lastApproveMethod = null;
+      if (_usedMethod !== 'drag_role') trackAdminInteraction('quick_btn', 'click');
+      lobbyData.audit_log.unshift(`[${new Date().toLocaleString('th-TH')}] 🟢 อนุมัติสิทธิ์: ${applicant.name} (${preset.role}) [${_usedMethod}]`);
       saveLobbyData();
       renderLobby();
 
@@ -2454,6 +2521,7 @@
     }
 
     function renderAuditLog() {
+      renderUxStatsBar();
       const container = document.getElementById('auditLogContainer');
       if (!container) return;
       const logs = lobbyData.audit_log || [
@@ -2676,7 +2744,8 @@
           member.owner_agent_name = ownerAgentName;
         }
 
-        const auditMsg = `[${new Date().toLocaleString('th-TH')}] ⚙️ ปรับสิทธิ์: ${member.name} เป็น ${member.role} (${(member.badges || []).length} สิทธิ์)`;
+        trackAdminInteraction('perm_modal', 'click');
+        const auditMsg = `[${new Date().toLocaleString('th-TH')}] ⚙️ ปรับสิทธิ์: ${member.name} เป็น ${member.role} (${(member.badges || []).length} สิทธิ์) [perm_modal]`;
         lobbyData.audit_log = lobbyData.audit_log || [];
         lobbyData.audit_log.unshift(auditMsg);
 
