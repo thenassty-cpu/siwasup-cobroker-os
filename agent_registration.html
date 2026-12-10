@@ -14,111 +14,154 @@
   <style>
     body {
       font-family: 'Prompt', 'Tahoma', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .card-light {
-      background: #ffffff;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+    }
+    .card-luxury {
+      background: #FFFFFF;
+      border: 1px solid rgba(194, 164, 96, 0.4);
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
     }
     .gold-gradient {
-      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      background: linear-gradient(135deg, #C2A460 0%, #A88944 100%);
     }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .crimson-cta {
+      background-color: #990000;
+    }
+    .crimson-cta:hover {
+      background-color: #7F0000;
     }
     .pulse-glow-amber {
-      box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+      box-shadow: 0 0 24px rgba(194, 164, 96, 0.18);
     }
     .pulse-glow-green {
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 lg:p-8">
+<body class="min-h-screen flex flex-col justify-between bg-[#F8FAFC] text-[#0F172A]">
 
-  <!-- TOP HEADER -->
-  <header class="max-w-xl w-full mx-auto flex items-center justify-between pb-4 border-b border-slate-200">
-    <div class="flex items-center gap-2.5">
-      <img src="assets/daimond.svg" alt="ศิวาทรัพย์" class="h-9 w-auto shrink-0 object-contain drop-shadow-xs">
-      <div>
-        <h1 class="text-sm font-bold text-slate-900 tracking-wide">
-          ศิวาทรัพย์ <span class="gold-gradient-text font-black">CO-BROKER OS</span>
-        </h1>
-        <p class="text-[10px] text-slate-500">ระบบลงทะเบียน & ห้องรับรองรอจัดสรรสิทธิ์ (Lobby Lounge)</p>
+  <!-- TOP NAVIGATION HEADER BAR -->
+  <header class="w-full bg-[#990000] border-b-2 border-[#C2A460] text-white sm:sticky sm:top-0 z-40 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+      <!-- Left: Brand Logo & Title -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1 lg:flex-initial">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-black/15 border border-[#C2A460]/60 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12l4 6-10 13L2 9Z"/>
+            <path d="M11 3 8 9l4 13 4-13-3-6"/>
+            <path d="M2 9h20"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-base font-extrabold text-white tracking-wide leading-tight truncate">
+            ศิวาทรัพย์ <span class="text-white font-black">CO-BROKER OS</span>
+          </h1>
+          <p class="text-[10px] sm:text-[11px] text-white/80 leading-tight mt-0.5 truncate">ระบบลงทะเบียน &amp; ห้องรับรองรอจัดสรรสิทธิ์ (Lobby Lounge)</p>
+        </div>
       </div>
-    </div>
 
-    <div class="flex items-center gap-1.5">
-      <button type="button" onclick="openQrModal()" class="text-[10px] font-bold px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1 shadow-sm transition">
-        <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-600"></i>
-        <span>ยื่น QR</span>
-      </button>
-      
+      <!-- Center: 4-Step Progress Stepper -->
+      <div id="regStepperBar" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 max-w-2xl mx-auto pt-2 lg:pt-0 border-t border-white/15 lg:border-t-0 overflow-x-auto">
+        <div id="stepperProgressFill" class="hidden" style="width: 0%;"></div>
+        <div class="flex items-center justify-between gap-3 sm:gap-2 min-w-max lg:min-w-0">
+          <!-- Step 1 -->
+          <button id="stepBtn1" type="button" onclick="tryClickStep(1)" aria-current="step" class="flex items-center justify-center gap-1.5 group focus:outline-none min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white text-[#0F172A] shadow-sm ring-2 ring-[#C2A460] shrink-0 transition cursor-pointer">
+            <div class="text-left whitespace-nowrap">
+              <div id="stepLabel1" class="text-[11px] sm:text-xs font-extrabold text-[#990000] leading-tight">Step 1</div>
+              <div id="stepSub1" class="flex items-center gap-1 text-[10px] font-semibold text-[#0F172A] leading-tight">
+                <span>เชื่อม LINE</span>
+                <span id="stepCircle1" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#990000] text-white text-[10px] font-black">1</span>
+              </div>
+            </div>
+          </button>
+
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60 min-w-[10px] sm:min-w-[16px]"></div>
+
+          <!-- Step 2 -->
+          <button id="stepBtn2" type="button" onclick="tryClickStep(2)" class="flex items-center justify-center gap-1.5 group focus:outline-none min-h-[40px] px-2 py-1.5 rounded-xl text-white/65 hover:text-white/90 shrink-0 transition cursor-pointer">
+            <div class="text-left whitespace-nowrap">
+              <div id="stepLabel2" class="text-[11px] sm:text-xs font-semibold text-white/70 leading-tight">Step 2</div>
+              <div id="stepSub2" class="flex items-center gap-1 text-[10px] text-white/65 leading-tight">
+                <span>ข้อมูลส่วนตัว</span>
+                <span id="stepCircle2" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white/10 text-white/75 text-[10px] font-bold">2</span>
+              </div>
+            </div>
+          </button>
+
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60 min-w-[10px] sm:min-w-[16px]"></div>
+
+          <!-- Step 3 -->
+          <button id="stepBtn3" type="button" onclick="tryClickStep(3)" class="flex items-center justify-center gap-1.5 group focus:outline-none min-h-[40px] px-2 py-1.5 rounded-xl text-white/65 hover:text-white/90 shrink-0 transition cursor-pointer">
+            <div class="text-left whitespace-nowrap">
+              <div id="stepLabel3" class="text-[11px] sm:text-xs font-semibold text-white/70 leading-tight">Step 3</div>
+              <div id="stepSub3" class="flex items-center gap-1 text-[10px] text-white/65 leading-tight">
+                <span>เลือกโซนงาน</span>
+                <span id="stepCircle3" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white/10 text-white/75 text-[10px] font-bold">3</span>
+              </div>
+            </div>
+          </button>
+
+          <div class="flex-1 border-t border-dashed border-[#C2A460]/60 min-w-[10px] sm:min-w-[16px]"></div>
+
+          <!-- Step 4 -->
+          <button id="stepBtn4" type="button" onclick="tryClickStep(4)" class="flex items-center justify-center gap-1.5 group focus:outline-none min-h-[40px] px-2 py-1.5 rounded-xl text-white/65 hover:text-white/90 shrink-0 transition cursor-pointer">
+            <div class="text-left whitespace-nowrap">
+              <div id="stepLabel4" class="text-[11px] sm:text-xs font-semibold text-white/70 leading-tight">Step 4</div>
+              <div id="stepSub4" class="flex items-center gap-1 text-[10px] text-white/65 leading-tight">
+                <span>รับ +10 แต้ม</span>
+                <span id="stepCircle4" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-white/10 text-white/75 text-[10px] font-bold">4</span>
+              </div>
+              <div id="step4VerifiedBadge" class="hidden mt-0.5 px-1.5 py-0.5 rounded bg-[#C2A460] text-[#0F172A] text-[9px] font-bold leading-none text-center">
+                ยืนยันตัวตนครบ 100%
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: QR Button & User Profile Avatar -->
+      <div class="order-2 lg:order-3 flex items-center gap-2.5 shrink-0">
+        <button type="button" onclick="openQrModal()" class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-lg bg-black/20 hover:bg-black/30 text-white border border-[#C2A460]/70 flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="5" height="5" x="3" y="3" rx="1"/>
+            <rect width="5" height="5" x="16" y="3" rx="1"/>
+            <rect width="5" height="5" x="3" y="16" rx="1"/>
+            <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+            <path d="M21 21v.01"/>
+            <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+            <path d="M3 12h.01"/>
+            <path d="M12 3h.01"/>
+            <path d="M12 16v.01"/>
+            <path d="M16 12h1"/>
+            <path d="M21 12v.01"/>
+            <path d="M12 21v-1"/>
+          </svg>
+          <span>ยื่น QR</span>
+        </button>
+
+        <div class="flex items-center gap-1">
+          <div class="w-9 h-9 rounded-full border-2 border-[#C2A460] bg-black/20 overflow-hidden flex items-center justify-center shrink-0">
+            <img id="headerUserAvatar" src="" alt="Profile" class="w-full h-full object-cover hidden">
+            <svg id="headerUserAvatarFallback" class="w-4 h-4 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="max-w-xl w-full mx-auto my-auto py-4 sm:py-6 space-y-4">
-
-    <!-- ============================================================== -->
-    <!-- 4-STEP VISUAL PROGRESS STEPPER (แทนที่ระบบ Tab เดิมทั้งหมด) -->
-    <!-- ============================================================== -->
-    <div id="regStepperBar" class="card-light rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-      <div class="relative flex items-start justify-between">
-        <!-- Connecting Track Line -->
-        <div class="absolute top-5 left-8 right-8 h-1.5 bg-slate-200 rounded-full overflow-hidden z-0">
-          <div id="stepperProgressFill" class="h-full bg-gradient-to-r from-emerald-500 via-amber-500 to-amber-400 transition-all duration-500" style="width: 0%;"></div>
-        </div>
-
-        <!-- Step 1 Node -->
-        <button type="button" onclick="tryClickStep(1)" class="relative z-10 flex flex-col items-center gap-1.5 w-1/4 group focus:outline-none">
-          <div id="stepCircle1" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-amber-500 text-slate-950 ring-4 ring-amber-400/30 shadow-md">
-            1
-          </div>
-          <div class="text-center">
-            <div id="stepLabel1" class="text-[10px] sm:text-xs font-black text-slate-900 leading-tight">Step 1</div>
-            <div class="text-[9px] sm:text-[10px] text-slate-500 leading-tight">เชื่อม LINE</div>
-          </div>
-        </button>
-
-        <!-- Step 2 Node -->
-        <button type="button" onclick="tryClickStep(2)" class="relative z-10 flex flex-col items-center gap-1.5 w-1/4 group focus:outline-none">
-          <div id="stepCircle2" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-slate-200 text-slate-500 border-2 border-white">
-            2
-          </div>
-          <div class="text-center">
-            <div id="stepLabel2" class="text-[10px] sm:text-xs font-bold text-slate-400 leading-tight">Step 2</div>
-            <div class="text-[9px] sm:text-[10px] text-slate-400 leading-tight">ข้อมูลส่วนตัว</div>
-          </div>
-        </button>
-
-        <!-- Step 3 Node -->
-        <button type="button" onclick="tryClickStep(3)" class="relative z-10 flex flex-col items-center gap-1.5 w-1/4 group focus:outline-none">
-          <div id="stepCircle3" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-slate-200 text-slate-500 border-2 border-white">
-            3
-          </div>
-          <div class="text-center">
-            <div id="stepLabel3" class="text-[10px] sm:text-xs font-bold text-slate-400 leading-tight">Step 3</div>
-            <div class="text-[9px] sm:text-[10px] text-slate-400 leading-tight">เลือกโซนงาน</div>
-          </div>
-        </button>
-
-        <!-- Step 4 Node -->
-        <button type="button" onclick="tryClickStep(4)" class="relative z-10 flex flex-col items-center gap-1.5 w-1/4 group focus:outline-none">
-          <div id="stepCircle4" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-slate-200 text-slate-500 border-2 border-white">
-            4
-          </div>
-          <div class="text-center">
-            <div id="stepLabel4" class="text-[10px] sm:text-xs font-bold text-slate-400 leading-tight">Step 4</div>
-            <div class="text-[9px] sm:text-[10px] text-slate-400 leading-tight">รับ +10 แต้ม</div>
-          </div>
-        </button>
-      </div>
-    </div>
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
     <!-- ============================================================== -->
     <!-- WIZARD STEPS CONTAINER (แสดงทีละการ์ด ไม่ต้องเลื่อนยาว ไม่มี Tab) -->
@@ -139,60 +182,61 @@
       </div>
 
       <!-- ==================== STEP 1 CARD: ADD FRIEND & LINE CONNECT ==================== -->
-      <div id="wizardStep1" class="card-light rounded-3xl p-6 border-2 border-amber-300 space-y-5 shadow-md">
+      <div id="wizardStep1" class="card-luxury rounded-2xl p-6 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">STEP 1 OF 4</span>
-            <h2 class="text-lg font-black text-slate-900 mt-1">แอดเพื่อน & เชื่อมบัญชี LINE</h2>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40 font-bold text-[10px]">STEP 1 OF 4</span>
+            <h2 class="text-lg font-bold text-[#0F172A] mt-1">แอดเพื่อน &amp; เชื่อมบัญชี LINE</h2>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
-            <i data-lucide="message-circle" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-xl bg-[#FDFBF7] border border-[#C2A460]/40 text-[#C2A460] flex items-center justify-center shrink-0">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
           </div>
         </div>
 
         <div class="space-y-3">
           <!-- Sub-action A: Add Friend LINE OA -->
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-            <div class="text-xs text-slate-700 leading-relaxed">
-              <strong class="text-slate-900 block">1. แอดเพื่อน LINE OA ศิวาทรัพย์ (@813nyyia)</strong>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+            <div class="text-xs text-[#475569] leading-relaxed">
+              <strong class="text-[#0F172A] block">1. แอดเพื่อน LINE OA ศิวาทรัพย์ (@813nyyia)</strong>
               <span>เพื่อรับแจ้งเตือนคิวเปิดบ้านและลีดลูกค้าอัตโนมัติ</span>
             </div>
-            <a href="https://line.me/R/ti/p/@813nyyia" target="_blank" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-400 font-black text-xs shadow-2xs transition">
-              ➕ แอดเพื่อน
+            <a href="https://line.me/R/ti/p/@813nyyia" target="_blank" class="shrink-0 min-h-[40px] px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 font-semibold text-xs flex items-center gap-1.5 transition">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5 text-[#C2A460]"></i>
+              <span>แอดเพื่อน</span>
             </a>
           </div>
 
           <!-- Sub-action B: Connect LINE Login -->
-          <div id="regLineBanner" class="p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-300 space-y-3">
-            <div id="regLineBannerText" class="text-xs text-emerald-950 leading-relaxed">
-              <strong class="block text-sm">2. กดเชื่อมบัญชี LINE ของท่าน (ไม่ต้องตั้งรหัสผ่าน)</strong>
+          <div id="regLineBanner" class="p-4 rounded-xl bg-[#FDFBF7] border border-[#C2A460]/40 space-y-3">
+            <div id="regLineBannerText" class="text-xs text-[#475569] leading-relaxed">
+              <strong class="block text-sm text-[#0F172A]">2. กดเชื่อมบัญชี LINE ของท่าน (ไม่ต้องตั้งรหัสผ่าน)</strong>
               <span>หากท่านเป็นสมาชิกที่ได้รับอนุมัติแล้ว ระบบจะพาท่านเข้าสู่หน้าต้อนรับทันที</span>
             </div>
-            <button id="regLineBannerBtn" type="button" onclick="startLineLogin(currentAuthMode === 'login' ? 'login' : 'register')" class="w-full py-3.5 px-4 rounded-2xl bg-[#06C755] hover:brightness-95 text-white font-black text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer">
+            <button id="regLineBannerBtn" type="button" onclick="startLineLogin(currentAuthMode === 'login' ? 'login' : 'register')" class="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[#06C755] hover:brightness-95 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer">
               <i data-lucide="log-in" class="w-4 h-4"></i>
-              <span>เชื่อมบัญชี LINE & ดำเนินการต่อ</span>
+              <span>เชื่อมบัญชี LINE &amp; ดำเนินการต่อ</span>
             </button>
           </div>
         </div>
 
         <!-- Next Button (Enabled once LINE is connected) -->
         <div class="pt-1 flex justify-end">
-          <button id="btnStep1Next" type="button" onclick="goToRegStep(2)" class="w-full py-3.5 px-6 rounded-2xl gold-gradient hover:brightness-105 text-slate-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+          <button id="btnStep1Next" type="button" onclick="goToRegStep(2)" class="w-full min-h-[44px] py-3 px-6 rounded-xl crimson-cta text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
             <span>ถัดไป: กรอกข้อมูลส่วนตัว (Next)</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#C2A460]"></i>
           </button>
         </div>
       </div>
 
       <!-- ==================== STEP 2 CARD: PERSONAL DETAILS ==================== -->
-      <div id="wizardStep2" class="card-light rounded-3xl p-6 border-2 border-amber-300 space-y-4 shadow-md hidden">
+      <div id="wizardStep2" class="card-luxury rounded-2xl p-6 space-y-4 hidden">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">STEP 2 OF 4</span>
-            <h2 class="text-lg font-black text-slate-900 mt-1">ข้อมูลส่วนตัว & เบอร์ติดต่อ</h2>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40 font-bold text-[10px]">STEP 2 OF 4</span>
+            <h2 class="text-lg font-bold text-[#0F172A] mt-1">ข้อมูลส่วนตัว &amp; เบอร์ติดต่อ</h2>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
-            <i data-lucide="user" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-xl bg-[#FDFBF7] border border-[#C2A460]/40 text-[#C2A460] flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5"></i>
           </div>
         </div>
 
@@ -219,9 +263,9 @@
             <input type="file" id="regPhotoFile" accept="image/*" class="hidden" onchange="handleRegPhotoUpload(event)">
 
             <div class="space-y-1.5 flex-1 min-w-0">
-              <button type="button" onclick="document.getElementById('regPhotoFile').click()" class="w-full py-1.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
-                <i data-lucide="image" class="w-3.5 h-3.5 text-amber-600"></i>
-                <span>📁 เปลี่ยนรูปจากมือถือ</span>
+              <button type="button" onclick="document.getElementById('regPhotoFile').click()" class="w-full min-h-[38px] py-1.5 px-3 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-[#C2A460]"></i>
+                <span>เปลี่ยนรูปจากมือถือ</span>
               </button>
               <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                 <span class="text-[9px] text-slate-500 shrink-0">หรือเลือก:</span>
@@ -273,68 +317,68 @@
 
         <!-- Step 2 Navigation -->
         <div class="pt-2 flex items-center gap-2.5">
-          <button type="button" onclick="goToRegStep(1)" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
-            ← ย้อนกลับ
+          <button type="button" onclick="goToRegStep(1)" class="min-h-[44px] px-4 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer">
+            &larr; ย้อนกลับ
           </button>
-          <button type="button" onclick="validateAndGoStep3()" class="flex-1 py-3.5 px-6 rounded-2xl gold-gradient hover:brightness-105 text-slate-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+          <button type="button" onclick="validateAndGoStep3()" class="flex-1 min-h-[44px] py-3 px-6 rounded-xl crimson-cta text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
             <span>ถัดไป: เลือกโซนพื้นที่ (Next)</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#C2A460]"></i>
           </button>
         </div>
       </div>
 
       <!-- ==================== STEP 3 CARD: TERRITORY & SUBMIT ==================== -->
-      <div id="wizardStep3" class="card-light rounded-3xl p-6 border-2 border-amber-300 space-y-4 shadow-md hidden">
+      <div id="wizardStep3" class="card-luxury rounded-2xl p-6 space-y-4 hidden">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-black text-[10px]">STEP 3 OF 4</span>
-            <h2 class="text-lg font-black text-slate-900 mt-1">เลือกโซนพื้นที่ & ส่งใบสมัคร</h2>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40 font-bold text-[10px]">STEP 3 OF 4</span>
+            <h2 class="text-lg font-bold text-[#0F172A] mt-1">เลือกโซนพื้นที่ &amp; ส่งใบสมัคร</h2>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
-            <i data-lucide="map-pin" class="w-6 h-6"></i>
+          <div class="w-11 h-11 rounded-xl bg-[#FDFBF7] border border-[#C2A460]/40 text-[#990000] flex items-center justify-center shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
           </div>
         </div>
 
         <!-- Affiliation Selection -->
         <div class="space-y-1.5">
-          <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-amber-600"></i>
+          <label class="text-xs font-semibold text-[#0F172A] flex items-center gap-1.5">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-[#C2A460]"></i>
             <span>รูปแบบการร่วมงาน *</span>
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            <label class="flex items-center gap-2 p-2.5 rounded-2xl bg-[#786ea1]/15 border border-[#786ea1] cursor-pointer hover:bg-[#786ea1]/25 transition">
-              <input type="radio" name="affiliation" value="free_agent" checked class="text-[#786ea1] focus:ring-0">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+              <input type="radio" name="affiliation" value="free_agent" checked class="text-[#990000] focus:ring-0">
               <div>
-                <div class="text-xs font-bold text-[#4a4269]">🤝 Free Agent</div>
-                <div class="text-[9px] text-[#5e5485]">ตัวแทนอิสระ / พันธมิตร</div>
+                <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5"><i data-lucide="handshake" class="w-3.5 h-3.5 text-[#C2A460]"></i>Free Agent</div>
+                <div class="text-[10px] text-[#64748B]">ตัวแทนอิสระ / พันธมิตร</div>
               </div>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-2xl bg-[#ffa8b6]/20 border border-[#ffa8b6] cursor-pointer hover:bg-[#ffa8b6]/30 transition">
-              <input type="radio" name="affiliation" value="contract_agent" class="text-[#d46a7e] focus:ring-0">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+              <input type="radio" name="affiliation" value="contract_agent" class="text-[#990000] focus:ring-0">
               <div>
-                <div class="text-xs font-bold text-[#9e3b4f]">📑 Contract Agent</div>
-                <div class="text-[9px] text-[#b84a60]">ตัวแทนสัญญาสังกัด</div>
+                <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#C2A460]"></i>Contract Agent</div>
+                <div class="text-[10px] text-[#64748B]">ตัวแทนสัญญาสังกัด</div>
               </div>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100 transition">
-              <input type="radio" name="affiliation" value="office" class="text-amber-600 focus:ring-0">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+              <input type="radio" name="affiliation" value="office" class="text-[#990000] focus:ring-0">
               <div>
-                <div class="text-xs font-bold text-slate-900">🏢 ทีมงานออฟฟิศ</div>
-                <div class="text-[9px] text-slate-500">เจ้าหน้าที่ประจำ</div>
+                <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5"><i data-lucide="building-2" class="w-3.5 h-3.5 text-[#990000]"></i>ทีมงานออฟฟิศ</div>
+                <div class="text-[10px] text-[#64748B]">เจ้าหน้าที่ประจำ</div>
               </div>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-2xl bg-[#FAF7F0] border border-[#C2A460] cursor-pointer hover:bg-[#F3ECD8] transition">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-[#FDFBF7] border border-[#C2A460]/50 cursor-pointer hover:bg-[#FAF6EC] transition">
               <input type="radio" name="affiliation" value="vip_client" class="text-[#C2A460] focus:ring-0">
               <div>
-                <div class="text-xs font-bold text-[#7A5E22]">👑 VIP Client</div>
-                <div class="text-[9px] text-[#9A7B38]">ลูกค้าคนพิเศษ / VIP</div>
+                <div class="text-xs font-bold text-[#8A6D2F] flex items-center gap-1.5"><i data-lucide="crown" class="w-3.5 h-3.5 text-[#C2A460]"></i>VIP Client</div>
+                <div class="text-[10px] text-[#64748B]">ลูกค้าคนพิเศษ / VIP</div>
               </div>
             </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-2xl bg-teal-50/80 border border-teal-400 cursor-pointer hover:bg-teal-100/70 transition">
-              <input type="radio" name="affiliation" value="seller" class="text-teal-600 focus:ring-0">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:bg-slate-50 transition">
+              <input type="radio" name="affiliation" value="seller" class="text-[#990000] focus:ring-0">
               <div>
-                <div class="text-xs font-bold text-teal-900">🏠 ลูกค้าฝากขาย</div>
-                <div class="text-[9px] text-teal-700">เจ้าของทรัพย์ฝากขาย</div>
+                <div class="text-xs font-bold text-[#0F172A] flex items-center gap-1.5"><i data-lucide="home" class="w-3.5 h-3.5 text-[#C2A460]"></i>ลูกค้าฝากขาย</div>
+                <div class="text-[10px] text-[#64748B]">เจ้าของทรัพย์ฝากขาย</div>
               </div>
             </label>
           </div>
@@ -411,12 +455,12 @@
 
         <!-- Step 3 Navigation / Submit -->
         <div class="pt-2 flex items-center gap-2.5">
-          <button type="button" onclick="goToRegStep(2)" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
-            ← ย้อนกลับ
+          <button type="button" onclick="goToRegStep(2)" class="min-h-[44px] px-4 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer">
+            &larr; ย้อนกลับ
           </button>
-          <button type="button" onclick="submitToLobby()" class="flex-1 gold-gradient hover:brightness-105 text-slate-950 font-black py-3.5 px-6 rounded-2xl shadow-lg shadow-amber-500/20 text-sm flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>ส่งข้อมูล & เข้าสู่ Step 4 (รับ +10 แต้ม)</span>
+          <button type="button" onclick="submitToLobby()" class="flex-1 min-h-[44px] crimson-cta text-white font-bold py-3 px-6 rounded-xl shadow-sm text-sm flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4 text-[#C2A460]"></i>
+            <span>ส่งข้อมูล &amp; เข้าสู่ Step 4 (รับ +10 แต้ม)</span>
           </button>
         </div>
       </div>
@@ -429,73 +473,98 @@
     <!-- ============================================================== -->
     <!-- STATE 1.8: LOGGED IN MEMBER PORTAL (แผงควบคุมประจำตัว) -->
     <!-- ============================================================== -->
-    <div id="viewLoggedInPortal" class="space-y-4 hidden">
+    <div id="viewLoggedInPortal" class="space-y-6 hidden">
       
-      <!-- Profile Header Card -->
-      <div class="card-light rounded-3xl p-5 border-2 border-emerald-400 bg-gradient-to-br from-emerald-50/40 via-white to-amber-50/30 space-y-4 shadow-md">
+      <!-- Profile & Score Card (Main Profile & Score Card) -->
+      <div class="card-luxury rounded-2xl p-5 sm:p-6 space-y-5">
         
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-          <div class="flex items-center gap-3">
-            <img id="portalAvatar" src="" class="w-14 h-14 rounded-2xl object-cover border-2 border-amber-400 shadow-sm shrink-0">
-            <div>
+        <!-- Top Row: Avatar, Name, Tier, Title, Phone/Zone, Logout -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div class="flex items-start gap-4">
+            <div class="relative shrink-0">
+              <img id="portalAvatar" src="" alt="Agent Avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#C2A460] shadow-xs">
+              <span class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#C2A460] text-white border-2 border-white flex items-center justify-center shadow-xs" title="ยืนยันตัวตนแล้ว">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+            </div>
+            <div class="min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
-                <h3 id="portalName" class="text-base font-black text-slate-900">...</h3>
+                <h3 id="portalName" class="text-lg sm:text-xl font-bold text-[#0F172A] leading-tight">...</h3>
                 <span id="portalTierBadge"></span>
+                <span id="portalTitleText" class="text-xs sm:text-sm text-[#64748B] font-medium"></span>
               </div>
-              <div class="text-xs text-slate-500 mt-0.5">
-                <span>โทร: <strong id="portalPhone" class="font-mono text-slate-800">...</strong></span>
-                <span>•</span>
-                <span>โซน: <strong id="portalZone" class="text-slate-800">...</strong></span>
+              <div class="text-xs sm:text-sm text-[#475569] mt-1.5 leading-relaxed">
+                <span>โทร: <strong id="portalPhone" class="font-mono font-semibold text-[#0F172A]">...</strong></span>
+                <span class="mx-1.5 text-slate-300">•</span>
+                <span>โซน: <strong id="portalZone" class="font-medium text-[#475569]">...</strong></span>
               </div>
             </div>
           </div>
 
-          <div class="flex items-center gap-1.5">
-            <button onclick="logoutUser()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold border border-slate-200 transition" title="ออกจากระบบ">
-              ออก
+          <div class="flex items-center justify-end shrink-0">
+            <button onclick="logoutUser()" class="min-h-[38px] px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 transition cursor-pointer">
+              ออกจากระบบ
             </button>
           </div>
         </div>
 
-        <!-- Badges list -->
-        <div class="space-y-1">
-          <span class="text-[10px] text-slate-400 font-bold">สิทธิ์และหน้าที่ที่ได้รับมอบหมาย:</span>
-          <div id="portalBadgesList" class="flex flex-wrap gap-1">
+        <!-- Middle Row: Badges List -->
+        <div class="space-y-2">
+          <span class="text-xs text-[#64748B] font-medium block">สิทธิ์และหน้าที่ที่ได้รับมอบหมาย:</span>
+          <div id="portalBadgesList" class="flex flex-wrap gap-2">
             <!-- Dynamic -->
           </div>
         </div>
 
-        <!-- 🏆 LIVE SEASON 1 SCORECARD & VERIFIED CHECK-IN BANNER -->
-        <div id="portalScorecardBox" class="p-3.5 rounded-2xl bg-slate-900 text-white border border-amber-400/50 space-y-2 shadow-sm">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-mono font-black text-xs" id="portalAgentCode">TON</span>
-              <span class="text-xs font-bold text-amber-300" id="portalAnimalBadge">🐻 หมีตื่นตัว (Season 1)</span>
+        <!-- Inner Score Box (LIVE SEASON 1 SCORECARD) -->
+        <div id="portalScorecardBox" class="rounded-xl border border-[#C2A460]/35 bg-[#FDFBF7]/70 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-2.5 py-1 rounded-md bg-[#990000] text-white font-mono font-bold text-xs tracking-wide" id="portalAgentCode">TON</span>
+              <span class="text-sm font-bold text-[#0F172A] flex items-center gap-1.5" id="portalAnimalBadge">
+                <svg class="w-4 h-4 text-[#C2A460] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>หมีตื่นตัว (Season 1)</span>
+              </span>
             </div>
-            <div class="text-right">
-              <span class="text-[10px] text-slate-400 block">คะแนนสะสมตามจริง</span>
-              <span class="text-lg font-black font-mono text-emerald-400" id="portalTotalPoints">10 แต้ม</span>
+            <div class="text-right shrink-0">
+              <span class="text-[11px] text-[#64748B] block">คะแนนสะสมตามจริง</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-[#C2A460] tabular-nums leading-none" id="portalTotalPoints">10 แต้ม</span>
             </div>
           </div>
-          <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden border border-slate-700">
-            <div id="portalActBar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-500" style="width: 10%;"></div>
+          <div class="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
+            <div id="portalActBar" class="bg-gradient-to-r from-[#C2A460] to-[#990000] h-full rounded-full transition-all duration-500" style="width: 10%;"></div>
           </div>
-          <div class="flex items-center justify-between text-[10px] text-emerald-300 font-medium" id="portalCheckinStatus">
-            <span>✅ บันทึกคะแนนสแกนเข้าสู่ระบบวันนี้ +10 แต้มตามจริงเรียบร้อย!</span>
-            <span class="font-mono text-slate-400" id="portalActProgress">10 / 100</span>
+          <div class="flex items-center justify-between gap-2 text-xs text-[#475569]" id="portalCheckinStatus">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#475569] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span>บันทึกคะแนนสแกนเข้าสู่ระบบวันนี้ +10 แต้มตามจริงเรียบร้อย!</span>
+            </span>
+            <span class="font-mono text-[#64748B] shrink-0" id="portalActProgress">10 / 100 แต้ม</span>
           </div>
         </div>
 
       </div>
 
-      <!-- Action Hub Grid Based on Permissions -->
-      <div class="card-light rounded-3xl p-5 border border-slate-200 space-y-3">
-        <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-          <i data-lucide="layout-grid" class="w-4 h-4 text-amber-600"></i>
-          <span>เครื่องมือประจำบทบาทของท่าน (Quick Actions):</span>
-        </label>
+      <!-- Quick Actions Card -->
+      <div class="card-light rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+          <svg class="w-4 h-4 text-[#C2A460] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1"/>
+            <rect width="7" height="7" x="14" y="3" rx="1"/>
+            <rect width="7" height="7" x="14" y="14" rx="1"/>
+            <rect width="7" height="7" x="3" y="14" rx="1"/>
+          </svg>
+          <span>เครื่องมือประจำบทบาทของท่าน (QUICK ACTIONS)</span>
+        </div>
 
-        <div id="portalActionGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+        <div id="portalActionGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <!-- Dynamically populated -->
         </div>
       </div>
@@ -508,71 +577,72 @@
     <div id="viewLobbyWaiting" class="space-y-5 hidden">
 
       <!-- Status Card with Pulse Radar -->
-      <div id="lobbyStatusCard" class="card-light rounded-3xl p-6 border-2 border-amber-400 pulse-glow-amber text-center space-y-4 shadow-xl relative overflow-hidden transition-all duration-500">
+      <div id="lobbyStatusCard" class="card-luxury rounded-2xl p-6 pulse-glow-amber text-center space-y-4 relative overflow-hidden transition-all duration-500">
         
         <!-- Radar Animation -->
         <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
-          <div id="pulseCircle1" class="absolute inset-0 rounded-full bg-amber-400/20 animate-ping"></div>
-          <div id="pulseCircle2" class="absolute inset-2 rounded-full bg-amber-400/30 animate-pulse"></div>
-          <div id="iconBadgeBox" class="relative w-14 h-14 rounded-2xl bg-amber-50 border-2 border-amber-400 flex items-center justify-center text-amber-600 shadow-sm">
+          <div id="pulseCircle1" class="absolute inset-0 rounded-full bg-[#C2A460]/20 animate-ping"></div>
+          <div id="pulseCircle2" class="absolute inset-2 rounded-full bg-[#C2A460]/30 animate-pulse"></div>
+          <div id="iconBadgeBox" class="relative w-14 h-14 rounded-2xl bg-[#FDFBF7] border border-[#C2A460] flex items-center justify-center text-[#C2A460] shadow-xs">
             <i id="statusIcon" data-lucide="clock" class="w-7 h-7"></i>
           </div>
         </div>
 
         <div class="space-y-1.5">
-          <div id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold shadow-xs">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+          <div id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDFBF7] border border-[#C2A460]/40 text-[#8A6D2F] text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#C2A460] animate-ping"></span>
             <span>อยู่ในห้องรับรอง • กำลังรอจัดสรรสิทธิ์</span>
           </div>
 
-          <h2 id="statusTitle" class="text-xl sm:text-2xl font-black text-slate-900">
+          <h2 id="statusTitle" class="text-xl sm:text-2xl font-bold text-[#0F172A]">
             ยินดีต้อนรับเข้าสู่ Lobby ศิวาทรัพย์
           </h2>
 
-          <p id="statusDesc" class="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
-            ข้อมูลของท่านส่งถึง <strong>ผู้ดูแลระบบ (Admin ศิวาทรัพย์)</strong> เรียบร้อยแล้ว<br>
+          <p id="statusDesc" class="text-xs text-[#475569] max-w-sm mx-auto leading-relaxed">
+            ข้อมูลของท่านส่งถึง <strong class="text-[#0F172A]">ผู้ดูแลระบบ (Admin ศิวาทรัพย์)</strong> เรียบร้อยแล้ว<br>
             กรุณารอสักครู่ เมื่อ Admin กดอนุมัติแล้ว หน้าจอนี้จะปลดล็อกอัตโนมัติทันที
           </p>
         </div>
 
         <!-- Applicant Summary Box -->
-        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left text-xs space-y-2">
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left text-xs space-y-2">
           <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <span class="text-slate-500">รหัสผู้สมัคร:</span>
-            <strong id="displayAppCode" class="text-amber-700 font-mono">SW-APP-001</strong>
+            <span class="text-[#64748B]">รหัสผู้สมัคร:</span>
+            <strong id="displayAppCode" class="text-[#8A6D2F] font-mono">SW-APP-001</strong>
           </div>
           <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <span class="text-slate-500">ชื่อผู้สมัคร:</span>
-            <strong id="displayName" class="text-slate-900">คุณ...</strong>
+            <span class="text-[#64748B]">ชื่อผู้สมัคร:</span>
+            <strong id="displayName" class="text-[#0F172A]">คุณ...</strong>
           </div>
           <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <span class="text-slate-500">เบอร์โทรศัพท์:</span>
-            <span id="displayPhone" class="text-slate-700">08X-XXX-XXXX</span>
+            <span class="text-[#64748B]">เบอร์โทรศัพท์:</span>
+            <span id="displayPhone" class="text-[#475569]">08X-XXX-XXXX</span>
           </div>
           <div class="flex items-center justify-between">
-            <span class="text-slate-500">โซนที่ปฏิบัติงาน:</span>
-            <span id="displayZone" class="text-slate-700">โซนท่าข้าม-พระราม 2</span>
+            <span class="text-[#64748B]">โซนที่ปฏิบัติงาน:</span>
+            <span id="displayZone" class="text-[#475569]">โซนท่าข้าม-พระราม 2</span>
           </div>
         </div>
 
         <!-- UNLOCK ACTION BUTTONS (HIDDEN INITIALLY, SHOWN WHEN APPROVED) -->
         <div id="unlockedActions" class="space-y-2.5 hidden pt-2">
-          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold text-center">
-            🎉 ยินดีด้วยครับ! ท่านได้รับการแต่งตั้งเป็น: <span id="grantedRoleName" class="underline text-emerald-950 font-black text-sm"></span>
+          <div class="p-3 rounded-xl bg-[#FDFBF7] border border-[#C2A460]/40 text-[#0F172A] text-xs font-semibold text-center flex items-center justify-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4 text-[#C2A460]"></i>
+            <span>ยินดีด้วยครับ! ท่านได้รับการแต่งตั้งเป็น: <span id="grantedRoleName" class="underline text-[#990000] font-bold text-sm"></span></span>
           </div>
 
-          <a id="btnGoWelcome" href="https://assets.siwasup.com/welcome_landing.html" class="w-full gold-gradient hover:brightness-105 text-slate-950 font-black py-3.5 rounded-2xl shadow-lg text-sm flex items-center justify-center gap-2 transition">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <a id="btnGoWelcome" href="https://assets.siwasup.com/welcome_landing.html" class="w-full min-h-[44px] crimson-cta text-white font-bold py-3 px-4 rounded-xl shadow-sm text-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#C2A460]"></i>
             <span>เข้าสู่หน้าหลักศิวาทรัพย์</span>
           </a>
 
-          <a id="btnGoCard" href="#" target="_blank" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold py-2.5 rounded-2xl border border-emerald-300 text-xs flex items-center justify-center gap-2 shadow-2xs transition">
-            <i data-lucide="credit-card" class="w-4 h-4 text-emerald-600"></i>
+          <a id="btnGoCard" href="#" target="_blank" class="w-full min-h-[42px] bg-white hover:bg-slate-50 text-[#0F172A] font-semibold py-2.5 px-4 rounded-xl border border-slate-200 text-xs flex items-center justify-center gap-2 transition">
+            <i data-lucide="credit-card" class="w-4 h-4 text-[#C2A460]"></i>
             <span>เปิดดูนามบัตรดิจิทัลทางการของท่าน</span>
           </a>
 
-          <a id="btnGoCatalog" href="https://assets.siwasup.com/catalog.html?checkin=1" class="w-full bg-white hover:bg-slate-50 text-slate-800 font-bold py-2.5 rounded-2xl border border-slate-300 text-xs flex items-center justify-center gap-2 shadow-sm transition">
-            <i data-lucide="home" class="w-4 h-4 text-amber-600"></i>
+          <a id="btnGoCatalog" href="https://assets.siwasup.com/catalog.html?checkin=1" class="w-full min-h-[42px] bg-white hover:bg-slate-50 text-[#0F172A] font-semibold py-2.5 px-4 rounded-xl border border-slate-200 text-xs flex items-center justify-center gap-2 transition">
+            <i data-lucide="home" class="w-4 h-4 text-[#C2A460]"></i>
             <span>ข้ามไปหน้าคลังทรัพย์พร้อมขายทันที</span>
           </a>
         </div>
@@ -585,32 +655,32 @@
 
   <!-- QR CODE MODAL POPUP (ธีมสว่าง) -->
   <div id="qrModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl p-6 border border-slate-200 max-w-sm w-full text-center space-y-4 shadow-2xl relative">
-      <button onclick="closeQrModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-xl bg-slate-100">
-        <i data-lucide="x" class="w-5 h-5"></i>
+    <div class="bg-white rounded-2xl p-6 border border-[#C2A460]/40 max-w-sm w-full text-center space-y-4 shadow-xl relative">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-lg bg-slate-100 cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
       <div class="space-y-1">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#C2A460]/15 border border-[#C2A460]/40 text-[#8A6D2F] text-[10px] font-bold">
           <i data-lucide="scan" class="w-3 h-3"></i>
           <span>สแกนเข้าสู่ห้องรับรอง Lobby</span>
         </div>
-        <h3 class="text-base font-bold text-slate-900">ยื่น QR Code ให้เพื่อนร่วมงานสแกน</h3>
-        <p class="text-[11px] text-slate-500">ใช้กล้องมือถือหรือแอป LINE สแกนเพื่อเปิดฟอร์มสมัครทันที</p>
+        <h3 class="text-base font-bold text-[#0F172A]">ยื่น QR Code ให้เพื่อนร่วมงานสแกน</h3>
+        <p class="text-[11px] text-[#64748B]">ใช้กล้องมือถือหรือแอป LINE สแกนเพื่อเปิดฟอร์มสมัครทันที</p>
       </div>
 
-      <div class="bg-slate-50 p-4 rounded-2xl shadow-inner inline-block border border-slate-200">
+      <div class="bg-[#FDFBF7] p-4 rounded-xl inline-block border border-[#C2A460]/35">
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Fassets.siwasup.com%2Fagent_registration.html" 
              alt="Registration QR Code" 
              class="w-52 h-52 object-contain mx-auto rounded-lg">
-        <div class="mt-2 pt-1 border-t border-slate-200 text-[11px] font-black text-slate-900">
+        <div class="mt-2 pt-2 border-t border-[#C2A460]/25 text-[11px] font-bold text-[#0F172A]">
           Siwasup Co-Broker Registration
         </div>
       </div>
 
       <div class="flex items-center justify-center gap-2 pt-1">
-        <a href="https://assets.siwasup.com/agent_onboarding_qr.html" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200 flex items-center justify-center gap-1.5 transition">
-          <i data-lucide="monitor" class="w-3.5 h-3.5 text-amber-600"></i>
+        <a href="https://assets.siwasup.com/agent_onboarding_qr.html" class="w-full min-h-[40px] py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-[#0F172A] text-xs font-semibold border border-slate-200 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="monitor" class="w-3.5 h-3.5 text-[#C2A460]"></i>
           <span>เปิดหน้าจอ Kiosk / พิมพ์ป้าย</span>
         </a>
       </div>
@@ -620,12 +690,13 @@
   
 
   <!-- FOOTER -->
-  <footer class="max-w-xl w-full mx-auto text-center text-xs text-slate-500 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2">
-    <div>© 2026 Siwasup Co-Broker OS • Lobby Lounge</div>
+  <footer class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-5 text-center text-xs text-[#64748B] border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-center gap-2">
+    <span>&copy; 2026 Siwasup Co-Broker OS &bull; Lobby Lounge</span>
+    <span class="hidden sm:inline">&bull;</span>
     <div class="flex items-center gap-3">
-      <a href="https://assets.siwasup.com/agent_onboarding_qr.html" class="hover:text-amber-600 transition">ป้าย QR Code</a>
-      <span>•</span>
-      <a href="https://assets.siwasup.com/welcome_landing.html" class="hover:text-amber-600 transition">หน้าหลักศิวาทรัพย์</a>
+      <a href="https://assets.siwasup.com/agent_onboarding_qr.html" class="hover:text-[#990000] transition">ป้าย QR Code</a>
+      <span>&bull;</span>
+      <a href="https://assets.siwasup.com/welcome_landing.html" class="hover:text-[#990000] transition">หน้าหลักศิวาทรัพย์</a>
     </div>
   </footer>
 
@@ -645,26 +716,48 @@
         fill.style.width = pct + '%';
       }
 
+      const verifiedBadge = document.getElementById('step4VerifiedBadge');
+      if (verifiedBadge) {
+        verifiedBadge.classList.toggle('hidden', !isCompletedAll);
+      }
+
+      const checkSvg = '<svg class="w-3 h-3 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
       for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('stepBtn' + i);
         const circle = document.getElementById('stepCircle' + i);
         const label = document.getElementById('stepLabel' + i);
+        const sub = document.getElementById('stepSub' + i);
         if (!circle || !label) continue;
 
         if (i < step || (i === 4 && isCompletedAll)) {
-          // Completed step: Emerald checkmark
-          circle.className = "w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-emerald-500 text-white ring-4 ring-emerald-400/25 shadow-sm";
-          circle.innerHTML = "✓";
-          label.className = "text-[10px] sm:text-xs font-black text-emerald-700 leading-tight";
+          if (btn) {
+            btn.className = "flex items-center justify-center gap-1.5 group focus:outline-none min-h-[40px] px-2.5 py-1.5 rounded-xl bg-black/20 border border-[#C2A460]/50 text-white shrink-0 transition cursor-pointer";
+            btn.removeAttribute('aria-current');
+          }
+          circle.className = "inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#C2A460]/20 text-[#C2A460]";
+          circle.innerHTML = checkSvg;
+          label.className = "text-[11px] sm:text-xs font-bold text-white leading-tight";
+          if (sub) sub.className = "flex items-center gap-1 text-[10px] text-white/90 leading-tight";
         } else if (i === step) {
-          // Current active step: Glowing amber/blue focus
-          circle.className = "w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-amber-500 text-slate-950 ring-4 ring-amber-400/40 shadow-md scale-110";
+          if (btn) {
+            btn.className = "flex items-center justify-center gap-1.5 group focus:outline-none min-h-[40px] px-2.5 py-1.5 rounded-xl bg-white text-[#0F172A] shadow-sm ring-2 ring-[#C2A460] shrink-0 transition cursor-pointer";
+            btn.setAttribute('aria-current', 'step');
+            try { btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch(e) {}
+          }
+          circle.className = "inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#990000] text-white text-[10px] font-black";
           circle.innerHTML = String(i);
-          label.className = "text-[10px] sm:text-xs font-black text-amber-700 leading-tight";
+          label.className = "text-[11px] sm:text-xs font-extrabold text-[#990000] leading-tight";
+          if (sub) sub.className = "flex items-center gap-1 text-[10px] font-semibold text-[#0F172A] leading-tight";
         } else {
-          // Future step: Muted grey
-          circle.className = "w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-slate-200 text-slate-500 border-2 border-white";
+          if (btn) {
+            btn.className = "flex items-center justify-center gap-1.5 group focus:outline-none min-h-[40px] px-2 py-1.5 rounded-xl text-white/65 hover:text-white/90 shrink-0 transition cursor-pointer";
+            btn.removeAttribute('aria-current');
+          }
+          circle.className = "inline-flex items-center justify-center w-4 h-4 rounded-full bg-white/10 text-white/75 text-[10px] font-bold";
           circle.innerHTML = String(i);
-          label.className = "text-[10px] sm:text-xs font-bold text-slate-400 leading-tight";
+          label.className = "text-[11px] sm:text-xs font-semibold text-white/70 leading-tight";
+          if (sub) sub.className = "flex items-center gap-1 text-[10px] text-white/65 leading-tight";
         }
       }
     }
@@ -1022,15 +1115,15 @@
     function handleApplicantApproved(approvedData) {
       updateStepperUI(4, true);
       const card = document.getElementById('lobbyStatusCard');
-      card.className = "card-light rounded-3xl p-6 border-2 border-emerald-500 pulse-glow-green text-center space-y-4 shadow-xl relative overflow-hidden transition-all duration-500";
+      card.className = "card-luxury rounded-2xl p-6 pulse-glow-green text-center space-y-4 relative overflow-hidden transition-all duration-500";
 
       document.getElementById('pulseCircle1').className = "absolute inset-0 rounded-full bg-emerald-500/20";
       document.getElementById('pulseCircle2').className = "absolute inset-2 rounded-full bg-emerald-500/30";
-      document.getElementById('iconBadgeBox').className = "relative w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-500 flex items-center justify-center text-emerald-600 shadow-sm";
+      document.getElementById('iconBadgeBox').className = "relative w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-500 flex items-center justify-center text-emerald-600 shadow-xs";
       document.getElementById('statusIcon').setAttribute('data-lucide', 'check-circle');
 
       const badge = document.getElementById('statusBadge');
-      badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold shadow-xs";
+      badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-semibold";
       badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>อนุมัติสิทธิ์เรียบร้อยแล้ว (Active)</span>`;
 
       document.getElementById('statusTitle').innerText = "ปลดล็อกสิทธิ์ & เข้าสู่ระบบสำเร็จ!";
@@ -1247,6 +1340,10 @@
           selectedAvatarUrl = me.line.picture;
           const prevImg = document.getElementById('regPhotoPreview');
           if (prevImg) prevImg.src = me.line.picture;
+          const headerAv = document.getElementById('headerUserAvatar');
+          const headerFb = document.getElementById('headerUserAvatarFallback');
+          if (headerAv) { headerAv.src = me.line.picture; headerAv.classList.remove('hidden'); }
+          if (headerFb) headerFb.classList.add('hidden');
         }
         if (me.line) {
           goToRegStep(2);
@@ -1305,35 +1402,65 @@
       document.getElementById('viewLobbyWaiting').classList.add('hidden');
       document.getElementById('viewLoggedInPortal').classList.remove('hidden');
 
-      document.getElementById('portalAvatar').src = member.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80';
+      const avSrc = member.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80';
+      document.getElementById('portalAvatar').src = avSrc;
+      const headerAv = document.getElementById('headerUserAvatar');
+      const headerFb = document.getElementById('headerUserAvatarFallback');
+      if (headerAv) { headerAv.src = avSrc; headerAv.classList.remove('hidden'); }
+      if (headerFb) headerFb.classList.add('hidden');
+
       document.getElementById('portalName').innerText = member.name;
+      const titleEl = document.getElementById('portalTitleText');
+      if (titleEl) titleEl.innerText = member.title || '';
       document.getElementById('portalPhone').innerText = member.phone;
       document.getElementById('portalZone').innerText = member.zone;
 
-      let tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black text-white border shadow-2xs" style="background-color: #786ea1; border-color: #5e5485;">🤝 FREE AGENT</span>`;
+      const svgLaptop = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg>';
+      const svgCrown = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>';
+      const svgKey = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>';
+      const svgBuilding = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>';
+      const svgHome = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
+      const svgFileText = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>';
+      const svgHandshake = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>';
+
+      let tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgHandshake}<span>FREE AGENT</span></span>`;
       if (perms.systemAdmin || roleLower.includes('tech') || roleLower.includes('ต้น')) {
-        tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-300">💻 SUPER TECH</span>`;
+        tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgLaptop}<span>SUPER TECH</span></span>`;
       } else if (perms.executiveAuthority || roleLower.includes('ceo') || (roleLower.includes('partner') && !roleLower.includes('free agent')) || roleLower.includes('กูล') || roleLower.includes('บัว')) {
-        tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-100 to-red-100 text-amber-900 border border-amber-400">👑 SUPREME EXEC</span>`;
+        tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgCrown}<span>SUPREME EXEC</span></span>`;
       } else if (perms.keyboxAdmin || roleLower.includes('viewing') || roleLower.includes('กุญแจ') || roleLower.includes('ลิลลี่')) {
-        tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-400">🔑 KEYBOX MASTER</span>`;
+        tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgKey}<span>KEYBOX MASTER</span></span>`;
       } else if (perms.standardAdmin) {
-        tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-300">🏢 OFFICE ADMIN</span>`;
+        tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgBuilding}<span>OFFICE ADMIN</span></span>`;
       } else if (perms.vipClient || member.role_code === 'VIP_CLIENT' || roleLower.includes('vip')) {
-        tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black text-[#4A3711] border shadow-2xs" style="background-color: #E5CF94; border-color: #C2A460;">👑 VIP CLIENT</span>`;
+        tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgCrown}<span>VIP CLIENT</span></span>`;
       } else if (perms.sellerClient || member.role_code === 'SELLER' || roleLower.includes('seller') || roleLower.includes('ฝากขาย')) {
-        tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black text-white border shadow-2xs" style="background-color: #0d9488; border-color: #0f766e;">🏠 SELLER (ฝากขาย)</span>`;
+        tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgHome}<span>SELLER (ฝากขาย)</span></span>`;
       } else if (perms.contractAgent || member.role_code === 'CONTRACT_AGENT' || roleLower.includes('contract') || roleLower.includes('สัญญา') || (member.badges || []).some(b => b.includes('สัญญา'))) {
-        tierHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-black text-white border shadow-2xs" style="background-color: #ffa8b6; border-color: #e58e9c;">📑 CONTRACT AGENT</span>`;
+        tierHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#C2A460]/15 text-[#8A6D2F] border border-[#C2A460]/40">${svgFileText}<span>CONTRACT AGENT</span></span>`;
       }
       document.getElementById('portalTierBadge').innerHTML = tierHtml;
 
+      const getBadgeIcon = (text) => {
+        const t = String(text || '').toLowerCase();
+        if (t.includes('tech')) return '<svg class="w-3.5 h-3.5 text-[#C2A460] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
+        if (t.includes('ราคา') || t.includes('price')) return '<svg class="w-3.5 h-3.5 text-[#990000] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>';
+        if (t.includes('admin') || t.includes('สิทธิ์')) return '<svg class="w-3.5 h-3.5 text-[#990000] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+        return '<svg class="w-3.5 h-3.5 text-[#C2A460] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      };
+
+      const cleanBadgeText = (b) => String(b || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+
       const badgesContainer = document.getElementById('portalBadgesList');
-      badgesContainer.innerHTML = (member.badges || []).map(b => `
-        <span class="text-[9px] px-1.5 py-0.5 rounded font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300">
-          ${b}
-        </span>
-      `).join('');
+      badgesContainer.innerHTML = (member.badges || []).map(b => {
+        const clean = cleanBadgeText(b) || b;
+        return `
+          <span class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 text-slate-700 rounded-md px-2.5 py-1 text-xs font-medium">
+            ${getBadgeIcon(clean)}
+            <span>${clean}</span>
+          </span>
+        `;
+      }).join('');
 
       // 🏆 Sync with SiwasupAgents Engine & Award Real +10 Check-in Points Today
       let syncedCode = member.id === 'app_office_004' ? 'TON' : (member.id || 'S90');
@@ -1342,14 +1469,22 @@
         if (syncRes && syncRes.agent) {
           const ag = syncRes.agent;
           syncedCode = ag.code;
-          const arch = window.SiwasupAgents.getArchetype ? window.SiwasupAgents.getArchetype(ag) : { icon: '🐻', shortName: 'หมีตื่นตัว' };
+          const arch = window.SiwasupAgents.getArchetype ? window.SiwasupAgents.getArchetype(ag) : { icon: '', shortName: 'หมีตื่นตัว' };
           const codeEl = document.getElementById('portalAgentCode');
           const animEl = document.getElementById('portalAnimalBadge');
           const ptsEl = document.getElementById('portalTotalPoints');
           const barEl = document.getElementById('portalActBar');
           const progEl = document.getElementById('portalActProgress');
           if (codeEl) codeEl.textContent = ag.code;
-          if (animEl) animEl.textContent = `${arch.icon || '🐻'} ${arch.shortName || 'หมีตื่นตัว'} (${ag.tierName || 'Season 1'})`;
+          if (animEl) {
+            animEl.innerHTML = `
+              <svg class="w-4 h-4 text-[#C2A460] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>${arch.shortName || 'หมีตื่นตัว'} (${ag.tierName || 'Season 1'})</span>
+            `;
+          }
           if (ptsEl) ptsEl.textContent = `${ag.totalPoints || 0} แต้ม`;
           if (barEl) barEl.style.width = `${Math.min(100, ag.activityPoints || 0)}%`;
           if (progEl) progEl.textContent = `${ag.activityPoints || 0} / 100 แต้ม`;
@@ -1374,90 +1509,92 @@
       let actions = [];
       if (!isCustomerPortal) {
         actions.push(`
-          <a href="${cardUrl}" target="_blank" class="p-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-300 text-amber-900 font-bold flex items-center justify-between transition shadow-2xs">
-            <div class="flex items-center gap-2">
-              <i data-lucide="credit-card" class="w-4 h-4 text-amber-700"></i>
-              <span>เปิดดูนามบัตรดิจิทัลของท่าน</span>
+          <a href="${cardUrl}" target="_blank" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="credit-card" class="w-5 h-5 text-[#C2A460] shrink-0"></i>
+              <span class="text-sm font-semibold text-[#0F172A] truncate">เปิดดูนามบัตรดิจิทัลของท่าน</span>
             </div>
-            <span class="text-[10px] bg-amber-200/80 px-1.5 py-0.5 rounded">แชร์ลูกค้า</span>
+            <span class="text-xs text-[#64748B] shrink-0">แชร์ลูกค้า</span>
           </a>
         `);
       }
 
       actions.unshift(`
-        <a href="https://assets.siwasup.com/welcome_landing.html${catParams}" class="sm:col-span-2 p-3.5 rounded-2xl gold-gradient hover:brightness-105 text-slate-950 font-black flex items-center justify-between transition shadow-md">
-          <div class="flex items-center gap-2">
-            <i data-lucide="sparkles" class="w-4 h-4 text-slate-950"></i>
-            <span>เข้าสู่หน้าหลักศิวาทรัพย์ (${syncedCode})</span>
+        <a href="https://assets.siwasup.com/welcome_landing.html${catParams}" class="sm:col-span-2 bg-[#990000] hover:bg-[#7F0000] rounded-xl p-4 flex items-center justify-between gap-3 transition shadow-sm">
+          <div class="flex items-center gap-3 min-w-0">
+            <i data-lucide="sparkles" class="w-5 h-5 text-[#C2A460] shrink-0"></i>
+            <span class="text-sm sm:text-base font-bold text-white truncate">เข้าสู่หน้าหลักศิวาทรัพย์ (${syncedCode})</span>
           </div>
-          <span class="text-[10px] bg-slate-950 text-amber-300 px-2 py-0.5 rounded-full font-bold">หน้าหลัก &rarr;</span>
+          <span class="bg-[#C2A460] text-[#0F172A] px-3.5 py-1.5 rounded-lg text-xs font-bold shrink-0">หน้าหลัก &rarr;</span>
         </a>
       `);
       actions.push(`
-        <a href="https://assets.siwasup.com/catalog.html${catParams}" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 font-bold flex items-center justify-between transition shadow-2xs">
-          <div class="flex items-center gap-2">
-            <i data-lucide="award" class="w-4 h-4 text-emerald-600"></i>
-            <span>คลังทรัพย์ & กระเป๋าคะแนน (${syncedCode})</span>
+        <a href="https://assets.siwasup.com/catalog.html${catParams}" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <i data-lucide="wallet" class="w-5 h-5 text-[#C2A460] shrink-0"></i>
+            <span class="text-sm font-semibold text-[#0F172A] truncate">คลังทรัพย์ &amp; กระเป๋าคะแนน (${syncedCode})</span>
           </div>
-          <span class="text-[10px] bg-emerald-500 text-white px-1.5 py-0.5 rounded font-bold">+10 แต้ม</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#990000] text-white text-[11px] font-bold shrink-0">+10 แต้ม</span>
         </a>
       `);
 
       if (perms.executiveAuthority || perms.editPrice || roleLower.includes('ceo') || roleLower.includes('partner') || roleLower.includes('กูล') || roleLower.includes('บัว')) {
         actions.push(`
-          <a href="https://assets.siwasup.com/gool_executive_dashboard.html" target="_blank" class="p-3 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-300 text-purple-900 font-bold flex items-center justify-between transition shadow-2xs">
-            <div class="flex items-center gap-2">
-              <i data-lucide="crown" class="w-4 h-4 text-purple-600"></i>
-              <span>Executive Dashboard</span>
+          <a href="https://assets.siwasup.com/gool_executive_dashboard.html" target="_blank" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="trending-up" class="w-5 h-5 text-[#990000] shrink-0"></i>
+              <span class="text-sm font-semibold text-[#0F172A] truncate">Executive Dashboard</span>
             </div>
-            <span class="text-[10px] text-purple-600 font-bold">บอสใหญ่</span>
+            <span class="text-xs text-[#64748B] shrink-0">บอสใหญ่</span>
           </a>
         `);
       }
 
       if (isAdminUser) {
         actions.push(`
-          <a href="https://assets.siwasup.com/admin_lobby_manager.html" target="_blank" class="p-3 rounded-2xl bg-red-50 hover:bg-red-100 border border-red-200 text-[#ed1c24] font-bold flex items-center justify-between transition shadow-2xs">
-            <div class="flex items-center gap-2">
-              <i data-lucide="shield" class="w-4 h-4 text-[#ed1c24]"></i>
-              <span>Lobby Approval Center</span>
+          <a href="https://assets.siwasup.com/admin_lobby_manager.html" target="_blank" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="user-check" class="w-5 h-5 text-[#990000] shrink-0"></i>
+              <span class="text-sm font-semibold text-[#0F172A] truncate">Lobby Approval Center</span>
             </div>
-            <span class="text-[10px] text-red-600 font-bold">จัดสรรสิทธิ์</span>
+            <span class="text-xs text-[#64748B] shrink-0">จัดสรรสิทธิ์</span>
           </a>
         `);
       }
 
       if (perms.keyboxAdmin || roleLower.includes('viewing') || roleLower.includes('กุญแจ') || roleLower.includes('ลิลลี่')) {
         actions.push(`
-          <a href="https://assets.siwasup.com/siwasup_keybox_interactive_roleplay.html?view=lily" target="_blank" class="p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold flex items-center justify-between transition shadow-2xs">
-            <div class="flex items-center gap-2">
-              <i data-lucide="key" class="w-4 h-4 text-emerald-600"></i>
-              <span>ระบบคุมกุญแจ OTP ท่าข้าม 12</span>
+          <a href="https://assets.siwasup.com/siwasup_keybox_interactive_roleplay.html?view=lily" target="_blank" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="key-round" class="w-5 h-5 text-[#990000] shrink-0"></i>
+              <span class="text-sm font-semibold text-[#0F172A] truncate">ระบบคุมกุญแจ OTP ท่าข้าม 12</span>
             </div>
-            <span class="text-[10px] text-emerald-700 font-bold">อนุมัติ OTP</span>
+            <span class="text-xs text-[#64748B] shrink-0">อนุมัติ OTP</span>
           </a>
         `);
       }
 
       if (perms.systemAdmin || roleLower.includes('tech') || roleLower.includes('ต้น')) {
         actions.push(`
-          <a href="https://assets.siwasup.com/executive_quick_hub.html" target="_blank" class="p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-900 font-bold flex items-center justify-between transition shadow-2xs">
-            <div class="flex items-center gap-2">
-              <i data-lucide="server" class="w-4 h-4 text-rose-600"></i>
-              <span>Executive Quick Hub</span>
+          <a href="https://assets.siwasup.com/executive_quick_hub.html" target="_blank" class="bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="terminal" class="w-5 h-5 text-[#990000] shrink-0"></i>
+              <span class="text-sm font-semibold text-[#0F172A] truncate">Executive Quick Hub</span>
             </div>
-            <span class="text-[10px] text-rose-700 font-bold">Tech Master</span>
+            <span class="text-xs text-[#64748B] shrink-0">Tech Master</span>
           </a>
         `);
       }
 
       actions.push(`
-        <a href="https://line.me/R/ti/p/@813nyyia" target="_blank" class="p-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-300 text-emerald-900 font-bold flex items-center justify-between transition shadow-2xs">
-          <div class="flex items-center gap-2">
-            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
-            <span>แชทคุยกับน้องศิวา AI 24 ชม.</span>
+        <a href="https://line.me/R/ti/p/@813nyyia" target="_blank" class="sm:col-span-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center gap-3.5 transition">
+          <div class="w-10 h-10 rounded-lg bg-[#FDFBF7] border border-[#C2A460]/40 flex items-center justify-center shrink-0">
+            <i data-lucide="message-circle" class="w-5 h-5 text-[#C2A460]"></i>
           </div>
-          <span class="text-[10px] text-emerald-700 font-mono">@813nyyia</span>
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-[#0F172A]">แชทคุยกับน้องศิวา AI 24 ชม. &bull; LINE: @813nyyia</div>
+            <div class="text-xs text-[#64748B] mt-0.5">ระบบผู้ช่วยอัตโนมัติ AI Assistant พร้อมตอบคำถามและสแกนทรัพย์</div>
+          </div>
         </a>
       `);
 
@@ -1471,6 +1608,12 @@
         localStorage.removeItem(SESSION_KEY);
         localStorage.removeItem('siwasup_my_agent_ref');
       } catch(e) {}
+      const headerAv = document.getElementById('headerUserAvatar');
+      const headerFb = document.getElementById('headerUserAvatarFallback');
+      if (headerAv) { headerAv.src = ''; headerAv.classList.add('hidden'); }
+      if (headerFb) headerFb.classList.remove('hidden');
+      const verifiedBadge = document.getElementById('step4VerifiedBadge');
+      if (verifiedBadge) verifiedBadge.classList.add('hidden');
       hideGuestAccountNotice();
       renderLineBanner(null);
       goToRegStep(1);
