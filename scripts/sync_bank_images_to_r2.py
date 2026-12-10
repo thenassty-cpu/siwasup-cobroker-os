@@ -13,9 +13,12 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import shutil
 import ssl
 import sys
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
@@ -35,34 +38,50 @@ SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
 
-def mirror_one(url: str, folder: str):
+def mirror_one(url: str, folder: str, delay: float = 0.0):
     slug = hashlib.sha1(url.encode("utf-8")).hexdigest()[:18]
     for attempt in range(2):
         try:
+            if delay > 0:
+                time.sleep(random.uniform(delay * 0.6, delay * 1.5))
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                    "Referer": "https://www.kasikornbank.com/",
+                },
             )
             with urllib.request.urlopen(req, context=SSL_CTX, timeout=20) as r:
                 data = r.read()
                 ctype = r.headers.get("Content-Type", "")
             if len(data) < 500:
-                return url, None
+                return url, None, 0
             ext, final_ctype = detect_ext_and_ctype(data, ctype)
             key = f"{folder}/{slug}{ext}"
             st = put_object_r2(key, data, final_ctype)
             if 200 <= st < 300:
-                return url, f"{CDN_BASE}/{key}"
+                return url, f"{CDN_BASE}/{key}", 200
+        except urllib.error.HTTPError as he:
+            if he.code in (403, 429):
+                if attempt == 0:
+                    time.sleep(2.5)
+                    continue
+                return url, None, he.code
+            if attempt == 1:
+                return url, None, he.code
         except Exception:
             if attempt == 1:
-                return url, None
-    return url, None
+                return url, None, -1
+    return url, None, -1
 
 
 def main():
     parser = argparse.ArgumentParser(description="Mirror bank property images to Cloudflare R2.")
     parser.add_argument("--banks", nargs="+", required=True, help="Bank sources to mirror, e.g. KKP PAMCO")
     parser.add_argument("--workers", type=int, default=12, help="Concurrent worker threads (default: 12)")
+    parser.add_argument("--main-only", action="store_true", help="Only mirror main_image (skip gallery)")
+    parser.add_argument("--delay", type=float, default=0.0, help="Polite per-request jitter delay in seconds")
     args = parser.parse_args()
 
     target_banks = {b.strip().upper() for b in args.banks}
@@ -82,26 +101,36 @@ def main():
         if p.get("status") in ("sold_archive", "transferred", "auction_hidden"):
             continue
         folder = f"{bank.lower()}_images"
-        for u in [p.get("main_image")] + (p.get("gallery") or []):
+        candidate_urls = [p.get("main_image")] if args.main_only else ([p.get("main_image")] + (p.get("gallery") or []))
+        for u in candidate_urls:
             us = str(u or "").strip()
             if us.startswith("https://") and not us.startswith(f"{CDN_BASE}/"):
                 url_to_folder.setdefault(us, folder)
 
     items = sorted(url_to_folder.items())
-    print(f"[R2 Sync:{','.join(sorted(target_banks))}] Found {len(items)} unique external image URLs.", flush=True)
+    print(f"[R2 Sync:{','.join(sorted(target_banks))}] Found {len(items)} unique external image URLs (main_only={args.main_only}, workers={args.workers}, delay={args.delay}s).", flush=True)
 
     url_map = {}
     ok_cnt = 0
     fail_cnt = 0
+    consecutive_blocks = 0
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(mirror_one, u, fld): u for u, fld in items}
+        futs = {ex.submit(mirror_one, u, fld, args.delay): u for u, fld in items}
         for i, fut in enumerate(as_completed(futs), 1):
-            src, dst = fut.result()
+            src, dst, code = fut.result()
             if dst:
                 url_map[src] = dst
                 ok_cnt += 1
+                consecutive_blocks = 0
             else:
                 fail_cnt += 1
+                if code in (403, 429):
+                    consecutive_blocks += 1
+                    if consecutive_blocks >= 15:
+                        print(f"  [BACKOFF STOP] Detected {consecutive_blocks} consecutive {code} blocks. Saving {ok_cnt} completed images safely...", flush=True)
+                        for pending_f in futs:
+                            pending_f.cancel()
+                        break
             if i % 300 == 0 or i == len(items):
                 print(f"  Progress: {i}/{len(items)} (ok={ok_cnt}, fail={fail_cnt})", flush=True)
 
