@@ -199,59 +199,71 @@
       </div>
     </div>
 
-    <!-- KPI STATS CARDS (Jewel-Tone Top Borders) -->
+    <!-- KPI STATS CARDS (Minimal Modern Pro Left Accent Bar) -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       
       <!-- Card 1: Pending Lobby -->
-      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#990000] space-y-1 relative overflow-hidden">
-        <div class="flex items-center justify-between text-[#64748B] text-xs">
-          <span class="font-semibold text-[#0F172A]">รอใน Lobby ตอนนี้</span>
-          <span class="w-2.5 h-2.5 rounded-full bg-[#990000] animate-ping"></span>
+      <div class="card-light rounded-2xl p-4 flex items-stretch gap-3 relative overflow-hidden">
+        <div class="w-1 self-stretch rounded-full bg-[#990000] shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex items-center justify-between text-[#64748B] text-xs">
+            <span class="font-semibold text-[#0F172A]">รอใน Lobby ตอนนี้</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#990000] animate-ping shrink-0"></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-[#990000] flex items-baseline gap-1.5">
+            <span id="kpiPendingCount">0</span>
+            <span class="text-xs font-normal text-[#64748B]">ท่าน (รอมอบสิทธิ์)</span>
+          </div>
+          <div class="text-[11px] text-[#64748B]">สแกน QR แล้วมารอในห้องรับรอง</div>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-[#990000] flex items-baseline gap-1.5">
-          <span id="kpiPendingCount">0</span>
-          <span class="text-xs font-normal text-[#64748B]">ท่าน (รอมอบสิทธิ์)</span>
-        </div>
-        <div class="text-[11px] text-[#64748B]">สแกน QR แล้วมารอในห้องรับรอง</div>
       </div>
 
       <!-- Card 2: Active Members -->
-      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#047857] space-y-1 relative overflow-hidden">
-        <div class="flex items-center justify-between text-[#64748B] text-xs">
-          <span class="font-semibold text-[#0F172A]">สมาชิกที่อนุมัติแล้ว</span>
-          <i data-lucide="user-check" class="w-4 h-4 text-[#047857]"></i>
+      <div class="card-light rounded-2xl p-4 flex items-stretch gap-3 relative overflow-hidden">
+        <div class="w-1 self-stretch rounded-full bg-[#047857] shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex items-center justify-between text-[#64748B] text-xs">
+            <span class="font-semibold text-[#0F172A]">สมาชิกที่อนุมัติแล้ว</span>
+            <i data-lucide="user-check" class="w-4 h-4 text-[#047857] shrink-0"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-[#047857] flex items-baseline gap-1.5">
+            <span id="kpiApprovedCount">5</span>
+            <span class="text-xs font-normal text-[#64748B]">คน (Active)</span>
+          </div>
+          <div class="text-[11px] text-[#64748B]">ทีมงาน 5 เสาหลักพร้อมปฏิบัติงาน</div>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-[#047857] flex items-baseline gap-1.5">
-          <span id="kpiApprovedCount">5</span>
-          <span class="text-xs font-normal text-[#64748B]">คน (Active)</span>
-        </div>
-        <div class="text-[11px] text-[#64748B]">ทีมงาน 5 เสาหลักพร้อมปฏิบัติงาน</div>
       </div>
 
       <!-- Card 3: Price Authority -->
-      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#C2A460] space-y-1 relative overflow-hidden">
-        <div class="flex items-center justify-between text-[#64748B] text-xs">
-          <span class="font-semibold text-[#0F172A]">อำนาจเคาะราคาบ้าน</span>
-          <i data-lucide="lock" class="w-4 h-4 text-[#C2A460]"></i>
+      <div class="card-light rounded-2xl p-4 flex items-stretch gap-3 relative overflow-hidden">
+        <div class="w-1 self-stretch rounded-full bg-[#C2A460] shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex items-center justify-between text-[#64748B] text-xs">
+            <span class="font-semibold text-[#0F172A]">อำนาจเคาะราคาบ้าน</span>
+            <i data-lucide="lock" class="w-4 h-4 text-[#C2A460] shrink-0"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-[#8A6D2F] flex items-baseline gap-1.5">
+            <span>3</span>
+            <span class="text-xs font-normal text-[#64748B]">ท่านสูงสุด</span>
+          </div>
+          <div class="text-[11px] text-[#64748B]">เจี๊ยบ(กูล) • บัว • ต้น (ล็อกสิทธิ์เข้มงวด)</div>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-[#8A6D2F] flex items-baseline gap-1.5">
-          <span>3</span>
-          <span class="text-xs font-normal text-[#64748B]">ท่านสูงสุด</span>
-        </div>
-        <div class="text-[11px] text-[#64748B]">เจี๊ยบ(กูล) • บัว • ต้น (ล็อกสิทธิ์เข้มงวด)</div>
       </div>
 
       <!-- Card 4: Keybox Custodians -->
-      <div class="card-light rounded-2xl p-4 border-t-4 border-t-[#1E40AF] space-y-1 relative overflow-hidden">
-        <div class="flex items-center justify-between text-[#64748B] text-xs">
-          <span class="font-semibold text-[#0F172A]">ผู้คุมกุญแจ OTP ท่าข้าม</span>
-          <i data-lucide="key" class="w-4 h-4 text-[#1E40AF]"></i>
+      <div class="card-light rounded-2xl p-4 flex items-stretch gap-3 relative overflow-hidden">
+        <div class="w-1 self-stretch rounded-full bg-[#1E40AF] shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-1">
+          <div class="flex items-center justify-between text-[#64748B] text-xs">
+            <span class="font-semibold text-[#0F172A]">ผู้คุมกุญแจ OTP ท่าข้าม</span>
+            <i data-lucide="key" class="w-4 h-4 text-[#1E40AF] shrink-0"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-[#1E40AF] flex items-baseline gap-1.5">
+            <span>พี่ลิลลี่</span>
+            <span class="text-xs font-normal text-[#64748B]">(หลัก 100%)</span>
+          </div>
+          <div class="text-[11px] text-[#64748B]">อนุมัติ OTP สด 5 นาที / เลื่อนนัดฉุกเฉิน</div>
         </div>
-        <div class="text-2xl sm:text-3xl font-black text-[#1E40AF] flex items-baseline gap-1.5">
-          <span>พี่ลิลลี่</span>
-          <span class="text-xs font-normal text-[#64748B]">(หลัก 100%)</span>
-        </div>
-        <div class="text-[11px] text-[#64748B]">อนุมัติ OTP สด 5 นาที / เลื่อนนัดฉุกเฉิน</div>
       </div>
 
     </div>
