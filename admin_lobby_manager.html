@@ -2652,6 +2652,7 @@
           el.disabled = isRootTarget;
         }
       });
+      syncEditModalContextBoxes();
 
       const modal = document.getElementById('editPermissionModal');
       if (modal) modal.classList.remove('hidden');
@@ -2799,6 +2800,17 @@
         const el = document.getElementById(cid);
         if (el && !el.disabled) el.checked = val;
       });
+      syncEditModalContextBoxes();
+    }
+
+    function syncEditModalContextBoxes() {
+      const isVip = Boolean(document.getElementById('chk_vipClient')?.checked);
+      const isSeller = Boolean(document.getElementById('chk_sellerClient')?.checked);
+      const isCustomer = isVip || isSeller;
+      const lockBox = document.getElementById('editCustomerLockBox');
+      const scopeBox = document.getElementById('editSalesScopeBox');
+      if (lockBox) lockBox.classList.toggle('hidden', !isCustomer);
+      if (scopeBox) scopeBox.classList.toggle('hidden', isCustomer);
     }
 
     function openRolePickerModal(applicantId) {
@@ -3048,7 +3060,7 @@
             </label>
 
             <label class="flex items-start gap-2.5 p-2 rounded-xl bg-[#FAF7F0] hover:bg-[#F3ECD8] cursor-pointer border border-[#C2A460]">
-              <input type="checkbox" id="chk_vipClient" class="mt-0.5 rounded text-amber-600 focus:ring-0">
+              <input type="checkbox" id="chk_vipClient" onchange="syncEditModalContextBoxes()" class="mt-0.5 rounded text-amber-600 focus:ring-0">
               <div>
                 <strong class="text-[#7A5E22]">👑 VIP Client (ลูกค้า VIP - Champagne Gold #C2A460)</strong>
                 <p class="text-[11px] text-[#9A7B38]">ล็อกให้อยู่ในโหมดลูกค้าเท่านั้น (ซ่อนรหัสแบงก์/ค่าคอม 100%) พร้อมรองรับสิทธิ์ VIP ที่คุณกูลจะกำหนดเพิ่ม</p>
@@ -3056,14 +3068,14 @@
             </label>
 
             <label class="flex items-start gap-2.5 p-2 rounded-xl bg-teal-50/70 hover:bg-teal-100/70 cursor-pointer border border-teal-400">
-              <input type="checkbox" id="chk_sellerClient" class="mt-0.5 rounded text-teal-600 focus:ring-0">
+              <input type="checkbox" id="chk_sellerClient" onchange="syncEditModalContextBoxes()" class="mt-0.5 rounded text-teal-600 focus:ring-0">
               <div>
                 <strong class="text-teal-900">🏠 Seller (ลูกค้าฝากขายบ้าน - Teal #0d9488)</strong>
                 <p class="text-[11px] text-teal-700">เจ้าของทรัพย์ที่ลงทะเบียนฝากขายบ้าน (ล็อกให้อยู่ในโหมดลูกค้า ซ่อนข้อมูลหลังบ้าน 100%)</p>
               </div>
             </label>
 
-            <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+            <div id="editSalesScopeBox" class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
               <label for="editSalesScope" class="block text-xs font-bold text-amber-900">🎯 สิทธิ์กลุ่มทรัพย์ที่ขายได้ (Sales Scope):</label>
               <select id="editSalesScope" class="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none">
                 <option value="both">🏠🏦 ทั้ง NPA + ฝากขาย (Both)</option>
@@ -3072,7 +3084,7 @@
               </select>
             </div>
 
-            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+            <div id="editCustomerLockBox" class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
               <label for="editOwnerAgentSelect" class="block text-xs font-bold text-emerald-900">🔒 ผูกเซลผู้ดูแล / เจ้าของเคส (Customer Lock):</label>
               <select id="editOwnerAgentSelect" class="w-full bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none">
                 <option value="">-- ไม่ผูกเซล (เปิดอิสระ) --</option>
