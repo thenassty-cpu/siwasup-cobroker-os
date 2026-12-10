@@ -293,9 +293,9 @@
       </div>
 
       <!-- ============================================================== -->
-      <!-- DRAG & DROP ROLE STATION (กล่องรับการลากวาง - ซ่อนบนมือถือ) -->
+      <!-- DRAG & DROP ROLE STATION (ซ่อนอัตโนมัติเมื่อ pending === 0 และซ่อนบนมือถือ) -->
       <!-- ============================================================== -->
-      <div class="hidden md:block pt-2 border-t border-slate-200 space-y-2.5">
+      <div id="pendingRoleStation" class="hidden pt-2 border-t border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between">
           <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
             <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-[#ed1c24]"></i>
@@ -506,8 +506,22 @@
 
       </div>
 
-      <!-- EXECUTIVE PRIVILEGE DRAG & DROP DOCK (Hidden on Mobile) -->
-      <div id="execBadgeDock" class="hidden md:block rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-md border border-slate-700/80 space-y-2.5">
+      <!-- EXECUTIVE PRIVILEGE DRAG & DROP DOCK (พับเก็บได้ & ซ่อนบนมือถือ) -->
+      <details id="execBadgeDockDetails" class="hidden md:block group rounded-2xl bg-slate-900 text-white shadow-sm border border-slate-700/80 overflow-hidden">
+        <summary class="list-none cursor-pointer px-4 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-800/80 transition select-none">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-[#C2A460]/20 text-[#C2A460] border border-[#C2A460]/40 flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            </div>
+            <span class="text-xs font-bold text-white">แท่นลากสิทธิ์ด่วน (Drag &amp; Drop Privilege Dock)</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#C2A460] text-slate-950 font-bold">สำหรับลากวางบนคอม</span>
+          </div>
+          <span class="text-[11px] text-slate-400 inline-flex items-center gap-1">
+            <span>คลิกเพื่อกาง/พับ</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-[#C2A460] transition-transform group-open:rotate-180"></i>
+          </span>
+        </summary>
+      <div id="execBadgeDock" class="p-3.5 sm:p-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white border-t border-slate-700/80 space-y-2.5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center font-bold shrink-0">
@@ -599,6 +613,7 @@
           </div>
         </div>
       </div>
+      </details>
 
       <!-- APPROVED ROSTER: RESPONSIVE DISPLAY -->
       <!-- VIEW 1: JEWEL-TONED MEMBER CARDS GRID -->
@@ -1617,6 +1632,13 @@
       document.getElementById('kpiPendingCount').innerText = lobbyData.pending.length;
       document.getElementById('kpiApprovedCount').innerText = lobbyData.approved.length;
       document.getElementById('badgePendingLive').innerText = `${lobbyData.pending.length} รายการ`;
+
+      const pendingStation = document.getElementById('pendingRoleStation');
+      if (pendingStation) {
+        pendingStation.className = lobbyData.pending.length > 0
+          ? 'hidden md:block pt-2 border-t border-slate-200 space-y-2.5'
+          : 'hidden pt-2 border-t border-slate-200 space-y-2.5';
+      }
 
       const pendingContainer = document.getElementById('pendingContainer');
       if (lobbyData.pending.length === 0) {
