@@ -1395,10 +1395,23 @@
       });
     }
 
+    function checkSoldCartAlert() {
+      try {
+        const allSaved = CartStore.queryEnrichedItems({});
+        const soldOnes = allSaved.filter(i => i.isSold);
+        if (!soldOnes.length) return;
+        const sig = soldOnes.map(i => i.pid || i.id).sort().join(',');
+        if (sessionStorage.getItem('siwasup_sold_cart_alerted') === sig) return;
+        sessionStorage.setItem('siwasup_sold_cart_alerted', sig);
+        notifyToast(`⚠️ มี ${soldOnes.length} หลังในตะกร้าของคุณเพิ่งขายแล้ว/ตัดสต๊อก — กดดูในตะกร้าได้ครับ`);
+      } catch (_e) {}
+    }
+
     function init() {
       injectDOM();
       bindEvents();
       CartStore.refreshUI();
+      setTimeout(checkSoldCartAlert, 1500);
     }
 
     if (document.readyState === 'loading') {
