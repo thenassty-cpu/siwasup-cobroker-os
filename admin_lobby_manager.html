@@ -1849,7 +1849,7 @@
             approvedCardsGrid.innerHTML = displayList.map(item => {
               const theme = getCardTheme(item);
               const isTechRoot = (item.id === 'app_office_004' || (item.name && item.name.includes('คุณต้น')) || item.role_code === 'TECH_ARCHITECT');
-              const displayName = isTechRoot ? 'คุณต้น (NASSTY)' : item.name;
+              const displayName = isTechRoot ? 'คุณต้น' : item.name;
               const displayNickname = isTechRoot ? 'NASSTY' : (item.nickname || '');
               const memberCode = getMemberCodeLabel(item);
               const isProtected = Boolean(item.id === 'app_office_004' || item.is_tech || (item.permissions && item.permissions.systemAdmin) || theme.isLocked);
@@ -1895,10 +1895,9 @@
                           <h3 class="text-base font-bold text-slate-900 leading-snug break-words" title="${displayName}">
                             ${unifiedIdentity}
                           </h3>
-                          <div class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                            <span>โซน: ${item.zone}</span>
-                            <span class="mx-1 text-slate-300">|</span>
-                            <span>เบอร์: <a href="tel:${item.phone}" class="font-mono text-slate-700 hover:text-[#990000] hover:underline">${formatPhoneSpaced(item.phone)}</a></span>
+                          <div class="text-xs text-slate-500 mt-1 space-y-0.5">
+                            <div class="truncate" title="${item.zone}">โซน: ${item.zone}</div>
+                            <div>เบอร์: <a href="tel:${item.phone}" class="font-mono text-slate-700 hover:text-[#990000] hover:underline whitespace-nowrap">${formatPhoneSpaced(item.phone)}</a></div>
                           </div>
                           ${(item.owner_agent_name || item.owner_agent_ref) ? `
                           <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-800 max-w-full">
