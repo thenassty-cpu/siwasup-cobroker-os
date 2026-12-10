@@ -116,20 +116,23 @@ def build_property_flex_carousel(
     price_fn=None,
     shortlink_fn=None,
     is_agent=False,
+    include_tools_card=True,
+    all_props=None,
 ):
     """Build property Flex Carousel with framed minimal AGENT TOOLS card at the end (or clean Client card for visitors)."""
-    max_items = 9 if view_all_url else 10
+    max_items = 10 if (include_tools_card and view_all_url) else 12
     bubbles = [
         build_property_flex_bubble(p, client_name, agent_ref, mask_fn=mask_fn, price_fn=price_fn)
         for p in props[:max_items] if p
     ]
     if not bubbles:
         return None
-    if view_all_url and len(bubbles) < 10:
+    if include_tools_card and view_all_url and len(bubbles) < 12:
         if is_agent:
+            curated_source = all_props if all_props is not None else props[:max_items]
             curated_ids = ",".join(
                 (mask_fn(str(p.get("id") or p.get("code") or "")) if mask_fn else str(p.get("id") or p.get("code") or ""))
-                for p in props[:max_items] if p and (p.get("id") or p.get("code"))
+                for p in curated_source if p and (p.get("id") or p.get("code"))
             )
             curated_client_url = (
                 "https://assets.siwasup.com/catalog.html?" + _url_encode({
@@ -235,6 +238,59 @@ def build_property_flex_carousel(
         "altText": f"🏠 คัดสรรทรัพย์พิเศษ {len(props[:max_items])} หลัง สำหรับ {client_name} (ศิวาทรัพย์ Co-Broker)",
         "contents": {"type": "carousel", "contents": bubbles},
     }
+
+
+def build_property_flex_carousels(
+    props,
+    client_name="คุณลูกค้า",
+    agent_ref="SW000",
+    view_all_url="",
+    mask_fn=None,
+    price_fn=None,
+    shortlink_fn=None,
+    is_agent=False,
+):
+    """Build 1 or 2 Flex Carousels (up to 20 property cards total + AGENT TOOLS/view-all card at the end)."""
+    clean_props = [p for p in (props or []) if p][:20]
+    if not clean_props:
+        return []
+    if len(clean_props) <= 10:
+        c = build_property_flex_carousel(
+            clean_props,
+            client_name=client_name,
+            agent_ref=agent_ref,
+            view_all_url=view_all_url,
+            mask_fn=mask_fn,
+            price_fn=price_fn,
+            shortlink_fn=shortlink_fn,
+            is_agent=is_agent,
+            include_tools_card=True,
+        )
+        return [c] if c else []
+    c1 = build_property_flex_carousel(
+        clean_props[:10],
+        client_name=client_name,
+        agent_ref=agent_ref,
+        view_all_url="",
+        mask_fn=mask_fn,
+        price_fn=price_fn,
+        shortlink_fn=shortlink_fn,
+        is_agent=is_agent,
+        include_tools_card=False,
+    )
+    c2 = build_property_flex_carousel(
+        clean_props[10:20],
+        client_name=client_name,
+        agent_ref=agent_ref,
+        view_all_url=view_all_url,
+        mask_fn=mask_fn,
+        price_fn=price_fn,
+        shortlink_fn=shortlink_fn,
+        is_agent=is_agent,
+        include_tools_card=True,
+        all_props=clean_props,
+    )
+    return [c for c in (c1, c2) if c]
 
 
 def build_property_gallery_flex_carousel(prop, agent_ref="SW000", mask_fn=None):

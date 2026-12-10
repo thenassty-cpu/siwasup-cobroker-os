@@ -1146,8 +1146,8 @@ def search_properties(query, user_id=None):
     if len(conflicts) >= 2:
         return [], "GEO_CONFLICT_CONFIRM:" + "|".join(conflicts)
 
-    # Detect requested quantity (e.g. "ขอ 5", "ขอไป 5", "ขอ 5 หลัง", "มี 4 ที่มั้ย")
-    target_count = 5  # default 5 results (expandable up to 10)
+    # Detect requested quantity (e.g. "ขอ 5", "ขอไป 5", "20 กว่าหลัง", "ขอ 20 หลัง")
+    target_count = 5  # default 5 results (expandable up to 20)
     is_next_batch = any(w in q_low for w in ("ไม่ซ้ำ", "ชุดอื่น", "ชุดต่อไป", "ชุดถัดไป", "อีกชุด", "หลังอื่น", "มีอีกไหม", "มีอีกมั้ย", "ดูเพิ่ม", "เพิ่มเติม", "ขอเพิ่ม"))
     if is_next_batch and user_id and USER_LAST_SEARCH_QUERY.get(user_id):
         _has_new_filter = bool(
@@ -1159,21 +1159,21 @@ def search_properties(query, user_id=None):
             query = USER_LAST_SEARCH_QUERY[user_id]
             q_low = query.lower().strip()
 
-    m_count = re.search(r'(?:ขอไป|ขอ|เอา|ดู|สัก|ส่งมา|มี)\s*(\d{1,2})\s*(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|บาท))', query)
+    m_count = re.search(r'(?:ขอไป|ขอสัก|ขอ|เอา|ดู|สัก|ส่งมา|มี|อยากได้)\s*(\d{1,2})\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|บาท))', query)
     if m_count:
         try:
             req_c = int(m_count.group(1))
-            if 1 <= req_c <= 10:
-                target_count = req_c
+            if req_c >= 1:
+                target_count = min(req_c, 20)
         except Exception:
             pass
     else:
-        m_count2 = re.search(r'(\d{1,2})\s*(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)(?!\s*(?:ล้าน|บาท))', query)
+        m_count2 = re.search(r'(\d{1,2})\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)(?!\s*(?:ล้าน|บาท))', query)
         if m_count2:
             try:
                 req_c = int(m_count2.group(1))
-                if 1 <= req_c <= 10:
-                    target_count = req_c
+                if req_c >= 1:
+                    target_count = min(req_c, 20)
             except Exception:
                 pass
 
@@ -1690,14 +1690,17 @@ def search_properties(query, user_id=None):
             str(sp.get("district_th") or ""),
             str(sp.get("province_th") or ""),
         ]).lower()
-        haystack = " ".join([
+        loc_haystack = " ".join([
             str(sp.get("title") or ""),
             str(sp.get("description") or ""),
             admin_haystack,
+        ]).lower()
+        haystack = " ".join([
+            loc_haystack,
             str(sp.get("search_keywords") or "")
         ]).lower()
         if eff_locs:
-            if not any(_loc_in_text(loc, haystack) for loc in eff_locs):
+            if not any(_loc_in_text(loc, loc_haystack) for loc in eff_locs):
                 continue
         loc_tier = 0 if (not eff_locs or any(_loc_in_text(loc, admin_haystack) for loc in eff_locs)) else 1
         want_corner = any(w in q_low for w in ("หัวมุม", "หลังมุม", "มุม"))
@@ -1810,7 +1813,7 @@ def search_properties(query, user_id=None):
 
 
 SYSTEM_INSTRUCTION = """คุณคือ "น้องศิวา" (Siwasup AI) ผู้ช่วยอัจฉริยะประจำ LINE Official Account ของ บริษัท ศิวาทรัพย์ แอสเซท จำกัด (Siwasup Asset Co-Broker Hub)
-บุคลิก: ฉลาด รอบคอบ สุภาพ เป็นกันเอง และตอบตรงคำถาม (ลงท้ายด้วย "ครับ" เสมอ)
+บุคลิก: ฉลาด รอบคอบ สุภาพ เป็นกันเอง แทนตัวเองว่า "น้องศิวา" เสมอ (ห้ามเรียกตัวเองว่า "พี่ศิวา") และตอบตรงคำถาม (ลงท้ายด้วย "ครับ" เสมอ)
 
 กฎเหล็กสำคัญที่สุด (ห้ามมึนและห้ามยัดเยียดขายของไม่ตรงคำถาม!):
 1. **ห้ามแนะนำทรัพย์ที่ไม่เกี่ยวข้องเด็ดขาด:** หากผู้ใช้กำลังถามเรื่อง "วิธีเปิดบ้าน", "กฎการจองคิว", "จองเพิ่มได้อีกกี่ที่", หรือ "แจ้งนัดหมาย" ให้ตอบเฉพาะเรื่องที่ผู้ใช้ถามเท่านั้น **ห้ามหยิบบ้านแปลงอื่นมาขายพ่วงท้ายคำตอบเด็ดขาด** ยกเว้นผู้ใช้พิมพ์ขอให้ค้นหาทรัพย์!
@@ -1936,7 +1939,8 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                 f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ระบบจะส่งการ์ดทรัพย์ (Flex Carousel) แนบไปให้ครบทั้ง {len(prompt_props)} หลังอยู่แล้ว "
                 "ให้ตอบข้อความแบบกระชับ อ่านง่ายบนมือถือ: เกริ่นนำสั้นๆ 1 ประโยค แล้วสรุปรายการครบทุกหลังแบบบรรทัดเดียวสั้นๆ "
                 "(เช่น • รหัสทรัพย์ (แหล่งทรัพย์) - ประเภท ทำเล ราคา) ไม่ต้องเขียนรายละเอียดพื้นที่ซ้ำยาวๆ"
-                f"{amc_note} และปิดท้ายสั้นๆ ชวนระบุโซน/ทำเลเพิ่มเติมหรือแจ้งรหัสเพื่อนัดเข้าชม และไม่ต้องวาง URL ยาวๆ ลงในข้อความ"
+                f"{amc_note} ห้ามพูดหรืออ้างว่า 'ในระบบมีเพียงเท่านี้ / มีแค่ 5 หลัง' เด็ดขาด (จำนวนนี้เป็นเพียงชุดที่คัดมาแสดงในรอบนี้ หากต้องการดูเพิ่มสามารถกด 'เปิดดูทั้งหมด' หรือพิมพ์ 'ขอเพิ่ม' / ระบุจำนวนสูงสุด 20 หลังได้)"
+                " และปิดท้ายสั้นๆ ชวนระบุโซน/ทำเลเพิ่มเติมหรือแจ้งรหัสเพื่อนัดเข้าชม และไม่ต้องวาง URL ยาวๆ ลงในข้อความ"
                 if len(prompt_props) > 1
                 else f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบถ้วน ระบุรหัสทรัพย์ ราคา และทำเลให้ชัดเจน"
                      f"{amc_note} และไม่ต้องวาง URL ยาวๆ ลงในข้อความ (ระบบจะส่งการ์ดปุ่มกดแนบไปให้โดยอัตโนมัติ)"
@@ -2530,6 +2534,7 @@ def _mask_client_prop_code(raw_id: str) -> str:
 from bot_flex_cards import (
     build_property_flex_bubble as _mod_flex_bubble,
     build_property_flex_carousel as _mod_flex_carousel,
+    build_property_flex_carousels as _mod_flex_carousels,
     build_property_gallery_flex_carousel as _mod_gallery_carousel,
     _sanitize_client_title,
 )
@@ -2547,6 +2552,19 @@ def build_property_flex_bubble(prop, client_name="คุณลูกค้า", 
 
 def build_property_flex_carousel(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url="", is_agent=False):
     return _mod_flex_carousel(
+        props,
+        client_name=client_name,
+        agent_ref=agent_ref,
+        view_all_url=view_all_url,
+        mask_fn=_mask_client_prop_code,
+        price_fn=_format_prop_price_text,
+        shortlink_fn=create_shortlink,
+        is_agent=is_agent,
+    )
+
+
+def build_property_flex_carousels(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url="", is_agent=False):
+    return _mod_flex_carousels(
         props,
         client_name=client_name,
         agent_ref=agent_ref,
@@ -2704,8 +2722,13 @@ def reply_line(reply_token, reply_text, flex_message=None, image_url=None):
             "originalContentUrl": image_url,
             "previewImageUrl": image_url
         })
-    if flex_message and isinstance(flex_message, dict) and flex_message.get("type") == "flex":
-        extra_msgs.append(flex_message)
+    if flex_message:
+        if isinstance(flex_message, dict) and flex_message.get("type") == "flex":
+            extra_msgs.append(flex_message)
+        elif isinstance(flex_message, (list, tuple)):
+            for fm in flex_message:
+                if isinstance(fm, dict) and fm.get("type") == "flex":
+                    extra_msgs.append(fm)
 
     max_text_slots = max(0, 5 - len(extra_msgs))
     messages = [
@@ -8676,11 +8699,11 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                     prefiltered_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
                                                         "view": "client",
                                                         "ref": req_agent_ref or "SW000",
-                                                        "ids": ",".join(x for x in fb_ids[:10] if x)
+                                                        "ids": ",".join(x for x in fb_ids[:20] if x)
                                                     })
                                                 else:
                                                     prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
-                                                flex_carousel = build_property_flex_carousel(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user)
+                                                flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user)
                             else:
                                 if not req_agent_ref:
                                     req_agent_ref = ""
