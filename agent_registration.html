@@ -44,6 +44,13 @@
     .pulse-glow-green {
       box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-[#F8FAFC] text-[#0F172A]">
@@ -65,69 +72,69 @@
       </div>
 
       <!-- Center: 4-Step Progress Stepper -->
-      <div id="regStepperBar" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 max-w-xl mx-auto pt-2 lg:pt-0 border-t border-white/15 lg:border-t-0 overflow-x-auto">
+      <div id="regStepperBar" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 max-w-xl mx-auto pt-2 lg:pt-0 border-t border-white/15 lg:border-t-0 overflow-x-auto no-scrollbar">
         <div id="stepperProgressFill" class="hidden" style="width: 0%;"></div>
-        <div class="flex items-center justify-between gap-2 min-w-max lg:min-w-0">
+        <div class="flex items-center justify-between gap-1 sm:gap-2 min-w-0">
           <!-- Step 1 -->
-          <button id="stepBtn1" type="button" onclick="tryClickStep(1)" aria-current="step" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1.5 pb-0.5 border-b-2 border-[#C2A460] shrink-0 transition cursor-pointer">
+          <button id="stepBtn1" type="button" onclick="tryClickStep(1)" aria-current="step" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1 sm:px-1.5 pb-0.5 border-b-2 border-[#C2A460] shrink-0 transition cursor-pointer">
             <div class="text-center whitespace-nowrap">
-              <div id="stepLabel1" class="text-xs font-extrabold text-white leading-tight">Step 1</div>
-              <div id="stepSub1" class="flex items-center justify-center gap-1 text-[10px] font-semibold text-[#FFE08A] leading-tight mt-0.5">
+              <div id="stepLabel1" class="text-[11px] sm:text-xs font-extrabold text-white leading-tight">Step 1</div>
+              <div id="stepSub1" class="flex items-center justify-center gap-0.5 sm:gap-1 text-[9.5px] sm:text-[10px] font-semibold text-[#FFE08A] leading-tight mt-0.5">
                 <span>เชื่อม LINE</span>
-                <span id="stepCircle1" class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#C2A460] text-[#0F172A] text-[10px] font-black">1</span>
+                <span id="stepCircle1" class="inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#C2A460] text-[#0F172A] text-[9px] sm:text-[10px] font-black">1</span>
               </div>
             </div>
           </button>
 
-          <div class="flex-1 flex items-center min-w-[16px]">
+          <div class="flex-1 flex items-center min-w-[6px] sm:min-w-[16px]">
             <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
+            <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
             <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
           </div>
 
           <!-- Step 2 -->
-          <button id="stepBtn2" type="button" onclick="tryClickStep(2)" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1.5 pb-0.5 shrink-0 transition cursor-pointer">
+          <button id="stepBtn2" type="button" onclick="tryClickStep(2)" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1 sm:px-1.5 pb-0.5 shrink-0 transition cursor-pointer">
             <div class="text-center whitespace-nowrap">
-              <div id="stepLabel2" class="text-xs font-semibold text-white/55 leading-tight">Step 2</div>
-              <div id="stepSub2" class="flex items-center justify-center gap-1 text-[10px] text-white/55 leading-tight mt-0.5">
+              <div id="stepLabel2" class="text-[11px] sm:text-xs font-semibold text-white/55 leading-tight">Step 2</div>
+              <div id="stepSub2" class="flex items-center justify-center gap-0.5 sm:gap-1 text-[9.5px] sm:text-[10px] text-white/55 leading-tight mt-0.5">
                 <span>ข้อมูลส่วนตัว</span>
-                <span id="stepCircle2" class="inline-flex items-center justify-center w-4 h-4 rounded-full text-white/55 text-[10px] font-bold">2</span>
+                <span id="stepCircle2" class="inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full text-white/55 text-[9px] sm:text-[10px] font-bold">2</span>
               </div>
             </div>
           </button>
 
-          <div class="flex-1 flex items-center min-w-[16px]">
+          <div class="flex-1 flex items-center min-w-[6px] sm:min-w-[16px]">
             <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
+            <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
             <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
           </div>
 
           <!-- Step 3 -->
-          <button id="stepBtn3" type="button" onclick="tryClickStep(3)" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1.5 pb-0.5 shrink-0 transition cursor-pointer">
+          <button id="stepBtn3" type="button" onclick="tryClickStep(3)" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1 sm:px-1.5 pb-0.5 shrink-0 transition cursor-pointer">
             <div class="text-center whitespace-nowrap">
-              <div id="stepLabel3" class="text-xs font-semibold text-white/55 leading-tight">Step 3</div>
-              <div id="stepSub3" class="flex items-center justify-center gap-1 text-[10px] text-white/55 leading-tight mt-0.5">
+              <div id="stepLabel3" class="text-[11px] sm:text-xs font-semibold text-white/55 leading-tight">Step 3</div>
+              <div id="stepSub3" class="flex items-center justify-center gap-0.5 sm:gap-1 text-[9.5px] sm:text-[10px] text-white/55 leading-tight mt-0.5">
                 <span>เลือกโซนงาน</span>
-                <span id="stepCircle3" class="inline-flex items-center justify-center w-4 h-4 rounded-full text-white/55 text-[10px] font-bold">3</span>
+                <span id="stepCircle3" class="inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full text-white/55 text-[9px] sm:text-[10px] font-bold">3</span>
               </div>
             </div>
           </button>
 
-          <div class="flex-1 flex items-center min-w-[16px]">
+          <div class="flex-1 flex items-center min-w-[6px] sm:min-w-[16px]">
             <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
-            <span class="w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
+            <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-[#C2A460] mx-1 shrink-0"></span>
             <div class="flex-1 border-t border-dashed border-[#C2A460]/60"></div>
           </div>
 
           <!-- Step 4 -->
-          <button id="stepBtn4" type="button" onclick="tryClickStep(4)" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1.5 pb-0.5 shrink-0 transition cursor-pointer">
+          <button id="stepBtn4" type="button" onclick="tryClickStep(4)" class="flex items-center justify-center group focus:outline-none min-h-[40px] px-1 sm:px-1.5 pb-0.5 shrink-0 transition cursor-pointer">
             <div class="text-center whitespace-nowrap">
-              <div id="stepLabel4" class="text-xs font-semibold text-white/55 leading-tight">Step 4</div>
-              <div id="stepSub4" class="flex items-center justify-center gap-1 text-[10px] text-white/55 leading-tight mt-0.5">
+              <div id="stepLabel4" class="text-[11px] sm:text-xs font-semibold text-white/55 leading-tight">Step 4</div>
+              <div id="stepSub4" class="flex items-center justify-center gap-0.5 sm:gap-1 text-[9.5px] sm:text-[10px] text-white/55 leading-tight mt-0.5">
                 <span>รับ +10 แต้ม</span>
-                <span id="stepCircle4" class="inline-flex items-center justify-center w-4 h-4 rounded-full text-white/55 text-[10px] font-bold">4</span>
+                <span id="stepCircle4" class="inline-flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full text-white/55 text-[9px] sm:text-[10px] font-bold">4</span>
               </div>
-              <div id="step4VerifiedBadge" class="hidden mt-1 px-2 py-0.5 rounded-full bg-white/15 text-white/95 text-[9px] font-medium leading-none text-center">
+              <div id="step4VerifiedBadge" class="hidden mt-1 px-2 py-0.5 rounded-full bg-white/15 text-white/95 text-[8.5px] sm:text-[9px] font-medium leading-none text-center">
                 ยืนยันตัวตนครบ 100%
               </div>
             </div>
