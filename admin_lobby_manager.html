@@ -1207,31 +1207,31 @@
 
       if (diff <= 300) { // within 5 minutes = ONLINE
         return `
-          <div class="flex items-center gap-1 mt-1" title="ออนไลน์อยู่ขณะนี้">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="text-[10px] font-black text-emerald-500 tracking-wider">ONLINE</span>
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/25 text-white" title="ออนไลน์อยู่ขณะนี้">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[10px] font-bold tracking-wider">ONLINE</span>
           </div>
         `;
       } else if (diff < 3600) {
         const mins = Math.floor(diff / 60);
         return `
-          <div class="flex items-center gap-1 mt-1 text-slate-400 font-bold text-[10px]" title="ใช้งานล่าสุด ${mins} นาทีที่แล้ว">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/20 text-white/90 font-semibold text-[10px]" title="ใช้งานล่าสุด ${mins} นาทีที่แล้ว">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/70"></span>
             <span>${mins}m ago</span>
           </div>
         `;
       } else if (diff < 86400) {
         const hrs = Math.floor(diff / 3600);
         return `
-          <div class="flex items-center gap-1 mt-1 text-slate-400 font-bold text-[10px]" title="ใช้งานล่าสุด ${hrs} ชั่วโมงที่แล้ว">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/20 text-white/90 font-semibold text-[10px]" title="ใช้งานล่าสุด ${hrs} ชั่วโมงที่แล้ว">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/70"></span>
             <span>${hrs}h ago</span>
           </div>
         `;
       } else {
         return `
-          <div class="flex items-center gap-1 mt-1 text-slate-400 font-bold text-[10px]" title="ออฟไลน์">
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/20 text-white/85 font-semibold text-[10px]" title="ออฟไลน์">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
             <span>OFFLINE</span>
           </div>
         `;
@@ -1517,9 +1517,7 @@
           badgeIconColor: '#C2A460',
           titleColor: '#0F172A',
           bottomBarHex: '#0F172A',
-          tintBg: '#F1F5F9',
-          tintText: '#0F172A',
-          tintBorder: '#CBD5E1',
+          tintClasses: 'bg-slate-100 text-slate-800 border-slate-200',
           isLocked: true
         };
       }
@@ -1539,9 +1537,7 @@
           badgeIconColor: '#FFFFFF',
           titleColor: '#990000',
           bottomBarHex: '#990000',
-          tintBg: '#FEF2F2',
-          tintText: '#990000',
-          tintBorder: '#FECACA',
+          tintClasses: 'bg-red-50 text-[#990000] border-red-200',
           isLocked: false
         };
       }
@@ -1561,9 +1557,7 @@
           badgeIconColor: '#FFFFFF',
           titleColor: '#1E40AF',
           bottomBarHex: '#1E40AF',
-          tintBg: '#EFF6FF',
-          tintText: '#1E40AF',
-          tintBorder: '#BFDBFE',
+          tintClasses: 'bg-blue-50 text-[#1E40AF] border-blue-200',
           isLocked: false
         };
       }
@@ -1583,9 +1577,7 @@
           badgeIconColor: '#FFFFFF',
           titleColor: '#047857',
           bottomBarHex: '#047857',
-          tintBg: '#ECFDF5',
-          tintText: '#047857',
-          tintBorder: '#A7F3D0',
+          tintClasses: 'bg-emerald-50 text-[#047857] border-emerald-200',
           isLocked: false
         };
       }
@@ -1605,9 +1597,7 @@
           badgeIconColor: '#FFFFFF',
           titleColor: '#6D28D9',
           bottomBarHex: '#6D28D9',
-          tintBg: '#F5F3FF',
-          tintText: '#6D28D9',
-          tintBorder: '#DDD6FE',
+          tintClasses: 'bg-purple-50 text-[#6D28D9] border-purple-200',
           isLocked: false
         };
       }
@@ -1627,36 +1617,32 @@
           badgeIconColor: '#FFFFFF',
           titleColor: '#B45309',
           bottomBarHex: '#B45309',
-          tintBg: '#FFFBEB',
-          tintText: '#B45309',
-          tintBorder: '#FDE68A',
+          tintClasses: 'bg-orange-50 text-[#B45309] border-orange-200',
           isLocked: false
         };
       }
 
-      // 7) Contract Agent -> บุษราคัม Citrine Gold (#C2A460 / tint #FDFBF7)
+      // 7) Contract Agent -> บุษราคัม Citrine Gold (#B48A3E)
       if (isContractAgentItem(item)) {
         return {
           key: 'contract_agent',
           roleBadgeText: 'Contract Agent',
           icon: 'award',
-          primaryHex: '#C2A460',
-          bannerHex: '#C2A460',
-          badgeBg: '#C2A460',
-          badgeBorder: '#C2A460',
+          primaryHex: '#B48A3E',
+          bannerHex: '#B48A3E',
+          badgeBg: '#B48A3E',
+          badgeBorder: '#B48A3E',
           badgeTextColor: '#FFFFFF',
-          badgeIconBg: '#A88944',
+          badgeIconBg: '#96712E',
           badgeIconColor: '#FFFFFF',
           titleColor: '#8A6D2F',
-          bottomBarHex: '#C2A460',
-          tintBg: '#FDFBF7',
-          tintText: '#8A6D2F',
-          tintBorder: '#E5D3A3',
+          bottomBarHex: '#B48A3E',
+          tintClasses: 'bg-amber-50 text-[#8A6D2F] border-amber-200',
           isLocked: false
         };
       }
 
-      // 8) Free Agent -> โทแพซ Blue Topaz (#0369A1 / tint #F0F9FF)
+      // 8) Free Agent -> โทแพซ Blue Topaz (#0369A1)
       return {
         key: 'free_agent',
         roleBadgeText: 'Free Agent',
@@ -1670,9 +1656,7 @@
         badgeIconColor: '#FFFFFF',
         titleColor: '#0369A1',
         bottomBarHex: '#0369A1',
-        tintBg: '#F0F9FF',
-        tintText: '#0369A1',
-        tintBorder: '#BAE6FD',
+        tintClasses: 'bg-sky-50 text-[#0369A1] border-sky-200',
         isLocked: false
       };
     }
@@ -1827,18 +1811,6 @@
         return `<span class="inline-flex items-center gap-1">${icon}<span>${clean}</span></span>`;
       }
 
-      function toggleCardMenu(id, ev) {
-        if (ev) ev.stopPropagation();
-        document.querySelectorAll('[id^="cardMenu-"]').forEach(el => {
-          if (el.id !== 'cardMenu-' + id) el.classList.add('hidden');
-        });
-        const target = document.getElementById('cardMenu-' + id);
-        if (target) target.classList.toggle('hidden');
-      }
-      document.addEventListener('click', () => {
-        document.querySelectorAll('[id^="cardMenu-"]').forEach(el => el.classList.add('hidden'));
-      });
-
       function renderApprovedRoster() {
         const approvedCardsGrid = document.getElementById('approvedCardsGrid');
         const approvedBody = document.getElementById('approvedTableBody');
@@ -1892,58 +1864,41 @@
                 : `${displayName}${memberCode ? ' (' + memberCode + ')' : ''}`;
 
               return `
-                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden border-t-4 flex flex-col justify-between relative" style="border-top-color: ${theme.primaryHex};">
+                <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-white flex flex-col justify-between">
                   
-                  <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <!-- CARD HEADER: Role Badge (Left) + Presence & Ellipsis Menu (Right) -->
-                      <div class="flex items-center justify-between gap-2 pb-3">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                          <span class="px-3 py-1 rounded-full text-[11px] font-bold text-white inline-flex items-center gap-1.5" style="background-color: ${theme.primaryHex};">
-                            <i data-lucide="${theme.icon}" class="w-3.5 h-3.5"></i>
-                            <span>${theme.roleBadgeText}</span>
-                          </span>
-                          ${scopeBadge}
-                          ${formatPresence(item)}
-                        </div>
+                  <!-- 1. FULL-WIDTH COLORED HEADER BAR -->
+                  <div class="px-4 py-2.5 flex items-center justify-between gap-2 text-white" style="background-color: ${theme.primaryHex};">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <i data-lucide="${theme.icon}" class="w-4 h-4 shrink-0"></i>
+                      <span class="text-xs sm:text-sm font-bold tracking-wide truncate">${theme.roleBadgeText}</span>
+                      ${scopeBadge ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/20 text-white shrink-0">${sc === 'npa_only' ? 'NPA' : 'ฝากขาย'}</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${formatPresence(item)}
+                      ${isProtected ? `
+                      <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/20 text-white" title="บัญชีสถาปัตยกรรมระบบสูงสุด ได้รับการคุ้มครอง">
+                        <i data-lucide="shield-check" class="w-3 h-3"></i>
+                        <span>Root</span>
+                      </span>
+                      ` : ''}
+                    </div>
+                  </div>
 
-                        ${isProtected ? `
-                        <span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 shrink-0" title="บัญชีสถาปัตยกรรมระบบสูงสุด ได้รับการคุ้มครอง">
-                          <i data-lucide="shield-check" class="w-3 h-3 text-[#0F172A]"></i>
-                          <span>Root</span>
-                        </span>
-                        ` : `
-                        <div class="relative shrink-0">
-                          <button type="button" onclick="toggleCardMenu('${safeId}', event)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center transition cursor-pointer" title="ตัวเลือกเพิ่มเติม">
-                            <i data-lucide="more-horizontal" class="w-4 h-4"></i>
-                          </button>
-                          <div id="cardMenu-${safeId}" class="hidden absolute right-0 top-9 z-30 w-44 bg-white border border-slate-200 rounded-xl shadow-lg py-1 text-xs">
-                            <button type="button" onclick="toggleCardMenu('${safeId}'); suspendMember('${safeId}')" class="w-full px-3 py-2 text-left text-amber-800 hover:bg-amber-50 flex items-center gap-2 font-medium cursor-pointer">
-                              <i data-lucide="pause-circle" class="w-4 h-4"></i>
-                              <span>พักงาน (ย้ายกลับ Pending)</span>
-                            </button>
-                            <button type="button" onclick="toggleCardMenu('${safeId}'); openRevokeModal('${safeId}')" class="w-full px-3 py-2 text-left text-red-700 hover:bg-red-50 flex items-center gap-2 font-medium cursor-pointer">
-                              <i data-lucide="user-x" class="w-4 h-4"></i>
-                              <span>Remove (เพิกถอนสิทธิ์)</span>
-                            </button>
-                          </div>
-                        </div>
-                        `}
-                      </div>
-
-                      <!-- MAIN INFO ROW: Circular Avatar + Unified Identity + Zone & Phone -->
+                  <!-- 2. CLEAN WHITE BODY -->
+                  <div class="p-4 bg-white flex-1 flex flex-col justify-between space-y-3">
+                    <div class="space-y-3">
                       <div class="flex items-center gap-3.5">
                         <img src="${item.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80'}" 
                              alt="${displayName}"
                              class="w-14 h-14 rounded-full object-cover border-2 border-slate-100 shadow-xs shrink-0">
                         <div class="min-w-0 flex-1">
-                          <h3 class="text-base font-bold text-[#0F172A] leading-snug break-words" title="${displayName}">
+                          <h3 class="text-base font-bold text-slate-900 leading-snug break-words" title="${displayName}">
                             ${unifiedIdentity}
                           </h3>
-                          <div class="text-xs text-[#64748B] mt-0.5 leading-relaxed">
+                          <div class="text-xs text-slate-500 mt-0.5 leading-relaxed">
                             <span>โซน: ${item.zone}</span>
                             <span class="mx-1 text-slate-300">|</span>
-                            <span>เบอร์: <a href="tel:${item.phone}" class="font-mono text-[#475569] hover:text-[#990000] hover:underline">${formatPhoneSpaced(item.phone)}</a></span>
+                            <span>เบอร์: <a href="tel:${item.phone}" class="font-mono text-slate-700 hover:text-[#990000] hover:underline">${formatPhoneSpaced(item.phone)}</a></span>
                           </div>
                           ${(item.owner_agent_name || item.owner_agent_ref) ? `
                           <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-800 max-w-full">
@@ -1954,77 +1909,94 @@
                         </div>
                       </div>
 
-                      <!-- SUB-BADGES (10%-tint Jewel-Toned Pills + Droppable Area) -->
-                      <div class="mt-3">
-                        <div class="card-badges-drop-zone p-1 -m-1 rounded-xl border border-dashed border-transparent transition min-h-[30px] flex flex-wrap gap-1.5 items-center"
-                             ondragover="handleCardBadgeDragOver(event)"
-                             ondragleave="handleCardBadgeDragLeave(event)"
-                             ondrop="handleCardBadgeDrop(event, '${item.id}')"
-                             title="ปล่อยสิทธิ์ที่นี่เพื่อมอบสิทธิ์ทันที">
-                          ${(item.badges || []).map(b => {
-                            const isDraggable = !(item.id === 'app_office_004' && b.includes('Technical'));
-                            return `
-                              <span draggable="${isDraggable}" 
-                                    ondragstart="handleCardBadgeDragStart(event, '${item.id}', '${b.replace(/'/g, "\\'")}')" 
-                                    class="text-[11px] font-medium px-2.5 py-0.5 rounded-md border cursor-grab active:cursor-grabbing select-none inline-flex items-center gap-1 transition"
-                                    style="background-color: ${theme.tintBg}; color: ${theme.tintText}; border-color: ${theme.tintBorder};"
-                                    title="ลากไปปล่อยที่ถังขยะเพื่อถอดสิทธิ์นี้">
-                                ${renderLobbyBadgeLabel(b)}
-                              </span>
-                            `;
-                          }).join('')}
-                        </div>
+                      <!-- SUB-BADGES (10% tint of role's jewel tone) -->
+                      <div class="card-badges-drop-zone p-1 -m-1 rounded-xl border border-dashed border-transparent transition min-h-[28px] flex flex-wrap gap-1.5 items-center"
+                           ondragover="handleCardBadgeDragOver(event)"
+                           ondragleave="handleCardBadgeDragLeave(event)"
+                           ondrop="handleCardBadgeDrop(event, '${item.id}')"
+                           title="ปล่อยสิทธิ์ที่นี่เพื่อมอบสิทธิ์ทันที">
+                        ${(item.badges || []).map(b => {
+                          const isDraggable = !(item.id === 'app_office_004' && b.includes('Technical'));
+                          return `
+                            <span draggable="${isDraggable}" 
+                                  ondragstart="handleCardBadgeDragStart(event, '${item.id}', '${b.replace(/'/g, "\\'")}')" 
+                                  class="text-[11px] font-medium px-2.5 py-0.5 rounded-md border cursor-grab active:cursor-grabbing select-none inline-flex items-center gap-1 transition ${theme.tintClasses}"
+                                  title="ลากไปปล่อยที่ถังขยะเพื่อถอดสิทธิ์นี้">
+                              ${renderLobbyBadgeLabel(b)}
+                            </span>
+                          `;
+                        }).join('')}
                       </div>
-
-                      <!-- TAP-TO-ASSIGN ROLE (Primary role switcher on mobile & touchscreens) -->
-                      ${!isProtected ? `
-                      <div class="mt-3">
-                        <select onchange="if(this.value){ assignApprovedPreset('${item.id}', this.value); this.value=''; }" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-[#475569] focus:bg-white focus:outline-none focus:border-[#C2A460] cursor-pointer">
-                          <option value="">แตะเพื่อเปลี่ยนบทบาท (Tap-to-Assign)...</option>
-                          <option value="gool">เจี๊ยบ(กูล) — CEO / เคาะราคา</option>
-                          <option value="bua">บัว — Executive Partner</option>
-                          <option value="lily">พี่ลิลลี่ — Head of Viewing</option>
-                          <option value="support">เจ้าหน้าที่ซัพพอร์ตออฟฟิศ</option>
-                          <option value="contract_agent">Contract Agent (ตัวแทนสัญญา)</option>
-                          <option value="free_agent">Free Agent (ตัวแทนอิสระ)</option>
-                          <option value="vip_client">VIP Client (ลูกค้า VIP)</option>
-                          <option value="seller">Seller (เจ้าของทรัพย์ฝากขาย)</option>
-                        </select>
-                      </div>
-                      ` : ''}
                     </div>
 
-                    <!-- CARD FOOTER: 3 Safe Equal Buttons -->
-                    <div class="border-t border-slate-100 pt-3 mt-4 grid grid-cols-3 gap-2">
+                    <!-- TAP-TO-ASSIGN ROLE -->
+                    ${!isProtected ? `
+                    <div>
+                      <select onchange="if(this.value){ assignApprovedPreset('${item.id}', this.value); this.value=''; }" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-[#C2A460] cursor-pointer">
+                        <option value="">แตะเพื่อเปลี่ยนบทบาท (Tap-to-Assign)...</option>
+                        <option value="gool">เจี๊ยบ(กูล) — CEO / เคาะราคา</option>
+                        <option value="bua">บัว — Executive Partner</option>
+                        <option value="lily">พี่ลิลลี่ — Head of Viewing</option>
+                        <option value="support">เจ้าหน้าที่ซัพพอร์ตออฟฟิศ</option>
+                        <option value="contract_agent">Contract Agent (ตัวแทนสัญญา)</option>
+                        <option value="free_agent">Free Agent (ตัวแทนอิสระ)</option>
+                        <option value="vip_client">VIP Client (ลูกค้า VIP)</option>
+                        <option value="seller">Seller (เจ้าของทรัพย์ฝากขาย)</option>
+                      </select>
+                    </div>
+                    ` : ''}
+                  </div>
+
+                  <!-- 3. FULL-WIDTH COLORED ACTION FOOTER (2 ROWS) -->
+                  <div class="px-3 py-2.5" style="background-color: ${theme.primaryHex};">
+                    <!-- Row 1: Main Actions -->
+                    <div class="grid grid-cols-3 gap-1.5">
                       <a href="https://assets.siwasup.com/agent_profile.html?id=${encodeURIComponent(item.id || '')}&name=${encodeURIComponent(item.name)}&phone=${encodeURIComponent(item.phone)}&zone=${encodeURIComponent(item.zone)}&title=${encodeURIComponent(item.title || '')}&mode=client${(item.avatar && item.avatar.startsWith('http')) ? '&avatar=' + encodeURIComponent(item.avatar) : ''}" 
                          target="_blank"
-                         class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition whitespace-nowrap">
-                        <i data-lucide="credit-card" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                         class="bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold py-1.5 px-1 rounded-lg shadow-xs flex items-center justify-center gap-1 transition whitespace-nowrap">
+                        <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
                         <span>View Card</span>
                       </a>
 
                       <button type="button" onclick="openAgentProfileVaultModal('${item.id}')" 
-                              class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition whitespace-nowrap cursor-pointer"
+                              class="bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold py-1.5 px-1 rounded-lg shadow-xs flex items-center justify-center gap-1 transition whitespace-nowrap cursor-pointer"
                               title="ดู/แก้ไขโปรไฟล์และคลังเอกสารใช้ซ้ำ">
-                        <i data-lucide="user" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                        <i data-lucide="user" class="w-4 h-4 shrink-0"></i>
                         <span>Profile / คลัง${(item.vault_docs && item.vault_docs.length) ? ` (${item.vault_docs.length})` : ''}</span>
                       </button>
 
                       ${isProtected ? `
-                      <div class="bg-slate-50 border border-slate-200 text-slate-500 text-xs font-medium py-2 px-1 rounded-lg flex items-center justify-center gap-1 select-none whitespace-nowrap" title="บัญชีถูกล็อกถาวร">
-                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                      <div class="bg-white/85 text-slate-700 text-xs font-semibold py-1.5 px-1 rounded-lg shadow-xs flex items-center justify-center gap-1 select-none whitespace-nowrap" title="บัญชีถูกล็อกถาวร">
+                        <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
                         <span>Root Locked</span>
                       </div>
                       ` : `
                       <button type="button" onclick="openEditPermissionModal('${safeId}')" 
-                              class="bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] text-xs font-semibold py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition whitespace-nowrap cursor-pointer">
-                        <i data-lucide="lock" class="w-4 h-4 text-[#0F172A] shrink-0"></i>
+                              class="bg-white/95 hover:bg-white text-slate-900 text-xs font-semibold py-1.5 px-1 rounded-lg shadow-xs flex items-center justify-center gap-1 transition whitespace-nowrap cursor-pointer">
+                        <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
                         <span>Permissions</span>
                       </button>
                       `}
                     </div>
 
+                    ${!isProtected ? `
+                    <!-- Row 2: Suspend & Remove -->
+                    <div class="grid grid-cols-2 gap-1.5 mt-1.5 pt-1.5 border-t border-white/20">
+                      <button type="button" onclick="suspendMember('${safeId}')" 
+                              class="bg-black/20 hover:bg-black/35 text-white text-[11px] font-medium py-1 rounded-md flex items-center justify-center gap-1.5 transition cursor-pointer"
+                              title="พักงานชั่วคราว (ย้ายกลับ Pending)">
+                        <i data-lucide="pause-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>พักงาน</span>
+                      </button>
+                      <button type="button" onclick="openRevokeModal('${safeId}')" 
+                              class="bg-black/20 hover:bg-black/35 text-white text-[11px] font-medium py-1 rounded-md flex items-center justify-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="user-x" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                    ` : ''}
                   </div>
+
                 </div>
               `;
             }).join('');
