@@ -5429,7 +5429,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             _allowed_img_hosts = (
                 "krungthai.com", "kasikornbank.com", "scb.co.th", "ttbbank.com",
                 "gsb.or.th", "ghbank.co.th", "kkpfg.com", "sam.or.th",
-                "pamco.co.th", "alpha-asset.co.th", "bangkokbank.com",
+                "pamco.co.th", "alpha-asset.co.th", "alphacapamc.com",
+                "readyplanet.com", "jasset.co.th", "bangkokbank.com",
                 "krungsri.com", "siwasup.com",
             )
             try:
@@ -5439,7 +5440,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 parsed_t = urllib.parse.urlparse(target_url)
                 host_l = (parsed_t.hostname or "").lower()
                 if parsed_t.scheme != "https" or not any(host_l == h or host_l.endswith("." + h) for h in _allowed_img_hosts):
-                    self._send_json(403, {"error": "Disallowed image host"})
+                    self.send_response(302)
+                    self.send_header("Location", "https://assets.siwasup.com/fallback_property.jpg")
+                    self.end_headers()
                     return
                 req_img = urllib.request.Request(
                     target_url,
