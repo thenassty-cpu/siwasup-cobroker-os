@@ -1,5 +1,33 @@
 [
   {
+    "id": "KTB-67CC010500751",
+    "code": "67CC010500751",
+    "title": "ทาวน์โฮม โซนอ.พุทธมณฑล (นครปฐม) รหัส 67CC010500751",
+    "category": "ทาวน์โฮม",
+    "bank_source": "KTB",
+    "sub_source": "KTB",
+    "province": "นครปฐม",
+    "is_bkk_vicinity": true,
+    "price": "2,110,000 บาท",
+    "size": "21.5 ตร.ว.",
+    "usable_area": "86.0 ตร.ม.",
+    "bedrooms": "-",
+    "bathrooms": "-",
+    "location": "อ.พุทธมณฑล • นครปฐม",
+    "status": "available",
+    "main_image": "https://npa.krungthai.com/api/v1/product/getImg/img/c37dd248-59db-4138-8880-0a262cf56d51",
+    "gallery": [
+      "https://npa.krungthai.com/api/v1/product/getImg/img/c37dd248-59db-4138-8880-0a262cf56d51"
+    ],
+    "description": "ประเภททรัพย์: ทาวน์เฮ้าส์\nทำเลที่ตั้ง: ต.ศาลายา อ.พุทธมณฑล นครปฐม\nเนื้อที่ดิน: 21.5 ตร.ว.\nพื้นที่ใช้สอย: 86.0 ตร.ม.",
+    "specs": {
+      "พื้นที่ใช้สอย": "86.0 ตร.ม."
+    },
+    "search_keywords": "KTB กรุงไทย 67CC010500751 ทาวน์โฮม ทาวน์เฮ้าส์ ต.ศาลายา อ.พุทธมณฑล นครปฐม ศาลายา พุทธมณฑล",
+    "lat": 13.79832,
+    "lng": 100.295364
+  },
+  {
     "id": "P00535",
     "code": "P00535",
     "title": "ทรัพย์ NPA TTB: ทาวน์โฮม โซนบางแค (กรุงเทพมหานคร) รหัส P00535",
@@ -119895,7 +119923,7 @@
     "bedrooms": "1 ห้องนอน",
     "bathrooms": "1 ห้องน้ำ",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/53a6f350-ee12-433e-848d-3c124bc6bf75.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/53a6f350-ee12-433e-848d-3c124bc6bf75.jpg",
@@ -121048,7 +121076,7 @@
     "bedrooms": "-",
     "bathrooms": "-",
     "location": "เขตคลองเตย • กรุงเทพมหานคร",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/04b64976-33f8-4464-bd48-4c2d96048f84.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/04b64976-33f8-4464-bd48-4c2d96048f84.jpg",
@@ -122060,7 +122088,7 @@
     "bedrooms": "-",
     "bathrooms": "-",
     "location": "อ.ปากเกร็ด • นนทบุรี",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/0b040ec4-383a-44bf-a044-ddf1f472bf6e.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/0b040ec4-383a-44bf-a044-ddf1f472bf6e.jpg",
@@ -130281,7 +130309,7 @@
     "bedrooms": "1 ห้องนอน",
     "bathrooms": "1 ห้องน้ำ",
     "location": "เขตสายไหม • กรุงเทพมหานคร",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/7bc572c4-bd69-42ea-bc22-ab0e8d5c60f9.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/7bc572c4-bd69-42ea-bc22-ab0e8d5c60f9.jpg",
@@ -130988,7 +131016,7 @@
     "bedrooms": "1 ห้องนอน",
     "bathrooms": "1 ห้องน้ำ",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/36ad65c9-e528-4efa-b072-75ddee7b8b4a.png",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/36ad65c9-e528-4efa-b072-75ddee7b8b4a.png",
@@ -133391,7 +133419,7 @@
     "bedrooms": "1 ห้องนอน",
     "bathrooms": "1 ห้องน้ำ",
     "location": "อ.เมืองสมุทรปราการ • สมุทรปราการ",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/3e5a304a-3ed7-4768-9ea2-53757574a86b.png",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/3e5a304a-3ed7-4768-9ea2-53757574a86b.png",
@@ -134422,7 +134450,7 @@
     "bedrooms": "-",
     "bathrooms": "-",
     "location": "เขตบางขุนเทียน • กรุงเทพมหานคร",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/3f7b9ee9-d4cb-43c7-84d4-f4a0e71f7e82.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/3f7b9ee9-d4cb-43c7-84d4-f4a0e71f7e82.jpg",
@@ -299818,7 +299846,7 @@
     "bedrooms": "-",
     "bathrooms": "-",
     "location": "อ.พนัสนิคม • ชลบุรี",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/3445da97-4dba-45aa-ae1b-f9fbaf150381.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/3445da97-4dba-45aa-ae1b-f9fbaf150381.jpg",
@@ -300165,7 +300193,7 @@
     "bedrooms": "-",
     "bathrooms": "-",
     "location": "อ.ศรีราชา • ชลบุรี",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/5db7c20b-aabe-4f14-ba20-187d7928470f.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/5db7c20b-aabe-4f14-ba20-187d7928470f.jpg",
@@ -304534,7 +304562,7 @@
     "bedrooms": "-",
     "bathrooms": "-",
     "location": "อ.สัตหีบ • ชลบุรี",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/078588ff-c4ab-4f23-be5d-ef962d0d55c5.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/078588ff-c4ab-4f23-be5d-ef962d0d55c5.jpg",
@@ -306850,7 +306878,7 @@
     "bedrooms": "-",
     "bathrooms": "-",
     "location": "อ.เมืองชลบุรี • ชลบุรี",
-    "status": "New",
+    "status": "sold_archive",
     "main_image": "https://assets.siwasup.com/ktb_images/f7f713e7-1288-4446-8521-9088c7de1410.jpg",
     "gallery": [
       "https://assets.siwasup.com/ktb_images/f7f713e7-1288-4446-8521-9088c7de1410.jpg"
