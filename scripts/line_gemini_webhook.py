@@ -1597,66 +1597,9 @@ def search_properties(query, user_id=None):
         return l_low in text_low
 
     eff_sub_kws = ctx.get("sub_kws") or []
-    results = []
-    for p in CATALOG:
-        if eff_banks and str(p.get('b') or '').upper() not in eff_banks:
-            continue
-        if eff_types and p.get('t') not in eff_types:
-            continue
-        if eff_sub_kws:
-            p_text = f"{p.get('tn', '')} {p.get('n', '')}".lower()
-            if not any(sk in p_text for sk in eff_sub_kws):
-                continue
-        pr = p.get('pr', 0)
-        if eff_min_p and pr < eff_min_p:
-            continue
-        if eff_max_p and pr > eff_max_p:
-            continue
-        if not eff_max_p and not eff_unlimited:
-            # Default realistic residential budget (1M - 12M)
-            if pr < 1000000 or pr > 12000000:
-                continue
-        if eff_locs:
-            d = p.get('d', '')
-            pe = p.get('pe', '')
-            p_th = p.get('p', '')
-            loc_hay = f"{d} {pe} {p_th}".lower()
-            if not any(_loc_in_text(loc, loc_hay) for loc in eff_locs):
-                continue
-        else:
-            if p.get('pe') not in {'Bangkok', 'Nonthaburi', 'Pathum Thani', 'Samut Prakan'}:
-                continue
-        results.append(p)
 
-    # Automatic geographic expansion ONLY when explicitly searching Siriraj / inner-Thonburi core
-    if len(results) < target_count and eff_locs and any(w in str(eff_locs) for w in ['Bangkok Noi', 'Bang Phlat', 'Thon Buri']) and 'Nonthaburi' not in str(eff_locs):
-        west_expand = ['Taling Chan', 'Bangkok Noi', 'Bang Phlat', 'Thawi Watthana', 'Phasi Charoen', 'Thon Buri']
-        existing_cat_codes = {p.get('c') for p in results}
-        for p in CATALOG:
-            if len(results) >= target_count * 2:
-                break
-            if eff_banks and str(p.get('b') or '').upper() not in eff_banks:
-                continue
-            if p.get('c') in existing_cat_codes:
-                continue
-            if eff_types and p.get('t') not in eff_types:
-                continue
-            if eff_sub_kws:
-                p_text = f"{p.get('tn', '')} {p.get('n', '')}".lower()
-                if not any(sk in p_text for sk in eff_sub_kws):
-                    continue
-            pr = p.get('pr', 0)
-            if eff_max_p and pr > eff_max_p:
-                continue
-            if not eff_max_p and not eff_unlimited:
-                if pr < 800000 or pr > 15000000:
-                    continue
-            d = p.get('d', '')
-            if any(loc.lower() in d.lower() for loc in west_expand):
-                results.append(p)
-                existing_cat_codes.add(p.get('c'))
-
-    # Prioritize web catalog properties (SIWASUP_PROPS = 995 items with real photos on catalog.html) first!
+    # General search uses SIWASUP_PROPS (real web catalog properties with pages & photos on catalog.html).
+    # Legacy CATALOG (30k+ archive) is reserved for exact property code lookups only.
     web_results = []
     cat_type_map = {"SDH": ["บ้านเดี่ยว", "บ้านแฝด"], "TH": ["ทาวน์โฮม", "ทาวน์เฮ้าส์"], "CD": ["คอนโด", "ห้องชุด"], "LAND": ["ที่ดิน"], "COMM": ["อาคารพาณิชย์", "ตึกแถว", "โฮมออฟฟิศ"]}
     allowed_cats = []
@@ -1727,7 +1670,7 @@ def search_properties(query, user_id=None):
         })
 
     # Nationwide Geo + Haversine Nearest Fallback when standard keyword search returns empty
-    if not web_results and not results and not eff_banks:
+    if not web_results and not eff_banks:
         geo_hit = _extract_thai_geo(query)
         if geo_hit and geo_hit.get("lat") and geo_hit.get("lng"):
             nearest = _find_nearest_siwasup_props(
@@ -1739,17 +1682,14 @@ def search_properties(query, user_id=None):
             if nearest:
                 return nearest, "NEAREST_GEO_FALLBACK"
 
-    # Sorting (Web catalog properties with photos always come first; exact admin-area + feature match rank highest)
+    # Sorting (exact admin-area + feature match rank highest)
     target_p = ((eff_min_p + eff_max_p) / 2) if (eff_min_p and eff_max_p) else (eff_max_p or 4000000)
     if eff_unlimited:
         web_results.sort(key=lambda x: (x.get('_loc_tier', 0), x.get('_kw_boost', 0), -(x.get('pr', 0) or 0)))
-        results.sort(key=lambda x: x.get('pr', 0), reverse=True)
     elif eff_max_p:
         web_results.sort(key=lambda x: (x.get('_loc_tier', 0), x.get('_kw_boost', 0), abs((x.get('pr') or 0) - target_p)))
-        results.sort(key=lambda x: abs((x.get('pr') or 0) - target_p))
     else:
         web_results.sort(key=lambda x: (x.get('_loc_tier', 0), x.get('_kw_boost', 0), abs((x.get('pr') or 0) - 4000000)))
-        results.sort(key=lambda x: abs((x.get('pr') or 0) - 4000000))
 
     def _norm_dedup_code(code_str: str) -> str:
         s = str(code_str or "").strip().upper()
@@ -1757,7 +1697,7 @@ def search_properties(query, user_id=None):
 
     seen_codes = set()
     deduped_results = []
-    for item in web_results + results:
+    for item in web_results:
         raw_c = item.get('c')
         norm_c = _norm_dedup_code(raw_c)
         if raw_c in seen_codes or (norm_c and norm_c in seen_codes):
