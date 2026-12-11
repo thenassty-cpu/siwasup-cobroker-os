@@ -3518,6 +3518,12 @@
     }
 
     function applyAllFilters() {
+      if (window.activeSinglePropertyFocus) {
+        window.activeSinglePropertyFocus = null;
+        activeBundleFilter = null;
+        const b = document.getElementById('single-property-focus-banner');
+        if (b) b.classList.add('hidden');
+      }
       if (typeof syncClientToAgentSwitchButton === 'function') {
         syncClientToAgentSwitchButton();
       }
