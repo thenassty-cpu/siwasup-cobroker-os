@@ -1187,6 +1187,8 @@ def search_properties(query, user_id=None):
                     target_count = min(req_c, 20)
             except Exception:
                 pass
+        elif any(w in q_low for w in ("เยอะๆ", "เยอะ", "เพียบ", "จัดเต็ม", "สาดมา", "เต็มที่", "ทั้งหมด")):
+            target_count = 20
 
     def _resolve_siwasup_location(sp: dict) -> str:
         loc = str(sp.get("location") or "").strip()
@@ -1424,7 +1426,7 @@ def search_properties(query, user_id=None):
         new_types.extend(["CD"])
     if any(k in q_for_type for k in ["ที่ดิน", "แปลงที่ดิน"]):
         new_types.extend(["LAND"])
-    if any(k in q_for_type for k in ["อาคารพาณิชย์", "ตึกแถว"]):
+    if any(k in q_for_type for k in ["อาคารพาณิชย์", "อาคารพาณิช", "ตึกแถว"]):
         new_types.extend(["COMM"])
     if not new_types and "บ้าน" in q_for_type:
         # General "บ้าน" = residential ground houses (SDH, TH) - strictly excludes Condo, Land, or Commercial!
