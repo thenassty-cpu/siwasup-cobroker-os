@@ -1684,14 +1684,35 @@ def search_properties(query, user_id=None):
     # Nationwide Geo + Haversine Nearest Fallback when standard keyword search returns empty
     if not web_results and not eff_banks:
         geo_hit = _extract_thai_geo(query)
+        if not geo_hit and eff_locs:
+            geo_hit = _extract_thai_geo(" ".join(eff_locs))
         if geo_hit and geo_hit.get("lat") and geo_hit.get("lng"):
-            nearest = _find_nearest_siwasup_props(
+            nearest_pool = _find_nearest_siwasup_props(
                 geo_hit["lat"], geo_hit["lng"],
                 allowed_cats=allowed_cats or None,
                 max_p=eff_max_p,
-                limit=target_count
+                limit=50
             )
-            if nearest:
+            if nearest_pool:
+                from collections import Counter as _Counter
+                ctx["last_total_matched"] = len(nearest_pool)
+                ctx["last_bank_counts"] = dict(_Counter(str(x.get("bank") or "Siwasup") for x in nearest_pool).most_common())
+                if user_id:
+                    _seen_set = set(USER_SEEN_PROPS.get(user_id) or [])
+                    _unseen_n = [x for x in nearest_pool if x.get("code") not in _seen_set]
+                    _seen_n = [x for x in nearest_pool if x.get("code") in _seen_set]
+                    if _unseen_n:
+                        nearest_pool = _unseen_n if is_next_batch else (_unseen_n + _seen_n)
+                nearest = nearest_pool[:target_count]
+                if user_id and nearest:
+                    prev_seen = USER_SEEN_PROPS.setdefault(user_id, [])
+                    for op in nearest:
+                        oc = op.get("code")
+                        if oc and oc not in prev_seen:
+                            prev_seen.append(oc)
+                    USER_SEEN_PROPS[user_id] = prev_seen[-50:]
+                    if not is_next_batch:
+                        USER_LAST_SEARCH_QUERY[user_id] = query
                 return nearest, "NEAREST_GEO_FALLBACK"
 
     # Sorting (exact admin-area + feature match rank highest)
