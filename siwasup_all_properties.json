@@ -11972,7 +11972,10 @@
     "lng": 100.5018,
     "latitude": 13.7563,
     "longitude": 100.5018,
-    "coord_source": "auto_centroid_province"
+    "coord_source": "auto_centroid_province",
+    "location": "พระนคร (เสาชิงช้า) • กรุงเทพมหานคร",
+    "province": "กรุงเทพมหานคร",
+    "is_bkk_vicinity": true
   },
   {
     "id": "1327883",
@@ -14307,7 +14310,7 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
+    "location": "บางซื่อ • กรุงเทพมหานคร",
     "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://shop-image.readyplanet.com/lNPN5SwbzZrJcpCxXCNtZLNZkR0=/500x500/56f83ce54e52475a950457d26de8e5ec"
@@ -14318,7 +14321,9 @@
     "lng": 100.52652,
     "latitude": 13.81755,
     "longitude": 100.52652,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "province": "กรุงเทพมหานคร",
+    "is_bkk_vicinity": true
   },
   {
     "id": "1301392",
