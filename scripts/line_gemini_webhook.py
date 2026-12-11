@@ -492,9 +492,9 @@ def create_shortlink(target_url: str, agent_ref: str = "") -> str:
         public_base_url=globals().get("PUBLIC_BASE_URL", "https://siwasup-cobroker-os.onrender.com"),
     )
 
-# 1. Load Both Siwasup Curated Portfolio (801 items) AND NPA Catalog (15,117 items)
+# 1. Load Live Siwasup Catalog (SSOT) first, then extra curation-only items
 SIWASUP_PROPS = []
-for fname in ["all_curation_properties.json", "siwasup_all_properties.json"]:
+for fname in ["siwasup_all_properties.json", "all_curation_properties.json"]:
     fpath = os.path.join(BASE_DIR, fname)
     if os.path.exists(fpath):
         try:
