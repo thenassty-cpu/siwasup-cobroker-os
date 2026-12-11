@@ -706,6 +706,7 @@ SUB_TYPE_SYNONYMS = [
     ["โรงแรม", "รีสอร์ท", "hotel", "resort"],
     ["สำนักงาน", "ออฟฟิศ", "โฮมออฟฟิศ", "office"],
     ["โกดัง", "โรงงาน", "คลังสินค้า"],
+    ["โชว์รูม", "showroom"],
 ]
 
 
@@ -1105,22 +1106,30 @@ def parse_price_range(text):
         except Exception:
             pass
 
-    # Parse explicit minimum bound (e.g. "ไม่ต่ำกว่า 3.5 ล้านบาท", "ตั้งแต่ 3 ล้าน", "อย่างน้อย 2.5 ล้าน")
+    # Parse explicit minimum bound (e.g. "ไม่ต่ำกว่า 3.5 ล้านบาท", "ตั้งแต่ 3 ล้าน", "100 ล้านขึ้น", "100,000,000 ขึ้น")
     min_p = None
     cleaned_for_max = cleaned
     m_min = re.search(
-        r'(?:ไม่ต่ำกว่า|ตั้งแต่|อย่างน้อย|เริ่มต้นที่?|มากกว่า|(?<!ไม่)เกิน)\s*(\d+(?:\.\d+)?)\s*(ล้าน|แสน|m\b|k\b)?(?:\s*บาท)?',
+        r'(?:ไม่ต่ำกว่า|ตั้งแต่|อย่างน้อย|เริ่มต้นที่?|มากกว่า|(?<!ไม่)เกิน)\s*(\d[\d,]*(?:\.\d+)?)\s*(ล้าน|แสน|บาท|m\b|k\b)?(?:\s*บาท)?',
         cleaned,
         re.IGNORECASE,
     )
+    if not m_min:
+        m_min = re.search(
+            r'(\d[\d,]*(?:\.\d+)?)\s*(ล้าน|แสน|บาท|m\b|k\b)?\s*(?:ขึ้นไป|ขึ้น)\b',
+            cleaned,
+            re.IGNORECASE,
+        )
     if m_min:
         try:
-            val = float(m_min.group(1))
+            val = float(m_min.group(1).replace(',', ''))
             unit = (m_min.group(2) or '').lower()
-            if unit in ('ล้าน', 'm') or (not unit and val < 100):
+            if unit in ('ล้าน', 'm') or (not unit and val < 1000):
                 min_p = int(val * 1000000)
             elif unit in ('แสน', 'k'):
                 min_p = int(val * 100000)
+            elif val >= 100000:
+                min_p = int(val)
             if min_p:
                 cleaned_for_max = cleaned[:m_min.start()] + ' ' + cleaned[m_min.end():]
         except Exception:
@@ -1550,16 +1559,17 @@ def search_properties(query, user_id=None):
         ctx["banks"] = []
 
     # Detect budget changes
+    parsed_min_p, parsed_max_p = None, None
     if any(w in q_low for w in ["ไม่อั้น", "ทุ่มเพิ่ม", "งบเปิด", "ไม่จำกัด", "เท่าไหร่ก็ได้", "กี่บาทก็ได้", "แพงแค่ไหน"]):
         ctx["unlimited"] = True
         ctx["min_p"] = None
         ctx["max_p"] = None
     else:
         parsed_min_p, parsed_max_p = parse_price_range(query)
-        if parsed_max_p:
+        if parsed_min_p or parsed_max_p:
             ctx["min_p"] = parsed_min_p
             ctx["max_p"] = parsed_max_p
-            ctx["unlimited"] = False
+            ctx["unlimited"] = bool(parsed_min_p and not parsed_max_p)
 
     ctx["updated_at"] = time.time()
 
@@ -1567,7 +1577,7 @@ def search_properties(query, user_id=None):
     has_trigger = any(w in q_low for w in SEARCH_ACTION_KEYWORDS) or bool(m_count) or bool(m_count2) or any(w in q_low for w in ['ขอไป', 'ขอเพิ่ม', 'เอาอีก', 'ส่งมาอีก'])
     has_type = bool(new_types)
     has_loc = bool(new_locs)
-    has_price = bool(parse_price_range(query)[1]) or bool(ctx.get("unlimited", False))
+    has_price = bool(parsed_min_p or parsed_max_p) or bool(ctx.get("unlimited", False))
     has_bank = bool(new_banks)
 
     if not (has_trigger or has_type or has_loc or has_price or has_bank):
@@ -1616,7 +1626,7 @@ def search_properties(query, user_id=None):
             if not (eff_sub_kws and eff_types == ["COMM"]):
                 continue
         if eff_sub_kws:
-            sp_text = f"{sp_cat} {sp.get('title') or ''} {sp.get('description') or ''} {sp.get('search_keywords') or ''}".lower()
+            sp_text = f"{sp_cat} {sp.get('sub_category') or ''} {sp.get('title') or ''} {sp.get('description') or ''} {sp.get('search_keywords') or ''}".lower()
             if not any(sk in sp_text for sk in eff_sub_kws):
                 continue
         pr = _parse_prop_price_int(sp.get("price"))
@@ -1709,15 +1719,19 @@ def search_properties(query, user_id=None):
         deduped_results.append(item)
     results = deduped_results
 
-    if is_next_batch and user_id:
+    if user_id:
         _seen_set = set(USER_SEEN_PROPS.get(user_id) or [])
         if _seen_set:
             _unseen = [
                 item for item in results
                 if item.get('c') not in _seen_set and _norm_dedup_code(item.get('c')) not in _seen_set
             ]
+            _seen_tail = [
+                item for item in results
+                if item.get('c') in _seen_set or _norm_dedup_code(item.get('c')) in _seen_set
+            ]
             if _unseen:
-                results = _unseen
+                results = _unseen if is_next_batch else (_unseen + _seen_tail)
 
     if not results:
         return [], "EMPTY_SEARCH_RESULT"
@@ -1737,16 +1751,14 @@ def search_properties(query, user_id=None):
         })
 
     if user_id and out_list:
-        if is_next_batch:
-            prev_seen = USER_SEEN_PROPS.setdefault(user_id, [])
-            for op in out_list:
-                oc = op.get("code")
-                if oc and oc not in prev_seen:
-                    prev_seen.append(oc)
-            USER_SEEN_PROPS[user_id] = prev_seen[-50:]
-        else:
+        prev_seen = USER_SEEN_PROPS.setdefault(user_id, [])
+        for op in out_list:
+            oc = op.get("code")
+            if oc and oc not in prev_seen:
+                prev_seen.append(oc)
+        USER_SEEN_PROPS[user_id] = prev_seen[-50:]
+        if not is_next_batch:
             USER_LAST_SEARCH_QUERY[user_id] = query
-            USER_SEEN_PROPS[user_id] = [op.get("code") for op in out_list if op.get("code")]
 
     search_mode = "SMART_CONTEXT_MATCH" if (has_trigger and not has_loc) else "FILTER_MATCH"
     return out_list, search_mode
