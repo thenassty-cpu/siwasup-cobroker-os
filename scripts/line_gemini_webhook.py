@@ -1560,7 +1560,7 @@ def search_properties(query, user_id=None):
 
     # Detect budget changes
     parsed_min_p, parsed_max_p = None, None
-    if any(w in q_low for w in ["ไม่อั้น", "ทุ่มเพิ่ม", "งบเปิด", "ไม่จำกัด", "เท่าไหร่ก็ได้", "กี่บาทก็ได้", "แพงแค่ไหน"]):
+    if any(w in q_low for w in ["ไม่อั้น", "ทุ่มเพิ่ม", "งบเปิด", "ไม่จำกัด", "เท่าไหร่ก็ได้", "เท่าไรก็ได้", "กี่บาทก็ได้", "แพงแค่ไหน", "ไม่เกี่ยงราคา", "ไม่เกี่ยงงบ"]):
         ctx["unlimited"] = True
         ctx["min_p"] = None
         ctx["max_p"] = None
@@ -1594,7 +1594,7 @@ def search_properties(query, user_id=None):
     # When query is too vague (e.g. only says 'อยากได้บ้าน', 'หาบ้าน', 'สนใจคอนโด')
     # without specifying ANY location, price, or explicit dump command:
     # Ask clarifying questions first instead of randomly dumping 3 properties!
-    explicit_dump = any(k in q_low for k in ["ทั้งหมด", "สาดมา", "เอามาเลย", "อะไรก็ได้", "จัดมา", "ลิสต์มา", "ดูหน่อย"])
+    explicit_dump = any(k in q_low for k in ["ทั้งหมด", "สาดมา", "เอามาเลย", "อะไรก็ได้", "จัดมา", "ลิสต์มา", "ดูหน่อย", "ทั่วประเทศ", "ไม่เกี่ยง"]) or bool(m_count) or bool(m_count2)
     if eff_types and not eff_locs and not eff_max_p and not eff_unlimited and not explicit_dump:
         return [], "TOO_VAGUE_NEEDS_MORE_INFO" 
 
