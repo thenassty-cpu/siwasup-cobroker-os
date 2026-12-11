@@ -1011,7 +1011,9 @@ SEARCH_ACTION_KEYWORDS = [
     "ใกล้ที่สุด", "มีอะไรบ้าง", "เหลืออะไร", "มีเหลือไหม", "ลิสต์มา", "ดูหน่อย",
     "แนะนำหน่อย", "หา", "มีบ้าน", "มีคอนโด", "มีทาวน์", "ไม่อั้น", "ทุ่มเพิ่ม",
     "งบเปิด", "ไม่จำกัด", "คอนโดล่ะ", "บ้านล่ะ", "ทาวน์โฮมล่ะ", "มีไหม", "แถวนี้มี",
-    "ย่านนี้", "พอไหว", "เปิดดีล", "ปิดดีล", "ขอแค่ใกล้", "ลูกค้าอยากได้", "สาดมาเลย"
+    "ย่านนี้", "พอไหว", "เปิดดีล", "ปิดดีล", "ขอแค่ใกล้", "ลูกค้าอยากได้", "สาดมาเลย",
+    "มีเท่าไร", "มีเท่าไหร่", "กี่หลัง", "กี่ที่", "มีกี่หลัง", "มีกี่ที่",
+    "เจ้าไหนบ้าง", "มีของเจ้าไหน", "แบงก์ไหน", "แบงค์ไหน", "ธนาคารไหน", "ของอะไรบ้าง", "มีของอะไร"
 ]
 
 
@@ -1734,7 +1736,15 @@ def search_properties(query, user_id=None):
                 results = _unseen if is_next_batch else (_unseen + _seen_tail)
 
     if not results:
+        ctx["last_total_matched"] = 0
+        ctx["last_bank_counts"] = {}
         return [], "EMPTY_SEARCH_RESULT"
+
+    from collections import Counter as _Counter
+    _total_matched = len(results)
+    _bank_counts = dict(_Counter(str(item.get("b") or "Siwasup") for item in results).most_common())
+    ctx["last_total_matched"] = _total_matched
+    ctx["last_bank_counts"] = _bank_counts
 
     out_list = []
     for p in results[:target_count]:
@@ -1884,14 +1894,28 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
             " หมายเหตุ: PAMCO, SAM, ALPHA เป็นบริษัทบริหารสินทรัพย์ (AMC) ห้ามเรียกว่า 'ธนาคาร PAMCO/SAM/ALPHA'"
             if is_agent else ""
         )
+        _u_ctx_stats = USER_SEARCH_CONTEXT.get(user_id, {}) if user_id else {}
+        _total_matched = _u_ctx_stats.get("last_total_matched") or len(prompt_props)
+        _bank_counts = _u_ctx_stats.get("last_bank_counts") or {}
+        if is_agent and _bank_counts:
+            _bank_summary = ", ".join(f"{bk} {cnt} หลัง" for bk, cnt in _bank_counts.items())
+            _stats_header = (
+                f"[สถิติยอดรวมจริงในระบบที่ตรงเงื่อนไขนี้: ทั้งหมด {_total_matched} หลัง | แยกตามเจ้า/แหล่งทรัพย์: {_bank_summary}]\n"
+                f"[ชุดที่คัดมาส่งให้ดูรอบนี้: {len(prompt_props)} หลัง]"
+            )
+        else:
+            _stats_header = (
+                f"[สถิติยอดรวมจริงในระบบที่ตรงเงื่อนไขนี้: ทั้งหมด {_total_matched} หลัง | ชุดที่คัดมาส่งให้ดูรอบนี้: {len(prompt_props)} หลัง]"
+            )
         prompt_parts.append(
-            f"\n[ข้อมูลทรัพย์จริงที่ระบบดึงมาให้ตอบ ({search_mode}) ทั้งหมด {len(prompt_props)} หลัง]:\n"
+            f"\n{_stats_header}\n"
             + json.dumps(prompt_props, ensure_ascii=False, indent=2)
             + (
                 f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ระบบจะส่งการ์ดทรัพย์ (Flex Carousel) แนบไปให้ครบทั้ง {len(prompt_props)} หลังอยู่แล้ว "
-                "ให้ตอบข้อความแบบกระชับ อ่านง่ายบนมือถือ: เกริ่นนำสั้นๆ 1 ประโยค แล้วสรุปรายการครบทุกหลังแบบบรรทัดเดียวสั้นๆ "
+                "หากผู้ใช้ถามเรื่อง 'จำนวน / มีเท่าไร / กี่หลัง' หรือ 'มีของเจ้าไหนบ้าง / แบงก์ไหนบ้าง' ให้ตอบยอดรวมจริงและแยกตามเจ้าด้านบนอย่างชัดเจนก่อนเลย "
+                "แล้วค่อยเกริ่นนำและสรุปรายการครบทุกหลังในรอบนี้แบบบรรทัดเดียวสั้นๆ "
                 "(เช่น • รหัสทรัพย์ (แหล่งทรัพย์) - ประเภท ทำเล ราคา) ไม่ต้องเขียนรายละเอียดพื้นที่ซ้ำยาวๆ"
-                f"{amc_note} ห้ามพูดหรืออ้างว่า 'ในระบบมีเพียงเท่านี้ / มีแค่ 5 หลัง' เด็ดขาด (จำนวนนี้เป็นเพียงชุดที่คัดมาแสดงในรอบนี้ หากต้องการดูเพิ่มสามารถกด 'เปิดดูทั้งหมด' หรือพิมพ์ 'ขอเพิ่ม' / ระบุจำนวนสูงสุด 20 หลังได้)"
+                f"{amc_note} ห้ามพูดหรืออ้างว่า 'ในระบบมีเพียง {len(prompt_props)} หลัง' เด็ดขาด (ยอดรวมจริงคือ {_total_matched} หลัง หากต้องการดูเพิ่มสามารถกด 'เปิดดูทั้งหมด' หรือพิมพ์ 'ขอเพิ่ม' / ระบุจำนวนสูงสุด 20 หลังได้)"
                 " และปิดท้ายสั้นๆ ชวนระบุโซน/ทำเลเพิ่มเติมหรือแจ้งรหัสเพื่อนัดเข้าชม และไม่ต้องวาง URL ยาวๆ ลงในข้อความ"
                 if len(prompt_props) > 1
                 else f"\nคำสั่งสำคัญ: ผู้ใช้ขอดูทรัพย์ ให้ตอบแนะนำข้อมูลทรัพย์จริงครบถ้วน ระบุรหัสทรัพย์ ราคา และทำเลให้ชัดเจน"
