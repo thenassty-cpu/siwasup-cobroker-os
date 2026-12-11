@@ -1641,7 +1641,9 @@ def search_properties(query, user_id=None):
         if eff_max_p and (pr <= 0 or pr > eff_max_p):
             continue
         if not eff_max_p and not eff_unlimited:
-            if pr < 800000 or pr > 15000000:
+            _is_comm_or_land = any(t in eff_types for t in ("COMM", "LAND")) or bool(eff_sub_kws)
+            _default_max_p = 500000000 if _is_comm_or_land else 15000000
+            if pr < 800000 or pr > _default_max_p:
                 continue
         admin_haystack = " ".join([
             str(sp.get("location") or ""),
