@@ -1106,7 +1106,7 @@
   <script src="siwasup_agents.js?v=20261203-0115"></script>
   <script src="modals.js?v=20261207-1204"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
-  <script src="siwasup_all_properties.js?v=20261211-2108"></script>
+  <script src="siwasup_all_properties.js?v=20261211-2130"></script>
   <script src="js/saved_cart.js?v=20261207-1652"></script>
   <script src="js/farming_zone.js?v=20261209-0115"></script>
   <script>
@@ -1140,7 +1140,7 @@
         allProperties = window.SIWASUP_PROPERTIES;
       } else {
         try {
-          const resp = await fetch('siwasup_all_properties.json?v=20261211-2108');
+          const resp = await fetch('siwasup_all_properties.json?v=20261211-2130');
           if (resp.ok) {
             allProperties = await resp.json();
           }
