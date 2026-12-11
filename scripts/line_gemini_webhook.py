@@ -247,6 +247,7 @@ def _extract_thai_geo(text: str) -> dict | None:
     raw_text = str(text)
     has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', raw_text))
     clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', raw_text)
+    clean = re.sub(r'(?:อาคารพาณิชย์|อาคารพาณิช|พาณิชย์|พาณิช|ทาวน์โฮม|ทาวน์เฮ้าส์|บ้านเดี่ยว|บ้านแฝด|คอนโดมิเนียม|คอนโด|โชว์รูม|อพาร์ทเม้นท์|สำนักงาน|โฮมออฟฟิศ|โรงงาน|โกดัง|ที่ดิน)', ' ', clean)
     clean = re.sub(r'\s+', ' ', clean).strip()
 
     # Check special famous zones first
@@ -336,6 +337,7 @@ def _detect_conflicting_zones(text: str, threshold_km: float = 20.0) -> list[str
     raw_text = str(text)
     has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', raw_text))
     clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', raw_text)
+    clean = re.sub(r'(?:อาคารพาณิชย์|อาคารพาณิช|พาณิชย์|พาณิช|ทาวน์โฮม|ทาวน์เฮ้าส์|บ้านเดี่ยว|บ้านแฝด|คอนโดมิเนียม|คอนโด|โชว์รูม|อพาร์ทเม้นท์|สำนักงาน|โฮมออฟฟิศ|โรงงาน|โกดัง|ที่ดิน)', ' ', clean)
     clean = re.sub(r'\s+', ' ', clean).strip()
 
     hits = []  # list of (label, lat, lng)
