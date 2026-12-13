@@ -2329,6 +2329,7 @@
 
     let showTransferredInOwnerMode = false;
     let showSoldArchiveInOwnerMode = false;
+    let showBookedInOwnerMode = false;
 
     function toggleShowTransferred() {
       showTransferredInOwnerMode = !showTransferredInOwnerMode;
@@ -2337,6 +2338,11 @@
 
     function toggleShowSoldArchive() {
       showSoldArchiveInOwnerMode = !showSoldArchiveInOwnerMode;
+      renderProperties();
+    }
+
+    function toggleShowBooked() {
+      showBookedInOwnerMode = !showBookedInOwnerMode;
       renderProperties();
     }
 
@@ -3651,7 +3657,7 @@
       }
 
       // Reset visible count to 16 whenever any filter criteria changes
-      const currentFilterKey = `${currentMode}|${query}|${bank}|${loc}|${upProv}|${budget}|${cat}|${(activeBundleFilter || []).join(',')}|${showSoldArchiveInOwnerMode}|${showTransferredInOwnerMode}`;
+      const currentFilterKey = `${currentMode}|${query}|${bank}|${loc}|${upProv}|${budget}|${cat}|${(activeBundleFilter || []).join(',')}|${showSoldArchiveInOwnerMode}|${showTransferredInOwnerMode}|${showBookedInOwnerMode}`;
       if (currentFilterKey !== lastFilterKey) {
         propertiesVisibleCount = PROPERTIES_PAGE_SIZE;
         lastFilterKey = currentFilterKey;
@@ -3670,6 +3676,14 @@
           if (!(currentMode === 'owner' && showTransferredInOwnerMode)) {
             return false;
           }
+        }
+
+        // พักซ่อนทรัพย์ที่ติดจองจากต้นทาง (status === 'booked' / 'sold') ออกจากหน้าขายปกติ (ยกเว้นแอดมินกดเปิดดูรายการติดจอง)
+        const isBookedProp = (p.status === 'booked' || p.status === 'sold');
+        if (currentMode === 'owner' && showBookedInOwnerMode) {
+          if (!isBookedProp) return false;
+        } else if (isBookedProp) {
+          return false;
         }
 
         // VIP Bundle Filter if active (Robust ID + Code + Public SW-xxxx Matching & Case-Insensitive)
@@ -3775,9 +3789,9 @@
       const soldArchiveCount = allProperties.filter(x => x.is_image_soldout || x.status === 'sold_archive').length;
       const transferredCount = allProperties.filter(x => x.status === 'transferred').length;
       const activeCleanList = allProperties.filter(x => !x.is_image_soldout && x.status !== 'sold_archive' && x.status !== 'transferred');
-      const activeTotalCount = activeCleanList.length;
       const bookedCount = activeCleanList.filter(x => x.status === 'booked' || x.status === 'sold').length;
-      const availCount = Math.max(0, activeTotalCount - bookedCount);
+      const availCount = Math.max(0, activeCleanList.length - bookedCount);
+      const activeTotalCount = availCount;
 
       let ownerHeaderHtml = '';
       if (currentMode === 'owner') {
@@ -3816,7 +3830,7 @@
                 <div class="text-2xl font-bold text-neutral-900 tracking-tight">${availCount}</div>
               </div>
 
-              <div class="p-3.5 sm:p-4 text-center hover:bg-neutral-50/50 transition">
+              <div onclick="toggleShowBooked()" class="p-3.5 sm:p-4 text-center hover:bg-neutral-50/50 transition cursor-pointer ${showBookedInOwnerMode ? 'bg-amber-50/70 ring-2 ring-inset ring-amber-400' : ''}" title="คลิกเพื่อดู/ซ่อนทรัพย์ที่ติดจองจากต้นทาง">
                 <div class="flex items-center justify-center gap-1.5 text-xs text-neutral-500 font-medium mb-1">
                   <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                   <span>ติดจอง</span>
@@ -3843,7 +3857,7 @@
 
             <!-- Bottom Footer ของแผงควบคุม -->
             <div class="px-5 py-2.5 bg-neutral-50/70 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <span class="text-neutral-400">${showSoldArchiveInOwnerMode ? '👁️ กำลังแสดงทรัพย์ Sold Out จากภาพระบบเก่า' : showTransferredInOwnerMode ? '👁️ กำลังแสดงรวมทรัพย์ที่โอนแล้ว' : 'ทรัพย์ที่มีสถานะ Sold Out และโอนแล้ว จะถูกซ่อนจากหน้าบ้านอัตโนมัติ'}</span>
+              <span class="text-neutral-400">${showBookedInOwnerMode ? '👁️ กำลังแสดงเฉพาะทรัพย์ติดจองจากต้นทาง (คลิกที่ช่องติดจองอีกครั้งเพื่อกลับหน้าปกติ)' : showSoldArchiveInOwnerMode ? '👁️ กำลังแสดงทรัพย์ Sold Out จากภาพระบบเก่า' : showTransferredInOwnerMode ? '👁️ กำลังแสดงรวมทรัพย์ที่โอนแล้ว' : 'ทรัพย์ที่มีสถานะ ติดจอง, Sold Out และโอนแล้ว จะถูกซ่อนจากหน้าขายปกติอัตโนมัติ'}</span>
               <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto whitespace-nowrap">
                 <button onclick="openOwnerLeadsModal()" class="inline-flex items-center gap-1.5 font-semibold text-neutral-800 hover:text-[#9A7D46] transition self-start sm:self-auto cursor-pointer">
                   <span class="w-2 h-2 rounded-full bg-rose-500"></span>

@@ -422,7 +422,7 @@ def _find_nearest_siwasup_props(target_lat: float, target_lng: float, allowed_ca
     """Cross-Province Haversine Radius Search: Tier 1 (0-5 km), Tier 2 (5-15 km), or nearest >15 km."""
     scored = []
     for sp in SIWASUP_PROPS:
-        if sp.get("status") in ("sold_archive", "transferred") or sp.get("is_image_soldout"):
+        if sp.get("status") in ("sold_archive", "transferred", "booked", "sold") or sp.get("is_image_soldout"):
             continue
         sp_cat = sp.get("category") or ""
         if allowed_cats and not any(ac in sp_cat for ac in allowed_cats):
@@ -1159,9 +1159,62 @@ def search_properties(query, user_id=None):
     if len(conflicts) >= 2:
         return [], "GEO_CONFLICT_CONFIRM:" + "|".join(conflicts)
 
-    # Detect requested quantity (e.g. "ขอ 5", "ขอไป 5", "20 กว่าหลัง", "ขอ 20 หลัง")
+    # Detect requested quantity (e.g. "ขอ 5", "ขอไป 5", "20 กว่าหลัง", "ขอ 20 หลัง", "ขอมากกว่าห้าหลัง")
+    _THAI_NUM_WORDS = {
+        "ยี่สิบ": 20, "สิบเก้า": 19, "สิบแปด": 18, "สิบเจ็ด": 17, "สิบหก": 16,
+        "สิบห้า": 15, "สิบสี่": 14, "สิบสาม": 13, "สิบสอง": 12, "สิบเอ็ด": 11,
+        "สิบ": 10, "เก้า": 9, "แปด": 8, "เจ็ด": 7, "หก": 6, "ห้า": 5,
+        "สี่": 4, "สาม": 3, "สอง": 2, "หนึ่ง": 1,
+    }
+    _NUM_TOKEN_PAT = r'(\d{1,2}|ยี่สิบ|สิบเก้า|สิบแปด|สิบเจ็ด|สิบหก|สิบห้า|สิบสี่|สิบสาม|สิบสอง|สิบเอ็ด|สิบ|เก้า|แปด|เจ็ด|หก|ห้า|สี่|สาม|สอง|หนึ่ง)'
+
+    def _to_int_count(tok: str):
+        t = str(tok or "").strip()
+        if t.isdigit():
+            return int(t)
+        return _THAI_NUM_WORDS.get(t)
+
+    def _extract_target_count(text_val: str):
+        t_str = str(text_val or "")
+        t_low = t_str.lower().strip()
+        m_more_x = re.search(
+            rf'(?:มากกว่า|เกิน|ขอมาก(?:กว่า)?|เพิ่มจาก)\s*{_NUM_TOKEN_PAT}\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|แสน|บาท))',
+            t_str,
+        )
+        if m_more_x:
+            c = _to_int_count(m_more_x.group(1))
+            if c and c >= 1:
+                return min(c + 5, 20), True
+        m_c1 = re.search(
+            rf'(?:ขอไป|ขอสัก|ขอ|เอา|ดู|สัก|ส่งมา|มี|อยากได้)\s*{_NUM_TOKEN_PAT}\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|แสน|บาท))',
+            t_str,
+        )
+        if m_c1:
+            c = _to_int_count(m_c1.group(1))
+            if c and c >= 1:
+                return min(c, 20), False
+        m_c2 = re.search(
+            rf'{_NUM_TOKEN_PAT}\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)(?!\s*(?:ล้าน|แสน|บาท))',
+            t_str,
+        )
+        if m_c2:
+            c = _to_int_count(m_c2.group(1))
+            if c and c >= 1:
+                return min(c, 20), False
+        if any(w in t_low for w in ("มากกว่านี้", "มากกว่าเดิม")):
+            return 10, True
+        if any(w in t_low for w in ("เยอะๆ", "เยอะ", "เพียบ", "จัดเต็ม", "สาดมา", "เต็มที่", "ทั้งหมด")):
+            return 20, False
+        return None, False
+
     target_count = 5  # default 5 results (expandable up to 20)
-    is_next_batch = any(w in q_low for w in ("ไม่ซ้ำ", "ชุดอื่น", "ชุดต่อไป", "ชุดถัดไป", "อีกชุด", "หลังอื่น", "มีอีกไหม", "มีอีกมั้ย", "ดูเพิ่ม", "เพิ่มเติม", "ขอเพิ่ม"))
+    _explicit_count, _is_more_req = _extract_target_count(query)
+
+    is_next_batch = any(w in q_low for w in (
+        "ไม่ซ้ำ", "ชุดอื่น", "ชุดต่อไป", "ชุดถัดไป", "อีกชุด", "หลังอื่น",
+        "มีอีกไหม", "มีอีกมั้ย", "ดูเพิ่ม", "เพิ่มเติม", "ขอเพิ่ม",
+        "มากกว่านี้", "มากกว่าเดิม", "ขอมากกว่า", "เพิ่มอีก", "เอาอีก", "ส่งมาอีก",
+    )) or _is_more_req
     if is_next_batch and user_id and USER_LAST_SEARCH_QUERY.get(user_id):
         _has_new_filter = bool(
             _extract_thai_geo(query)
@@ -1172,25 +1225,12 @@ def search_properties(query, user_id=None):
             query = USER_LAST_SEARCH_QUERY[user_id]
             q_low = query.lower().strip()
 
-    m_count = re.search(r'(?:ขอไป|ขอสัก|ขอ|เอา|ดู|สัก|ส่งมา|มี|อยากได้)\s*(\d{1,2})\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|บาท))', query)
-    if m_count:
-        try:
-            req_c = int(m_count.group(1))
-            if req_c >= 1:
-                target_count = min(req_c, 20)
-        except Exception:
-            pass
+    if _explicit_count is not None:
+        target_count = _explicit_count
     else:
-        m_count2 = re.search(r'(\d{1,2})\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)(?!\s*(?:ล้าน|บาท))', query)
-        if m_count2:
-            try:
-                req_c = int(m_count2.group(1))
-                if req_c >= 1:
-                    target_count = min(req_c, 20)
-            except Exception:
-                pass
-        elif any(w in q_low for w in ("เยอะๆ", "เยอะ", "เพียบ", "จัดเต็ม", "สาดมา", "เต็มที่", "ทั้งหมด")):
-            target_count = 20
+        _prev_count, _ = _extract_target_count(query)
+        if _prev_count is not None:
+            target_count = _prev_count
 
     def _resolve_siwasup_location(sp: dict) -> str:
         loc = str(sp.get("location") or "").strip()
@@ -1203,6 +1243,14 @@ def search_properties(query, user_id=None):
         ]
         return " • ".join(parts) if parts else "ไม่ระบุทำเล (ดูรายละเอียดในลิงก์)"
 
+    def _resolve_siwasup_status(sp: dict) -> str:
+        st = str(sp.get("status") or "").strip().lower()
+        if st in ("sold_archive", "transferred") or sp.get("is_image_soldout"):
+            return "ขายแล้ว/ตัดสต๊อก"
+        if st in ("booked", "sold"):
+            return "ติดจอง (พักขายชั่วคราว)"
+        return "พร้อมเปิดให้เข้าชม"
+
     # 1. Exact Property Code Search in Siwasup Portfolio (e.g., 1090965 or 68BK010300034 -> KTB-68BK010300034) AND NPA Catalog
     for sp in SIWASUP_PROPS:
         sid = str(sp.get("id") or "").strip()
@@ -1214,7 +1262,7 @@ def search_properties(query, user_id=None):
                 "type": sp.get("category") or "บ้าน",
                 "location": _resolve_siwasup_location(sp),
                 "price": _format_prop_price_text(sp.get("price")),
-                "status": "ขายแล้ว/ตัดสต๊อก" if (sp.get("status") == "sold_archive" or sp.get("is_image_soldout")) else "พร้อมเปิดให้เข้าชม",
+                "status": _resolve_siwasup_status(sp),
                 "description": (sp.get("description") or "")[:300]
             }], "EXACT_SIWASUP_CODE"
 
@@ -1232,7 +1280,7 @@ def search_properties(query, user_id=None):
                 "type": _sp_hit.get("category") or "บ้าน",
                 "location": _resolve_siwasup_location(_sp_hit),
                 "price": _format_prop_price_text(_sp_hit.get("price")),
-                "status": "ขายแล้ว/ตัดสต๊อก" if (_sp_hit.get("status") == "sold_archive" or _sp_hit.get("is_image_soldout")) else "พร้อมเปิดให้เข้าชม",
+                "status": _resolve_siwasup_status(_sp_hit),
                 "description": (_sp_hit.get("description") or "")[:300]
             }], "EXACT_SIWASUP_CODE"
 
@@ -1580,7 +1628,7 @@ def search_properties(query, user_id=None):
     ctx["updated_at"] = time.time()
 
     # Determine if this turn is asking to search or view properties
-    has_trigger = any(w in q_low for w in SEARCH_ACTION_KEYWORDS) or bool(m_count) or bool(m_count2) or any(w in q_low for w in ['ขอไป', 'ขอเพิ่ม', 'เอาอีก', 'ส่งมาอีก'])
+    has_trigger = any(w in q_low for w in SEARCH_ACTION_KEYWORDS) or is_next_batch or (_explicit_count is not None) or any(w in q_low for w in ['ขอไป', 'ขอเพิ่ม', 'เอาอีก', 'ส่งมาอีก'])
     has_type = bool(new_types)
     has_loc = bool(new_locs)
     has_price = bool(parsed_min_p or parsed_max_p) or bool(ctx.get("unlimited", False))
@@ -1600,7 +1648,7 @@ def search_properties(query, user_id=None):
     # When query is too vague (e.g. only says 'อยากได้บ้าน', 'หาบ้าน', 'สนใจคอนโด')
     # without specifying ANY location, price, or explicit dump command:
     # Ask clarifying questions first instead of randomly dumping 3 properties!
-    explicit_dump = any(k in q_low for k in ["ทั้งหมด", "สาดมา", "เอามาเลย", "อะไรก็ได้", "จัดมา", "ลิสต์มา", "ดูหน่อย", "ทั่วประเทศ", "ไม่เกี่ยง"]) or bool(m_count) or bool(m_count2)
+    explicit_dump = any(k in q_low for k in ["ทั้งหมด", "สาดมา", "เอามาเลย", "อะไรก็ได้", "จัดมา", "ลิสต์มา", "ดูหน่อย", "ทั่วประเทศ", "ไม่เกี่ยง"]) or (_explicit_count is not None)
     if eff_types and not eff_locs and not eff_max_p and not eff_unlimited and not explicit_dump:
         return [], "TOO_VAGUE_NEEDS_MORE_INFO" 
 
@@ -1623,7 +1671,7 @@ def search_properties(query, user_id=None):
         allowed_cats.extend(cat_type_map.get(t_code, []))
 
     for sp in SIWASUP_PROPS:
-        if sp.get("status") in ("sold_archive", "transferred") or sp.get("is_image_soldout"):
+        if sp.get("status") in ("sold_archive", "transferred", "booked", "sold") or sp.get("is_image_soldout"):
             continue
         if eff_banks and str(sp.get("bank_source") or "").upper() not in eff_banks:
             continue

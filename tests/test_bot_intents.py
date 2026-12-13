@@ -133,7 +133,21 @@ def run_tests():
     fb_loc = w._format_matched_props_fallback([{"code": "1334412", "type": "คอนโด", "location": "ห้วยขวาง • กทม.", "price": "2.5 ล้าน"}], is_agent=False)
     assert "None" not in fb_loc and "ห้วยขวาง • กทม." in fb_loc and "1334412" not in fb_loc, fb_loc
 
-    print("ALL 15 REGRESSION TEST SUITES PASSED!")
+    # 16. Multi-turn "ขอมากกว่าห้าหลัง" / Thai number words & Flex card generation
+    w.USER_SEARCH_CONTEXT.pop("test_uid_more5", None)
+    w.USER_SEEN_PROPS.pop("test_uid_more5", None)
+    w.USER_LAST_SEARCH_QUERY.pop("test_uid_more5", None)
+    res_p1, m_p1 = w.search_properties("หาบ้านทางปทุมธานีให้หน่อย", "test_uid_more5")
+    assert len(res_p1) == 5, (m_p1, len(res_p1))
+    res_p2, m_p2 = w.search_properties("ขอมากกว่าห้าหลัง", "test_uid_more5")
+    assert m_p2 != "NOT_PROPERTY_SEARCH" and len(res_p2) == 10, (m_p2, len(res_p2))
+    p1_codes = {p["code"] for p in res_p1}
+    assert all(p["code"] not in p1_codes for p in res_p2), "Follow-up batch must not repeat first 5"
+    fps_p2 = [fp for fp in (w.find_property_by_id_or_code(p["code"]) for p in res_p2) if fp]
+    flex_p2 = w.build_property_flex_carousels(fps_p2, agent_ref="SW001")
+    assert flex_p2 and len(flex_p2) >= 1, flex_p2
+
+    print("ALL 16 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":
