@@ -38,20 +38,25 @@ SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
 
+def _build_headers(url: str) -> dict:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    }
+    if "kasikornbank.com" in url:
+        headers["Referer"] = "https://www.kasikornbank.com/"
+    elif "kkpfg.com" in url:
+        headers["Referer"] = "https://kkppropify.kkpfg.com/"
+    return headers
+
+
 def mirror_one(url: str, folder: str, delay: float = 0.0):
     slug = hashlib.sha1(url.encode("utf-8")).hexdigest()[:18]
     for attempt in range(2):
         try:
             if delay > 0:
                 time.sleep(random.uniform(delay * 0.6, delay * 1.5))
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-                    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-                    "Referer": "https://www.kasikornbank.com/",
-                },
-            )
+            req = urllib.request.Request(url, headers=_build_headers(url))
             with urllib.request.urlopen(req, context=SSL_CTX, timeout=20) as r:
                 data = r.read()
                 ctype = r.headers.get("Content-Type", "")
@@ -82,6 +87,7 @@ def main():
     parser.add_argument("--workers", type=int, default=12, help="Concurrent worker threads (default: 12)")
     parser.add_argument("--main-only", action="store_true", help="Only mirror main_image (skip gallery)")
     parser.add_argument("--delay", type=float, default=0.0, help="Polite per-request jitter delay in seconds")
+    parser.add_argument("--backoff-limit", type=int, default=15, help="Stop after N consecutive 403/429 blocks (0 = disable)")
     args = parser.parse_args()
 
     target_banks = {b.strip().upper() for b in args.banks}
@@ -126,7 +132,7 @@ def main():
                 fail_cnt += 1
                 if code in (403, 429):
                     consecutive_blocks += 1
-                    if consecutive_blocks >= 15:
+                    if args.backoff_limit > 0 and consecutive_blocks >= args.backoff_limit:
                         print(f"  [BACKOFF STOP] Detected {consecutive_blocks} consecutive {code} blocks. Saving {ok_cnt} completed images safely...", flush=True)
                         for pending_f in futs:
                             pending_f.cancel()
