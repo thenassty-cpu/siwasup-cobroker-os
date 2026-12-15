@@ -391,6 +391,12 @@ def merge_session_filters(
         return new_f
 
     has_new_geo = bool(new_f.province or new_f.district or new_f.zone)
+    # If user asks for NEAR_TRANSIT (BTS/MRT/ARL) without explicit province, never inherit a non-Metro province (e.g. เชียงใหม่)
+    if not has_new_geo and "NEAR_TRANSIT" in (new_f.features or []):
+        prev_prov = str(prev_filters.get("province") or "")
+        if prev_prov not in ("กรุงเทพมหานคร", "นนทบุรี", "ปทุมธานี", "สมุทรปราการ"):
+            has_new_geo = True
+
     if has_new_geo:
         # New zone -> do not carry over old geo or old budget
         merged_prov = new_f.province

@@ -392,22 +392,29 @@ def short_province_label(province: str, count: int) -> str:
 
 
 def build_pagination_quick_replies(session: SearchSession, shown_end: int) -> List[Dict[str, Any]]:
-    """Build Quick Reply items for next page / restart + ambiguous province switchers."""
+    """Build Quick Reply items for +5/+10/+20 page / restart + ambiguous province switchers."""
     items: List[Dict[str, Any]] = []
     remaining = max(0, session.total - shown_end)
     if remaining > 0:
-        next_cnt = min(session.page_size, remaining)
-        label = f"ดูเพิ่มอีก {next_cnt} หลัง"[:20]
-        pb_data = urlencode({"action": "page", "sid": session.sid, "offset": shown_end})
-        items.append({
-            "type": "action",
-            "action": {
-                "type": "postback",
-                "label": label,
-                "data": pb_data,
-                "displayText": f"ขอเพิ่มอีก {next_cnt} หลัง",
-            },
-        })
+        seen_counts = set()
+        for step in (5, 10, 20):
+            cnt = min(step, remaining)
+            if cnt <= 0 or cnt in seen_counts:
+                continue
+            seen_counts.add(cnt)
+            label = f"ดูเพิ่ม {cnt} หลัง"[:20]
+            pb_data = urlencode({"action": "page", "sid": session.sid, "offset": shown_end, "count": cnt})
+            items.append({
+                "type": "action",
+                "action": {
+                    "type": "postback",
+                    "label": label,
+                    "data": pb_data,
+                    "displayText": f"ขอเพิ่มอีก {cnt} หลัง",
+                },
+            })
+            if cnt == remaining:
+                break
     elif session.total > session.page_size:
         pb_data = urlencode({"action": "page", "sid": session.sid, "offset": 0})
         items.append({

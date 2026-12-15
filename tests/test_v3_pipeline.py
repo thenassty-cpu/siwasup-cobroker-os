@@ -217,6 +217,26 @@ class TestV3Pipeline(unittest.TestCase):
             v3_nlu_router._call_gemini_rest = orig_call
             v3_nlu_router.clear_gemini_cache()
 
+    def test_pagination_5_10_20_quick_replies_and_transit_session_reset(self):
+        from property_engine import SearchSession, build_pagination_quick_replies
+        sess = SearchSession(
+            sid="s123",
+            query_label="คอนโด",
+            matched_ids=[f"ID{i}" for i in range(41)],
+            total=41,
+            page_size=5,
+        )
+        qr = build_pagination_quick_replies(sess, shown_end=5)
+        labels = [it["action"]["label"] for it in qr]
+        self.assertEqual(labels, ["ดูเพิ่ม 5 หลัง", "ดูเพิ่ม 10 หลัง", "ดูเพิ่ม 20 หลัง"])
+        self.assertIn("count=20", qr[2]["action"]["data"])
+
+        # NEAR_TRANSIT after Chiang Mai must NOT inherit Chiang Mai
+        prev_cm = {"province": "เชียงใหม่", "norm_types": ["คอนโด"]}
+        f_bts = SearchFilter(norm_types=["คอนโด"], features=["NEAR_TRANSIT", "PET_FRIENDLY"])
+        merged = merge_session_filters(f_bts, prev_cm)
+        self.assertIsNone(merged.province)
+
 
 if __name__ == "__main__":
     unittest.main()

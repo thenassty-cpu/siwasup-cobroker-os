@@ -1256,6 +1256,11 @@ def search_properties(query, user_id=None):
             c = _to_int_count(m_c2.group(1))
             if c and c >= 1:
                 return min(c, 20), False
+        m_c3 = re.search(r'(?:ดูเพิ่ม|ขอเพิ่ม|เพิ่มอีก|เอาอีก|ส่งมาอีก)\s*ม*\s*(\d{1,2})\b', t_low)
+        if m_c3:
+            c = int(m_c3.group(1))
+            if c >= 1:
+                return min(c, 20), False
         if any(w in t_low for w in ("มากกว่านี้", "มากกว่าเดิม")):
             return 10, True
         if any(w in t_low for w in ("เยอะๆ", "เยอะ", "เพียบ", "จัดเต็ม", "สาดมา", "เต็มที่", "ทั้งหมด")):
@@ -8963,7 +8968,13 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     req_offset = max(0, int(params.get("offset", 0)))
                                 except ValueError:
                                     req_offset = 0
-                                adv = V2_SESSIONS.advance_cursor(pb_uid, offset=req_offset, expected_sid=req_sid)
+                                _cur_sess = V2_SESSIONS.get(pb_uid)
+                                _default_cnt = _cur_sess.page_size if _cur_sess else 5
+                                try:
+                                    req_count = min(20, max(1, int(params.get("count", _default_cnt))))
+                                except ValueError:
+                                    req_count = _default_cnt
+                                adv = V2_SESSIONS.advance_cursor(pb_uid, count=req_count, offset=req_offset, expected_sid=req_sid)
 
                             if not adv:
                                 reply_line(rtoken, "รายการค้นหาชุดนี้หมดอายุหรือเปลี่ยนรอบไปแล้วครับ พิมพ์โซนที่สนใจใหม่ได้เลยนะครับ")
