@@ -2078,6 +2078,12 @@ def search_properties(query, user_id=None):
             _v2_dist = eff_locs[0]
         if _explicit_prov_in_q and eff_provinces and not _v2_prov:
             _v2_prov = eff_provinces[0]
+        if not (_v2_zone or _v2_dist or _v2_prov):
+            _v2_prev_s = V2_SESSIONS.get(uid)
+            if _v2_prev_s and _v2_prev_s.filters:
+                _v2_zone = str(_v2_prev_s.filters.get("zone") or "")
+                _v2_dist = str(_v2_prev_s.filters.get("district") or "")
+                _v2_prov = str(_v2_prev_s.filters.get("province") or "")
 
         if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks:
             _use_v3_bkk_fb = _v2_zone in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
@@ -2142,6 +2148,9 @@ def search_properties(query, user_id=None):
                 ctx["v2_fallback_note"] = _v2_res.fallback_note
                 ctx["v2_selected_province"] = _v2_res.selected_province
                 ctx["v2_ambiguous_provinces"] = list(_v2_res.ambiguous_provinces)
+                if _v2_res.selected_province:
+                    ctx["provinces"] = [_v2_res.selected_province]
+                ctx["locs"] = [_v2_res.selected_district] if _v2_res.selected_district else []
                 ctx["quick_reply_items"] = _v2_build_quick_replies(_v2_sess, len(_slice_ids))
                 if user_id:
                     USER_LAST_SEARCH_QUERY[user_id] = query

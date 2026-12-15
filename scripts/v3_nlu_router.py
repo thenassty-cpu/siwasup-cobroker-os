@@ -275,16 +275,18 @@ def _call_gemini_rest(
     timeout_sec: float,
 ) -> Optional[str]:
     url = f"{api_base.rstrip('/')}/v1beta/models/{model}:generateContent?key={api_key}"
+    gen_cfg: Dict[str, Any] = {
+        "temperature": 0.0,
+        "maxOutputTokens": 250,
+        "responseMimeType": "application/json",
+        "responseSchema": _GEMINI_RESPONSE_SCHEMA,
+    }
+    if "2.5" in model:
+        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
     payload = {
         "systemInstruction": {"parts": [{"text": _GEMINI_SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": normalized_text}]}],
-        "generationConfig": {
-            "temperature": 0.0,
-            "maxOutputTokens": 250,
-            "responseMimeType": "application/json",
-            "responseSchema": _GEMINI_RESPONSE_SCHEMA,
-            "thinkingConfig": {"thinkingBudget": 0},
-        },
+        "generationConfig": gen_cfg,
     }
     req = urllib.request.Request(
         url,
@@ -292,8 +294,17 @@ def _call_gemini_rest(
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-        body = json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as he:
+        err_msg = ""
+        try:
+            err_msg = he.read().decode("utf-8", errors="ignore")[:250]
+        except Exception:
+            pass
+        print(f"[V3 Gemini HTTP {he.code} ({model})]: {err_msg}", flush=True)
+        raise
     candidates = body.get("candidates") or []
     if not candidates:
         return None
