@@ -118,6 +118,7 @@ def build_property_flex_carousel(
     is_agent=False,
     include_tools_card=True,
     all_props=None,
+    more_buttons=None,
 ):
     """Build property Flex Carousel with framed minimal AGENT TOOLS card at the end (or clean Client card for visitors)."""
     max_items = 10 if (include_tools_card and view_all_url) else 12
@@ -128,6 +129,32 @@ def build_property_flex_carousel(
     if not bubbles:
         return None
     if include_tools_card and view_all_url and len(bubbles) < 12:
+        more_row_contents = []
+        if more_buttons:
+            btn_widgets = []
+            for act in more_buttons[:3]:
+                raw_lbl = str(act.get("label") or "")
+                # Compact label for horizontal 3-button row (e.g. "ดูเพิ่ม 5 หลัง" -> "+5 หลัง")
+                short_lbl = raw_lbl.replace("ดูเพิ่ม ", "+").replace(" หลัง", "") if len(more_buttons) > 1 and "ดูเพิ่ม " in raw_lbl else raw_lbl[:20]
+                if len(more_buttons) > 1 and short_lbl.startswith("+"):
+                    short_lbl = f"{short_lbl} หลัง"
+                btn_widgets.append({
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "flex": 1,
+                    "action": {
+                        "type": "postback",
+                        "label": short_lbl[:20],
+                        "data": act.get("data", ""),
+                        "displayText": act.get("displayText", raw_lbl),
+                    },
+                })
+            if btn_widgets:
+                more_row_contents = [
+                    {"type": "text", "text": "ดูเพิ่มในแชต:", "size": "xxs", "weight": "bold", "color": "#475569", "margin": "sm"},
+                    {"type": "box", "layout": "horizontal", "spacing": "xs", "contents": btn_widgets},
+                ]
         if is_agent:
             curated_source = all_props if all_props is not None else props[:max_items]
             curated_ids = ",".join(
@@ -185,6 +212,7 @@ def build_property_flex_carousel(
                                 {"type": "text", "text": "เลือกเปิดดูเอง ส่งต่อให้ลูกค้าใน LINE หรือขอลิงก์ไปคัดลอกโพสต์ได้เลยครับ", "size": "xs", "color": "#475569", "wrap": True},
                                 {"type": "separator", "color": "#E2E8F0", "margin": "sm"},
                                 {"type": "button", "style": "primary", "color": "#990000", "height": "sm", "margin": "sm", "action": {"type": "uri", "label": "เปิดดูทั้งหมด ↗", "uri": view_all_url}},
+                                *more_row_contents,
                                 {"type": "button", "style": "primary", "color": "#B45309", "height": "sm", "action": {"type": "uri", "label": "ส่งต่อให้ลูกค้า →", "uri": share_uri}},
                                 {"type": "button", "style": "secondary", "height": "sm", "action": copy_action},
                             ],
@@ -228,6 +256,7 @@ def build_property_flex_carousel(
                                 {"type": "text", "text": "กดเพื่อเปิดดูแคตตาล็อกบ้านและที่ดินในโซนนี้เพิ่มเติมได้ทันทีครับ", "size": "xs", "color": "#6B5E4F", "wrap": True},
                                 {"type": "separator", "color": "#E6DFD3", "margin": "sm"},
                                 {"type": "button", "style": "primary", "color": "#990000", "height": "sm", "margin": "sm", "action": {"type": "uri", "label": "เปิดดูทั้งหมด ↗", "uri": view_all_url}},
+                                *more_row_contents,
                             ],
                         }
                     ],
@@ -249,6 +278,7 @@ def build_property_flex_carousels(
     price_fn=None,
     shortlink_fn=None,
     is_agent=False,
+    more_buttons=None,
 ):
     """Build 1 or 2 Flex Carousels (up to 20 property cards total + AGENT TOOLS/view-all card at the end)."""
     clean_props = [p for p in (props or []) if p][:20]
@@ -265,6 +295,7 @@ def build_property_flex_carousels(
             shortlink_fn=shortlink_fn,
             is_agent=is_agent,
             include_tools_card=True,
+            more_buttons=more_buttons,
         )
         return [c] if c else []
     c1 = build_property_flex_carousel(
@@ -289,6 +320,7 @@ def build_property_flex_carousels(
         is_agent=is_agent,
         include_tools_card=True,
         all_props=clean_props,
+        more_buttons=more_buttons,
     )
     return [c for c in (c1, c2) if c]
 

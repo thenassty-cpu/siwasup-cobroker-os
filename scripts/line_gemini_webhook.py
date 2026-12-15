@@ -3212,7 +3212,7 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
     )
 
 
-def build_property_flex_carousels(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url="", is_agent=False):
+def build_property_flex_carousels(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url="", is_agent=False, more_buttons=None):
     return _mod_flex_carousels(
         props,
         client_name=client_name,
@@ -3222,6 +3222,7 @@ def build_property_flex_carousels(props, client_name="คุณลูกค้�
         price_fn=_format_prop_price_text,
         shortlink_fn=create_shortlink,
         is_agent=is_agent,
+        more_buttons=more_buttons,
     )
 
 
@@ -9027,8 +9028,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 lines.append(f"• รหัส {_code_disp}{_bk_tag} - {_sp.get('category') or 'บ้าน'} {_loc_disp} ราคา {_format_prop_price_text(_sp.get('price'))}")
                             _pb_fb_ids = slice_ids if is_agent_user else [_mask_client_prop_code(x) for x in slice_ids]
                             prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(pb_uid, {}), agent_ref=req_agent_ref, fallback_ids=_pb_fb_ids)
-                            flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user)
                             qr = _v2_build_quick_replies(sess, end)
+                            _pb_more_btns = [it["action"] for it in (qr or []) if it.get("action", {}).get("type") == "postback" and "action=page" in it.get("action", {}).get("data", "")][:3]
+                            flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_pb_more_btns)
                             reply_text = "\n".join(lines)
                             reply_line(rtoken, reply_text, flex_message=flex_carousel, quick_reply_items=qr)
                             try:
@@ -9474,7 +9476,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                     })
                                                 else:
                                                     prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
-                                                flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user)
+                                                _msg_more_btns = [it["action"] for it in (_qr_items or []) if it.get("action", {}).get("type") == "postback" and "action=page" in it.get("action", {}).get("data", "")][:3]
+                                                flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_msg_more_btns)
                             else:
                                 if not req_agent_ref:
                                     req_agent_ref = ""
