@@ -2046,10 +2046,16 @@ def search_properties(query, user_id=None):
                 "นครปฐม", "เชียงใหม่", "ชลบุรี", "สงขลา", "สุราษฎร์", "นครราชสีมา", "โคราช",
             )
         )
-        for _mk in matched_loc_keys:
-            if _mk in _V2_ZONE_ALIAS:
-                _v2_zone = _mk
+        for _bkk_road in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร"):
+            if _bkk_road in q_low and _bkk_road in _V2_ZONE_ALIAS:
+                _v2_zone = _bkk_road
+                _v2_prov = "กรุงเทพมหานคร"
                 break
+        if not _v2_zone:
+            for _mk in matched_loc_keys:
+                if _mk in _V2_ZONE_ALIAS:
+                    _v2_zone = _mk
+                    break
         if not _v2_zone and matched_loc_keys:
             _mk0 = matched_loc_keys[0]
             if _mk0 in V2_ENGINE.province_districts or _mk0 == "กรุงเทพ":

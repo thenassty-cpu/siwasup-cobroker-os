@@ -343,6 +343,24 @@ def _cached_gemini_extract(
     return raw
 
 
+_BKK_ROAD_PROVINCE_COLLISION_RE = re.compile(
+    r"(?:ถนน|ถ\.|แยก|ซอย)\s*(ศรีอยุธยา|พิษณุโลก|สุโขทัย|เพชรบุรี|นราธิวาส|กำแพงเพชร)|เพชรบุรีตัดใหม่",
+    re.IGNORECASE,
+)
+
+
+def _enforce_bkk_road_guard(raw_text: str, sf: Optional[SearchFilter]) -> Optional[SearchFilter]:
+    if sf is None:
+        return None
+    m = _BKK_ROAD_PROVINCE_COLLISION_RE.search(raw_text or "")
+    if m:
+        road_name = m.group(1) if m.group(1) else "เพชรบุรีตัดใหม่"
+        sf.province = "กรุงเทพมหานคร"
+        sf.district = None
+        sf.zone = road_name if road_name == "เพชรบุรีตัดใหม่" else f"ถนน{road_name}"
+    return sf
+
+
 def extract_filters_with_gemini(
     text: str,
     *,
@@ -363,7 +381,7 @@ def extract_filters_with_gemini(
     if transport_fn is not None:
         try:
             raw = transport_fn(norm)
-            return _parse_gemini_json_payload(raw) if raw else None
+            return _enforce_bkk_road_guard(norm, _parse_gemini_json_payload(raw) if raw else None)
         except Exception:
             return None
 
@@ -376,7 +394,7 @@ def extract_filters_with_gemini(
     raw_json = _cached_gemini_extract(norm, eff_key, eff_model, eff_base, float(timeout_sec))
     if not raw_json:
         return None
-    return _parse_gemini_json_payload(raw_json)
+    return _enforce_bkk_road_guard(norm, _parse_gemini_json_payload(raw_json))
 
 
 def merge_session_filters(

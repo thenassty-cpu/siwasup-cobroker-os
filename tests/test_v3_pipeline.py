@@ -190,6 +190,12 @@ class TestV3Pipeline(unittest.TestCase):
         self.assertEqual(prov3, "กรุงเทพมหานคร")
         self.assertEqual(dists3, ["ดุสิต"])
 
+        # Even if Gemini hallucinates province="พิษณุโลก", deterministic guard overrides to Bangkok
+        bad_gemini_json = json.dumps({"province": "พิษณุโลก", "norm_types": ["บ้านเดี่ยว"]}, ensure_ascii=False)
+        sf_guarded = extract_filters_with_gemini("บ้านเดี่ยว ถนนพิษณุโลก", transport_fn=lambda _: bad_gemini_json)
+        self.assertEqual(sf_guarded.province, "กรุงเทพมหานคร")
+        self.assertEqual(sf_guarded.zone, "ถนนพิษณุโลก")
+
     def test_gemini_cache_does_not_poison_on_timeout(self):
         import v3_nlu_router
         v3_nlu_router.clear_gemini_cache()
