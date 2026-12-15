@@ -552,6 +552,8 @@ LOC_MAP = {
     "รัชดา": ["Din Daeng", "Huai Khwang", "Chatuchak", "รัชดา", "รัชดาภิเษก"],
     "รัชดาภิเษก": ["Din Daeng", "Huai Khwang", "Chatuchak", "รัชดา", "รัชดาภิเษก"],
     "ลาดพร้าว": ["Lat Phrao", "ลาดพร้าว", "โชคชัย 4"],
+    "โชคชัย 4": ["โชคชัย 4", "โชคชัย4", "ลาดพร้าว", "Lat Phrao", "วังทองหลาง", "Wang Thong Lang"],
+    "โชคชัย4": ["โชคชัย 4", "โชคชัย4", "ลาดพร้าว", "Lat Phrao", "วังทองหลาง", "Wang Thong Lang"],
     "วังทองหลาง": ["Wang Thong Lang", "วังทองหลาง", "ทาวน์อินทาวน์"],
     "ห้วยขวาง": ["Huai Khwang", "ห้วยขวาง", "รัชดา", "พระราม 9"],
     "ดินแดง": ["Din Daeng", "ดินแดง"],
@@ -561,7 +563,7 @@ LOC_MAP = {
     "ปทุมวัน": ["Pathum Wan", "ปทุมวัน", "สยาม"],
     "บางซื่อ": ["Bang Su", "บางซื่อ", "เตาปูน", "วงศ์สว่าง"],
     "เตาปูน": ["Bang Su", "เตาปูน"],
-    "วัดเสด็จ": ["เมืองปทุมธานี", "สามโคก", "สวนพริกไทย", "ปทุมธานี", "Mueang Pathum Thani", "Sam Khok", "Pathum Thani", "วัดเสด็จ"],
+    "วัดเสด็จ": ["วัดเสด็จ", "สวนพริกไทย"],
     "ดุสิต": ["Dusit", "ดุสิต", "ศรีย่าน", "สามเสน"],
     "พระนคร": ["Phra Nakhon", "พระนคร", "เกาะรัตนโกสินทร์"],
     "สัมพันธวงศ์": ["Samphanthawong", "สัมพันธวงศ์", "เยาวราช"],
@@ -647,28 +649,28 @@ LOC_MAP = {
 
     # โซนปริมณฑล & นนทบุรี & ปทุมธานี & สมุทรปราการ
     "นนทบุรี": ["Nonthaburi", "Mueang Nonthaburi", "Bang Kruai", "Bang Yai", "Pak Kret", "นนทบุรี"],
-    "บางใหญ่": ["Bang Yai", "Nonthaburi", "บางใหญ่"],
-    "บางกรวย": ["Bang Kruai", "Nonthaburi", "บางกรวย"],
-    "บางบัวทอง": ["Bang Bua Thong", "Nonthaburi", "บางบัวทอง"],
-    "ปากเกร็ด": ["Pak Kret", "Nonthaburi", "ปากเกร็ด"],
-    "เมืองทอง": ["Pak Kret", "Nonthaburi", "ปากเกร็ด", "เมืองทอง"],
+    "บางใหญ่": ["Bang Yai", "บางใหญ่"],
+    "บางกรวย": ["Bang Kruai", "บางกรวย"],
+    "บางบัวทอง": ["Bang Bua Thong", "บางบัวทอง"],
+    "ปากเกร็ด": ["Pak Kret", "ปากเกร็ด"],
+    "เมืองทอง": ["Pak Kret", "ปากเกร็ด", "เมืองทอง"],
     "สมุทรปราการ": ["Samut Prakan", "Mueang Samut Prakan", "สมุทรปราการ"],
-    "บางพลี": ["Bang Phli", "Samut Prakan", "บางพลี"],
-    "บางบ่อ": ["Bang Bo", "Samut Prakan", "บางบ่อ"],
-    "บางเสาธง": ["Bang Sao Thong", "Samut Prakan", "บางเสาธง"],
+    "บางพลี": ["Bang Phli", "บางพลี"],
+    "บางบ่อ": ["Bang Bo", "บางบ่อ"],
+    "บางเสาธง": ["Bang Sao Thong", "บางเสาธง"],
     "ปทุมธานี": ["Pathum Thani", "Khlong Luang", "Thanyaburi", "Lam Luk Ka", "ปทุมธานี"],
     "ลำลูกกา": ["ลำลูกกา", "Lam Luk Ka"],
     "ธัญบุรี": ["ธัญบุรี", "Thanyaburi"],
     "รังสิต": ["รังสิต", "Rangsit", "Thanyaburi", "Khlong Luang"],
     "คลองหลวง": ["คลองหลวง", "Khlong Luang"],
     "สมุทรสาคร": ["Samut Sakhon", "Mueang Samut Sakhon", "Krathum Baen", "สมุทรสาคร"],
-    "มหาชัย": ["Mueang Samut Sakhon", "Samut Sakhon", "มหาชัย", "สมุทรสาคร"],
-    "กระทุ่มแบน": ["Krathum Baen", "Samut Sakhon", "กระทุ่มแบน"],
+    "มหาชัย": ["Mueang Samut Sakhon", "มหาชัย"],
+    "กระทุ่มแบน": ["Krathum Baen", "กระทุ่มแบน"],
     "นครปฐม": ["Nakhon Pathom", "Mueang Nakhon Pathom", "Sam Phran", "Phutthamonthon", "นครปฐม"],
     "เชียงใหม่": ["Chiang Mai", "Mueang Chiang Mai", "เชียงใหม่"],
-    "พัทยา": ["Bang Lamung", "Chon Buri", "พัทยา"],
-    "ศรีราชา": ["Si Racha", "Chon Buri", "ศรีราชา"],
-    "บางแสน": ["Mueang Chon Buri", "Chon Buri", "บางแสน", "แสนสุข"],
+    "พัทยา": ["Bang Lamung", "พัทยา"],
+    "ศรีราชา": ["Si Racha", "ศรีราชา"],
+    "บางแสน": ["Mueang Chon Buri", "บางแสน", "แสนสุข"],
     "ชลบุรี": ["Chon Buri", "Mueang Chon Buri", "Si Racha", "ชลบุรี"]
 }
 
@@ -681,7 +683,7 @@ TYPE_MAP = {
     "ทาวน์เฮาส์": ["TH"],
     "ทวาน์โฮม": ["TH"],
     "บ้านเดี่ยว": ["SDH"],
-    "บ้านแฝด": ["SDH"],
+    "บ้านแฝด": ["DUPLEX"],
     "คอนโด": ["CD"],
     "ห้องชุด": ["CD"],
     "ที่ดิน": ["LAND"],
@@ -720,9 +722,9 @@ def _build_prefiltered_catalog_url(ctx: dict, agent_ref: str = "SW001", fallback
     sub_kws = (ctx or {}).get("sub_kws") or []
     locs = (ctx or {}).get("locs") or []
     max_p = (ctx or {}).get("max_p")
-    cat_map = {"SDH": "บ้านเดี่ยว", "TH": "ทาวน์โฮม", "CD": "คอนโด", "LAND": "ที่ดิน", "COMM": "อาคารพาณิชย์"}
+    cat_map = {"SDH": "บ้านเดี่ยว", "DUPLEX": "บ้านแฝด", "TH": "ทาวน์โฮม", "CD": "คอนโด", "LAND": "ที่ดิน", "COMM": "อาคารพาณิชย์"}
     if types:
-        if len(set(types) & {"SDH", "TH"}) == 2:
+        if len(set(types) & {"SDH", "DUPLEX", "TH"}) >= 2:
             params["cat"] = "บ้าน"
         elif types[0] in cat_map:
             params["cat"] = cat_map[types[0]]
@@ -1178,7 +1180,7 @@ def search_properties(query, user_id=None):
         t_str = str(text_val or "")
         t_low = t_str.lower().strip()
         m_more_x = re.search(
-            rf'(?:มากกว่า|เกิน|ขอมาก(?:กว่า)?|เพิ่มจาก)\s*{_NUM_TOKEN_PAT}\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|แสน|บาท))',
+            rf'(?:มากกว่า|(?<!ไม่)เกิน|ขอมาก(?:กว่า)?|เพิ่มจาก)\s*(?<!\d){_NUM_TOKEN_PAT}(?!\d)\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|แสน|บาท|\.))',
             t_str,
         )
         if m_more_x:
@@ -1186,7 +1188,7 @@ def search_properties(query, user_id=None):
             if c and c >= 1:
                 return min(c + 5, 20), True
         m_c1 = re.search(
-            rf'(?:ขอไป|ขอสัก|ขอ|เอา|ดู|สัก|ส่งมา|มี|อยากได้)\s*{_NUM_TOKEN_PAT}\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|แสน|บาท))',
+            rf'(?:ขอไป|ขอสัก|ขอ|เอา|ดู|สัก|ส่งมา|มี|อยากได้)\s*(?<!\d){_NUM_TOKEN_PAT}(?!\d)\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)?(?!\s*(?:ล้าน|แสน|บาท|\.))',
             t_str,
         )
         if m_c1:
@@ -1194,7 +1196,7 @@ def search_properties(query, user_id=None):
             if c and c >= 1:
                 return min(c, 20), False
         m_c2 = re.search(
-            rf'{_NUM_TOKEN_PAT}\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)(?!\s*(?:ล้าน|แสน|บาท))',
+            rf'(?<!\d){_NUM_TOKEN_PAT}(?!\d)\s*(?:กว่า\s*)?(?:หลัง|ที่|แปลง|รายการ|ห้อง|แห่ง)(?!\s*(?:ล้าน|แสน|บาท|\.))',
             t_str,
         )
         if m_c2:
@@ -1215,15 +1217,19 @@ def search_properties(query, user_id=None):
         "มีอีกไหม", "มีอีกมั้ย", "ดูเพิ่ม", "เพิ่มเติม", "ขอเพิ่ม",
         "มากกว่านี้", "มากกว่าเดิม", "ขอมากกว่า", "เพิ่มอีก", "เอาอีก", "ส่งมาอีก",
     )) or _is_more_req
+    _type_or_budget_changed = bool(
+        any(tk in q_low for tk in ("บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "คอนโด", "ห้องชุด", "ที่ดิน", "อาคารพาณิชย์", "ตึกแถว", "โรงแรม", "รีสอร์ท", "โกดัง", "โรงงาน", "หอพัก", "ออฟฟิศ"))
+        or any(pw in q_low for pw in ("ไม่อั้น", "ไม่จำกัด", "งบเปิด"))
+        or any(parse_price_range(query))
+        or _extract_thai_geo(query)
+        or any(k in query for k in _LOC_KEYS_SORTED)
+        or any(bk in q_low for bk in ("ktb", "กรุงไทย", "kbank", "กสิกร", "scb", "ไทยพาณิชย์", "ttb", "ทีทีบี", "gsb", "ออมสิน", "kkp", "เกียรตินาคิน", "sam", "แซม", "alpha", "pamco"))
+    )
+    if is_next_batch and _type_or_budget_changed:
+        is_next_batch = False
     if is_next_batch and user_id and USER_LAST_SEARCH_QUERY.get(user_id):
-        _has_new_filter = bool(
-            _extract_thai_geo(query)
-            or re.search(r'\d+\s*(?:ล้าน|แสน|บาท)', query)
-            or any(bk in q_low for bk in ("ktb", "กรุงไทย", "kbank", "กสิกร", "scb", "ไทยพาณิชย์", "ttb", "ทีทีบี", "gsb", "ออมสิน", "kkp", "เกียรตินาคิน", "sam", "แซม", "alpha", "pamco"))
-        )
-        if not _has_new_filter:
-            query = USER_LAST_SEARCH_QUERY[user_id]
-            q_low = query.lower().strip()
+        query = USER_LAST_SEARCH_QUERY[user_id]
+        q_low = query.lower().strip()
 
     if _explicit_count is not None:
         target_count = _explicit_count
@@ -1453,6 +1459,49 @@ def search_properties(query, user_id=None):
     for _ck, _cv in (("types", []), ("sub_kws", []), ("locs", []), ("max_p", None), ("unlimited", False)):
         ctx.setdefault(_ck, list(_cv) if isinstance(_cv, list) else _cv)
 
+    ctx.setdefault("snapshot_results", [])
+    ctx.setdefault("cursor", 0)
+    ctx.setdefault("page_start", 0)
+    ctx.setdefault("page_end", 0)
+
+    # Zero-recompute Cursor Fast Path for "ขอเพิ่ม / ขอมากกว่านี้ / ดูต่อ" on an active snapshot
+    if is_next_batch and not _type_or_budget_changed and ctx.get("snapshot_results"):
+        _snap = ctx["snapshot_results"]
+        _cur = int(ctx.get("cursor") or 0)
+        if _cur >= len(_snap):
+            ctx["last_remaining_unseen"] = 0
+            return [], "ALL_RESULTS_EXHAUSTED"
+        _slice = _snap[_cur : _cur + target_count]
+        _new_cur = _cur + len(_slice)
+        ctx["cursor"] = _new_cur
+        ctx["page_start"] = _cur
+        ctx["page_end"] = _new_cur
+        ctx["is_next_batch"] = True
+        ctx["requested_all"] = False
+        ctx["last_remaining_unseen"] = max(0, len(_snap) - _new_cur)
+        ctx["updated_at"] = time.time()
+        out_fast = []
+        for p in _slice:
+            out_fast.append({
+                "code": p.get('c'),
+                "bank": p.get('b'),
+                "type": p.get('tn', 'บ้าน'),
+                "district": p.get('d'),
+                "province": p.get('p'),
+                "price": _format_prop_price_text(p.get('pr')),
+                "land_sqw": p.get('sqw'),
+                "living_sqm": p.get('sqm'),
+                "status": "พร้อมเปิดให้เข้าชม"
+            })
+        if user_id and out_fast:
+            prev_seen = USER_SEEN_PROPS.setdefault(user_id, [])
+            for op in out_fast:
+                oc = op.get("code")
+                if oc and oc not in prev_seen:
+                    prev_seen.append(oc)
+            USER_SEEN_PROPS[user_id] = prev_seen[-50:]
+        return out_fast, "SNAPSHOT_CURSOR_PAGE"
+
     # If this turn is simply "มีไหม", "มีหรือเปล่า", "มีห้องไหม" and we recently matched a project:
     if any(q_low == trigger or q_low.startswith(trigger) for trigger in ["มีไหม", "มีมั้ย", "มีหรือเปล่า", "มีมั่งไหม", "ขอดูหน่อย", "ส่งมาดู"]) and ctx.get("last_matched"):
         return ctx["last_matched"], "MULTI_TURN_PROJECT_FOLLOWUP"
@@ -1468,8 +1517,10 @@ def search_properties(query, user_id=None):
             detected_sub_kws = syn_group
             new_types.extend(["COMM"])
             break
-    if not new_types and any(k in q_for_type for k in ["บ้านเดี่ยว", "บ้านแฝด"]):
+    if not new_types and "บ้านเดี่ยว" in q_for_type:
         new_types.extend(["SDH"])
+    if "บ้านแฝด" in q_for_type:
+        new_types.extend(["DUPLEX"])
     if any(k in q_for_type for k in ["ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "ทวาน์โฮม"]):
         new_types.extend(["TH"])
     if any(k in q_for_type for k in ["คอนโด", "ห้องชุด", "condo"]):
@@ -1479,8 +1530,8 @@ def search_properties(query, user_id=None):
     if any(k in q_for_type for k in ["อาคารพาณิชย์", "อาคารพาณิช", "ตึกแถว"]):
         new_types.extend(["COMM"])
     if not new_types and "บ้าน" in q_for_type:
-        # General "บ้าน" = residential ground houses (SDH, TH) - strictly excludes Condo, Land, or Commercial!
-        new_types.extend(["SDH", "TH"])
+        # General "บ้าน" = residential ground houses (SDH, DUPLEX, TH) - strictly excludes Condo, Land, or Commercial!
+        new_types.extend(["SDH", "DUPLEX", "TH"])
     elif not new_types:
         for k, v in TYPE_MAP.items():
             if k in q_for_type.lower():
@@ -1491,8 +1542,10 @@ def search_properties(query, user_id=None):
 
     # Detect new locations in current message (precomputed longest LOC_MAP keys first + all districts/provinces + fuzzy typo match)
     new_locs = []
+    matched_loc_keys = []
     for k in _LOC_KEYS_SORTED:
-        if k in query:
+        if k in query and not any(k in prev_k for prev_k in matched_loc_keys):
+            matched_loc_keys.append(k)
             new_locs.extend(LOC_MAP[k])
 
     # Thread-safe lazy auto-index of district/province names from CATALOG + SIWASUP_PROPS
@@ -1521,8 +1574,11 @@ def search_properties(query, user_id=None):
     all_candidates = search_properties._all_candidates
 
     # Direct match against known district/province names (len >= 4 avoids short false positives)
+    # Skip terms that are already a substring of a longer LOC_MAP key (e.g. 'โชคชัย' when 'โชคชัย 4' already matched)
     for gk, gval in geo_terms.items():
         if gk in q_low and gval not in new_locs:
+            if any(gk in mk.lower() for mk in matched_loc_keys):
+                continue
             new_locs.append(gval)
 
     # Dynamic regex matcher for terms like โซน..., แถว..., เขต..., ย่าน..., อำเภอ... + fuzzy typo matching
@@ -1579,8 +1635,39 @@ def search_properties(query, user_id=None):
 
     if new_locs:
         ctx["locs"] = list(dict.fromkeys(new_locs))
+        _explicit_upcountry = [
+            p for p in ("เชียงใหม่", "สุราษฎร์", "สงขลา", "หาดใหญ่", "ชลบุรี", "พัทยา", "ศรีราชา", "นครราชสีมา", "โคราช", "ขอนแก่น", "ภูเก็ต", "ระยอง", "ปทุมธานี", "สมุทรปราการ", "สมุทรสาคร", "นครปฐม", "นนทบุรี", "อยุธยา", "กาญจนบุรี", "กระบี่", "ประจวบ")
+            if p in q_low
+        ]
+        _bkk_zone_hints = {
+            "จอมทอง", "โชคชัย 4", "โชคชัย4", "ลาดพร้าว", "วังทองหลาง", "บางแค", "ภาษีเจริญ",
+            "บางขุนเทียน", "ท่าข้าม", "พระราม 2", "พระราม 3", "พระราม 4", "พระราม 9",
+            "มีนบุรี", "คลองสามวา", "หนองจอก", "คันนายาว", "รามอินทรา", "ลาดกระบัง",
+            "สะพานสูง", "บึงกุ่ม", "นวมินทร์", "บางกะปิ", "ประเวศ", "สวนหลวง", "พัฒนาการ",
+            "บางนา", "อุดมสุข", "พระโขนง", "อ่อนนุช", "ดอนเมือง", "หลักสี่", "สายไหม",
+            "วัชรพล", "บางเขน", "จตุจักร", "รัชโยธิน", "พหลโยธิน", "รัชดา", "ห้วยขวาง",
+            "ดินแดง", "พญาไท", "ราชเทวี", "ปทุมวัน", "บางซื่อ", "ดุสิต", "วัฒนา",
+            "ทองหล่อ", "เอกมัย", "คลองเตย", "สาทร", "สีลม", "บางรัก", "ยานนาวา",
+            "บางคอแหลม", "บางกอกน้อย", "บางกอกใหญ่", "บางพลัด", "ตลิ่งชัน", "ทวีวัฒนา",
+            "ธนบุรี", "คลองสาน", "บางบอน", "หนองแขม", "ราษฎร์บูรณะ", "ทุ่งครุ",
+        }
+        _non_zone_hints = {"บางใหญ่", "บางบัวทอง", "บางกรวย", "ปากเกร็ด", "ไทรน้อย", "เมืองนนทบุรี", "รัตนาธิเบศร์", "ชัยพฤกษ์", "เมืองทอง"}
+        _locs_low = {str(x).lower() for x in ctx["locs"]}
+        if any(p in q_low for p in ("เชียงใหม่",)):
+            ctx["provinces"] = ["เชียงใหม่"]
+        elif any(p in q_low for p in ("นนทบุรี",)):
+            ctx["provinces"] = ["นนทบุรี"]
+        elif any(p in q_low for p in ("กรุงเทพ",)):
+            ctx["provinces"] = ["กรุงเทพ"]
+        elif not _explicit_upcountry and (_locs_low & _non_zone_hints) and not (_locs_low & _bkk_zone_hints):
+            ctx["provinces"] = ["นนทบุรี"]
+        elif not _explicit_upcountry and (_locs_low & _bkk_zone_hints) and not (_locs_low & _non_zone_hints):
+            ctx["provinces"] = ["กรุงเทพ"]
+        else:
+            ctx["provinces"] = []
     elif zone_matches:
         ctx["locs"] = []
+        ctx["provinces"] = []
 
     # Detect bank/source filter (e.g. แบงค์เขียว/กสิกร/KBANK, แบงค์ม่วง/SCB, กรุงไทย/KTB, TTB, SAM, etc.)
     bank_filter_map = {
@@ -1661,11 +1748,12 @@ def search_properties(query, user_id=None):
         return l_low in text_low
 
     eff_sub_kws = ctx.get("sub_kws") or []
+    eff_provinces = [p.lower() for p in (ctx.get("provinces") or [])]
 
     # General search uses SIWASUP_PROPS (real web catalog properties with pages & photos on catalog.html).
     # Legacy CATALOG (30k+ archive) is reserved for exact property code lookups only.
     web_results = []
-    cat_type_map = {"SDH": ["บ้านเดี่ยว", "บ้านแฝด"], "TH": ["ทาวน์โฮม", "ทาวน์เฮ้าส์"], "CD": ["คอนโด", "ห้องชุด"], "LAND": ["ที่ดิน"], "COMM": ["อาคารพาณิชย์", "ตึกแถว", "โฮมออฟฟิศ"]}
+    cat_type_map = {"SDH": ["บ้านเดี่ยว"], "DUPLEX": ["บ้านแฝด"], "TH": ["ทาวน์โฮม", "ทาวน์เฮ้าส์"], "CD": ["คอนโด", "ห้องชุด"], "LAND": ["ที่ดิน"], "COMM": ["อาคารพาณิชย์", "ตึกแถว", "โฮมออฟฟิศ"]}
     allowed_cats = []
     for t_code in eff_types:
         allowed_cats.extend(cat_type_map.get(t_code, []))
@@ -1680,8 +1768,14 @@ def search_properties(query, user_id=None):
             if not (eff_sub_kws and eff_types == ["COMM"]):
                 continue
         if eff_sub_kws:
-            sp_text = f"{sp_cat} {sp.get('sub_category') or ''} {sp.get('title') or ''} {sp.get('description') or ''} {sp.get('search_keywords') or ''}".lower()
-            if not any(sk in sp_text for sk in eff_sub_kws):
+            sp_title_cat = f"{sp_cat} {sp.get('sub_category') or ''} {sp.get('title') or ''} {sp.get('search_keywords') or ''}".lower()
+            if not any(sk in sp_title_cat for sk in eff_sub_kws):
+                continue
+            if "คอนโด" in sp_cat.lower() and "CD" not in eff_types:
+                continue
+        if eff_provinces:
+            sp_prov = str(sp.get("province_th") or "").strip().lower()
+            if sp_prov and not any(ep in sp_prov for ep in eff_provinces):
                 continue
         pr = _parse_prop_price_int(sp.get("price"))
         if eff_min_p and (pr <= 0 or pr < eff_min_p):
@@ -1751,6 +1845,10 @@ def search_properties(query, user_id=None):
                 from collections import Counter as _Counter
                 ctx["last_total_matched"] = len(nearest_pool)
                 ctx["last_bank_counts"] = dict(_Counter(str(x.get("bank") or "Siwasup") for x in nearest_pool).most_common())
+                ctx["snapshot_results"] = []
+                ctx["cursor"] = 0
+                ctx["page_start"] = 0
+                ctx["is_next_batch"] = bool(is_next_batch)
                 if user_id:
                     _seen_set = set(USER_SEEN_PROPS.get(user_id) or [])
                     _unseen_n = [x for x in nearest_pool if x.get("code") not in _seen_set]
@@ -1758,6 +1856,7 @@ def search_properties(query, user_id=None):
                     if _unseen_n:
                         nearest_pool = _unseen_n if is_next_batch else (_unseen_n + _seen_n)
                 nearest = nearest_pool[:target_count]
+                ctx["page_end"] = len(nearest)
                 if user_id and nearest:
                     prev_seen = USER_SEEN_PROPS.setdefault(user_id, [])
                     for op in nearest:
@@ -1796,6 +1895,14 @@ def search_properties(query, user_id=None):
         deduped_results.append(item)
     results = deduped_results
 
+    from collections import Counter as _Counter
+    _total_matched = len(results)
+    _bank_counts = dict(_Counter(str(item.get("b") or "Siwasup") for item in results).most_common())
+    ctx["last_total_matched"] = _total_matched
+    ctx["last_bank_counts"] = _bank_counts
+    ctx["is_next_batch"] = bool(is_next_batch)
+    ctx["requested_all"] = bool("ทุกหลัง" in q_low or "ทั้งหมด" in q_low or re.search(r'\(\s*\d{2,3}\s*หลัง\s*\)', q_low))
+
     if user_id:
         _seen_set = set(USER_SEEN_PROPS.get(user_id) or [])
         if _seen_set:
@@ -1808,18 +1915,18 @@ def search_properties(query, user_id=None):
                 if item.get('c') in _seen_set or _norm_dedup_code(item.get('c')) in _seen_set
             ]
             if _unseen:
+                ctx["last_remaining_unseen"] = len(_unseen)
                 results = _unseen if is_next_batch else (_unseen + _seen_tail)
+            elif is_next_batch and results:
+                ctx["last_remaining_unseen"] = 0
+                return [], "ALL_RESULTS_EXHAUSTED"
+            else:
+                ctx["last_remaining_unseen"] = 0
 
     if not results:
         ctx["last_total_matched"] = 0
         ctx["last_bank_counts"] = {}
         return [], "EMPTY_SEARCH_RESULT"
-
-    from collections import Counter as _Counter
-    _total_matched = len(results)
-    _bank_counts = dict(_Counter(str(item.get("b") or "Siwasup") for item in results).most_common())
-    ctx["last_total_matched"] = _total_matched
-    ctx["last_bank_counts"] = _bank_counts
 
     out_list = []
     for p in results[:target_count]:
@@ -1834,6 +1941,18 @@ def search_properties(query, user_id=None):
             "living_sqm": p.get('sqm'),
             "status": "พร้อมเปิดให้เข้าชม"
         })
+
+    if not is_next_batch:
+        ctx["snapshot_results"] = list(results)
+        ctx["cursor"] = len(out_list)
+        ctx["page_start"] = 0
+        ctx["page_end"] = len(out_list)
+        ctx["last_remaining_unseen"] = max(0, len(results) - len(out_list))
+    else:
+        _prev_cur = int(ctx.get("cursor") or 0)
+        ctx["page_start"] = _prev_cur
+        ctx["page_end"] = _prev_cur + len(out_list)
+        ctx["cursor"] = _prev_cur + len(out_list)
 
     if user_id and out_list:
         prev_seen = USER_SEEN_PROPS.setdefault(user_id, [])
@@ -1916,6 +2035,9 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
             f"📍 เห็นระบุมา {len(zones)} โซนที่อยู่คนละฝั่งกัน ({z_str}) — "
             f"อยากให้คัดเน้นโซนไหนก่อน หรือให้ส่งแยกทีละโซนดีครับ?"
         )
+        history = USER_CHAT_HISTORY.get(user_id, [])
+        history.append({"user": user_text, "bot": msg})
+        USER_CHAT_HISTORY[user_id] = history[-8:]
         return msg, [], "GEO_CONFLICT_CONFIRM", []
     history = USER_CHAT_HISTORY.get(user_id, [])
 
@@ -1938,7 +2060,22 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
             "ลองปรับทำเล ขยายงบประมาณ หรือดูทรัพย์ทั้งหมดบนเว็บ Catalog ได้ที่ลิงก์นี้ครับ:\n"
             f"👉 {prefiltered_url}"
         )
+        history.append({"user": user_text, "bot": msg})
+        USER_CHAT_HISTORY[user_id] = history[-8:]
         return msg, [], "EMPTY_SEARCH_RESULT", []
+
+    if search_mode == "ALL_RESULTS_EXHAUSTED":
+        _u_ctx_ex = USER_SEARCH_CONTEXT.get(user_id, {}) if user_id else {}
+        _ex_total = _u_ctx_ex.get("last_total_matched") or 0
+        prefiltered_url = _build_prefiltered_catalog_url(_u_ctx_ex)
+        msg = (
+            f"น้องศิวาแสดงทรัพย์ที่ตรงเงื่อนไขนี้ครบทั้ง {_ex_total} หลังแล้วครับ\n\n"
+            "หากต้องการดูซ้ำทั้งหมด หรือปรับเงื่อนไขทำเล/งบประมาณเพิ่มเติม สามารถเปิดดูบนเว็บ Catalog ได้ที่ลิงก์นี้เลยครับ:\n"
+            f"👉 {prefiltered_url}"
+        )
+        history.append({"user": user_text, "bot": msg})
+        USER_CHAT_HISTORY[user_id] = history[-8:]
+        return msg, [], "ALL_RESULTS_EXHAUSTED", []
 
     missing_proj = USER_SEARCH_CONTEXT.get(user_id, {}).pop("missing_project_name", None) if user_id else None
     if matched_props:
@@ -1972,15 +2109,74 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
         _u_ctx_stats = USER_SEARCH_CONTEXT.get(user_id, {}) if user_id else {}
         _total_matched = _u_ctx_stats.get("last_total_matched") or len(prompt_props)
         _bank_counts = _u_ctx_stats.get("last_bank_counts") or {}
+        _is_next_batch_ctx = bool(_u_ctx_stats.get("is_next_batch"))
+        _req_all_ctx = bool(_u_ctx_stats.get("requested_all"))
+        _page_start = int(_u_ctx_stats.get("page_start") or 0)
+        _page_end = int(_u_ctx_stats.get("page_end") or len(prompt_props))
+
+        # Zero-LLM Fast Path for standard property search & pagination (cuts 4-7s latency to < 50ms & saves tokens)
+        if (
+            len(prompt_props) > 1
+            and not flood_guard
+            and not project_guard
+            and search_mode in ("FILTER_MATCH", "SMART_CONTEXT_MATCH", "NEAREST_GEO_FALLBACK", "SNAPSHOT_CURSOR_PAGE")
+        ):
+            _lines = []
+            if _is_next_batch_ctx:
+                _lines.append(
+                    f"น้องศิวาคัดรายการทรัพย์ชุดถัดไปมาให้เรียบร้อยแล้วครับ "
+                    f"(แสดงรายการที่ {_page_start + 1}–{_page_end} จากทั้งหมด {_total_matched} หลัง)"
+                )
+            else:
+                _lines.append(
+                    f"น้องศิวาตรวจสอบข้อมูลในระบบให้เรียบร้อยแล้วครับ "
+                    f"พบทรัพย์ที่ตรงเงื่อนไขทั้งหมด {_total_matched} หลัง"
+                )
+            if is_agent and _bank_counts:
+                _lines.append("\nแบ่งตามแหล่งทรัพย์ดังนี้ครับ:")
+                for _bk, _cnt in _bank_counts.items():
+                    _lines.append(f"• {_bk}: {_cnt} หลัง")
+            if _req_all_ctx and _total_matched > len(prompt_props):
+                _lines.append(
+                    f"\n💡 ในแชท LINE แสดงได้ทีละชุดครับ (รอบนี้ส่ง {len(prompt_props)} หลัง) "
+                    "สามารถกดปุ่ม 'เปิดดูทั้งหมด' เพื่อดูครบทุกรายการบนเว็บ Catalog หรือพิมพ์ 'ขอเพิ่ม' ได้เลยครับ"
+                )
+            _lines.append(f"\nรายการทรัพย์ชุดนี้ ({len(prompt_props)} หลัง):")
+            for _mp in prompt_props:
+                _code_disp = _mp.get("code") or "-"
+                _bk_disp = _mp.get("bank") or "Siwasup"
+                _type_disp = _mp.get("type") or _mp.get("category") or "บ้าน"
+                _loc_disp = " ".join(x for x in (_mp.get("district"), _mp.get("province")) if x).strip() or (_mp.get("location") or "-")
+                _price_disp = _mp.get("price") or "-"
+                _bk_tag = f" ({_bk_disp})" if is_agent else ""
+                _lines.append(f"• รหัส {_code_disp}{_bk_tag} - {_type_disp} {_loc_disp} ราคา {_price_disp}")
+            _rem_cnt = max(0, _total_matched - _page_end)
+            if _rem_cnt > 0:
+                _lines.append(
+                    f"\nเหลืออีก {_rem_cnt} หลัง — กด 'เปิดดูทั้งหมด' หรือพิมพ์ 'ขอเพิ่ม' (ระบุจำนวนได้สูงสุด 20 หลัง) "
+                    "หรือแจ้งรหัสทรัพย์เพื่อนัดเข้าชมได้เลยครับ"
+                )
+            else:
+                _lines.append("\nแสดงครบทุกรายการแล้วครับ สนใจนัดเข้าชมหลังไหนแจ้งรหัสกับน้องศิวาได้เลยครับ")
+            _fast_reply = "\n".join(_lines)
+            history.append({"user": user_text, "bot": _fast_reply})
+            USER_CHAT_HISTORY[user_id] = history[-8:]
+            return _fast_reply, [p.get("code") for p in matched_props], search_mode, matched_props
+        _batch_label = "ชุดถัดไปที่คัดมาส่งให้ดูรอบนี้" if _is_next_batch_ctx else "ชุดที่คัดมาส่งให้ดูรอบนี้"
+        _all_limit_note = (
+            f"\n[หมายเหตุกรณีผู้ใช้ขอทั้งหมด]: LINE แสดงผลได้ทีละชุด (รอบนี้ส่ง {len(prompt_props)} หลัง จากทั้งหมด {_total_matched} หลัง) "
+            "ให้แจ้งผู้ใช้อย่างชัดเจนว่าในแชท LINE ส่งได้ทีละชุด และแนะนำให้กดปุ่ม 'เปิดดูทั้งหมด' เพื่อดูครบทุกรายการบนเว็บ Catalog"
+            if (_req_all_ctx and _total_matched > len(prompt_props)) else ""
+        )
         if is_agent and _bank_counts:
             _bank_summary = ", ".join(f"{bk} {cnt} หลัง" for bk, cnt in _bank_counts.items())
             _stats_header = (
                 f"[สถิติยอดรวมจริงในระบบที่ตรงเงื่อนไขนี้: ทั้งหมด {_total_matched} หลัง | แยกตามเจ้า/แหล่งทรัพย์: {_bank_summary}]\n"
-                f"[ชุดที่คัดมาส่งให้ดูรอบนี้: {len(prompt_props)} หลัง]"
+                f"[{_batch_label}: {len(prompt_props)} หลัง]{_all_limit_note}"
             )
         else:
             _stats_header = (
-                f"[สถิติยอดรวมจริงในระบบที่ตรงเงื่อนไขนี้: ทั้งหมด {_total_matched} หลัง | ชุดที่คัดมาส่งให้ดูรอบนี้: {len(prompt_props)} หลัง]"
+                f"[สถิติยอดรวมจริงในระบบที่ตรงเงื่อนไขนี้: ทั้งหมด {_total_matched} หลัง | {_batch_label}: {len(prompt_props)} หลัง]{_all_limit_note}"
             )
         prompt_parts.append(
             f"\n{_stats_header}\n"
@@ -2000,7 +2196,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
         )
     elif search_mode == "TOO_VAGUE_NEEDS_MORE_INFO":
         ctx_types = USER_SEARCH_CONTEXT.get(user_id, {}).get("types", [])
-        type_str = "บ้าน" if any(t in ctx_types for t in ["SDH", "TH"]) else ("คอนโด" if "CD" in ctx_types else "อสังหาฯ")
+        type_str = "บ้าน" if any(t in ctx_types for t in ["SDH", "DUPLEX", "TH"]) else ("คอนโด" if "CD" in ctx_types else "อสังหาฯ")
         prompt_parts.append(
             f"\n[คำสั่งสำคัญ]: ผู้ใช้แจ้งความต้องการเบื้องต้นว่าสนใจ '{type_str}' แต่ยังไม่ได้ระบุทำเลหรือช่วงราคาที่ต้องการ "
             "ห้ามสุ่มหยิบทรัพย์มาแนะนำในตอนนี้เด็ดขาด! ให้ตอบรับอย่างยินดี สุภาพ เป็นกันเอง แล้วสอบถามข้อมูลเพิ่มเติมสั้นๆ 1-2 ข้อ "
@@ -8537,8 +8733,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     else:
                                         req_cat = ""
                                         allowed_cats = []
-                                        if any(w in text_clean for w in ("บ้านเดี่ยว", "บ้านแฝด")):
-                                            req_cat, allowed_cats = "บ้านเดี่ยว", ["บ้านเดี่ยว", "บ้านแฝด"]
+                                        if "บ้านเดี่ยว" in text_clean:
+                                            req_cat, allowed_cats = "บ้านเดี่ยว", ["บ้านเดี่ยว"]
+                                        elif "บ้านแฝด" in text_clean:
+                                            req_cat, allowed_cats = "บ้านแฝด", ["บ้านแฝด"]
                                         elif any(w in text_clean for w in ("ทาวน์โฮม", "ทาวน์เฮ้าส์")):
                                             req_cat, allowed_cats = "ทาวน์โฮม", ["ทาวน์โฮม", "ทาวน์เฮ้าส์"]
                                         elif "คอนโด" in text_clean or "ห้องชุด" in text_clean:
