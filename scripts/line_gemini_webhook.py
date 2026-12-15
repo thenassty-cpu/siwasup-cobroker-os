@@ -2068,7 +2068,9 @@ def search_properties(query, user_id=None):
             _v2_prov = eff_provinces[0]
 
         if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks:
-            _v2_res = V2_ENGINE.search(
+            _use_v3_bkk_fb = _v2_zone in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
+            _v2_fn = V2_ENGINE.search_v3 if _use_v3_bkk_fb else V2_ENGINE.search
+            _v2_res = _v2_fn(
                 province=_v2_prov or None,
                 district=_v2_dist or None,
                 zone=_v2_zone or None,
