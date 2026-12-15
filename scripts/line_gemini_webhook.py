@@ -3408,6 +3408,32 @@ def reply_line(reply_token, reply_text, flex_message=None, image_url=None, quick
         with urllib.request.urlopen(req, timeout=10) as resp:
             print(f"[LINE Reply OK]: Status {resp.status}")
             return True
+    except urllib.error.HTTPError as he:
+        err_body = ""
+        try:
+            err_body = he.read().decode("utf-8", errors="ignore")[:300]
+        except Exception:
+            pass
+        print(f"[LINE Reply Error]: HTTP {he.code} {err_body}")
+        if extra_msgs and he.code == 400:
+            # Fallback to plain text + quickReply so bot never goes silent if Flex is rejected
+            fb_msgs = [m for m in messages if m.get("type") == "text"][:5]
+            if fb_msgs:
+                if quick_reply_items and isinstance(quick_reply_items, list):
+                    fb_msgs[-1]["quickReply"] = {"items": quick_reply_items[:13]}
+                try:
+                    fb_req = urllib.request.Request(
+                        url,
+                        data=json.dumps({"replyToken": reply_token, "messages": fb_msgs}).encode("utf-8"),
+                        headers=headers,
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(fb_req, timeout=10) as fb_resp:
+                        print(f"[LINE Reply Text-Fallback OK]: Status {fb_resp.status}")
+                        return True
+                except Exception as fb_e:
+                    print(f"[LINE Reply Text-Fallback Error]: {fb_e}")
+        return False
     except Exception as e:
         print(f"[LINE Reply Error]: {e}")
         return False
