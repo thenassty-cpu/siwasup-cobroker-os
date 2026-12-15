@@ -1917,11 +1917,19 @@ def search_properties(query, user_id=None):
             return None
         try:
             if item_dict.get("lat") and item_dict.get("lng"):
-                return (float(item_dict["lat"]), float(item_dict["lng"]))
+                _ilat, _ilng = float(item_dict["lat"]), float(item_dict["lng"])
+                # Ignore generic Bangkok default centroid (13.7563, 100.5018) so distant districts (บางบอน/บางนา) don't masquerade as Phra Nakhon
+                if not (abs(_ilat - 13.7563) < 0.0005 and abs(_ilng - 100.5018) < 0.0005):
+                    return (_ilat, _ilng)
         except (TypeError, ValueError):
             pass
         _idist = str(item_dict.get("district_th") or "").strip()
         _iprov = str(item_dict.get("province_th") or "").strip()
+        if not _idist and _iprov == "กรุงเทพมหานคร":
+            _blob = f"{item_dict.get('location') or ''} {item_dict.get('title') or ''}"
+            for _drow in _THAI_GEO.get("districts", []):
+                if _drow.get("p") == "กรุงเทพมหานคร" and _drow.get("d") in _blob:
+                    return (float(_drow["lat"]), float(_drow["lng"]))
         for _drow in _THAI_GEO.get("districts", []):
             if _idist and _drow.get("d") == _idist and (not _iprov or _drow.get("p") == _iprov):
                 return (float(_drow["lat"]), float(_drow["lng"]))
