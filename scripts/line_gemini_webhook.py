@@ -518,6 +518,37 @@ if os.path.exists(CATALOG_PATH):
     except Exception as e:
         print(f"[-] Error loading catalog: {e}")
 
+USE_V2_SEARCH_ENGINE = os.environ.get("USE_V2_SEARCH_ENGINE", "1").strip() != "0"
+V2_ENGINE = None
+V2_SESSIONS = None
+try:
+    from property_engine import (
+        DEFAULT_PROVINCE_DISTRICTS as _V2_DEFAULT_PD,
+        PropertyEngine as _V2PropertyEngine,
+        SessionStore as _V2SessionStore,
+        ZONE_ALIAS as _V2_ZONE_ALIAS,
+        build_pagination_quick_replies as _v2_build_quick_replies,
+    )
+    _v2_geo_dict = {k: list(v) for k, v in _V2_DEFAULT_PD.items()}
+    for _ga_key in _GEO_LOOKUP_AMP.keys():
+        if ":" in _ga_key:
+            _gprov, _gd = _ga_key.split(":", 1)
+            _gd_clean = re.sub(r"^(?:เขต|อำเภอ|อ\.)\s*", "", _gd).strip()
+            if _gprov and _gd_clean:
+                _v2_geo_dict.setdefault(_gprov, [])
+                if _gd_clean not in _v2_geo_dict[_gprov]:
+                    _v2_geo_dict[_gprov].append(_gd_clean)
+    V2_ENGINE = _V2PropertyEngine(province_districts=_v2_geo_dict)
+    V2_ENGINE.load_active_items(SIWASUP_PROPS)
+    V2_ENGINE.load_archive_items(CATALOG)
+    V2_SESSIONS = _V2SessionStore(max_users=2000, ttl_sec=1800)
+    import gc as _gc
+    _gc.collect()
+    print(f"[*] PropertyEngine V2 ready (USE_V2_SEARCH_ENGINE={USE_V2_SEARCH_ENGINE}, active={len(V2_ENGINE.active_by_id)}, archive_zlib={len(V2_ENGINE.archive_compressed)})")
+except Exception as _v2_err:
+    print(f"[!] PropertyEngine V2 init fallback to V1: {_v2_err}")
+    USE_V2_SEARCH_ENGINE = False
+
 LOC_MAP = {
     # โซนตะวันออก & มีนบุรี & กรุงเทพฯ ตะวันออก (เน้นย้ำความแม่นยำ 100%)
     "มีนบุรี": ["Min Buri", "มีนบุรี", "Khlong Sam Wa", "คลองสามวา"],
@@ -1290,6 +1321,23 @@ def search_properties(query, user_id=None):
                 "description": (_sp_hit.get("description") or "")[:300]
             }], "EXACT_SIWASUP_CODE"
 
+    if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None:
+        for _tok in re.findall(r'\b([A-Za-z0-9_-]{5,30})\b', query):
+            if not any(ch.isdigit() for ch in _tok):
+                continue
+            _arch_p = V2_ENGINE.get_archive_by_code(_tok)
+            if _arch_p:
+                return [{
+                    "code": str(_arch_p.get("c") or _tok),
+                    "bank": _arch_p.get("b"),
+                    "type": _arch_p.get("tn", "บ้าน"),
+                    "district": _arch_p.get("d"),
+                    "province": _arch_p.get("p"),
+                    "price": _format_prop_price_text(_arch_p.get("pr")),
+                    "land_sqw": _arch_p.get("sqw"),
+                    "living_sqm": _arch_p.get("sqm"),
+                    "status": "พร้อมเปิดให้เข้าชม",
+                }], "EXACT_NPA_CODE"
     for p in CATALOG:
         code = str(p.get('c') or '')
         if code and len(code) >= 5 and code.lower() in q_low:
@@ -1465,6 +1513,45 @@ def search_properties(query, user_id=None):
     ctx.setdefault("page_end", 0)
 
     # Zero-recompute Cursor Fast Path for "ขอเพิ่ม / ขอมากกว่านี้ / ดูต่อ" on an active snapshot
+    if is_next_batch and not _type_or_budget_changed and USE_V2_SEARCH_ENGINE and V2_SESSIONS is not None and V2_ENGINE is not None:
+        _adv = V2_SESSIONS.advance_cursor(uid, count=target_count)
+        if _adv:
+            _v2_sess, _cur, _new_cur, _slice_ids = _adv
+            if not _slice_ids:
+                ctx["last_remaining_unseen"] = 0
+                ctx["quick_reply_items"] = _v2_build_quick_replies(_v2_sess, _v2_sess.total)
+                return [], "ALL_RESULTS_EXHAUSTED"
+            ctx["cursor"] = _new_cur
+            ctx["page_start"] = _cur
+            ctx["page_end"] = _new_cur
+            ctx["is_next_batch"] = True
+            ctx["requested_all"] = False
+            ctx["last_total_matched"] = _v2_sess.total
+            ctx["last_bank_counts"] = dict(_v2_sess.bank_counts)
+            ctx["last_remaining_unseen"] = max(0, _v2_sess.total - _new_cur)
+            ctx["v2_fallback_note"] = None
+            ctx["v2_ambiguous_provinces"] = list(_v2_sess.ambiguous_provinces)
+            ctx["v2_selected_province"] = str(_v2_sess.filters.get("province") or "")
+            ctx["quick_reply_items"] = _v2_build_quick_replies(_v2_sess, _new_cur)
+            ctx["updated_at"] = time.time()
+            out_v2_fast = []
+            for _pid in _slice_ids:
+                _sp = V2_ENGINE.get_active(_pid)
+                if not _sp:
+                    continue
+                out_v2_fast.append({
+                    "code": str(_sp.get("id")),
+                    "bank": _sp.get("bank_source") or "Siwasup",
+                    "type": _sp.get("category") or "บ้านเดี่ยว",
+                    "district": _sp.get("district_th") or (_sp.get("location") or _sp.get("title") or "กรุงเทพฯ").split("•")[0].strip(),
+                    "province": _sp.get("province_th") or (_sp.get("location") or "กรุงเทพมหานคร").split("•")[-1].strip(),
+                    "price": _format_prop_price_text(_sp.get("price")),
+                    "land_sqw": (_sp.get("size") or "-").replace(" ตร.ว.", ""),
+                    "living_sqm": (_sp.get("usable_area") or "-").replace(" ตร.ม.", ""),
+                    "status": "พร้อมเปิดให้เข้าชม",
+                })
+            return out_v2_fast, "SNAPSHOT_CURSOR_PAGE"
+
     if is_next_batch and not _type_or_budget_changed and ctx.get("snapshot_results"):
         _snap = ctx["snapshot_results"]
         _cur = int(ctx.get("cursor") or 0)
@@ -1749,6 +1836,122 @@ def search_properties(query, user_id=None):
 
     eff_sub_kws = ctx.get("sub_kws") or []
     eff_provinces = [p.lower() for p in (ctx.get("provinces") or [])]
+    ctx["quick_reply_items"] = []
+    ctx["v2_fallback_note"] = None
+    ctx["v2_selected_province"] = ""
+    ctx["v2_ambiguous_provinces"] = []
+
+    # V2 SQLite :memory: Search Engine (when enabled via USE_V2_SEARCH_ENGINE=1)
+    _want_special_features = any(w in q_low for w in ("หัวมุม", "หลังมุม", "มุม", "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "วัดเสด็จ"))
+    if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and not _want_special_features:
+        _v2_type_map = {
+            "SDH": "บ้านเดี่ยว",
+            "DUPLEX": "บ้านแฝด",
+            "TH": "ทาวน์โฮม",
+            "CD": "คอนโด",
+            "LAND": "ที่ดิน",
+            "COMM": "อาคารพาณิชย์",
+        }
+        _v2_norm_types = [_v2_type_map[t] for t in eff_types if t in _v2_type_map]
+        _v2_sub_type = ""
+        if eff_sub_kws:
+            for _st_cand in ("โรงแรม", "โกดัง", "หอพัก", "สำนักงาน"):
+                if any(_st_cand in sk for sk in eff_sub_kws):
+                    _v2_sub_type = _st_cand
+                    _v2_norm_types = []
+                    break
+        _v2_zone = ""
+        _v2_dist = ""
+        _v2_prov = ""
+        _explicit_prov_in_q = any(
+            p in q_low for p in (
+                "กรุงเทพ", "กทม", "นนทบุรี", "ปทุมธานี", "สมุทรปราการ", "สมุทรสาคร",
+                "นครปฐม", "เชียงใหม่", "ชลบุรี", "สงขลา", "สุราษฎร์", "นครราชสีมา", "โคราช",
+            )
+        )
+        for _mk in matched_loc_keys:
+            if _mk in _V2_ZONE_ALIAS:
+                _v2_zone = _mk
+                break
+        if not _v2_zone and matched_loc_keys:
+            _mk0 = matched_loc_keys[0]
+            if _mk0 in V2_ENGINE.province_districts or _mk0 == "กรุงเทพ":
+                _v2_prov = _mk0
+            else:
+                _v2_dist = _mk0
+        elif not _v2_zone and eff_locs:
+            _v2_dist = eff_locs[0]
+        if _explicit_prov_in_q and eff_provinces and not _v2_prov:
+            _v2_prov = eff_provinces[0]
+
+        if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks:
+            _v2_res = V2_ENGINE.search(
+                province=_v2_prov or None,
+                district=_v2_dist or None,
+                zone=_v2_zone or None,
+                norm_types=_v2_norm_types or None,
+                sub_type=_v2_sub_type or None,
+                min_p=eff_min_p,
+                max_p=eff_max_p,
+                banks=eff_banks or None,
+                unlimited=eff_unlimited,
+            )
+            if _v2_res.ids:
+                _v2_filters = {
+                    "province": _v2_res.selected_province or _v2_prov or None,
+                    "district": _v2_res.selected_district or _v2_dist or None,
+                    "zone": _v2_zone or None,
+                    "norm_types": _v2_norm_types or None,
+                    "sub_type": _v2_sub_type or None,
+                    "min_p": eff_min_p,
+                    "max_p": eff_max_p,
+                    "banks": eff_banks or None,
+                    "unlimited": eff_unlimited,
+                }
+                _v2_sess = V2_SESSIONS.create(
+                    uid,
+                    query,
+                    _v2_res.ids,
+                    page_size=target_count,
+                    filters=_v2_filters,
+                    ambiguous_provinces=_v2_res.ambiguous_provinces,
+                    bank_counts=_v2_res.bank_counts,
+                    fallback_note=_v2_res.fallback_note,
+                )
+                _slice_ids = _v2_res.ids[:target_count]
+                _v2_sess.cursor = len(_slice_ids)
+                ctx["last_total_matched"] = _v2_res.total
+                ctx["last_bank_counts"] = dict(_v2_res.bank_counts)
+                ctx["is_next_batch"] = False
+                ctx["requested_all"] = bool("ทุกหลัง" in q_low or "ทั้งหมด" in q_low or re.search(r'\(\s*\d{2,3}\s*หลัง\s*\)', q_low))
+                ctx["cursor"] = len(_slice_ids)
+                ctx["page_start"] = 0
+                ctx["page_end"] = len(_slice_ids)
+                ctx["last_remaining_unseen"] = max(0, _v2_res.total - len(_slice_ids))
+                ctx["v2_fallback_note"] = _v2_res.fallback_note
+                ctx["v2_selected_province"] = _v2_res.selected_province
+                ctx["v2_ambiguous_provinces"] = list(_v2_res.ambiguous_provinces)
+                ctx["quick_reply_items"] = _v2_build_quick_replies(_v2_sess, len(_slice_ids))
+                if user_id:
+                    USER_LAST_SEARCH_QUERY[user_id] = query
+                out_v2 = []
+                for _pid in _slice_ids:
+                    _sp = V2_ENGINE.get_active(_pid)
+                    if not _sp:
+                        continue
+                    out_v2.append({
+                        "code": str(_sp.get("id")),
+                        "bank": _sp.get("bank_source") or "Siwasup",
+                        "type": _sp.get("category") or "บ้านเดี่ยว",
+                        "district": _sp.get("district_th") or (_sp.get("location") or _sp.get("title") or "กรุงเทพฯ").split("•")[0].strip(),
+                        "province": _sp.get("province_th") or (_sp.get("location") or "กรุงเทพมหานคร").split("•")[-1].strip(),
+                        "price": _format_prop_price_text(_sp.get("price")),
+                        "land_sqw": (_sp.get("size") or "-").replace(" ตร.ว.", ""),
+                        "living_sqm": (_sp.get("usable_area") or "-").replace(" ตร.ม.", ""),
+                        "status": "พร้อมเปิดให้เข้าชม",
+                    })
+                _sm = "SMART_CONTEXT_MATCH" if (has_trigger and not has_loc) else "FILTER_MATCH"
+                return out_v2, _sm
 
     # General search uses SIWASUP_PROPS (real web catalog properties with pages & photos on catalog.html).
     # Legacy CATALOG (30k+ archive) is reserved for exact property code lookups only.
@@ -2113,6 +2316,9 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
         _req_all_ctx = bool(_u_ctx_stats.get("requested_all"))
         _page_start = int(_u_ctx_stats.get("page_start") or 0)
         _page_end = int(_u_ctx_stats.get("page_end") or len(prompt_props))
+        _v2_fb_note = _u_ctx_stats.get("v2_fallback_note")
+        _v2_ambig = _u_ctx_stats.get("v2_ambiguous_provinces") or []
+        _v2_sel_prov = _u_ctx_stats.get("v2_selected_province") or ""
 
         # Zero-LLM Fast Path for standard property search & pagination (cuts 4-7s latency to < 50ms & saves tokens)
         if (
@@ -2122,6 +2328,8 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
             and search_mode in ("FILTER_MATCH", "SMART_CONTEXT_MATCH", "NEAREST_GEO_FALLBACK", "SNAPSHOT_CURSOR_PAGE")
         ):
             _lines = []
+            if _v2_fb_note and not _is_next_batch_ctx:
+                _lines.append(_v2_fb_note)
             if _is_next_batch_ctx:
                 _lines.append(
                     f"น้องศิวาคัดรายการทรัพย์ชุดถัดไปมาให้เรียบร้อยแล้วครับ "
@@ -2132,6 +2340,8 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                     f"น้องศิวาตรวจสอบข้อมูลในระบบให้เรียบร้อยแล้วครับ "
                     f"พบทรัพย์ที่ตรงเงื่อนไขทั้งหมด {_total_matched} หลัง"
                 )
+            if _v2_ambig and _v2_sel_prov and _page_start == 0:
+                _lines.append(f"💡 แสดงโซน จ.{_v2_sel_prov} ก่อนนะครับ หากต้องการดูจังหวัดอื่นกดปุ่มด้านล่างได้เลย")
             if is_agent and _bank_counts:
                 _lines.append("\nแบ่งตามแหล่งทรัพย์ดังนี้ครับ:")
                 for _bk, _cnt in _bank_counts.items():
@@ -2298,6 +2508,21 @@ def find_property_by_id_or_code(pid):
         raw_code = str(p.get("code", "")).strip()
         if raw_id.lower() == pid_clean or raw_code.lower() == pid_clean or _mask_client_prop_code(raw_id).lower() == pid_clean:
             return p
+    if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None:
+        _arch_p = V2_ENGINE.get_archive_by_code(pid_clean)
+        if _arch_p:
+            return {
+                "id": _arch_p.get("c"),
+                "code": _arch_p.get("c"),
+                "title": f"ทรัพย์ NPA {_arch_p.get('b', '')}: {_arch_p.get('tn', 'บ้าน')} โซน {_arch_p.get('d', '')}",
+                "category": _arch_p.get("tn", "บ้าน"),
+                "bank_source": _arch_p.get("b", "NPA"),
+                "price": _format_prop_price_text(_arch_p.get('pr')),
+                "location": f"{_arch_p.get('d', '')} • {_arch_p.get('p', 'กทม.')}",
+                "size": f"{_arch_p.get('sqw', '')} ตร.ว." if _arch_p.get('sqw') else "",
+                "usable_area": f"{_arch_p.get('sqm', '')} ตร.ม." if _arch_p.get('sqm') else "",
+                "status": "พร้อมเปิดให้เข้าชม"
+            }
     for p in CATALOG:
         raw_c = str(p.get("c", "")).strip()
         if raw_c.lower() == pid_clean or _mask_client_prop_code(raw_c).lower() == pid_clean:
@@ -2955,7 +3180,7 @@ def generate_agent_qr_card_png(agent_code: str, agent_name: str = "", agent_line
     return buf.getvalue()
 
 
-def reply_line(reply_token, reply_text, flex_message=None, image_url=None):
+def reply_line(reply_token, reply_text, flex_message=None, image_url=None, quick_reply_items=None):
     url = "https://api.line.me/v2/bot/message/reply"
     headers = {
         "Content-Type": "application/json",
@@ -2988,6 +3213,8 @@ def reply_line(reply_token, reply_text, flex_message=None, image_url=None):
     messages.extend(extra_msgs)
     if not messages:
         return False
+    if quick_reply_items and isinstance(quick_reply_items, list):
+        messages[-1]["quickReply"] = {"items": quick_reply_items[:13]}
 
     payload = {
         "replyToken": reply_token,
@@ -8524,7 +8751,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     pb_data = str((event.get('postback') or {}).get('data') or '').strip()
                     reply_token = event.get('replyToken')
 
-                    def process_postback(rtoken, pdata):
+                    def process_postback(rtoken, pdata, pb_uid):
                         if not rtoken:
                             return
                         if pdata.startswith("copy_shortlink:"):
@@ -8535,8 +8762,88 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 reply_line(rtoken, ["ลิงก์สำหรับกดค้างคัดลอกครับ 👇", short_u])
                             else:
                                 reply_line(rtoken, "ขออภัยครับ ลิงก์ชุดนี้ไม่พบหรือหมดอายุแล้ว รบกวนค้นหาใหม่อีกครั้งนะครับ")
+                            return
 
-                    threading.Thread(target=process_postback, args=(reply_token, pb_data), daemon=True).start()
+                        if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and (pdata.startswith("action=page") or pdata.startswith("action=switch_prov")):
+                            from urllib.parse import parse_qs as _parse_qs
+                            params = {k: v[0] for k, v in _parse_qs(pdata).items() if v}
+                            act = params.get("action")
+                            req_sid = params.get("sid")
+                            if act == "switch_prov":
+                                sess = V2_SESSIONS.get(pb_uid)
+                                if not sess or sess.sid != req_sid:
+                                    reply_line(rtoken, "รายการค้นหาชุดนี้หมดอายุหรือเปลี่ยนรอบไปแล้วครับ พิมพ์โซนที่สนใจใหม่ได้เลยนะครับ")
+                                    return
+                                target_prov = params.get("prov") or ""
+                                new_filters = {**sess.filters, "province": target_prov}
+                                res = V2_ENGINE.search(**new_filters)
+                                if not res.ids:
+                                    reply_line(rtoken, f"ยังไม่พบทรัพย์ที่ตรงเงื่อนไขใน จ.{target_prov} ครับ")
+                                    return
+                                other_provs = [(p, c) for p, c in sess.ambiguous_provinces if p != target_prov]
+                                if sess.filters.get("province"):
+                                    other_provs.insert(0, (str(sess.filters["province"]), sess.total))
+                                sess = V2_SESSIONS.create(
+                                    pb_uid,
+                                    f"{sess.query_label} ({target_prov})",
+                                    res.ids,
+                                    page_size=sess.page_size,
+                                    filters=new_filters,
+                                    ambiguous_provinces=other_provs[:4],
+                                    bank_counts=res.bank_counts,
+                                    fallback_note=res.fallback_note,
+                                )
+                                adv = V2_SESSIONS.advance_cursor(pb_uid, count=sess.page_size, offset=0, expected_sid=sess.sid)
+                            else:
+                                try:
+                                    req_offset = max(0, int(params.get("offset", 0)))
+                                except ValueError:
+                                    req_offset = 0
+                                adv = V2_SESSIONS.advance_cursor(pb_uid, offset=req_offset, expected_sid=req_sid)
+
+                            if not adv:
+                                reply_line(rtoken, "รายการค้นหาชุดนี้หมดอายุหรือเปลี่ยนรอบไปแล้วครับ พิมพ์โซนที่สนใจใหม่ได้เลยนะครับ")
+                                return
+                            sess, offset, end, slice_ids = adv
+                            if not slice_ids:
+                                qr = _v2_build_quick_replies(sess, sess.total)
+                                reply_line(rtoken, f"น้องศิวาแสดงทรัพย์ครบทั้ง {sess.total} หลังแล้วครับ กดปุ่มด้านล่างเพื่อดูใหม่ตั้งแต่หลังแรกได้เลยครับ", quick_reply_items=qr)
+                                return
+
+                            matched_member = None
+                            prof = {"displayName": "คุณลูกค้า"}
+                            try:
+                                prof = get_line_profile(pb_uid) if pb_uid else prof
+                                matched_member = auto_heal_member_line_profile(pb_uid, prof=prof) if pb_uid else None
+                            except Exception:
+                                pass
+                            is_agent_user = bool(matched_member and is_real_agent_member(matched_member))
+                            req_agent_ref = resolve_agent_ref_for_member(matched_member) if is_agent_user else "SW000"
+
+                            full_props = [V2_ENGINE.get_active(pid) for pid in slice_ids if V2_ENGINE.get_active(pid)]
+                            lines = [
+                                f"น้องศิวาคัดรายการทรัพย์มาให้เรียบร้อยแล้วครับ (แสดงรายการที่ {offset + 1}–{end} จากทั้งหมด {sess.total} หลัง)"
+                            ]
+                            if sess.ambiguous_provinces and sess.filters.get("province") and offset == 0:
+                                lines.append(f"💡 แสดงโซน จ.{sess.filters.get('province')} ก่อนนะครับ กดปุ่มจังหวัดด้านล่างเพื่อสลับดูได้เลย")
+                            if is_agent_user and sess.bank_counts:
+                                lines.append("\nแบ่งตามแหล่งทรัพย์ดังนี้ครับ:")
+                                for _bk, _cnt in sess.bank_counts.items():
+                                    lines.append(f"• {_bk}: {_cnt} หลัง")
+                            lines.append(f"\nรายการทรัพย์ชุดนี้ ({len(full_props)} หลัง):")
+                            for _sp in full_props:
+                                _raw_id = str(_sp.get("id") or "")
+                                _code_disp = _raw_id if is_agent_user else _mask_client_prop_code(_raw_id)
+                                _bk_tag = f" ({_sp.get('bank_source') or 'Siwasup'})" if is_agent_user else ""
+                                _loc_disp = " ".join(x for x in (_sp.get("district_th"), _sp.get("province_th")) if x).strip() or (_sp.get("location") or "-")
+                                lines.append(f"• รหัส {_code_disp}{_bk_tag} - {_sp.get('category') or 'บ้าน'} {_loc_disp} ราคา {_format_prop_price_text(_sp.get('price'))}")
+                            _pb_fb_ids = slice_ids if is_agent_user else [_mask_client_prop_code(x) for x in slice_ids]
+                            prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(pb_uid, {}), agent_ref=req_agent_ref, fallback_ids=_pb_fb_ids)
+                            flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user)
+                            qr = _v2_build_quick_replies(sess, end)
+                            reply_line(rtoken, "\n".join(lines), flex_message=flex_carousel, quick_reply_items=qr)
+
+                    threading.Thread(target=process_postback, args=(reply_token, pb_data, user_id), daemon=True).start()
 
                 elif ev_type == 'message':
                     msg = event.get('message', {})
@@ -8969,8 +9276,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     ai_reply = re.sub(r'(?:พี่|คุณ)?ตัวแทน', 'คุณลูกค้า', ai_reply)
 
                             latency_ms = int((time.time() - t0) * 1000)
+                            _qr_items = (USER_SEARCH_CONTEXT.get(uid, {}).get("quick_reply_items") if (uid and (matched_props or search_mode == "ALL_RESULTS_EXHAUSTED")) else None)
                             if token:
-                                reply_line(token, ai_reply, flex_message=flex_carousel, image_url=image_reply_url)
+                                reply_line(token, ai_reply, flex_message=flex_carousel, image_url=image_reply_url, quick_reply_items=_qr_items)
 
                             append_chat_log({
                                 "id": f"LOG_{int(time.time()*1000)}",
