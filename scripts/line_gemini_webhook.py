@@ -2328,6 +2328,18 @@ def search_properties(query, user_id=None):
         ctx["page_start"] = 0
         ctx["page_end"] = len(out_list)
         ctx["last_remaining_unseen"] = max(0, len(results) - len(out_list))
+        if V2_SESSIONS is not None and V2_ENGINE is not None and len(results) > len(out_list):
+            _v1_ids = [str(r.get("c")) for r in results if r.get("c") and V2_ENGINE.get_active(str(r.get("c")))]
+            if _v1_ids:
+                _v1_sess = V2_SESSIONS.create(
+                    uid,
+                    query,
+                    _v1_ids,
+                    page_size=target_count,
+                    bank_counts=_bank_counts,
+                )
+                _v1_sess.cursor = len(out_list)
+                ctx["quick_reply_items"] = _v2_build_quick_replies(_v1_sess, len(out_list))
     else:
         _prev_cur = int(ctx.get("cursor") or 0)
         ctx["page_start"] = _prev_cur
