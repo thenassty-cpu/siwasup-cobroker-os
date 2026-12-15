@@ -8930,6 +8930,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             return
 
                         if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and (pdata.startswith("action=page") or pdata.startswith("action=switch_prov")):
+                            pb_t0 = time.time()
                             from urllib.parse import parse_qs as _parse_qs
                             params = {k: v[0] for k, v in _parse_qs(pdata).items() if v}
                             act = params.get("action")
@@ -9016,7 +9017,31 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(pb_uid, {}), agent_ref=req_agent_ref, fallback_ids=_pb_fb_ids)
                             flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user)
                             qr = _v2_build_quick_replies(sess, end)
-                            reply_line(rtoken, "\n".join(lines), flex_message=flex_carousel, quick_reply_items=qr)
+                            reply_text = "\n".join(lines)
+                            reply_line(rtoken, reply_text, flex_message=flex_carousel, quick_reply_items=qr)
+                            try:
+                                pb_label = (
+                                    f"[กดปุ่ม] สลับดู จ.{params.get('prov', '')}"
+                                    if act == "switch_prov"
+                                    else f"[กดปุ่ม] ดูเพิ่ม {len(full_props)} หลัง ({sess.query_label})"
+                                )
+                                append_chat_log({
+                                    "id": f"LOG_{int(time.time()*1000)}",
+                                    "timestamp": bkk_now().strftime("%Y-%m-%d %H:%M:%S"),
+                                    "user_name": prof.get("displayName"),
+                                    "user_pic": prof.get("pictureUrl"),
+                                    "user_id_tail": pb_uid[-6:] if pb_uid else "anon",
+                                    "event_type": "postback",
+                                    "user_text": pb_label,
+                                    "ai_reply": reply_text,
+                                    "matched_codes": _pb_fb_ids,
+                                    "search_mode": "V2_POSTBACK_SWITCH_PROV" if act == "switch_prov" else "V2_POSTBACK_PAGE",
+                                    "agent_ref": req_agent_ref,
+                                    "catalog_url": prefiltered_url,
+                                    "latency_ms": int((time.time() - pb_t0) * 1000),
+                                })
+                            except Exception:
+                                pass
 
                     threading.Thread(target=process_postback, args=(reply_token, pb_data, user_id), daemon=True).start()
 
