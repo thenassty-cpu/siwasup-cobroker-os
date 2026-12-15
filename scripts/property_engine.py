@@ -8,6 +8,7 @@ and thread-safe SessionStore for LINE Quick Reply / Postback pagination.
 from __future__ import annotations
 
 import json
+import math
 import re
 import sqlite3
 import threading
@@ -16,7 +17,7 @@ import uuid
 import zlib
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 from urllib.parse import urlencode
 
 
@@ -80,6 +81,38 @@ ZONE_ALIAS: Dict[str, Tuple[str, List[str]]] = {
     "ศรีราชา": ("ชลบุรี", ["ศรีราชา"]),
     "บางแสน": ("ชลบุรี", ["เมืองชลบุรี"]),
     "หาดใหญ่": ("สงขลา", ["หาดใหญ่"]),
+    # แนวรถไฟฟ้า BTS / MRT / ARL (V3 Transit Expansion)
+    "bts สายสีเขียว": ("กรุงเทพมหานคร", ["จตุจักร", "พญาไท", "ราชเทวี", "ปทุมวัน", "วัฒนา", "คลองเตย", "พระโขนง", "บางนา"]),
+    "สายสีเขียว": ("กรุงเทพมหานคร", ["จตุจักร", "พญาไท", "ราชเทวี", "ปทุมวัน", "วัฒนา", "คลองเตย", "พระโขนง", "บางนา"]),
+    "mrt สายสีน้ำเงิน": ("กรุงเทพมหานคร", ["บางซื่อ", "จตุจักร", "ดินแดง", "ห้วยขวาง", "วัฒนา", "คลองเตย", "สาทร", "บางรัก", "ปทุมวัน", "บางกอกใหญ่", "ภาษีเจริญ", "บางแค"]),
+    "สายสีน้ำเงิน": ("กรุงเทพมหานคร", ["บางซื่อ", "จตุจักร", "ดินแดง", "ห้วยขวาง", "วัฒนา", "คลองเตย", "สาทร", "บางรัก", "ปทุมวัน", "บางกอกใหญ่", "ภาษีเจริญ", "บางแค"]),
+    "mrt สายสีม่วง": ("นนทบุรี", ["บางใหญ่", "บางบัวทอง", "เมืองนนทบุรี"]),
+    "สายสีม่วง": ("นนทบุรี", ["บางใหญ่", "บางบัวทอง", "เมืองนนทบุรี"]),
+    "mrt สายสีเหลือง": ("กรุงเทพมหานคร", ["จตุจักร", "ลาดพร้าว", "วังทองหลาง", "บางกะปิ", "สวนหลวง", "ประเวศ"]),
+    "สายสีเหลือง": ("กรุงเทพมหานคร", ["จตุจักร", "ลาดพร้าว", "วังทองหลาง", "บางกะปิ", "สวนหลวง", "ประเวศ"]),
+    "mrt สายสีชมพู": ("กรุงเทพมหานคร", ["หลักสี่", "บางเขน", "คันนายาว", "มีนบุรี"]),
+    "สายสีชมพู": ("กรุงเทพมหานคร", ["หลักสี่", "บางเขน", "คันนายาว", "มีนบุรี"]),
+    "แอร์พอร์ตลิงก์": ("กรุงเทพมหานคร", ["ราชเทวี", "ห้วยขวาง", "สวนหลวง", "ประเวศ", "ลาดกระบัง"]),
+    "arl": ("กรุงเทพมหานคร", ["ราชเทวี", "ห้วยขวาง", "สวนหลวง", "ประเวศ", "ลาดกระบัง"]),
+    "bts อ่อนนุช": ("กรุงเทพมหานคร", ["วัฒนา", "พระโขนง", "สวนหลวง"]),
+    "bts บางนา": ("กรุงเทพมหานคร", ["บางนา"]),
+    "bts อารีย์": ("กรุงเทพมหานคร", ["พญาไท"]),
+    "bts ทองหล่อ": ("กรุงเทพมหานคร", ["วัฒนา"]),
+    "mrt พระราม 9": ("กรุงเทพมหานคร", ["ห้วยขวาง", "ดินแดง"]),
+    "mrt รัชดา": ("กรุงเทพมหานคร", ["ดินแดง", "ห้วยขวาง", "จตุจักร"]),
+    "mrt บางใหญ่": ("นนทบุรี", ["บางใหญ่"]),
+    # ถนนในกรุงเทพฯ ที่ชื่อตรงกับจังหวัด (กันสับสนกับชื่อจังหวัด)
+    "ถนนศรีอยุธยา": ("กรุงเทพมหานคร", ["ราชเทวี", "พญาไท", "ดุสิต"]),
+    "ถ.ศรีอยุธยา": ("กรุงเทพมหานคร", ["ราชเทวี", "พญาไท", "ดุสิต"]),
+    "ถนนพิษณุโลก": ("กรุงเทพมหานคร", ["ดุสิต"]),
+    "ถ.พิษณุโลก": ("กรุงเทพมหานคร", ["ดุสิต"]),
+    "ถนนสุโขทัย": ("กรุงเทพมหานคร", ["ดุสิต"]),
+    "ถ.สุโขทัย": ("กรุงเทพมหานคร", ["ดุสิต"]),
+    "ถนนเพชรบุรี": ("กรุงเทพมหานคร", ["ราชเทวี", "ห้วยขวาง", "วัฒนา"]),
+    "ถ.เพชรบุรี": ("กรุงเทพมหานคร", ["ราชเทวี", "ห้วยขวาง", "วัฒนา"]),
+    "เพชรบุรีตัดใหม่": ("กรุงเทพมหานคร", ["ราชเทวี", "ห้วยขวาง", "วัฒนา"]),
+    "ถนนนราธิวาส": ("กรุงเทพมหานคร", ["สาทร", "ยานนาวา", "บางรัก"]),
+    "ถนนกำแพงเพชร": ("กรุงเทพมหานคร", ["จตุจักร", "บางซื่อ"]),
 }
 
 
@@ -185,6 +218,62 @@ def extract_sub_types(title: str, sub_category: str, description: str) -> str:
         if pattern.search(head_text) or pattern.search(safe_desc):
             found.add(tag)
     return f"|{'|'.join(sorted(found))}|" if found else ""
+
+
+# ==============================================================================
+# 3B. V3 FEATURE BITMASK, NEGATION GUARD & GEO DISTANCE
+# ==============================================================================
+FEATURE_BITS: Dict[str, int] = {
+    "NEAR_TRANSIT": 1 << 0,    # 1
+    "DIRECT_INSTALL": 1 << 1,  # 2
+    "PET_FRIENDLY": 1 << 2,    # 4
+    "CORNER_UNIT": 1 << 3,     # 8
+    "RENOVATED": 1 << 4,       # 16
+    "NO_FLOOD": 1 << 5,        # 32
+}
+
+NEGATION_RE = re.compile(
+    r"(?:ห้าม|ไม่ให้|ไม่อนุญาต|ไม่รับ|งด|ไม่มี|ไม่รวม)[^,.\n()]{0,25}"
+)
+
+FEATURE_RULES: Dict[str, re.Pattern] = {
+    "NEAR_TRANSIT": re.compile(r"bts|mrt|arl|รถไฟฟ้า|แอร์พอร์ตลิงก์|สายสีเขียว|สายสีน้ำเงิน|สายสีม่วง|สายสีเหลือง|สายสีชมพู", re.I),
+    "DIRECT_INSTALL": re.compile(r"ผ่อนตรง|ผ่อนกับเจ้าของ|ผ่อนโดยตรง"),
+    "PET_FRIENDLY": re.compile(r"เลี้ยงสัตว์ได้|pet\s*friendly|อนุญาตให้เลี้ยงสัตว์", re.I),
+    "CORNER_UNIT": re.compile(r"หลังมุม|ห้องมุม|แปลงมุม|บ้านมุม|หัวมุม"),
+    "RENOVATED": re.compile(r"รีโนเวท|renovate|ปรับปรุงใหม่|ตกแต่งใหม่|พร้อมเข้าอยู่|พร้อมอยู่", re.I),
+    "NO_FLOOD": re.compile(r"น้ำไม่ท่วม|ไม่เคยท่วม|ปลอดน้ำท่วม|ถมสูง"),
+}
+
+PARKING_RE = re.compile(r"จอดรถ(?:ได้)?\s*(\d+)\s*คัน")
+
+
+def extract_features_and_parking(title: str, desc: str) -> Tuple[int, int]:
+    """Compute V3 feature_mask (INTEGER bitmask) and parking_spots once at startup."""
+    full_text = f"{title or ''} {desc or ''}"
+    mask = 0
+    if FEATURE_RULES["NO_FLOOD"].search(full_text):
+        mask |= FEATURE_BITS["NO_FLOOD"]
+
+    safe_text = NEGATION_RE.sub(" ", full_text)
+    for code, pattern in FEATURE_RULES.items():
+        if code == "NO_FLOOD":
+            continue
+        if pattern.search(safe_text):
+            mask |= FEATURE_BITS[code]
+
+    m_park = PARKING_RE.search(full_text)
+    parking = int(m_park.group(1)) if m_park else 0
+    return mask, parking
+
+
+def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    R = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2.0 * R * math.asin(math.sqrt(a))
 
 
 # ==============================================================================
@@ -374,7 +463,9 @@ class PropertyEngine:
                     sub_types TEXT NOT NULL,
                     price INTEGER NOT NULL,
                     has_price INTEGER NOT NULL,
-                    zone_text TEXT NOT NULL
+                    zone_text TEXT NOT NULL,
+                    feature_mask INTEGER NOT NULL DEFAULT 0,
+                    parking_spots INTEGER NOT NULL DEFAULT 0
                 );
                 CREATE INDEX IF NOT EXISTS idx_geo_type ON properties (province, district, norm_type, has_price, price);
                 CREATE INDEX IF NOT EXISTS idx_prov_type ON properties (province, norm_type, has_price, price);
@@ -421,12 +512,17 @@ class PropertyEngine:
                     str(item.get("search_keywords") or ""),
                 ]).lower()
 
+                fmask, parking = extract_features_and_parking(
+                    str(item.get("title") or ""),
+                    str(item.get("description") or ""),
+                )
+
                 self.active_by_id[pid] = item
-                rows.append((pid, bank, prov, dist, norm_type, sub_types, price_int, 1 if price_int > 0 else 0, zone_text))
+                rows.append((pid, bank, prov, dist, norm_type, sub_types, price_int, 1 if price_int > 0 else 0, zone_text, fmask, parking))
 
             with self.conn:
                 self.conn.executemany(
-                    "INSERT OR REPLACE INTO properties VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT OR REPLACE INTO properties VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     rows,
                 )
 
@@ -459,9 +555,13 @@ class PropertyEngine:
     ) -> Tuple[str, List[str], str]:
         if raw_zone:
             key = raw_zone.strip()
+            key_low = key.lower()
             if key in ZONE_ALIAS:
                 p, dists = ZONE_ALIAS[key]
-                return p, list(dists), key.lower()
+                return p, list(dists), key_low
+            if key_low in ZONE_ALIAS:
+                p, dists = ZONE_ALIAS[key_low]
+                return p, list(dists), key_low
         prov = clean_geo(province)
         dists = [clean_geo(district)] if district else []
         return prov, dists, (raw_zone.strip().lower() if raw_zone else "")
@@ -630,6 +730,224 @@ class PropertyEngine:
                 bank_counts = dict(Counter(b for _, b in fb_rows).most_common())
                 return SearchResult(
                     ids=[pid for pid, _ in fb_rows],
+                    total=len(fb_rows),
+                    selected_province=prov,
+                    selected_district=dists[0] if len(dists) == 1 else "",
+                    ambiguous_provinces=ambiguous_others,
+                    bank_counts=bank_counts,
+                    fallback_note="ไม่พบบ้านเดี่ยวในพื้นที่ที่ระบุ น้องศิวาขอแนะนำบ้านแฝดในโซนเดียวกันแทนนะครับ",
+                )
+
+        return SearchResult(ids=[], total=0, selected_province=prov, selected_district=dists[0] if len(dists) == 1 else "")
+
+    def _run_sql_v3(
+        self,
+        province: str = "",
+        districts: Optional[List[str]] = None,
+        norm_types: Optional[List[str]] = None,
+        sub_type: str = "",
+        min_p: Optional[int] = None,
+        max_p: Optional[int] = None,
+        banks: Optional[List[str]] = None,
+        zone_kw: str = "",
+        target_p: Optional[int] = None,
+        unlimited: bool = False,
+        req_mask: int = 0,
+        min_parking: Optional[int] = None,
+        limit: int = 500,
+    ) -> List[Tuple[str, str, int]]:
+        where, params = ["1=1"], []
+        if province:
+            where.append("province = ?")
+            params.append(province)
+        if districts:
+            ph = ",".join("?" for _ in districts)
+            where.append(f"district IN ({ph})")
+            params.extend(districts)
+        if norm_types:
+            ph = ",".join("?" for _ in norm_types)
+            where.append(f"norm_type IN ({ph})")
+            params.extend(norm_types)
+        if sub_type:
+            where.append("sub_types LIKE ?")
+            params.append(f"%|{sub_type}|%")
+        if banks:
+            ph = ",".join("?" for _ in banks)
+            where.append(f"UPPER(bank) IN ({ph})")
+            params.extend([b.upper() for b in banks])
+        if min_p is not None:
+            where.append("has_price = 1 AND price >= ?")
+            params.append(min_p)
+        if max_p is not None:
+            where.append("has_price = 1 AND price <= ?")
+            params.append(max_p)
+        elif not unlimited:
+            is_comm_or_land = bool(sub_type) or any(t in (norm_types or []) for t in ("อาคารพาณิชย์", "ที่ดิน"))
+            default_max = 500_000_000 if is_comm_or_land else 15_000_000
+            where.append("has_price = 1 AND price >= 800000 AND price <= ?")
+            params.append(default_max)
+        if req_mask > 0:
+            where.append("(feature_mask & ?) = ?")
+            params.extend([req_mask, req_mask])
+        if min_parking is not None and min_parking > 0:
+            where.append("parking_spots >= ?")
+            params.append(min_parking)
+
+        order_parts = []
+        if zone_kw:
+            order_parts.append("(zone_text LIKE ?) DESC")
+            params.append(f"%{zone_kw}%")
+        if unlimited:
+            order_parts.append("has_price DESC, price DESC")
+        elif target_p is not None:
+            order_parts.append("has_price DESC, ABS(price - ?) ASC")
+            params.append(target_p)
+        else:
+            order_parts.append("has_price DESC, price ASC")
+
+        sql = (
+            f"SELECT id, bank, feature_mask FROM properties "
+            f"WHERE {' AND '.join(where)} ORDER BY {', '.join(order_parts)} LIMIT ?"
+        )
+        params.append(limit)
+        with self._lock:
+            return [(r[0], r[1], r[2]) for r in self.conn.execute(sql, params).fetchall()]
+
+    @staticmethod
+    def _dedup_v3_rows(rows: List[Tuple[str, str, int]]) -> List[Tuple[str, str, int]]:
+        seen_norm = set()
+        out = []
+        for pid, bk, fmask in rows:
+            nk = _norm_dedup_id(pid)
+            if nk and nk in seen_norm:
+                continue
+            if nk:
+                seen_norm.add(nk)
+            out.append((pid, bk, fmask))
+        return out
+
+    def search_v3(
+        self,
+        province: Optional[str] = None,
+        district: Optional[str] = None,
+        zone: Optional[str] = None,
+        norm_types: Optional[List[str]] = None,
+        sub_type: Optional[str] = None,
+        min_p: Optional[int] = None,
+        max_p: Optional[int] = None,
+        banks: Optional[List[str]] = None,
+        unlimited: bool = False,
+        features: Optional[List[str]] = None,
+        min_parking: Optional[int] = None,
+        extra_keywords: Optional[List[str]] = None,
+        sort_by_distance: bool = False,
+        ref_coords: Optional[Tuple[float, float]] = None,
+        item_coords_fn: Optional[Callable[[Dict[str, Any]], Optional[Tuple[float, float]]]] = None,
+    ) -> SearchResult:
+        """
+        V3 Search: Bitmask filtering + extra_keywords post-filter + Lat/Lng distance ranking
+        + Soft Ranking fallback (int.bit_count()).
+        """
+        prov, dists, zone_kw = self.resolve_zone(zone, province, district)
+        ambiguous_others: List[Tuple[str, int]] = []
+
+        if not prov and len(dists) == 1:
+            prov_counts = self._count_by_province(
+                dists[0], norm_types=norm_types, sub_type=sub_type or "", min_p=min_p, max_p=max_p, banks=banks
+            )
+            if len(prov_counts) > 1:
+                prov = prov_counts[0][0]
+                ambiguous_others = prov_counts[1:5]
+            elif len(prov_counts) == 1:
+                prov = prov_counts[0][0]
+
+        target_p = ((min_p + max_p) // 2) if (min_p and max_p) else (max_p or 4_000_000)
+        req_mask = sum(FEATURE_BITS[c] for c in (features or []) if c in FEATURE_BITS)
+
+        rows = self._run_sql_v3(
+            prov, dists, norm_types, sub_type or "", min_p, max_p, banks, zone_kw,
+            target_p, unlimited, req_mask, min_parking,
+        )
+        if not rows and sub_type and min_p is None and max_p is None:
+            rows = self._run_sql_v3(
+                prov, dists, norm_types, sub_type, None, None, banks, zone_kw,
+                target_p, True, req_mask, min_parking,
+            )
+
+        dedup_rows = self._dedup_v3_rows(rows)
+
+        # Narrow by rare extra_keywords in Python only on the already-narrowed SQLite set
+        if dedup_rows and extra_keywords:
+            kws_low = [k.lower() for k in extra_keywords if k]
+            narrowed = []
+            for pid, bk, fmask in dedup_rows:
+                item = self.get_active(pid) or {}
+                blob = f"{item.get('title', '')} {item.get('description', '')} {item.get('location', '')}".lower()
+                if all(kw in blob for kw in kws_low):
+                    narrowed.append((pid, bk, fmask))
+            if narrowed:
+                dedup_rows = narrowed
+
+        def _apply_dist_sort(target_rows: List[Tuple[str, str, int]]) -> List[Tuple[str, str, int]]:
+            if not (target_rows and sort_by_distance and ref_coords and item_coords_fn):
+                return target_rows
+            ref_lat, ref_lng = ref_coords
+
+            def _dist_key(row: Tuple[str, str, int]) -> Tuple[int, float]:
+                item = self.get_active(row[0])
+                coords = item_coords_fn(item) if item else None
+                if coords is None:
+                    return (1, 99999.0)
+                return (0, haversine_km(ref_lat, ref_lng, coords[0], coords[1]))
+
+            return sorted(target_rows, key=_dist_key)
+
+        dedup_rows = _apply_dist_sort(dedup_rows)
+
+        if dedup_rows:
+            bank_counts = dict(Counter(b for _, b, _ in dedup_rows).most_common())
+            return SearchResult(
+                ids=[pid for pid, _, _ in dedup_rows],
+                total=len(dedup_rows),
+                selected_province=prov,
+                selected_district=dists[0] if len(dists) == 1 else "",
+                ambiguous_provinces=ambiguous_others,
+                bank_counts=bank_counts,
+            )
+
+        # Soft Fallback: relax bitmask and sort by matching feature bit count (then distance if requested)
+        if req_mask > 0:
+            relaxed = self._run_sql_v3(
+                prov, dists, norm_types, sub_type or "", min_p, max_p, banks, zone_kw,
+                target_p, unlimited, 0, min_parking,
+            )
+            relaxed = self._dedup_v3_rows(relaxed)
+            if relaxed:
+                if sort_by_distance and ref_coords and item_coords_fn:
+                    relaxed = _apply_dist_sort(relaxed)
+                relaxed.sort(key=lambda r: (r[2] & req_mask).bit_count(), reverse=True)
+                bank_counts = dict(Counter(b for _, b, _ in relaxed).most_common())
+                return SearchResult(
+                    ids=[pid for pid, _, _ in relaxed],
+                    total=len(relaxed),
+                    selected_province=prov,
+                    selected_district=dists[0] if len(dists) == 1 else "",
+                    ambiguous_provinces=ambiguous_others,
+                    bank_counts=bank_counts,
+                    fallback_note="ยังไม่พบทรัพย์ที่ตรงสเปกย่อยครบทุกข้อ น้องศิวาเรียงรายการที่ตรงเงื่อนไขมากที่สุดมาให้ก่อนนะครับ",
+                )
+
+        # Controlled Fallback 1: บ้านเดี่ยว -> บ้านแฝด
+        if norm_types == ["บ้านเดี่ยว"]:
+            fb_rows = self._run_sql_v3(
+                prov, dists, ["บ้านแฝด"], sub_type or "", min_p, max_p, banks, zone_kw,
+                target_p, unlimited, req_mask, min_parking,
+            )
+            fb_rows = _apply_dist_sort(self._dedup_v3_rows(fb_rows))
+            if fb_rows:
+                bank_counts = dict(Counter(b for _, b, _ in fb_rows).most_common())
+                return SearchResult(
+                    ids=[pid for pid, _, _ in fb_rows],
                     total=len(fb_rows),
                     selected_province=prov,
                     selected_district=dists[0] if len(dists) == 1 else "",

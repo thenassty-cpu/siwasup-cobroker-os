@@ -519,8 +519,14 @@ if os.path.exists(CATALOG_PATH):
         print(f"[-] Error loading catalog: {e}")
 
 USE_V2_SEARCH_ENGINE = os.environ.get("USE_V2_SEARCH_ENGINE", "1").strip() != "0"
+USE_V3_HYBRID_ROUTER = os.environ.get("USE_V3_HYBRID_ROUTER", "1").strip() != "0"
 V2_ENGINE = None
 V2_SESSIONS = None
+_V3_KNOWN_TYPES = {"บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม", "ทาวน์เฮ้าส์", "คอนโด", "คอนโดมิเนียม", "อาคารพาณิชย์", "ที่ดิน", "ที่ดินเปล่า"}
+_V3_KNOWN_GEOS = set()
+_v3_route_query = None
+_v3_extract_filters = None
+_v3_merge_session = None
 try:
     from property_engine import (
         DEFAULT_PROVINCE_DISTRICTS as _V2_DEFAULT_PD,
@@ -545,6 +551,22 @@ try:
     import gc as _gc
     _gc.collect()
     print(f"[*] PropertyEngine V2 ready (USE_V2_SEARCH_ENGINE={USE_V2_SEARCH_ENGINE}, active={len(V2_ENGINE.active_by_id)}, archive_zlib={len(V2_ENGINE.archive_compressed)})")
+    if USE_V3_HYBRID_ROUTER:
+        try:
+            from v3_nlu_router import (
+                extract_filters_with_gemini as _v3_extract_filters,
+                merge_session_filters as _v3_merge_session,
+                route_query as _v3_route_query,
+            )
+            _V3_KNOWN_GEOS.update(_V2_ZONE_ALIAS.keys())
+            for _gp, _gdists in V2_ENGINE.province_districts.items():
+                _V3_KNOWN_GEOS.add(_gp)
+                _V3_KNOWN_GEOS.update(_gdists)
+            _V3_KNOWN_GEOS.update({"กรุงเทพ", "กทม", "โคราช"})
+            print(f"[*] V3 Hybrid NLU Router ready (USE_V3_HYBRID_ROUTER={USE_V3_HYBRID_ROUTER}, known_geos={len(_V3_KNOWN_GEOS)})")
+        except Exception as _v3_err:
+            print(f"[!] V3 Hybrid NLU Router disabled (fallback to V2): {_v3_err}")
+            USE_V3_HYBRID_ROUTER = False
 except Exception as _v2_err:
     print(f"[!] PropertyEngine V2 init fallback to V1: {_v2_err}")
     USE_V2_SEARCH_ENGINE = False
@@ -1812,7 +1834,20 @@ def search_properties(query, user_id=None):
     has_price = bool(parsed_min_p or parsed_max_p) or bool(ctx.get("unlimited", False))
     has_bank = bool(new_banks)
 
-    if not (has_trigger or has_type or has_loc or has_price or has_bank):
+    _want_special_features = any(w in q_low for w in ("หัวมุม", "หลังมุม", "มุม", "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "วัดเสด็จ"))
+    _v3_eligible = (
+        USE_V3_HYBRID_ROUTER
+        and USE_V2_SEARCH_ENGINE
+        and V2_ENGINE is not None
+        and V2_SESSIONS is not None
+        and _v3_route_query is not None
+        and _v3_extract_filters is not None
+    )
+    _v3_pre_route = _v3_route_query(query, _V3_KNOWN_TYPES, _V3_KNOWN_GEOS)[0] if _v3_eligible else "fast_path"
+    _v3_has_active_sess = bool(_v3_eligible and V2_SESSIONS.get(uid) is not None)
+    _v3_bypass_v1_guards = bool(_v3_eligible and (_v3_pre_route == "gemini" or _want_special_features or _v3_has_active_sess))
+
+    if not (has_trigger or has_type or has_loc or has_price or has_bank) and not _v3_bypass_v1_guards:
         return [], "NOT_PROPERTY_SEARCH"
 
     # Search Catalog using effective Context
@@ -1827,7 +1862,7 @@ def search_properties(query, user_id=None):
     # without specifying ANY location, price, or explicit dump command:
     # Ask clarifying questions first instead of randomly dumping 3 properties!
     explicit_dump = any(k in q_low for k in ["ทั้งหมด", "สาดมา", "เอามาเลย", "อะไรก็ได้", "จัดมา", "ลิสต์มา", "ดูหน่อย", "ทั่วประเทศ", "ไม่เกี่ยง"]) or (_explicit_count is not None)
-    if eff_types and not eff_locs and not eff_max_p and not eff_unlimited and not explicit_dump:
+    if eff_types and not eff_locs and not eff_max_p and not eff_unlimited and not explicit_dump and not _v3_bypass_v1_guards:
         return [], "TOO_VAGUE_NEEDS_MORE_INFO" 
 
     def _loc_in_text(loc: str, text_low: str) -> bool:
@@ -1845,9 +1880,130 @@ def search_properties(query, user_id=None):
     ctx["v2_selected_province"] = ""
     ctx["v2_ambiguous_provinces"] = []
 
+    # V3 Hybrid NLU Router + Bitmask + Geo Distance (when enabled via USE_V3_HYBRID_ROUTER=1)
+    if _v3_eligible:
+        _v3_route = _v3_pre_route
+        if _v3_route == "gemini" or _want_special_features:
+            _v3_sf = _v3_extract_filters(
+                query,
+                api_key=GEMINI_API_KEY,
+                model=GEMINI_MODEL,
+                api_base=GEMINI_API_BASE,
+                timeout_sec=2.5,
+            )
+            if _v3_sf is not None:
+                _v3_prev = V2_SESSIONS.get(uid)
+                _v3_merged = _v3_merge_session(_v3_sf, _v3_prev.filters if _v3_prev else None)
+                _v3_ref_coords = None
+                if _v3_merged.sort_by_distance:
+                    _geo_q = " ".join(x for x in (_v3_merged.zone, _v3_merged.district, _v3_merged.province) if x)
+                    if _geo_q:
+                        for _zk, (_zp, _zd, _zlat, _zlng) in _THAI_SPECIAL_ZONE_COORDS.items():
+                            if _zk in _geo_q:
+                                _v3_ref_coords = (_zlat, _zlng)
+                                break
+                        if _v3_ref_coords is None and _THAI_GEO.get("districts"):
+                            _td = _v3_merged.district or ""
+                            _tp = _v3_merged.province or ""
+                            for _drow in _THAI_GEO["districts"]:
+                                if (_td and _drow.get("d") == _td and (not _tp or _drow.get("p") == _tp)):
+                                    _v3_ref_coords = (float(_drow["lat"]), float(_drow["lng"]))
+                                    break
+
+                def _v3_item_coords(item_dict):
+                    if not item_dict:
+                        return None
+                    try:
+                        if item_dict.get("lat") and item_dict.get("lng"):
+                            return (float(item_dict["lat"]), float(item_dict["lng"]))
+                    except (TypeError, ValueError):
+                        pass
+                    _idist = str(item_dict.get("district_th") or "").strip()
+                    _iprov = str(item_dict.get("province_th") or "").strip()
+                    for _drow in _THAI_GEO.get("districts", []):
+                        if _idist and _drow.get("d") == _idist and (not _iprov or _drow.get("p") == _iprov):
+                            return (float(_drow["lat"]), float(_drow["lng"]))
+                    return None
+
+                _v3_res = V2_ENGINE.search_v3(
+                    province=_v3_merged.province,
+                    district=_v3_merged.district,
+                    zone=_v3_merged.zone,
+                    norm_types=_v3_merged.norm_types or None,
+                    sub_type=_v3_merged.sub_type,
+                    min_p=_v3_merged.min_p,
+                    max_p=_v3_merged.max_p,
+                    banks=eff_banks or None,
+                    unlimited=eff_unlimited,
+                    features=_v3_merged.features or None,
+                    min_parking=_v3_merged.min_parking,
+                    extra_keywords=_v3_merged.extra_keywords or None,
+                    sort_by_distance=_v3_merged.sort_by_distance,
+                    ref_coords=_v3_ref_coords,
+                    item_coords_fn=_v3_item_coords,
+                )
+                if _v3_res.ids:
+                    _v3_filters = {
+                        "province": _v3_res.selected_province or _v3_merged.province,
+                        "district": _v3_res.selected_district or _v3_merged.district,
+                        "zone": _v3_merged.zone,
+                        "norm_types": _v3_merged.norm_types or None,
+                        "sub_type": _v3_merged.sub_type,
+                        "min_p": _v3_merged.min_p,
+                        "max_p": _v3_merged.max_p,
+                        "banks": eff_banks or None,
+                        "unlimited": eff_unlimited,
+                        "features": _v3_merged.features,
+                        "min_parking": _v3_merged.min_parking,
+                        "extra_keywords": _v3_merged.extra_keywords,
+                        "sort_by_distance": _v3_merged.sort_by_distance,
+                    }
+                    _v3_sess = V2_SESSIONS.create(
+                        uid,
+                        query,
+                        _v3_res.ids,
+                        page_size=target_count,
+                        filters=_v3_filters,
+                        ambiguous_provinces=_v3_res.ambiguous_provinces,
+                        bank_counts=_v3_res.bank_counts,
+                        fallback_note=_v3_res.fallback_note,
+                    )
+                    _slice_ids = _v3_res.ids[:target_count]
+                    _v3_sess.cursor = len(_slice_ids)
+                    ctx["last_total_matched"] = _v3_res.total
+                    ctx["last_bank_counts"] = dict(_v3_res.bank_counts)
+                    ctx["is_next_batch"] = False
+                    ctx["requested_all"] = bool("ทุกหลัง" in q_low or "ทั้งหมด" in q_low or re.search(r'\(\s*\d{2,3}\s*หลัง\s*\)', q_low))
+                    ctx["cursor"] = len(_slice_ids)
+                    ctx["page_start"] = 0
+                    ctx["page_end"] = len(_slice_ids)
+                    ctx["last_remaining_unseen"] = max(0, _v3_res.total - len(_slice_ids))
+                    ctx["v2_fallback_note"] = _v3_res.fallback_note
+                    ctx["v2_selected_province"] = _v3_res.selected_province
+                    ctx["v2_ambiguous_provinces"] = list(_v3_res.ambiguous_provinces)
+                    ctx["quick_reply_items"] = _v2_build_quick_replies(_v3_sess, len(_slice_ids))
+                    if user_id:
+                        USER_LAST_SEARCH_QUERY[user_id] = query
+                    out_v3 = []
+                    for _pid in _slice_ids:
+                        _sp = V2_ENGINE.get_active(_pid)
+                        if not _sp:
+                            continue
+                        out_v3.append({
+                            "code": str(_sp.get("id")),
+                            "bank": _sp.get("bank_source") or "Siwasup",
+                            "type": _sp.get("category") or "บ้านเดี่ยว",
+                            "district": _sp.get("district_th") or (_sp.get("location") or _sp.get("title") or "กรุงเทพฯ").split("•")[0].strip(),
+                            "province": _sp.get("province_th") or (_sp.get("location") or "กรุงเทพมหานคร").split("•")[-1].strip(),
+                            "price": _format_prop_price_text(_sp.get("price")),
+                            "land_sqw": (_sp.get("size") or "-").replace(" ตร.ว.", ""),
+                            "living_sqm": (_sp.get("usable_area") or "-").replace(" ตร.ม.", ""),
+                            "status": "พร้อมเปิดให้เข้าชม",
+                        })
+                    return out_v3, "V3_HYBRID_MATCH"
+
     # V2 SQLite :memory: Search Engine (when enabled via USE_V2_SEARCH_ENGINE=1)
-    _want_special_features = any(w in q_low for w in ("หัวมุม", "หลังมุม", "มุม", "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "วัดเสด็จ"))
-    if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and not _want_special_features:
+    if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and (USE_V3_HYBRID_ROUTER or not _want_special_features):
         _v2_type_map = {
             "SDH": "บ้านเดี่ยว",
             "DUPLEX": "บ้านแฝด",
@@ -2329,7 +2485,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
             len(prompt_props) > 1
             and not flood_guard
             and not project_guard
-            and search_mode in ("FILTER_MATCH", "SMART_CONTEXT_MATCH", "NEAREST_GEO_FALLBACK", "SNAPSHOT_CURSOR_PAGE")
+            and search_mode in ("FILTER_MATCH", "SMART_CONTEXT_MATCH", "NEAREST_GEO_FALLBACK", "SNAPSHOT_CURSOR_PAGE", "V3_HYBRID_MATCH")
         ):
             _lines = []
             if _v2_fb_note and not _is_next_batch_ctx:
@@ -8780,7 +8936,11 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     return
                                 target_prov = params.get("prov") or ""
                                 new_filters = {**sess.filters, "province": target_prov}
-                                res = V2_ENGINE.search(**new_filters)
+                                _is_v3_sess = any(k in new_filters for k in ("features", "min_parking", "extra_keywords", "sort_by_distance"))
+                                if _is_v3_sess:
+                                    res = V2_ENGINE.search_v3(**new_filters)
+                                else:
+                                    res = V2_ENGINE.search(**new_filters)
                                 if not res.ids:
                                     reply_line(rtoken, f"ยังไม่พบทรัพย์ที่ตรงเงื่อนไขใน จ.{target_prov} ครับ")
                                     return

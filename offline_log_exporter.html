@@ -378,7 +378,10 @@
         <!-- Days Filter -->
         <div class="space-y-1.5">
           <label class="text-[11px] font-medium text-slate-400">ช่วงเวลาย้อนหลัง (กรองทั้งตาราง & CSV)</label>
-          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5">
+            <button onclick="setDays('1h', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">1 ชม.</button>
+            <button onclick="setDays('3h', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">3 ชม.</button>
+            <button onclick="setDays('6h', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">6 ชม.</button>
             <button onclick="setDays('1', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">วันนี้</button>
             <button onclick="setDays('2', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">2 วัน</button>
             <button onclick="setDays('3', this)" class="btn-days py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition cursor-pointer">3 วัน</button>
@@ -593,13 +596,23 @@
 
       let filtered = [...rawFetchedLogs];
 
-      // 1. Time Filter (calendar days: 1=วันนี้, 2=2 วัน, 3=3 วัน, 7=7 วัน, 30=30 วัน)
+      // 1. Time Filter (rolling hours: 1h/3h/6h, or calendar days: 1=วันนี้, 2=2 วัน, 3=3 วัน, 7=7 วัน, 30=30 วัน)
       if (selectedDays !== 'all') {
-        const maxDays = parseInt(selectedDays, 10);
-        if (!isNaN(maxDays) && maxDays > 0) {
-          const dayStart = new Date();
-          dayStart.setHours(0, 0, 0, 0);
-          const cutoff = dayStart.getTime() - ((maxDays - 1) * 86400 * 1000);
+        let cutoff = null;
+        if (typeof selectedDays === 'string' && selectedDays.endsWith('h')) {
+          const hrs = parseInt(selectedDays.slice(0, -1), 10);
+          if (!isNaN(hrs) && hrs > 0) {
+            cutoff = Date.now() - (hrs * 3600 * 1000);
+          }
+        } else {
+          const maxDays = parseInt(selectedDays, 10);
+          if (!isNaN(maxDays) && maxDays > 0) {
+            const dayStart = new Date();
+            dayStart.setHours(0, 0, 0, 0);
+            cutoff = dayStart.getTime() - ((maxDays - 1) * 86400 * 1000);
+          }
+        }
+        if (cutoff !== null) {
           filtered = filtered.filter(c => {
             if (!c.timestamp) return true;
             const t = new Date(c.timestamp.replace(' ', 'T')).getTime();
