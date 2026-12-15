@@ -221,9 +221,15 @@ def _parse_gemini_json_payload(raw_json_text: str) -> Optional[SearchFilter]:
     if not isinstance(data, dict):
         return None
 
-    prov = data.get("province")
-    dist = data.get("district")
-    zone = data.get("zone")
+    def _clean_opt_str(val: Any) -> Optional[str]:
+        s = str(val or "").strip()
+        if not s or s.lower() in ("null", "none", "n/a", "nil", "ไม่ระบุ", "ทั้งหมด", "ทุกจังหวัด", "ทุกโซน", "ทั่วประเทศ"):
+            return None
+        return s
+
+    prov = _clean_opt_str(data.get("province"))
+    dist = _clean_opt_str(data.get("district"))
+    zone = _clean_opt_str(data.get("zone"))
     norm_types = canonicalize_norm_types(data.get("norm_types") or [])
     sub_type = data.get("sub_type")
     if sub_type not in VALID_SUBTYPES:
@@ -253,9 +259,9 @@ def _parse_gemini_json_payload(raw_json_text: str) -> Optional[SearchFilter]:
     ][:2]
 
     return SearchFilter(
-        province=str(prov).strip() if prov else None,
-        district=str(dist).strip() if dist else None,
-        zone=str(zone).strip() if zone else None,
+        province=prov,
+        district=dist,
+        zone=zone,
         norm_types=norm_types,
         sub_type=sub_type,
         min_p=min_p,
