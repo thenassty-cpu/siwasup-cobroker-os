@@ -134,10 +134,8 @@ def build_property_flex_carousel(
             btn_widgets = []
             for act in more_buttons[:3]:
                 raw_lbl = str(act.get("label") or "")
-                # Compact label for horizontal 3-button row (e.g. "ดูเพิ่ม 5 หลัง" -> "+5 หลัง")
+                # Compact label for horizontal 3-button row (e.g. "ดูเพิ่ม 5 หลัง" -> "+5")
                 short_lbl = raw_lbl.replace("ดูเพิ่ม ", "+").replace(" หลัง", "") if len(more_buttons) > 1 and "ดูเพิ่ม " in raw_lbl else raw_lbl[:20]
-                if len(more_buttons) > 1 and short_lbl.startswith("+"):
-                    short_lbl = f"{short_lbl} หลัง"
                 btn_widgets.append({
                     "type": "button",
                     "style": "secondary",
@@ -151,8 +149,9 @@ def build_property_flex_carousel(
                     },
                 })
             if btn_widgets:
+                hdr_lbl = "ดูเพิ่มในแชต (หลัง):" if len(btn_widgets) > 1 else "ดูเพิ่มในแชต:"
                 more_row_contents = [
-                    {"type": "text", "text": "ดูเพิ่มในแชต:", "size": "xxs", "weight": "bold", "color": "#475569", "margin": "sm"},
+                    {"type": "text", "text": hdr_lbl, "size": "xxs", "weight": "bold", "color": "#475569", "margin": "sm"},
                     {"type": "box", "layout": "horizontal", "spacing": "xs", "contents": btn_widgets},
                 ]
         if is_agent:
