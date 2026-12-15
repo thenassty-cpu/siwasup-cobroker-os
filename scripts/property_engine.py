@@ -963,4 +963,23 @@ class PropertyEngine:
                     fallback_note="ไม่พบบ้านเดี่ยวในพื้นที่ที่ระบุ น้องศิวาขอแนะนำบ้านแฝดในโซนเดียวกันแทนนะครับ",
                 )
 
+        # Controlled Fallback 2: If a specific Bangkok zone/road had 0 matches in its exact districts, broaden to Bangkok
+        if zone and prov == "กรุงเทพมหานคร" and dists:
+            bkk_rows = self._run_sql_v3(
+                prov, None, norm_types, sub_type or "", min_p, max_p, banks, "",
+                target_p, unlimited, req_mask, min_parking,
+            )
+            bkk_rows = _apply_dist_sort(self._dedup_v3_rows(bkk_rows))
+            if bkk_rows:
+                bank_counts = dict(Counter(b for _, b, _ in bkk_rows).most_common())
+                return SearchResult(
+                    ids=[pid for pid, _, _ in bkk_rows],
+                    total=len(bkk_rows),
+                    selected_province=prov,
+                    selected_district="",
+                    ambiguous_provinces=[],
+                    bank_counts=bank_counts,
+                    fallback_note=f"ยังไม่พบทรัพย์ในโซน{zone}โดยตรง น้องศิวาแนะนำรายการในกรุงเทพมหานครเพิ่มเติมให้นะครับ",
+                )
+
         return SearchResult(ids=[], total=0, selected_province=prov, selected_district=dists[0] if len(dists) == 1 else "")
