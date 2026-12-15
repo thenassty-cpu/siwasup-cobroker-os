@@ -115,6 +115,13 @@ SOLD_STATUSES = {"sold_archive", "transferred", "booked", "sold"}
 # ==============================================================================
 # 3. NORMALIZATION HELPERS
 # ==============================================================================
+_DEDUP_PREFIX_RE = re.compile(r"^(?:PAMCO_|KTB-|KBANK-|KKP-|SCB-|TTB-|GSB-|SAM-|ALPHA-)", re.IGNORECASE)
+
+
+def _norm_dedup_id(pid: str) -> str:
+    return _DEDUP_PREFIX_RE.sub("", str(pid or "").strip().upper())
+
+
 def parse_price(raw_price: Any) -> int:
     """Convert '3,500,000 บาท' -> 3500000, '0.00 บาท'/None -> 0."""
     if raw_price is None:
@@ -589,11 +596,25 @@ class PropertyEngine:
         rows = self._run_sql(
             prov, dists, norm_types, sub_type or "", min_p, max_p, banks, zone_kw, target_p, unlimited
         )
+        # If sub_type search (e.g. โรงแรม) with no explicit budget found 0 priced items, retry including has_price=0 (0.00 บาท)
+        if not rows and sub_type and min_p is None and max_p is None:
+            rows = self._run_sql(
+                prov, dists, norm_types, sub_type, None, None, banks, zone_kw, target_p, True
+            )
         if rows:
-            bank_counts = dict(Counter(b for _, b in rows).most_common())
+            seen_norm = set()
+            dedup_rows = []
+            for pid, bk in rows:
+                nk = _norm_dedup_id(pid)
+                if nk and nk in seen_norm:
+                    continue
+                if nk:
+                    seen_norm.add(nk)
+                dedup_rows.append((pid, bk))
+            bank_counts = dict(Counter(b for _, b in dedup_rows).most_common())
             return SearchResult(
-                ids=[pid for pid, _ in rows],
-                total=len(rows),
+                ids=[pid for pid, _ in dedup_rows],
+                total=len(dedup_rows),
                 selected_province=prov,
                 selected_district=dists[0] if len(dists) == 1 else "",
                 ambiguous_provinces=ambiguous_others,

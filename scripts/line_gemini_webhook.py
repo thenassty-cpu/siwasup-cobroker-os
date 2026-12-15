@@ -1798,6 +1798,10 @@ def search_properties(query, user_id=None):
             ctx["min_p"] = parsed_min_p
             ctx["max_p"] = parsed_max_p
             ctx["unlimited"] = bool(parsed_min_p and not parsed_max_p)
+        elif new_locs and not any(w in q_low for w in ("งบเดิม", "งบเท่าเดิม", "ราคานี้", "งบนี้", "งบเท่านี้")):
+            ctx["min_p"] = None
+            ctx["max_p"] = None
+            ctx["unlimited"] = False
 
     ctx["updated_at"] = time.time()
 
