@@ -1897,6 +1897,36 @@ def search_properties(query, user_id=None):
     ctx["v2_selected_province"] = ""
     ctx["v2_ambiguous_provinces"] = []
 
+    def _v3_resolve_ref_coords(z_name, d_name, p_name):
+        _geo_q = " ".join(x for x in (z_name, d_name, p_name) if x)
+        if not _geo_q:
+            return None
+        for _zk, (_zp, _zd, _zlat, _zlng) in _THAI_SPECIAL_ZONE_COORDS.items():
+            if _zk in _geo_q:
+                return (_zlat, _zlng)
+        if _THAI_GEO.get("districts"):
+            _td = d_name or ""
+            _tp = p_name or ""
+            for _drow in _THAI_GEO["districts"]:
+                if _td and _drow.get("d") == _td and (not _tp or _drow.get("p") == _tp):
+                    return (float(_drow["lat"]), float(_drow["lng"]))
+        return None
+
+    def _v3_item_coords(item_dict):
+        if not item_dict:
+            return None
+        try:
+            if item_dict.get("lat") and item_dict.get("lng"):
+                return (float(item_dict["lat"]), float(item_dict["lng"]))
+        except (TypeError, ValueError):
+            pass
+        _idist = str(item_dict.get("district_th") or "").strip()
+        _iprov = str(item_dict.get("province_th") or "").strip()
+        for _drow in _THAI_GEO.get("districts", []):
+            if _idist and _drow.get("d") == _idist and (not _iprov or _drow.get("p") == _iprov):
+                return (float(_drow["lat"]), float(_drow["lng"]))
+        return None
+
     # V3 Hybrid NLU Router + Bitmask + Geo Distance (when enabled via USE_V3_HYBRID_ROUTER=1)
     if _v3_eligible:
         _v3_route = _v3_pre_route
@@ -1911,36 +1941,7 @@ def search_properties(query, user_id=None):
             if _v3_sf is not None:
                 _v3_prev = V2_SESSIONS.get(uid)
                 _v3_merged = _v3_merge_session(_v3_sf, _v3_prev.filters if _v3_prev else None)
-                _v3_ref_coords = None
-                if _v3_merged.sort_by_distance:
-                    _geo_q = " ".join(x for x in (_v3_merged.zone, _v3_merged.district, _v3_merged.province) if x)
-                    if _geo_q:
-                        for _zk, (_zp, _zd, _zlat, _zlng) in _THAI_SPECIAL_ZONE_COORDS.items():
-                            if _zk in _geo_q:
-                                _v3_ref_coords = (_zlat, _zlng)
-                                break
-                        if _v3_ref_coords is None and _THAI_GEO.get("districts"):
-                            _td = _v3_merged.district or ""
-                            _tp = _v3_merged.province or ""
-                            for _drow in _THAI_GEO["districts"]:
-                                if (_td and _drow.get("d") == _td and (not _tp or _drow.get("p") == _tp)):
-                                    _v3_ref_coords = (float(_drow["lat"]), float(_drow["lng"]))
-                                    break
-
-                def _v3_item_coords(item_dict):
-                    if not item_dict:
-                        return None
-                    try:
-                        if item_dict.get("lat") and item_dict.get("lng"):
-                            return (float(item_dict["lat"]), float(item_dict["lng"]))
-                    except (TypeError, ValueError):
-                        pass
-                    _idist = str(item_dict.get("district_th") or "").strip()
-                    _iprov = str(item_dict.get("province_th") or "").strip()
-                    for _drow in _THAI_GEO.get("districts", []):
-                        if _idist and _drow.get("d") == _idist and (not _iprov or _drow.get("p") == _iprov):
-                            return (float(_drow["lat"]), float(_drow["lng"]))
-                    return None
+                _v3_ref_coords = _v3_resolve_ref_coords(_v3_merged.zone, _v3_merged.district, _v3_merged.province) if (_v3_merged.sort_by_distance or _v3_merged.zone) else None
 
                 _v3_res = V2_ENGINE.search_v3(
                     province=_v3_merged.province,
@@ -1998,6 +1999,9 @@ def search_properties(query, user_id=None):
                     ctx["v2_fallback_note"] = _v3_res.fallback_note
                     ctx["v2_selected_province"] = _v3_res.selected_province
                     ctx["v2_ambiguous_provinces"] = list(_v3_res.ambiguous_provinces)
+                    if _v3_res.selected_province:
+                        ctx["provinces"] = [_v3_res.selected_province]
+                    ctx["locs"] = [_v3_res.selected_district] if _v3_res.selected_district else []
                     ctx["quick_reply_items"] = _v2_build_quick_replies(_v3_sess, len(_slice_ids))
                     if user_id:
                         USER_LAST_SEARCH_QUERY[user_id] = query
@@ -2069,18 +2073,32 @@ def search_properties(query, user_id=None):
 
         if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks:
             _use_v3_bkk_fb = _v2_zone in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
-            _v2_fn = V2_ENGINE.search_v3 if _use_v3_bkk_fb else V2_ENGINE.search
-            _v2_res = _v2_fn(
-                province=_v2_prov or None,
-                district=_v2_dist or None,
-                zone=_v2_zone or None,
-                norm_types=_v2_norm_types or None,
-                sub_type=_v2_sub_type or None,
-                min_p=eff_min_p,
-                max_p=eff_max_p,
-                banks=eff_banks or None,
-                unlimited=eff_unlimited,
-            )
+            if _use_v3_bkk_fb:
+                _v2_res = V2_ENGINE.search_v3(
+                    province=_v2_prov or None,
+                    district=_v2_dist or None,
+                    zone=_v2_zone or None,
+                    norm_types=_v2_norm_types or None,
+                    sub_type=_v2_sub_type or None,
+                    min_p=eff_min_p,
+                    max_p=eff_max_p,
+                    banks=eff_banks or None,
+                    unlimited=eff_unlimited,
+                    ref_coords=_v3_resolve_ref_coords(_v2_zone, _v2_dist, _v2_prov),
+                    item_coords_fn=_v3_item_coords,
+                )
+            else:
+                _v2_res = V2_ENGINE.search(
+                    province=_v2_prov or None,
+                    district=_v2_dist or None,
+                    zone=_v2_zone or None,
+                    norm_types=_v2_norm_types or None,
+                    sub_type=_v2_sub_type or None,
+                    min_p=eff_min_p,
+                    max_p=eff_max_p,
+                    banks=eff_banks or None,
+                    unlimited=eff_unlimited,
+                )
             if _v2_res.ids:
                 _v2_filters = {
                     "province": _v2_res.selected_province or _v2_prov or None,
