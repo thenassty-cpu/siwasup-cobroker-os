@@ -1337,6 +1337,16 @@
             closeDrawer();
             if (typeof window.openPropertyDetailModal === 'function') {
               window.openPropertyDetailModal(propId);
+              const detailEl = document.getElementById('property-detail-modal');
+              if (detailEl && typeof MutationObserver !== 'undefined') {
+                const obs = new MutationObserver(() => {
+                  if (detailEl.classList.contains('hidden')) {
+                    obs.disconnect();
+                    openDrawer();
+                  }
+                });
+                obs.observe(detailEl, { attributes: true, attributeFilter: ['class'] });
+              }
             }
             break;
           case 'transfer-to-bundle':
