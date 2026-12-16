@@ -812,7 +812,8 @@ def _build_prefiltered_catalog_url(ctx: dict, agent_ref: str = "SW001", fallback
     if sub_kws:
         q_parts.append(sub_kws[0])
     if locs:
-        q_parts.append(locs[0])
+        thai_loc = next((str(x) for x in locs if re.search(r'[ก-๙]', str(x))), str(locs[0]))
+        q_parts.append(thai_loc)
     if q_parts:
         params["q"] = " ".join(q_parts)
     if max_p:

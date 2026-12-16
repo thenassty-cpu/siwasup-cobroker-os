@@ -3745,6 +3745,7 @@
         // Budget Filter
         if (budget !== 'all') {
           const priceNum = parsePriceNumber(p.price);
+          if (budget.startsWith('max_') && priceNum > parseInt(budget.slice(4), 10)) return false;
           if (budget === 'under2m' && priceNum > 2000000) return false;
           if (budget === '2to3.5m' && (priceNum < 2000000 || priceNum > 3500000)) return false;
           if (budget === '3.5to5m' && (priceNum < 3500000 || priceNum > 5000000)) return false;
@@ -8937,9 +8938,16 @@
             if (/^\d+$/.test(String(urlBudget).trim())) {
               const bNum = parseInt(urlBudget, 10);
               if (bNum <= 2000000) mappedBudget = 'under2m';
-              else if (bNum <= 3500000) mappedBudget = '2to3.5m';
-              else if (bNum <= 5000000) mappedBudget = '3.5to5m';
-              else mappedBudget = 'above5m';
+              else {
+                mappedBudget = 'max_' + bNum;
+                if (!Array.from(bEl.options).some(o => o.value === mappedBudget)) {
+                  const opt = document.createElement('option');
+                  opt.value = mappedBudget;
+                  const millions = (bNum / 1000000).toFixed(bNum % 1000000 === 0 ? 0 : 1);
+                  opt.textContent = `ไม่เกิน ${millions} ล้าน`;
+                  bEl.appendChild(opt);
+                }
+              }
             }
             if (Array.from(bEl.options).some(o => o.value === mappedBudget)) {
               bEl.value = mappedBudget;
