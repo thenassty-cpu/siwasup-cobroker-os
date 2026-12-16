@@ -377,6 +377,17 @@ def _enforce_bkk_road_guard(raw_text: str, sf: Optional[SearchFilter]) -> Option
         sf.province = "กรุงเทพมหานคร"
         sf.district = None
         sf.zone = road_name if road_name == "เพชรบุรีตัดใหม่" else f"ถนน{road_name}"
+    raw_low = (raw_text or "").lower()
+    _corner_kws = ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม")
+    if any(w in raw_low for w in _corner_kws):
+        if "CORNER_UNIT" not in sf.features:
+            sf.features.append("CORNER_UNIT")
+        sf.extra_keywords = [kw for kw in sf.extra_keywords if kw not in _corner_kws]
+    _flood_kws = ("น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง")
+    if any(w in raw_low for w in _flood_kws):
+        if "NO_FLOOD" not in sf.features:
+            sf.features.append("NO_FLOOD")
+        sf.extra_keywords = [kw for kw in sf.extra_keywords if kw not in _flood_kws]
     return sf
 
 
