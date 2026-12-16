@@ -2446,11 +2446,30 @@ def search_properties(query, user_id=None):
         if V2_SESSIONS is not None and V2_ENGINE is not None and len(results) > len(out_list):
             _v1_ids = [str(r.get("c")) for r in results if r.get("c") and V2_ENGINE.get_active(str(r.get("c")))]
             if _v1_ids:
+                _v1_zone = next((str(l) for l in eff_locs if str(l) in _V2_ZONE_ALIAS or str(l).lower() in _V2_ZONE_ALIAS), None)
+                _v1_prov = (
+                    "กรุงเทพมหานคร" if (eff_provinces and "กรุงเทพ" in eff_provinces[0])
+                    else (eff_provinces[0] if eff_provinces else None)
+                )
+                _v1_dist = None if _v1_zone else (str(eff_locs[0]) if eff_locs else None)
+                _v1_type_map = {"SDH": "บ้านเดี่ยว", "DUPLEX": "บ้านแฝด", "TH": "ทาวน์โฮม", "CD": "คอนโด", "LAND": "ที่ดิน", "COMM": "อาคารพาณิชย์"}
+                _v1_norm_types = [_v1_type_map[t] for t in eff_types if t in _v1_type_map]
+                _v1_filters = {
+                    "province": _v1_prov,
+                    "district": _v1_dist,
+                    "zone": _v1_zone,
+                    "norm_types": _v1_norm_types or None,
+                    "min_p": eff_min_p,
+                    "max_p": eff_max_p,
+                    "banks": eff_banks or None,
+                    "unlimited": eff_unlimited,
+                }
                 _v1_sess = V2_SESSIONS.create(
                     uid,
                     query,
                     _v1_ids,
                     page_size=target_count,
+                    filters=_v1_filters,
                     bank_counts=_bank_counts,
                 )
                 _v1_sess.cursor = len(out_list)
