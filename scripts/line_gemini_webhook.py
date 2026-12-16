@@ -1556,10 +1556,13 @@ def search_properties(query, user_id=None):
                 u_ctx["sub_kws"] = [detected_brand_label] if detected_brand_label else []
                 u_ctx["locs"] = list(proj_loc_terms) if proj_loc_terms else []
                 u_ctx["max_p"] = None
+                from collections import Counter as _ProjCounter
+                u_ctx["last_total_matched"] = len(matched_siwa)
+                u_ctx["last_bank_counts"] = dict(_ProjCounter(str(sp.get("bank_source") or "Siwasup") for _, _, sp in matched_siwa).most_common())
                 u_ctx["updated_at"] = time.time()
                 u_ctx.pop("missing_project_name", None)
             return out, "PROJECT_NAME_MATCH"
-        elif user_id and detected_brand_label and not proj_loc_terms:
+        elif user_id and detected_brand_label:
             u_ctx = USER_SEARCH_CONTEXT.setdefault(user_id, {
                 "types": [], "sub_kws": [], "locs": [], "max_p": None, "unlimited": False, "updated_at": time.time()
             })
@@ -2150,9 +2153,10 @@ def search_properties(query, user_id=None):
             _v2_features.append("CORNER_UNIT")
         if any(w in q_low for w in ("น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง")) and "NO_FLOOD" not in _v2_features:
             _v2_features.append("NO_FLOOD")
-        if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks or _v2_features:
+        _v2_extra_kws = [detected_brand_label] if detected_brand_label else []
+        if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks or _v2_features or _v2_extra_kws:
             _use_v3_bkk_fb = _v2_zone in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
-            if _use_v3_bkk_fb or _v2_features:
+            if _use_v3_bkk_fb or _v2_features or _v2_extra_kws:
                 _v2_res = V2_ENGINE.search_v3(
                     province=_v2_prov or None,
                     district=_v2_dist or None,
@@ -2164,6 +2168,7 @@ def search_properties(query, user_id=None):
                     banks=eff_banks or None,
                     unlimited=eff_unlimited,
                     features=_v2_features or None,
+                    extra_keywords=_v2_extra_kws or None,
                     ref_coords=_v3_resolve_ref_coords(_v2_zone, _v2_dist, _v2_prov),
                     item_coords_fn=_v3_item_coords,
                 )
