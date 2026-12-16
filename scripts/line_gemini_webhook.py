@@ -1717,11 +1717,12 @@ def search_properties(query, user_id=None):
     geo_terms = search_properties._geo_terms
     all_candidates = search_properties._all_candidates
 
-    # Direct match against known district/province names (len >= 4 avoids short false positives)
-    # Skip terms that are already a substring of a longer LOC_MAP key (e.g. 'โชคชัย' when 'โชคชัย 4' already matched)
-    for gk, gval in geo_terms.items():
+    # Direct match against known district/province names (longest first, avoid partial prefix collisions like 'บ้านบัว' inside 'บ้านบัวทอง')
+    for gk, gval in sorted(geo_terms.items(), key=lambda kv: len(kv[0]), reverse=True):
         if gk in q_low and gval not in new_locs:
-            if any(gk in mk.lower() for mk in matched_loc_keys):
+            if any(gk in mk.lower() for mk in matched_loc_keys) or any(gk in str(nl).lower() for nl in new_locs):
+                continue
+            if re.search(rf'{re.escape(gk)}[ก-๙]', q_low):
                 continue
             new_locs.append(gval)
 
@@ -9584,14 +9585,18 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                 else:
                                                     _v2_s_all = V2_SESSIONS.get(uid) if (USE_V2_SEARCH_ENGINE and V2_SESSIONS is not None and uid) else None
                                                     _v2_all_ids = getattr(_v2_s_all, "matched_ids", None) or []
-                                                    if _v2_all_ids and 0 < len(_v2_all_ids) <= 30:
+                                                    if _v2_all_ids and 0 < len(_v2_all_ids) <= 50:
                                                         from urllib.parse import urlencode as _urlencode
                                                         _exact_masked = [_mask_client_prop_code(str(_x)) for _x in _v2_all_ids]
-                                                        prefiltered_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
+                                                        _cand_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
                                                             "view": "client",
                                                             "ref": req_agent_ref or "SW000",
                                                             "ids": ",".join(x for x in _exact_masked if x)
                                                         })
+                                                        if len(_cand_url) <= 950:
+                                                            prefiltered_url = _cand_url
+                                                        else:
+                                                            prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
                                                     else:
                                                         prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
                                                 _msg_qr_src = USER_SEARCH_CONTEXT.get(uid, {}).get("quick_reply_items") if uid else None
