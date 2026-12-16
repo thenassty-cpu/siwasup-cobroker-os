@@ -588,6 +588,11 @@
 
       exportShortlistUrl(baseUrl = window.location.href) {
         const url = new URL(baseUrl);
+        ['id', 'property', 'prop', 'src', 'q', 'cat', 'type', 'budget', 'province', 'ids'].forEach((k) => {
+          url.searchParams.delete(k);
+        });
+        url.hash = '';
+        url.searchParams.set('view', 'client');
         const encoded = this.queryEnrichedItems({ excludeSold: true })
           .map(item => `${item.id}.${item.rating}`)
           .join(',');
