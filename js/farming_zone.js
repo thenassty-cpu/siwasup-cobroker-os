@@ -302,7 +302,7 @@
 
     const overlay = document.createElement('div');
     overlay.id = 'farming-zone-modal';
-    overlay.className = 'fixed inset-0 z-[120] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4';
+    overlay.className = 'fixed inset-0 z-[10050] bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4';
 
     const card = document.createElement('div');
     card.className = 'bg-white w-full max-w-xl rounded-2xl border border-slate-200/80 shadow-xl overflow-hidden flex flex-col max-h-[88vh]';
