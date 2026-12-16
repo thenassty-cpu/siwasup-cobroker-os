@@ -816,6 +816,8 @@ def _build_prefiltered_catalog_url(ctx: dict, agent_ref: str = "SW001", fallback
         q_parts.append(thai_loc)
     if q_parts:
         params["q"] = " ".join(q_parts)
+    elif (ctx or {}).get("provinces"):
+        params["province"] = str(ctx["provinces"][0])
     if max_p:
         params["budget"] = str(int(max_p))
     if fallback_ids and not any(k in params for k in ("cat", "q", "budget")):
@@ -4774,7 +4776,9 @@ def parse_agent_link_input(raw_input: str):
         # Strip trailing polite particles glued to numbers/names like "5ที", "5หน่อย", "5ครับ"
         raw_name = re.sub(r'(?:ที|หน่อย|ด้วย|ครับ|ค่ะ|นะ)$', '', raw_name).strip() or m_khun.group(1)
         prefix_note = s[:m_khun.start()].strip()
-        return (raw_name[:25], prefix_note[:60], "")
+        suffix_note = s[m_khun.end():].strip()
+        combined_note = " ".join(x for x in (prefix_note, suffix_note) if x).strip()
+        return (raw_name[:25], combined_note[:60], "")
     tokens = s.split()
     if not tokens:
         return ("", "", "")
@@ -4887,7 +4891,7 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
     """Detect requests for an agent's client catalog link (e.g. 'ส่งลิงก์บ้านของตัวแทน 001 มาให้ที')."""
     t = str(text_raw or "").strip()
     tl = t.lower()
-    if not any(w in tl for w in ("ลิงก์", "ลิงค์", "ลิ้งก์", "ลิ้ง", "link", "แคตตาล็อก", "แค็ตตาล็อก", "แคตตาลอก", "catalog")):
+    if not any(w in tl for w in ("ลิงก์", "ลิงค์", "ลิ้งก์", "ลิ้ง", "link", "แคตตาล็อก", "แค็ตตาล็อก", "แคตตาลอก", "catalog", "รหัสของฉัน", "รหัสส่วนตัว", "รหัสเซล", "รหัสตัวแทน", "รหัสเอเจน")):
         return None
     if any(w in tl for w in ("สมัคร", "ลงทะเบียน", "นามบัตร", "login", "เข้าสู่ระบบ")):
         return None
@@ -4905,7 +4909,8 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
             "ลิงก์ขายบ้าน", "ลิงค์ขายบ้าน", "ลิงก์ของฉัน", "ลิงค์ของฉัน", "ลิงก์ส่วนตัว", "ลิงค์ส่วนตัว",
             "แคตตาล็อกของฉัน", "แคตตาล็อกส่วนตัว", "แค็ตตาล็อกของฉัน", "ขอแคตตาล็อก", "ขอแค็ตตาล็อก",
             "แคตตาล็อกของเซลล์", "แค็ตตาล็อกของเซลล์", "แคตตาล็อกของตัวแทน",
-            "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงค์สาธารณะ", "ลิงก์กลุ่ม", "ลิงค์กลุ่ม", "ทุกโซน"
+            "แปะกลุ่ม", "กลุ่มสาธารณะ", "โพสต์กลุ่ม", "ลิงก์สาธารณะ", "ลิงค์สาธารณะ", "ลิงก์กลุ่ม", "ลิงค์กลุ่ม", "ทุกโซน",
+            "รหัสของฉัน", "รหัสส่วนตัว", "รหัสเซลของฉัน", "รหัสเซลล์ของฉัน", "รหัสตัวแทนของฉัน"
         )
     )
     _staff_ref_map = (
@@ -9226,7 +9231,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 is_agent_user = bool(matched_member and is_real_agent_member(matched_member))
                                 text_clean = text.strip().lower()
                                 text_raw = text.strip()
-                                m_link = re.match(r'^(?:ช่วย|รบกวน)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้งค์|ลิ้ง|ลิง|link)(?:\s+|(?=คุณ))(.+)$', text_raw, re.IGNORECASE)
+                                m_link = re.match(r'^(?:ช่วย|รบกวน)?\s*(?:สร้าง|ขอ(?:เป็น)?|ส่ง)?(?:ลิงก์|ลิงค์|ลิ้งก์|ลิ้ง|ลิง|link|รหัส(?:เซล(?:ล์?)?|ตัวแทน|เอเจนต์?)?(?:ของฉัน|ส่วนตัว)|รหัส(?:ของฉัน|ส่วนตัว))(?:\s+|(?=คุณ|ให้))(.+)$', text_raw, re.IGNORECASE)
                                 m_check = re.match(r'^(?:เช็ก|เช็ค|ตรวจ)ลูกค้า(?:\s+(.+))?$|^(?:เช็ก|เช็ค|ตรวจ)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 m_merge = re.match(r'^(?:รวม|merge)\s+(v-[a-z0-9]+)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
                                 m_unmerge = re.match(r'^(?:แยก|ยกเลิกรวม|unmerge)\s+(v-[a-z0-9]+)$', text_raw, re.IGNORECASE)
