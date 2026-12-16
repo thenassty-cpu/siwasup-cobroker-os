@@ -3756,7 +3756,7 @@
         if (query) {
           const wl = isWhiteLabelMode();
           const searchableBank = wl ? '' : (p.bank_source || '');
-          const searchableKw = wl ? '' : (p.search_keywords || '');
+          const searchableKw = wl ? sanitizeForClientMode(p.search_keywords || '', true) : (p.search_keywords || '');
           const searchableId = wl ? maskClientPropCode(p.id || '') : (p.id || '');
           const searchableCode = wl ? '' : (p.code || '');
           const text = (getDisplayTitle(p) + ' ' + getDisplayDesc(p) + ' ' + (p.location || '') + ' ' + (p.subdistrict_th || '') + ' ' + (p.district_th || '') + ' ' + (p.province_th || '') + ' ' + searchableKw + ' ' + (p.price || '') + ' ' + (p.category || '') + ' ' + searchableBank + ' ' + searchableId + ' ' + searchableCode).toLowerCase();

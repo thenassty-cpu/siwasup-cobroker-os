@@ -67,6 +67,9 @@ ZONE_ALIAS: Dict[str, Tuple[str, List[str]]] = {
     "ปิ่นเกล้า": ("กรุงเทพมหานคร", ["บางกอกน้อย", "บางพลัด", "ตลิ่งชัน"]),
     "จรัญ": ("กรุงเทพมหานคร", ["บางพลัด", "บางกอกน้อย"]),
     "จรัญสนิทวงศ์": ("กรุงเทพมหานคร", ["บางพลัด", "บางกอกน้อย"]),
+    "ท่าพระ": ("กรุงเทพมหานคร", ["บางกอกใหญ่", "ภาษีเจริญ", "ธนบุรี"]),
+    "บางกรวย-ไทรน้อย": ("นนทบุรี", ["บางกรวย", "บางบัวทอง", "ไทรน้อย"]),
+    "บางกรวย ไทรน้อย": ("นนทบุรี", ["บางกรวย", "บางบัวทอง", "ไทรน้อย"]),
     "ทองหล่อ": ("กรุงเทพมหานคร", ["วัฒนา"]),
     "เอกมัย": ("กรุงเทพมหานคร", ["วัฒนา"]),
     "อารีย์": ("กรุงเทพมหานคร", ["พญาไท"]),
@@ -609,16 +612,15 @@ class PropertyEngine:
         province: Optional[str],
         district: Optional[str],
     ) -> Tuple[str, List[str], str]:
+        prov = clean_geo(province)
         if raw_zone:
             key = raw_zone.strip()
             key_low = key.lower()
-            if key in ZONE_ALIAS:
-                p, dists = ZONE_ALIAS[key]
-                return p, list(dists), key_low
-            if key_low in ZONE_ALIAS:
-                p, dists = ZONE_ALIAS[key_low]
-                return p, list(dists), key_low
-        prov = clean_geo(province)
+            alias_hit = ZONE_ALIAS.get(key) or ZONE_ALIAS.get(key_low)
+            if alias_hit:
+                p, dists = alias_hit
+                if not prov or prov == p:
+                    return p, list(dists), key_low
         dists = [clean_geo(district)] if district else []
         return prov, dists, (raw_zone.strip().lower() if raw_zone else "")
 

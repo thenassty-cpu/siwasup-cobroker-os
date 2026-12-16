@@ -178,6 +178,7 @@ _THAI_SPECIAL_ZONE_COORDS = {
     "แบริ่ง": ("สมุทรปราการ", "เมืองสมุทรปราการ", 13.6611, 100.6019),
     "ศิริราช": ("กรุงเทพมหานคร", "บางกอกน้อย", 13.7592, 100.4856),
     "ปิ่นเกล้า": ("กรุงเทพมหานคร", "บางพลัด", 13.7764, 100.4783),
+    "ท่าพระ": ("กรุงเทพมหานคร", "บางกอกใหญ่", 13.7297, 100.4744),
     "พัทยา": ("ชลบุรี", "บางละมุง", 12.9236, 100.8825),
     "หัวหิน": ("ประจวบคีรีขันธ์", "หัวหิน", 12.5684, 99.9577),
     "หาดใหญ่": ("สงขลา", "หาดใหญ่", 7.0086, 100.4747),
@@ -257,14 +258,19 @@ def _extract_thai_geo(text: str) -> dict | None:
     if not text or not _THAI_GEO.get("subdistricts"):
         return None
     raw_text = str(text)
-    has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', raw_text))
-    clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', raw_text)
+    # Collapse single-corridor road names (e.g. ถ.บางกรวย-ไทรน้อย, ภัสสร บางกรวย ไทรน้อย)
+    # before stripping geo prefixes, so 'อ.บางกรวย อ.ไทรน้อย' still triggers conflict.
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางกรวย\s*(?:[-–]|\s)+\s*ไทรน้อย', ' บางกรวย ', raw_text)
+    has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', normalized_raw))
+    clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', normalized_raw)
     clean = re.sub(r'(?:อาคารพาณิชย์|อาคารพาณิช|พาณิชย์|พาณิช|ทาวน์โฮม|ทาวน์เฮ้าส์|บ้านเดี่ยว|บ้านแฝด|คอนโดมิเนียม|คอนโด|โชว์รูม|อพาร์ทเม้นท์|สำนักงาน|โฮมออฟฟิศ|โรงงาน|โกดัง|ที่ดิน)', ' ', clean)
     clean = re.sub(r'\s+', ' ', clean).strip()
 
     # Check special famous zones first
     for zk, (zp, zd, zlat, zlng) in _THAI_SPECIAL_ZONE_COORDS.items():
         if zk in clean:
+            if zk == "ท่าพระ" and any(kw in clean for kw in ("ขอนแก่น", "เมืองขอนแก่น")):
+                continue
             return {"province": zp, "district": zd, "subdistrict": "", "lat": zlat, "lng": zlng, "ambiguous": []}
 
     matched_prov = ""
@@ -347,8 +353,11 @@ def _detect_conflicting_zones(text: str, threshold_km: float = 20.0) -> list[str
     if not text or not _THAI_GEO.get("districts"):
         return []
     raw_text = str(text)
-    has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', raw_text))
-    clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', raw_text)
+    # Collapse single-corridor road names (e.g. ถ.บางกรวย-ไทรน้อย, ภัสสร บางกรวย ไทรน้อย)
+    # before stripping geo prefixes, so 'อ.บางกรวย อ.ไทรน้อย' still triggers conflict.
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางกรวย\s*(?:[-–]|\s)+\s*ไทรน้อย', ' บางกรวย ', raw_text)
+    has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', normalized_raw))
+    clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', normalized_raw)
     clean = re.sub(r'(?:อาคารพาณิชย์|อาคารพาณิช|พาณิชย์|พาณิช|ทาวน์โฮม|ทาวน์เฮ้าส์|บ้านเดี่ยว|บ้านแฝด|คอนโดมิเนียม|คอนโด|โชว์รูม|อพาร์ทเม้นท์|สำนักงาน|โฮมออฟฟิศ|โรงงาน|โกดัง|ที่ดิน)', ' ', clean)
     clean = re.sub(r'\s+', ' ', clean).strip()
 
@@ -357,6 +366,8 @@ def _detect_conflicting_zones(text: str, threshold_km: float = 20.0) -> list[str
 
     for zk, (zp, zd, zlat, zlng) in sorted(_THAI_SPECIAL_ZONE_COORDS.items(), key=lambda x: len(x[0]), reverse=True):
         if zk in rem:
+            if zk == "ท่าพระ" and any(kw in clean for kw in ("ขอนแก่น", "เมืองขอนแก่น")):
+                continue
             hits.append((zk, zlat, zlng))
             rem = rem.replace(zk, " ", 1)
 
@@ -658,6 +669,7 @@ LOC_MAP = {
     "พรานนก": ["Bangkok Noi", "Bang Phlat", "Taling Chan", "บางกอกน้อย", "บางพลัด", "ตลิ่งชัน"],
     "บางกอกน้อย": ["Bangkok Noi", "Bang Phlat", "Taling Chan", "บางกอกน้อย", "บางพลัด", "ตลิ่งชัน"],
     "บางกอกใหญ่": ["Bangkok Yai", "Thon Buri", "บางกอกใหญ่", "ธนบุรี"],
+    "ท่าพระ": ["Bangkok Yai", "Phasi Charoen", "Thon Buri", "บางกอกใหญ่", "ภาษีเจริญ", "ธนบุรี", "ท่าพระ"],
     "บางขุนนนท์": ["Bangkok Noi", "Taling Chan", "Bang Phlat", "บางกอกน้อย", "ตลิ่งชัน", "บางพลัด"],
     "ไฟฉาย": ["Bangkok Noi", "Taling Chan", "บางกอกน้อย", "ตลิ่งชัน"],
     "จรัญ": ["Bang Phlat", "Bangkok Noi", "บางพลัด", "บางกอกน้อย"],
@@ -716,9 +728,21 @@ LOC_MAP = {
     "ประชาอุทิศ": ["Thung Khu", "Rat Burana", "ประชาอุทิศ"],
 
     # โซนปริมณฑล & นนทบุรี & ปทุมธานี & สมุทรปราการ
+    "เมืองนนทบุรี": ["Mueang Nonthaburi", "เมืองนนทบุรี"],
+    "อ.เมืองนนทบุรี": ["Mueang Nonthaburi", "เมืองนนทบุรี"],
+    "อำเภอเมืองนนทบุรี": ["Mueang Nonthaburi", "เมืองนนทบุรี"],
+    "เมืองปทุมธานี": ["Mueang Pathum Thani", "เมืองปทุมธานี"],
+    "เมืองสมุทรปราการ": ["Mueang Samut Prakan", "เมืองสมุทรปราการ"],
+    "เมืองสมุทรสาคร": ["Mueang Samut Sakhon", "เมืองสมุทรสาคร"],
+    "เมืองนครปฐม": ["Mueang Nakhon Pathom", "เมืองนครปฐม"],
+    "เมืองเชียงใหม่": ["Mueang Chiang Mai", "เมืองเชียงใหม่"],
+    "เมืองชลบุรี": ["Mueang Chon Buri", "เมืองชลบุรี"],
+    "เมืองขอนแก่น": ["Mueang Khon Kaen", "เมืองขอนแก่น"],
     "นนทบุรี": ["Nonthaburi", "Mueang Nonthaburi", "Bang Kruai", "Bang Yai", "Pak Kret", "นนทบุรี"],
     "บางใหญ่": ["Bang Yai", "บางใหญ่"],
     "บางกรวย": ["Bang Kruai", "บางกรวย"],
+    "บางกรวย-ไทรน้อย": ["Bang Kruai", "Bang Bua Thong", "Sai Noi", "บางกรวย", "บางบัวทอง", "ไทรน้อย"],
+    "บางกรวย ไทรน้อย": ["Bang Kruai", "Bang Bua Thong", "Sai Noi", "บางกรวย", "บางบัวทอง", "ไทรน้อย"],
     "บางบัวทอง": ["Bang Bua Thong", "บางบัวทอง"],
     "ปากเกร็ด": ["Pak Kret", "ปากเกร็ด"],
     "เมืองทอง": ["Pak Kret", "ปากเกร็ด", "เมืองทอง"],
@@ -1769,7 +1793,14 @@ def search_properties(query, user_id=None):
 
     # Fallback fuzzy check on standalone Thai/Eng tokens if still no location matched
     if not new_locs:
-        tokens_chk = [t for t in re.findall(r'[ก-๙a-zA-Z]{4,24}', query) if t not in ("อยากได้", "ต้องการ", "แนะนำ", "มัดรวม", "ส่งมา", "บ้านเดี่ยว", "ทาวน์โฮม", "ทาวน์เฮ้าส์", "คอนโด", "ที่ดิน", "ราคา", "ไม่เกิน")]
+        _fuzzy_geo_stop = {
+            "อยากได้", "ต้องการ", "แนะนำ", "มัดรวม", "ส่งมา", "บ้าน", "บ้านเดี่ยว", "บ้านแฝด",
+            "ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "คอนโด", "คอนโดมิเนียม", "ที่ดิน",
+            "อาคารพาณิชย์", "สำนักงาน", "โกดัง", "โรงงาน", "ราคา", "ไม่เกิน",
+            "หลังมุม", "หัวมุม", "บ้านหลังมุม", "บ้านหัวมุม", "แปลงมุม", "ห้องมุม", "บ้านมุม",
+            "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "รีโนเวท", "พร้อมอยู่",
+        }
+        tokens_chk = [t for t in re.findall(r'[ก-๙a-zA-Z]{4,24}', query) if t not in _fuzzy_geo_stop]
         for tok in tokens_chk[:6]:
             close = difflib.get_close_matches(tok, all_candidates, n=1, cutoff=0.80)
             for c_hit in close:
@@ -1870,7 +1901,7 @@ def search_properties(query, user_id=None):
     has_price = bool(parsed_min_p or parsed_max_p) or bool(ctx.get("unlimited", False))
     has_bank = bool(new_banks)
 
-    _want_special_features = any(w in q_low for w in ("หัวมุม", "หลังมุม", "มุม", "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "วัดเสด็จ"))
+    _want_special_features = any(w in q_low for w in ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม", "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "วัดเสด็จ"))
     _v3_eligible = (
         USE_V3_HYBRID_ROUTER
         and USE_V2_SEARCH_ENGINE
@@ -1922,6 +1953,8 @@ def search_properties(query, user_id=None):
             return None
         for _zk, (_zp, _zd, _zlat, _zlng) in _THAI_SPECIAL_ZONE_COORDS.items():
             if _zk in _geo_q:
+                if _zk == "ท่าพระ" and (p_name == "ขอนแก่น" or "ขอนแก่น" in _geo_q):
+                    continue
                 return (_zlat, _zlng)
         if _THAI_GEO.get("districts"):
             _td = d_name or ""
@@ -2051,7 +2084,7 @@ def search_properties(query, user_id=None):
                     return out_v3, "V3_HYBRID_MATCH"
 
     # V2 SQLite :memory: Search Engine (when enabled via USE_V2_SEARCH_ENGINE=1)
-    if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and (USE_V3_HYBRID_ROUTER or not _want_special_features):
+    if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None:
         _v2_type_map = {
             "SDH": "บ้านเดี่ยว",
             "DUPLEX": "บ้านแฝด",
@@ -2074,7 +2107,7 @@ def search_properties(query, user_id=None):
         _explicit_prov_in_q = any(
             p in q_low for p in (
                 "กรุงเทพ", "กทม", "นนทบุรี", "ปทุมธานี", "สมุทรปราการ", "สมุทรสาคร",
-                "นครปฐม", "เชียงใหม่", "ชลบุรี", "สงขลา", "สุราษฎร์", "นครราชสีมา", "โคราช",
+                "นครปฐม", "เชียงใหม่", "ชลบุรี", "สงขลา", "สุราษฎร์", "นครราชสีมา", "โคราช", "ขอนแก่น",
             )
         )
         for _bkk_road in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร"):
@@ -2087,26 +2120,39 @@ def search_properties(query, user_id=None):
                 if _mk in _V2_ZONE_ALIAS or _mk in _V2_REGION_PROVINCES:
                     _v2_zone = _mk
                     break
+        _v2_prev_features = []
         if not _v2_zone and matched_loc_keys:
             _mk0 = matched_loc_keys[0]
             if _mk0 in V2_ENGINE.province_districts or _mk0 == "กรุงเทพ":
                 _v2_prov = _mk0
             else:
                 _v2_dist = _mk0
-        elif not _v2_zone and eff_locs:
-            _v2_dist = eff_locs[0]
-        if _explicit_prov_in_q and eff_provinces and not _v2_prov:
-            _v2_prov = eff_provinces[0]
-        if not (_v2_zone or _v2_dist or _v2_prov):
+        elif not new_locs:
             _v2_prev_s = V2_SESSIONS.get(uid)
             if _v2_prev_s and _v2_prev_s.filters:
                 _v2_zone = str(_v2_prev_s.filters.get("zone") or "")
                 _v2_dist = str(_v2_prev_s.filters.get("district") or "")
                 _v2_prov = str(_v2_prev_s.filters.get("province") or "")
+                _v2_prev_features = list(_v2_prev_s.filters.get("features") or [])
+        if not (_v2_zone or _v2_dist or _v2_prov) and eff_locs:
+            _v2_dist = eff_locs[0]
+        if _explicit_prov_in_q and not _v2_prov:
+            if eff_provinces:
+                _v2_prov = eff_provinces[0]
+            else:
+                for _pn in _THAI_PROV_NAMES:
+                    if _pn in q_low:
+                        _v2_prov = _THAI_PROV_ALIASES.get(_pn, _pn)
+                        break
 
-        if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks:
+        _v2_features = list(_v2_prev_features)
+        if any(w in q_low for w in ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม")) and "CORNER_UNIT" not in _v2_features:
+            _v2_features.append("CORNER_UNIT")
+        if any(w in q_low for w in ("น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง")) and "NO_FLOOD" not in _v2_features:
+            _v2_features.append("NO_FLOOD")
+        if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks or _v2_features:
             _use_v3_bkk_fb = _v2_zone in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
-            if _use_v3_bkk_fb:
+            if _use_v3_bkk_fb or _v2_features:
                 _v2_res = V2_ENGINE.search_v3(
                     province=_v2_prov or None,
                     district=_v2_dist or None,
@@ -2117,6 +2163,7 @@ def search_properties(query, user_id=None):
                     max_p=eff_max_p,
                     banks=eff_banks or None,
                     unlimited=eff_unlimited,
+                    features=_v2_features or None,
                     ref_coords=_v3_resolve_ref_coords(_v2_zone, _v2_dist, _v2_prov),
                     item_coords_fn=_v3_item_coords,
                 )
@@ -2143,6 +2190,7 @@ def search_properties(query, user_id=None):
                     "max_p": eff_max_p,
                     "banks": eff_banks or None,
                     "unlimited": eff_unlimited,
+                    "features": _v2_features or None,
                 }
                 _v2_sess = V2_SESSIONS.create(
                     uid,
