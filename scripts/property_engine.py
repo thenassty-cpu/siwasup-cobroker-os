@@ -115,6 +115,55 @@ ZONE_ALIAS: Dict[str, Tuple[str, List[str]]] = {
     "ถนนกำแพงเพชร": ("กรุงเทพมหานคร", ["จตุจักร", "บางซื่อ"]),
 }
 
+_ISAN_PROVINCES: List[str] = [
+    "นครราชสีมา", "ขอนแก่น", "อุดรธานี", "อุบลราชธานี", "บุรีรัมย์",
+    "สุรินทร์", "ศรีสะเกษ", "ร้อยเอ็ด", "ชัยภูมิ", "สกลนคร",
+    "กาฬสินธุ์", "มหาสารคาม", "นครพนม", "เลย", "ยโสธร",
+    "หนองคาย", "หนองบัวลำภู", "บึงกาฬ", "มุกดาหาร", "อำนาจเจริญ",
+]
+_NORTH_PROVINCES: List[str] = [
+    "เชียงใหม่", "เชียงราย", "ลำปาง", "ลำพูน", "แพร่", "น่าน",
+    "พะเยา", "แม่ฮ่องสอน", "อุตรดิตถ์", "พิษณุโลก", "สุโขทัย",
+    "ตาก", "กำแพงเพชร", "พิจิตร", "เพชรบูรณ์", "นครสวรรค์", "อุทัยธานี",
+]
+_SOUTH_PROVINCES: List[str] = [
+    "สุราษฎร์ธานี", "สงขลา", "ภูเก็ต", "นครศรีธรรมราช", "กระบี่",
+    "พังงา", "ตรัง", "พัทลุง", "ชุมพร", "ระนอง",
+    "สตูล", "ปัตตานี", "ยะลา", "นราธิวาส",
+]
+_EAST_PROVINCES: List[str] = [
+    "ชลบุรี", "ระยอง", "จันทบุรี", "ตราด", "ฉะเชิงเทรา", "ปราจีนบุรี", "สระแก้ว",
+]
+_WEST_PROVINCES: List[str] = [
+    "กาญจนบุรี", "ราชบุรี", "เพชรบุรี", "ประจวบคีรีขันธ์", "สุพรรณบุรี",
+]
+_CENTRAL_PROVINCES: List[str] = [
+    "กรุงเทพมหานคร", "นนทบุรี", "ปทุมธานี", "สมุทรปราการ", "สมุทรสาคร", "นครปฐม",
+    "พระนครศรีอยุธยา", "อ่างทอง", "ลพบุรี", "สิงห์บุรี", "ชัยนาท",
+    "สระบุรี", "นครนายก", "สมุทรสงคราม",
+]
+_METRO_PROVINCES: List[str] = [
+    "นนทบุรี", "ปทุมธานี", "สมุทรปราการ", "สมุทรสาคร", "นครปฐม",
+]
+
+REGION_PROVINCES: Dict[str, List[str]] = {
+    "อีสาน": _ISAN_PROVINCES,
+    "ภาคอีสาน": _ISAN_PROVINCES,
+    "ภาคตะวันออกเฉียงเหนือ": _ISAN_PROVINCES,
+    "ตะวันออกเฉียงเหนือ": _ISAN_PROVINCES,
+    "ภาคเหนือ": _NORTH_PROVINCES,
+    "โซนภาคเหนือ": _NORTH_PROVINCES,
+    "ภาคใต้": _SOUTH_PROVINCES,
+    "โซนภาคใต้": _SOUTH_PROVINCES,
+    "ภาคตะวันออก": _EAST_PROVINCES,
+    "โซนภาคตะวันออก": _EAST_PROVINCES,
+    "ภาคตะวันตก": _WEST_PROVINCES,
+    "โซนภาคตะวันตก": _WEST_PROVINCES,
+    "ภาคกลาง": _CENTRAL_PROVINCES,
+    "โซนภาคกลาง": _CENTRAL_PROVINCES,
+    "ปริมณฑล": _METRO_PROVINCES,
+}
+
 
 # ==============================================================================
 # 2. PRE-COMPILED REGEX & TYPE RULES
@@ -573,6 +622,15 @@ class PropertyEngine:
         dists = [clean_geo(district)] if district else []
         return prov, dists, (raw_zone.strip().lower() if raw_zone else "")
 
+    @staticmethod
+    def resolve_region_provinces(raw_zone: Optional[str], raw_province: Optional[str]) -> Optional[List[str]]:
+        for candidate in (raw_zone, raw_province):
+            if candidate:
+                key = str(candidate).strip()
+                if key in REGION_PROVINCES:
+                    return list(REGION_PROVINCES[key])
+        return None
+
     def _count_by_province(
         self,
         district: str,
@@ -624,9 +682,14 @@ class PropertyEngine:
         target_p: Optional[int] = None,
         unlimited: bool = False,
         limit: int = 500,
+        provinces: Optional[List[str]] = None,
     ) -> List[Tuple[str, str]]:
         where, params = ["1=1"], []
-        if province:
+        if provinces:
+            ph = ",".join("?" for _ in provinces)
+            where.append(f"province IN ({ph})")
+            params.extend(provinces)
+        elif province:
             where.append("province = ?")
             params.append(province)
         if districts:
@@ -685,10 +748,11 @@ class PropertyEngine:
         banks: Optional[List[str]] = None,
         unlimited: bool = False,
     ) -> SearchResult:
-        prov, dists, zone_kw = self.resolve_zone(zone, province, district)
+        reg_provs = self.resolve_region_provinces(zone, province)
+        prov, dists, zone_kw = ("", [], "") if reg_provs else self.resolve_zone(zone, province, district)
         ambiguous_others: List[Tuple[str, int]] = []
 
-        if not prov and len(dists) == 1:
+        if not reg_provs and not prov and len(dists) == 1:
             prov_counts = self._count_by_province(
                 dists[0], norm_types=norm_types, sub_type=sub_type or "", min_p=min_p, max_p=max_p, banks=banks
             )
@@ -701,12 +765,14 @@ class PropertyEngine:
         target_p = ((min_p + max_p) // 2) if (min_p and max_p) else (max_p or 4_000_000)
 
         rows = self._run_sql(
-            prov, dists, norm_types, sub_type or "", min_p, max_p, banks, zone_kw, target_p, unlimited
+            prov, dists, norm_types, sub_type or "", min_p, max_p, banks, zone_kw, target_p, unlimited,
+            provinces=reg_provs,
         )
         # If sub_type search (e.g. โรงแรม) with no explicit budget found 0 priced items, retry including has_price=0 (0.00 บาท)
         if not rows and sub_type and min_p is None and max_p is None:
             rows = self._run_sql(
-                prov, dists, norm_types, sub_type, None, None, banks, zone_kw, target_p, True
+                prov, dists, norm_types, sub_type, None, None, banks, zone_kw, target_p, True,
+                provinces=reg_provs,
             )
         if rows:
             seen_norm = set()
@@ -731,7 +797,8 @@ class PropertyEngine:
         # Controlled Fallback 1: บ้านเดี่ยว -> บ้านแฝด
         if norm_types == ["บ้านเดี่ยว"]:
             fb_rows = self._run_sql(
-                prov, dists, ["บ้านแฝด"], sub_type or "", min_p, max_p, banks, zone_kw, target_p, unlimited
+                prov, dists, ["บ้านแฝด"], sub_type or "", min_p, max_p, banks, zone_kw, target_p, unlimited,
+                provinces=reg_provs,
             )
             if fb_rows:
                 bank_counts = dict(Counter(b for _, b in fb_rows).most_common())
@@ -762,9 +829,14 @@ class PropertyEngine:
         req_mask: int = 0,
         min_parking: Optional[int] = None,
         limit: int = 500,
+        provinces: Optional[List[str]] = None,
     ) -> List[Tuple[str, str, int]]:
         where, params = ["1=1"], []
-        if province:
+        if provinces:
+            ph = ",".join("?" for _ in provinces)
+            where.append(f"province IN ({ph})")
+            params.extend(provinces)
+        elif province:
             where.append("province = ?")
             params.append(province)
         if districts:
@@ -855,10 +927,11 @@ class PropertyEngine:
         V3 Search: Bitmask filtering + extra_keywords post-filter + Lat/Lng distance ranking
         + Soft Ranking fallback (int.bit_count()).
         """
-        prov, dists, zone_kw = self.resolve_zone(zone, province, district)
+        reg_provs = self.resolve_region_provinces(zone, province)
+        prov, dists, zone_kw = ("", [], "") if reg_provs else self.resolve_zone(zone, province, district)
         ambiguous_others: List[Tuple[str, int]] = []
 
-        if not prov and len(dists) == 1:
+        if not reg_provs and not prov and len(dists) == 1:
             prov_counts = self._count_by_province(
                 dists[0], norm_types=norm_types, sub_type=sub_type or "", min_p=min_p, max_p=max_p, banks=banks
             )
@@ -873,17 +946,18 @@ class PropertyEngine:
 
         rows = self._run_sql_v3(
             prov, dists, norm_types, sub_type or "", min_p, max_p, banks, zone_kw,
-            target_p, unlimited, req_mask, min_parking,
+            target_p, unlimited, req_mask, min_parking, provinces=reg_provs,
         )
         if not rows and sub_type and min_p is None and max_p is None:
             rows = self._run_sql_v3(
                 prov, dists, norm_types, sub_type, None, None, banks, zone_kw,
-                target_p, True, req_mask, min_parking,
+                target_p, True, req_mask, min_parking, provinces=reg_provs,
             )
 
         dedup_rows = self._dedup_v3_rows(rows)
 
         # Narrow by rare extra_keywords in Python only on the already-narrowed SQLite set
+        extra_kw_missed_note: Optional[str] = None
         if dedup_rows and extra_keywords:
             kws_low = [k.lower() for k in extra_keywords if k]
             narrowed = []
@@ -894,6 +968,9 @@ class PropertyEngine:
                     narrowed.append((pid, bk, fmask))
             if narrowed:
                 dedup_rows = narrowed
+            elif kws_low:
+                kw_disp = ", ".join(str(k) for k in extra_keywords if k)
+                extra_kw_missed_note = f"ยังไม่พบทรัพย์ที่ระบุ '{kw_disp}' โดยตรง น้องศิวาจึงคัดรายการในพื้นที่ใกล้เคียงมาให้แทนนะครับ"
 
         def _apply_dist_sort(target_rows: List[Tuple[str, str, int]]) -> List[Tuple[str, str, int]]:
             if not (target_rows and sort_by_distance and ref_coords and item_coords_fn):
@@ -920,13 +997,14 @@ class PropertyEngine:
                 selected_district=dists[0] if len(dists) == 1 else "",
                 ambiguous_provinces=ambiguous_others,
                 bank_counts=bank_counts,
+                fallback_note=extra_kw_missed_note,
             )
 
         # Soft Fallback: relax bitmask and sort by matching feature bit count (then distance if requested)
         if req_mask > 0:
             relaxed = self._run_sql_v3(
                 prov, dists, norm_types, sub_type or "", min_p, max_p, banks, zone_kw,
-                target_p, unlimited, 0, min_parking,
+                target_p, unlimited, 0, min_parking, provinces=reg_provs,
             )
             relaxed = self._dedup_v3_rows(relaxed)
             if relaxed:
@@ -948,7 +1026,7 @@ class PropertyEngine:
         if norm_types == ["บ้านเดี่ยว"]:
             fb_rows = self._run_sql_v3(
                 prov, dists, ["บ้านแฝด"], sub_type or "", min_p, max_p, banks, zone_kw,
-                target_p, unlimited, req_mask, min_parking,
+                target_p, unlimited, req_mask, min_parking, provinces=reg_provs,
             )
             fb_rows = _apply_dist_sort(self._dedup_v3_rows(fb_rows))
             if fb_rows:
