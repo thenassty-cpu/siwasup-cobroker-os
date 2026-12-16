@@ -4770,7 +4770,7 @@ def parse_agent_link_input(raw_input: str):
     if not s:
         return ("", "", "")
     # Handle natural Thai phrases like "3หลังส่งให้คุณ5ที" or "ส่งให้คุณAหน่อย"
-    m_khun = re.search(r'(?:ส่งให้|ให้)?คุณ\s*([0-9]+|[ก-๙a-zA-Z0-9_]+)', s)
+    m_khun = re.search(r'(?:ส่งให้|ให้)?คุณ\s*([0-9]+|[ก-๙a-zA-Z0-9_]+?)(?=\s|งบ|ราคา|ไม่เกิน|ต่ำกว่า|$)', s)
     if m_khun and not s.startswith("คุณ"):
         raw_name = m_khun.group(1)
         # Strip trailing polite particles glued to numbers/names like "5ที", "5หน่อย", "5ครับ"
@@ -4894,6 +4894,11 @@ def resolve_catalog_link_request(text_raw: str, matched_member: dict, is_admin: 
     if not any(w in tl for w in ("ลิงก์", "ลิงค์", "ลิ้งก์", "ลิ้ง", "link", "แคตตาล็อก", "แค็ตตาล็อก", "แคตตาลอก", "catalog", "รหัสของฉัน", "รหัสส่วนตัว", "รหัสเซล", "รหัสตัวแทน", "รหัสเอเจน")):
         return None
     if any(w in tl for w in ("สมัคร", "ลงทะเบียน", "นามบัตร", "login", "เข้าสู่ระบบ")):
+        return None
+    # If the user is generating a client-tagged link (e.g. "ขอรหัสเซลของฉันให้คุณธนางบ 5 ล้าน"), let m_link handle ?t=
+    if re.search(r'(?:ส่งให้|ให้)คุณ\s*[ก-๙a-zA-Z0-9]+', tl) and not any(
+        st in tl for st in ("คุณวรินทร", "คุณเจี๊ยบ", "คุณกูล", "คุณบัว", "คุณภมรมาศ", "คุณป๊อบปี้", "คุณศุภฤกษ์", "คุณต้น", "คุณลิลลี่")
+    ):
         return None
     has_agent_code = bool(re.search(r'(?:ตัวแทน|เอเจนต์?|แอดมิน|เซลล์?|รหัส)\s*(?:s[wa])?\d{3}\b', tl, re.IGNORECASE))
     # Detect explicit request for Internal Agent View (showing bank names/codes) vs Client View
