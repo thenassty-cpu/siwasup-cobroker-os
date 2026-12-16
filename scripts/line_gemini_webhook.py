@@ -9583,9 +9583,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                     })
                                                 else:
                                                     _v2_s_all = V2_SESSIONS.get(uid) if (USE_V2_SEARCH_ENGINE and V2_SESSIONS is not None and uid) else None
-                                                    if _v2_s_all and 0 < len(_v2_s_all.ids) <= 30:
+                                                    _v2_all_ids = getattr(_v2_s_all, "all_ids", None) or []
+                                                    if _v2_all_ids and 0 < len(_v2_all_ids) <= 30:
                                                         from urllib.parse import urlencode as _urlencode
-                                                        _exact_masked = [_mask_client_prop_code(str(_x)) for _x in _v2_s_all.ids]
+                                                        _exact_masked = [_mask_client_prop_code(str(_x)) for _x in _v2_all_ids]
                                                         prefiltered_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
                                                             "view": "client",
                                                             "ref": req_agent_ref or "SW000",
