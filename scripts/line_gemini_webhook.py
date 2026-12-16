@@ -9582,7 +9582,17 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                         "ids": ",".join(x for x in fb_ids[:20] if x)
                                                     })
                                                 else:
-                                                    prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
+                                                    _v2_s_all = V2_SESSIONS.get(uid) if (USE_V2_SEARCH_ENGINE and V2_SESSIONS is not None and uid) else None
+                                                    if _v2_s_all and 0 < len(_v2_s_all.ids) <= 30:
+                                                        from urllib.parse import urlencode as _urlencode
+                                                        _exact_masked = [_mask_client_prop_code(str(_x)) for _x in _v2_s_all.ids]
+                                                        prefiltered_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
+                                                            "view": "client",
+                                                            "ref": req_agent_ref or "SW000",
+                                                            "ids": ",".join(x for x in _exact_masked if x)
+                                                        })
+                                                    else:
+                                                        prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
                                                 _msg_qr_src = USER_SEARCH_CONTEXT.get(uid, {}).get("quick_reply_items") if uid else None
                                                 _msg_more_btns = [it["action"] for it in (_msg_qr_src or []) if it.get("action", {}).get("type") == "postback" and "action=page" in it.get("action", {}).get("data", "")][:3]
                                                 flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_msg_more_btns)
