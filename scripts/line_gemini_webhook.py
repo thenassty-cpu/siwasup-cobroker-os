@@ -14,6 +14,7 @@ import time
 import re
 import difflib
 import io
+import uuid
 from datetime import datetime, timezone, timedelta
 
 TH_TZ = timezone(timedelta(hours=7))
@@ -7991,12 +7992,12 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             can_approve = (
                                 (_is_gool_approver(acting) or (_is_bua_publisher(acting) and allow_bua_agent))
                                 if is_agent_prop
-                                else _is_bua_publisher(acting)
+                                else (_is_bua_publisher(acting) or _is_gool_approver(acting))
                             )
                             deny_msg = (
                                 "ทรัพย์ฝากขายของเซลล์ สงวนสิทธิ์เฉพาะคุณกูล (SW001) อนุมัติเท่านั้น (ไม่สามารถกดแทนกันได้)"
                                 if is_agent_prop
-                                else "ทรัพย์ของศิวาทรัพย์ สงวนสิทธิ์เฉพาะคุณบัว (SA001) อนุมัติเท่านั้น (ไม่สามารถกดแทนกันได้)"
+                                else "ทรัพย์ของศิวาทรัพย์ สงวนสิทธิ์เฉพาะคุณบัว (SA001) หรือคุณกูล (SW001) อนุมัติเท่านั้น"
                             )
                             if prev_status == "pending_gool_approval" and next_status != "pending_gool_approval" and not can_approve:
                                 self._send_json(403, {"error": deny_msg})
@@ -8009,10 +8010,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         if str(prop.get("status") or "") in ("ready_for_review", "available") and str(prop.get("agent_affiliation") or "") == "external_co_agent":
                             co_mode = str(prop.get("co_agent_mode") or "")
                             if not bool(prop.get("co_agent_confirmed")) or co_mode not in ("co_agent_5050", "company_b2b_contract"):
-                                self._send_json(400, {"error": "ทรัพย์จากเซลล์นอกสังกัด/อิสระ ต้องยืนยันเงื่อนไข Co-Agent หรือสัญญา B2B ก่อนส่งตรวจหรือขึ้นระบบจริง"})
+                                self._send_json(400, {"error": "ทรัพย์จากเซลล์นอกสังกัด/อิสระ ต้องยืนยันเงื่อนไข Co-Agent หรือสัญญาระหว่างบริษัทก่อนส่งตรวจหรือขึ้นระบบจริง"})
                                 return
                             if co_mode == "company_b2b_contract" and not ((prop.get("contract_files") or []) or str(prop.get("linked_contract_id") or "").strip()):
-                                self._send_json(400, {"error": "ระบุเป็นสัญญา Co-Broker ระดับบริษัท (B2B) กรุณาแนบไฟล์สัญญาก่อนส่งตรวจหรือขึ้นระบบจริง"})
+                                self._send_json(400, {"error": "ระบุเป็นสัญญา Co-Broker ระหว่างบริษัท กรุณาแนบไฟล์สัญญาก่อนส่งตรวจหรือขึ้นระบบจริง"})
                                 return
                         prop["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
                         prop["updated_by"] = actor_name
