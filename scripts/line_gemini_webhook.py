@@ -180,6 +180,9 @@ _THAI_SPECIAL_ZONE_COORDS = {
     "ศิริราช": ("กรุงเทพมหานคร", "บางกอกน้อย", 13.7592, 100.4856),
     "ปิ่นเกล้า": ("กรุงเทพมหานคร", "บางพลัด", 13.7764, 100.4783),
     "ท่าพระ": ("กรุงเทพมหานคร", "บางกอกใหญ่", 13.7297, 100.4744),
+    "สะพานใหม่": ("กรุงเทพมหานคร", "บางเขน", 13.8902, 100.6062),
+    "สะพานควาย": ("กรุงเทพมหานคร", "พญาไท", 13.7936, 100.5498),
+    "สะพานสูง": ("กรุงเทพมหานคร", "สะพานสูง", 13.7717, 100.6844),
     "พัทยา": ("ชลบุรี", "บางละมุง", 12.9236, 100.8825),
     "หัวหิน": ("ประจวบคีรีขันธ์", "หัวหิน", 12.5684, 99.9577),
     "หาดใหญ่": ("สงขลา", "หาดใหญ่", 7.0086, 100.4747),
@@ -240,14 +243,15 @@ _AMBIGUOUS_SUB_NAMES = {
 
 
 def _is_ambiguous_district_hit(dn: str, rem: str, has_geo_prefix: bool) -> bool:
-    """Prevent Thai number/common words like 'สองหลัง' from matching อ.สอง จ.แพร่."""
+    """Prevent Thai number/common words like 'สองหลัง' or 'สะพานใหม่' from matching อ.สอง / อ.พาน."""
     if dn not in _AMBIGUOUS_DIST_NAMES:
         return False
+    # Never match ambiguous short district names buried inside another Thai word (e.g. 'พาน' inside 'สะพานใหม่')
+    if not re.search(rf'(?:^|\s){re.escape(dn)}(?:\s|$)', rem):
+        return True
     if has_geo_prefix:
         return False
     if dn == "สอง" and re.search(r'สอง\s*(?:หลัง|ที่|แปลง|ห้อง|แห่ง|รายการ|ชุด|คน|ชั้น|นอน|น้ำ|ล้าน|บาท|ถึง|สาม|พัน)', rem):
-        return True
-    if not re.search(rf'(?:^|\s){re.escape(dn)}(?:\s|$)', rem):
         return True
     return False
 
@@ -722,6 +726,7 @@ LOC_MAP = {
     "พระราม 2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน"],
     "พระราม2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน"],
     "ท่าข้าม": ["Bang Khun Thian", "ท่าข้าม", "พระราม 2"],
+    "สะพานใหม่": ["สะพานใหม่", "Saphan Mai", "Bang Khen", "Sai Mai", "บางเขน", "สายไหม"],
     "บางขุนเทียน": ["Bang Khun Thian", "บางขุนเทียน", "พระราม 2", "ท่าข้าม"],
     "จอมทอง": ["Chom Thong", "จอมทอง", "ดาวคะนอง"],
     "ราษฎร์บูรณะ": ["Rat Burana", "ราษฎร์บูรณะ", "สุขสวัสดิ์"],
@@ -1560,6 +1565,13 @@ def search_properties(query, user_id=None):
                 from collections import Counter as _ProjCounter
                 u_ctx["last_total_matched"] = len(matched_siwa)
                 u_ctx["last_bank_counts"] = dict(_ProjCounter(str(sp.get("bank_source") or "Siwasup") for _, _, sp in matched_siwa).most_common())
+                u_ctx["is_next_batch"] = False
+                u_ctx["requested_all"] = False
+                u_ctx["page_start"] = 0
+                u_ctx["page_end"] = len(out)
+                u_ctx["v2_fallback_note"] = None
+                u_ctx["v2_ambiguous_provinces"] = []
+                u_ctx["v2_selected_province"] = ""
                 u_ctx["updated_at"] = time.time()
                 u_ctx.pop("missing_project_name", None)
             return out, "PROJECT_NAME_MATCH"
@@ -2644,12 +2656,12 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
         _v2_ambig = _u_ctx_stats.get("v2_ambiguous_provinces") or []
         _v2_sel_prov = _u_ctx_stats.get("v2_selected_province") or ""
 
-        # Zero-LLM Fast Path for standard property search & pagination (cuts 4-7s latency to < 50ms & saves tokens)
+        # Zero-LLM Fast Path for standard property search & pagination (cuts 4-30s latency to < 50ms & saves tokens)
         if (
-            len(prompt_props) > 1
+            len(prompt_props) >= 1
             and not flood_guard
             and not project_guard
-            and search_mode in ("FILTER_MATCH", "SMART_CONTEXT_MATCH", "NEAREST_GEO_FALLBACK", "SNAPSHOT_CURSOR_PAGE", "V3_HYBRID_MATCH")
+            and search_mode in ("FILTER_MATCH", "SMART_CONTEXT_MATCH", "NEAREST_GEO_FALLBACK", "SNAPSHOT_CURSOR_PAGE", "V3_HYBRID_MATCH", "PROJECT_NAME_MATCH")
         ):
             _lines = []
             if _v2_fb_note and not _is_next_batch_ctx:
