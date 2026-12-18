@@ -1570,6 +1570,7 @@ def search_properties(query, user_id=None):
                 u_ctx["page_start"] = 0
                 u_ctx["page_end"] = len(out)
                 u_ctx["v2_fallback_note"] = None
+                u_ctx["fuzzy_typo_note"] = None
                 u_ctx["v2_ambiguous_provinces"] = []
                 u_ctx["v2_selected_province"] = ""
                 u_ctx["updated_at"] = time.time()
@@ -1627,6 +1628,7 @@ def search_properties(query, user_id=None):
             ctx["last_bank_counts"] = dict(_v2_sess.bank_counts)
             ctx["last_remaining_unseen"] = max(0, _v2_sess.total - _new_cur)
             ctx["v2_fallback_note"] = None
+            ctx["fuzzy_typo_note"] = None
             ctx["v2_ambiguous_provinces"] = list(_v2_sess.ambiguous_provinces)
             ctx["v2_selected_province"] = str(_v2_sess.filters.get("province") or "")
             ctx["quick_reply_items"] = _v2_build_quick_replies(_v2_sess, _new_cur)
@@ -1725,6 +1727,7 @@ def search_properties(query, user_id=None):
         ctx["sub_kws"] = detected_sub_kws
 
     # Detect new locations in current message (precomputed longest LOC_MAP keys first + all districts/provinces + fuzzy typo match)
+    ctx["fuzzy_typo_note"] = None
     new_locs = []
     matched_loc_keys = []
     for k in _LOC_KEYS_SORTED:
@@ -1816,10 +1819,29 @@ def search_properties(query, user_id=None):
             "หลังมุม", "หัวมุม", "บ้านหลังมุม", "บ้านหัวมุม", "แปลงมุม", "ห้องมุม", "บ้านมุม",
             "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "รีโนเวท", "พร้อมอยู่",
         }
-        tokens_chk = [t for t in re.findall(r'[ก-๙a-zA-Z]{4,24}', query) if t not in _fuzzy_geo_stop]
+        tokens_raw = re.findall(r'[ก-๙a-zA-Z]{4,24}', query)
+        tokens_chk = []
+        for _t in tokens_raw:
+            _tc = re.sub(r'(?:นะครับ|นะคะ|ครับ|คับ|ค่ะ|จ้า|จ๊ะ|นะ|หน่อย|ที)$', '', _t).strip()
+            if len(_tc) >= 4 and _tc not in _fuzzy_geo_stop:
+                tokens_chk.append(_tc)
         for tok in tokens_chk[:6]:
-            close = difflib.get_close_matches(tok, all_candidates, n=1, cutoff=0.80)
-            for c_hit in close:
+            close_raw = difflib.get_close_matches(tok, all_candidates, n=5, cutoff=0.75)
+            if close_raw:
+                # Prefer major LOC_MAP zones (e.g. บางเขน) over minor districts (e.g. บางเลน) on equal similarity
+                close_sorted = sorted(
+                    close_raw,
+                    key=lambda c: (difflib.SequenceMatcher(None, tok, c).ratio(), 1 if c in LOC_MAP else 0),
+                    reverse=True,
+                )
+                c_hit = close_sorted[0]
+                if c_hit != tok:
+                    alt_hint = f" หรือ '{close_sorted[1]}'" if len(close_sorted) > 1 and close_sorted[1] != c_hit else ""
+                    ctx["fuzzy_typo_note"] = (
+                        f"💡 ไม่พบโซน '{tok}' หมายถึง '{c_hit}'{alt_hint} หรือเปล่าครับ? "
+                        f"(น้องศิวาคัดรายการโซน '{c_hit}' มาให้ดูก่อนนะครับ)"
+                    )
+                    query = query.replace(tok, c_hit, 1)
                 if c_hit in LOC_MAP:
                     new_locs.extend(LOC_MAP[c_hit])
                 elif c_hit not in new_locs:
@@ -2653,6 +2675,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
         _page_start = int(_u_ctx_stats.get("page_start") or 0)
         _page_end = int(_u_ctx_stats.get("page_end") or len(prompt_props))
         _v2_fb_note = _u_ctx_stats.get("v2_fallback_note")
+        _fuzzy_note = _u_ctx_stats.get("fuzzy_typo_note")
         _v2_ambig = _u_ctx_stats.get("v2_ambiguous_provinces") or []
         _v2_sel_prov = _u_ctx_stats.get("v2_selected_province") or ""
 
@@ -2664,6 +2687,8 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
             and search_mode in ("FILTER_MATCH", "SMART_CONTEXT_MATCH", "NEAREST_GEO_FALLBACK", "SNAPSHOT_CURSOR_PAGE", "V3_HYBRID_MATCH", "PROJECT_NAME_MATCH")
         ):
             _lines = []
+            if _fuzzy_note and not _is_next_batch_ctx:
+                _lines.append(_fuzzy_note)
             if _v2_fb_note and not _is_next_batch_ctx:
                 _lines.append(_v2_fb_note)
             if _is_next_batch_ctx:
