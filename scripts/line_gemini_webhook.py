@@ -4332,6 +4332,20 @@ def _is_agent_consignment(prop: dict) -> bool:
     return True
 
 
+def _next_consignment_property_id(props: list) -> str:
+    """Generate next monthly consignment ID in SWC-YYMM-NNN format (Bangkok time)."""
+    yymm = bkk_now().strftime("%y%m")
+    pat = re.compile(rf"^SWC-{yymm}-(\d+)$", re.IGNORECASE)
+    max_seq = 0
+    for x in props:
+        m = pat.match(str(x.get("id") or "").strip())
+        if m:
+            n_val = int(m.group(1))
+            if n_val > max_seq:
+                max_seq = n_val
+    return f"SWC-{yymm}-{max_seq + 1:03d}"
+
+
 def _notify_gool_consignment_event(event_kind: str, prop: dict, actor_name: str, actor_code: str = ""):
     """Notify Gool (SW001) via LINE Push when an agent creates/edits a consignment or needs re-approval."""
     if not LINE_ACCESS_TOKEN or not isinstance(prop, dict):
@@ -7776,14 +7790,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
 
                         ctype = "exclusive_contract" if str(payload.get("contract_type") or "") == "exclusive" else "open_contract"
                         if tprop is None:
-                            max_num = 2600
-                            for x in cprops:
-                                m_id = re.match(r"^SWC-(\d+)$", str(x.get("id") or "").strip(), re.IGNORECASE)
-                                if m_id:
-                                    n_val = int(m_id.group(1))
-                                    if n_val > max_num:
-                                        max_num = n_val
-                            created_pid = f"SWC-{max_num + 1}"
+                            created_pid = _next_consignment_property_id(cprops)
                             final_pid = created_pid
                             price_digits = re.sub(r"[^\d.]", "", str(payload.get("selling_price") or ""))
                             try:
@@ -7932,14 +7939,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         store = load_consignment_data()
                         props = list(store.get("properties", []))
                         if is_new:
-                            max_num = 2600
-                            for x in props:
-                                m = re.match(r"^SWC-(\d+)$", str(x.get("id") or "").strip(), re.IGNORECASE)
-                                if m:
-                                    n = int(m.group(1))
-                                    if n > max_num:
-                                        max_num = n
-                            pid = f"SWC-{max_num + 1}"
+                            pid = _next_consignment_property_id(props)
                             prop["id"] = pid
                             existing_idx = None
                             existing = None

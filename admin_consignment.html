@@ -657,15 +657,19 @@
     }
 
     function getNextPropertyId(offset = 0) {
-      let maxNum = 2600;
+      const nowBkk = new Date(Date.now() + 7 * 3600 * 1000);
+      const yy = String(nowBkk.getUTCFullYear()).slice(-2);
+      const mm = String(nowBkk.getUTCMonth() + 1).padStart(2, '0');
+      const re = new RegExp(`^SWC-${yy}${mm}-(\\d+)$`, 'i');
+      let maxSeq = 0;
       properties.forEach(p => {
-        const m = String(p.id || '').match(/^SWC-(\d+)$/);
+        const m = String(p.id || '').trim().match(re);
         if (m) {
           const n = parseInt(m[1], 10);
-          if (n > maxNum) maxNum = n;
+          if (n > maxSeq) maxSeq = n;
         }
       });
-      return `SWC-${maxNum + 1 + offset}`;
+      return `SWC-${yy}${mm}-${String(maxSeq + 1 + offset).padStart(3, '0')}`;
     }
 
     async function checkFoundersGateAndInit() {
