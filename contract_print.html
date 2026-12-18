@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบพิมพ์เอกสารสัญญาอสังหาริมทรัพย์ (A4 Print-Ready) — ศิวาทรัพย์ แอสเซท</title>
+
+  <!-- Google Fonts: Sarabun for formal Thai legal typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN (with full fallback rules in inline CSS below) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --canvas-bg: #e5e9f0;
+      --toolbar-bg: #ffffff;
+      --toolbar-border: #d8dee9;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --brand: #990000;
+      --brand-hover: #7f0000;
+      --gold: #C2A460;
+      --accent: #990000;
+      --paper-bg: #ffffff;
+      --paper-border: #cbd5e1;
+      --doc-font-size: 15px;
+      --font-thai: 'Sarabun', 'TH Sarabun New', 'Tahoma', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-thai);
+      background-color: var(--canvas-bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== Screen Toolbar (Hidden on Print) ========== */
+    .preview-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--toolbar-bg);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      padding: 12px 20px;
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .data-mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .data-mode-badge.is-live {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .data-mode-badge.is-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      font-family: var(--font-thai);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #475569;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: #0f172a;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--brand);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .seg-btn:focus-visible,
+    .font-select:focus-visible,
+    .btn-print:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .font-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .font-select {
+      font-family: var(--font-thai);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-thai);
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--brand);
+      border: 1px solid var(--brand);
+      border-radius: 8px;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-print:active {
+      transform: translateY(1px);
+    }
+
+    /* ========== A4 Paper Preview Wrapper ========== */
+    .preview-workspace {
+      padding: 28px 16px 48px;
+      overflow-x: auto;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      padding: 15mm 18mm;
+      background: var(--paper-bg);
+      border: 1px solid var(--paper-border);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+      color: #0f172a;
+      font-family: var(--font-thai);
+      font-size: var(--doc-font-size);
+      line-height: 1.68;
+      /* Thai Typography Guardrail */
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    /* ========== Legal Document Typography & Structure ========== */
+    .doc-letterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #990000;
+    }
+
+    .doc-letterhead-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doc-letterhead-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .doc-letterhead-org {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .doc-letterhead-sub {
+      font-size: 0.78em;
+      color: #475569;
+    }
+
+    .doc-letterhead-ref {
+      text-align: right;
+      font-size: 0.8em;
+      color: #475569;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .doc-header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .doc-title-th {
+      font-size: 1.35em;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 2px 0;
+      color: #0f172a;
+    }
+
+    .doc-title-en {
+      font-size: 0.88em;
+      font-weight: 600;
+      color: #475569;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .doc-meta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin: 10px 0 14px 0;
+      font-size: 0.96em;
+      line-height: 1.6;
+    }
+
+    .doc-meta-line {
+      min-width: 250px;
+      text-align: left;
+    }
+
+    .doc-field-val {
+      font-weight: 600;
+      color: #0f172a;
+      border-bottom: 1px dotted #64748b;
+      padding: 0 3px;
+    }
+
+    .doc-paragraph {
+      text-indent: 2.2em;
+      text-align: justify;
+      margin: 0 0 10px 0;
+    }
+
+    .party-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .party-label {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+      font-size: 0.98em;
+    }
+
+    .property-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px 0;
+      font-size: 0.95em;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .property-table th,
+    .property-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .property-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      width: 30%;
+      color: #0f172a;
+    }
+
+    .property-table td.num-val {
+      font-weight: 600;
+    }
+
+    .clause-block {
+      margin-bottom: 11px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .clause-heading {
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 4px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .clause-sublist {
+      margin: 4px 0 6px 0;
+      padding-left: 2.2em;
+    }
+
+    .clause-sublist li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    .closing-statement {
+      margin-top: 14px;
+      margin-bottom: 20px;
+      text-indent: 2.2em;
+      text-align: justify;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* ========== Signature Block (Protected from Page Split) ========== */
+    .signature-section {
+      margin-top: 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .signature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 24px;
+    }
+
+    .sig-box {
+      text-align: center;
+      padding-top: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .sig-line {
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .sig-name {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .sig-role {
+      font-size: 0.92em;
+      color: #334155;
+    }
+
+    .doc-footer-note {
+      margin-top: 22px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8em;
+      color: #64748b;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 48px 24px;
+      color: #475569;
+    }
+
+    /* ========== Production Print CSS ========== */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 18mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .preview-workspace {
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .a4-sheet {
+        width: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .party-box {
+        background: #f8fafc !important;
+        border-color: #94a3b8 !important;
+      }
+
+      .property-table th {
+        background: #f1f5f9 !important;
+      }
+
+      .clause-block,
+      .party-box,
+      .property-table,
+      .closing-statement,
+      .signature-section,
+      .sig-box,
+      .doc-footer-note,
+      .doc-letterhead {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .clause-heading,
+      .doc-header {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .page-break {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .preview-toolbar {
+        padding: 10px 12px;
+      }
+      .seg-btn {
+        font-size: 12.5px;
+        padding: 6px 8px;
+      }
+      .preview-workspace {
+        padding: 16px 8px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Control Bar (Hidden automatically on @media print) -->
+  <header class="preview-toolbar no-print" role="banner">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">
+        <h1 class="toolbar-title">ระบบพิมพ์สัญญาอสังหาริมทรัพย์ (A4)</h1>
+        <span id="dataModeBadge" class="data-mode-badge" aria-live="polite">
+          ข้อมูลตัวอย่าง (Sample Data)
+        </span>
+      </div>
+
+      <div class="toolbar-controls">
+        <div class="segmented-group" role="tablist" aria-label="เลือกรูปแบบสัญญา">
+          <button
+            type="button"
+            id="btnModeExclusive"
+            class="seg-btn active"
+            role="tab"
+            aria-selected="true"
+            data-mode="exclusive"
+          >
+            1. สัญญาแต่งตั้งนายหน้า (Exclusive)
+          </button>
+          <button
+            type="button"
+            id="btnModeConsignment"
+            class="seg-btn"
+            role="tab"
+            aria-selected="false"
+            data-mode="consignment"
+          >
+            2. สัญญาฝากขาย / ระหว่างบริษัท
+          </button>
+        </div>
+
+        <label class="font-control" for="fontSizeSelect">
+          <span>ขนาดอักษร:</span>
+          <select id="fontSizeSelect" class="font-select" aria-label="เลือกขนาดตัวอักษร">
+            <option value="14px">14px</option>
+            <option value="15px" selected>15px</option>
+            <option value="16px">16px</option>
+          </select>
+        </label>
+
+        <button type="button" id="btnPrint" class="btn-print">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>พิมพ์ / บันทึกเป็น PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered A4 Paper Preview -->
+  <main class="preview-workspace" role="main">
+    <article id="contractPaper" class="a4-sheet" aria-label="เอกสารสัญญาอสังหาริมทรัพย์ขนาด A4">
+      <div class="status-box">กำลังเตรียมเอกสารสัญญา...</div>
+    </article>
+  </main>
+
+  <script>
+    'use strict';
+
+    /* =========================================================================
+       1. CONFIGURATION & MOCK SAMPLE DATA (No Hardcoded Secrets or Real PII)
+       ========================================================================= */
+    const BACKEND_URL = window.CONTRACT_BACKEND_URL || 'https://siwasup-cobroker-os.onrender.com';
+
+    const DEFAULT_COMPANY = {
+      company_name: 'บริษัท ศิวาทรัพย์ แอสเซท จำกัด',
+      company_address: 'สำนักงานใหญ่ กรุงเทพมหานคร',
+      company_tax_id: '-'
+    };
+
+    const MOCK_SAMPLE_DATA = {
+      id: 'SAMPLE-001',
+      contract_type: 'exclusive',
+      contract_place: 'บริษัท ศิวาทรัพย์ แอสเซท จำกัด (ข้อมูลตัวอย่าง)',
+      contract_date: '18 ธันวาคม 2569',
+      contract_duration: '6 เดือน (180 วัน)',
+      end_date: '16 มิถุนายน 2570',
+
+      company_name: DEFAULT_COMPANY.company_name,
+      company_address: DEFAULT_COMPANY.company_address,
+      company_tax_id: DEFAULT_COMPANY.company_tax_id,
+
+      owner_name: 'นายสมชาย รักทรัพย์ (ตัวอย่าง)',
+      owner_id_card: '1-1000-00000-00-0',
+      owner_address: 'เลขที่ 123/45 หมู่บ้านตัวอย่างวิลล์ แขวงลาดพร้าว เขตลาดพร้าว กรุงเทพมหานคร 10230',
+      owner_phone: '080-000-0000',
+      owner_line_id: '@sample_owner',
+
+      deed_no: '99999 (ตัวอย่าง)',
+      deed_location: 'แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพมหานคร',
+      property_title: 'บ้านเดี่ยว 2 ชั้น พร้อมที่ดิน โครงการตัวอย่าง เรสซิเดนซ์ สุขุมวิท',
+      usable_area: '320 ตารางเมตร',
+      land_size: '85 ตารางวา',
+      asking_price: 18500000,
+      commission_rate: 3,
+
+      caretaker_name: 'นางสาววิภาดา ตัวแทนดี (ตัวอย่าง)',
+      caretaker_code: 'SW000',
+      caretaker_phone: '089-000-0000',
+      caretaker_id_card: '1-2000-00000-00-0',
+      caretaker_address: 'เลขที่ 55/9 ถนนรัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพมหานคร 10400'
+    };
+
+    /* =========================================================================
+       2. SECURITY, NORMALIZATION & FORMATTING UTILITIES
+       ========================================================================= */
+
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return '';
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/`/g, '&#96;');
+    }
+
+    function safeText(value, fallback = '-') {
+      if (value === null || value === undefined || String(value).trim() === '') {
+        return escapeHtml(fallback);
+      }
+      return escapeHtml(value);
+    }
+
+    function formatThaiDate(rawDate) {
+      if (!rawDate) return '-';
+      const s = String(rawDate).trim();
+      if (/[ก-๙]/.test(s)) return s;
+      const normalized = /^\d{4}-\d{2}-\d{2}$/.test(s) ? (s + 'T00:00:00') : s;
+      const d = new Date(normalized);
+      if (Number.isNaN(d.getTime())) return s;
+      return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function safePngDataUrl(val) {
+      const s = String(val || '').trim();
+      return /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(s) ? s : '';
+    }
+
+    function stripTrailingCode(name) {
+      return String(name || '').replace(/\s*\([A-Za-z0-9_-]+\)\s*$/, '').trim();
+    }
+
+    function parseNumericAmount(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+      const cleaned = String(val || '').replace(/[^\d.]/g, '');
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    /**
+     * Normalize records from exclusive_contracts.html / /api/contracts/list
+     * into the unified print template schema.
+     */
+    function normalizeContractRecord(raw) {
+      if (!raw || typeof raw !== 'object') return { ...MOCK_SAMPLE_DATA };
+
+      const rawType = String(raw.contract_type || '').toLowerCase();
+      let normType = 'exclusive';
+      if (rawType.includes('co_broker') || rawType.includes('b2b') || rawType.includes('บริษัท')) {
+        normType = 'co_broker';
+      } else if (rawType.includes('consignment') || rawType.includes('open') || rawType.includes('ฝากขาย')) {
+        normType = 'consignment';
+      }
+
+      const startRaw = raw.contract_date || raw.created_at || '';
+      const daysNum = parseInt(raw.contract_days || raw.contract_duration || 180, 10) || 180;
+      let endDisplay = raw.expires_at || raw.end_date || raw.expiry_date || '';
+      if (!endDisplay && startRaw) {
+        const normStart = /^\d{4}-\d{2}-\d{2}$/.test(String(startRaw).trim()) ? (String(startRaw).trim() + 'T00:00:00') : startRaw;
+        const d0 = new Date(normStart);
+        if (!Number.isNaN(d0.getTime())) {
+          d0.setDate(d0.getDate() + daysNum);
+          endDisplay = formatThaiDate(d0.toISOString());
+        }
+      } else if (endDisplay) {
+        endDisplay = formatThaiDate(endDisplay);
+      }
+
+      const durLabel = raw.contract_duration && /[ก-๙]/.test(String(raw.contract_duration))
+        ? raw.contract_duration
+        : `${Math.max(1, Math.round(daysNum / 30))} เดือน (${daysNum} วัน)`;
+
+      const propTitle = raw.property_title
+        || [raw.property_type, raw.property_project || raw.project_name, raw.house_no ? ('บ้านเลขที่ ' + raw.house_no) : '', raw.deed_location].filter(Boolean).join(' • ')
+        || 'อสังหาริมทรัพย์ตามโฉนด';
+
+      const commRaw = (raw.commission_rate !== '' && raw.commission_rate != null) ? raw.commission_rate : 3;
+      const rawCaretaker = raw.caretaker_name || raw.agent_name || '-';
+
+      return {
+        id: raw.id || '',
+        contract_type: normType,
+        contract_place: raw.contract_place || DEFAULT_COMPANY.company_name,
+        contract_date: formatThaiDate(startRaw),
+        contract_duration: durLabel,
+        end_date: endDisplay || '-',
+
+        company_name: raw.company_name || DEFAULT_COMPANY.company_name,
+        company_address: raw.company_address || DEFAULT_COMPANY.company_address,
+        company_tax_id: raw.company_tax_id || DEFAULT_COMPANY.company_tax_id,
+
+        owner_name: raw.owner_name || '-',
+        owner_id_card: raw.owner_id_card || '-',
+        owner_address: raw.owner_address || '-',
+        owner_phone: raw.owner_phone || '-',
+        owner_line_id: raw.owner_line_id || '-',
+
+        deed_no: raw.deed_no || '-',
+        land_no: raw.land_no || '',
+        survey_no: raw.survey_no || raw.survey_page || '',
+        rawang_no: raw.rawang_no || '',
+        deed_location: raw.deed_location || '-',
+        property_title: propTitle,
+        usable_area: raw.usable_area || '-',
+        land_size: raw.land_size || '-',
+        asking_price: parseNumericAmount(raw.asking_price ?? raw.selling_price),
+        commission_rate: parseNumericAmount(commRaw),
+
+        caretaker_name: stripTrailingCode(rawCaretaker) || rawCaretaker,
+        caretaker_code: raw.caretaker_code || raw.agent_ref || raw.submitted_by_ref || '-',
+        caretaker_phone: raw.caretaker_phone || raw.agent_phone || '-',
+        caretaker_id_card: raw.caretaker_id_card || '-',
+        caretaker_address: raw.caretaker_address || '-',
+        witness_name: raw.witness_name || '',
+        owner_signature: safePngDataUrl(raw.owner_signature),
+        agent_signature: safePngDataUrl(raw.agent_signature)
+      };
+    }
+
+    function formatCurrency(num) {
+      const parsed = Number(num);
+      if (!Number.isFinite(parsed)) return '-';
+      const hasFraction = Math.abs(parsed % 1) > 0.0001;
+      return parsed.toLocaleString('th-TH', {
+        minimumFractionDigits: hasFraction ? 2 : 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function bahtText(num) {
+      const parsed = Number(num);
+      if (!Number.isFinite(parsed)) return '-';
+
+      const isNegative = parsed < 0;
+      const absValue = Math.abs(parsed);
+      const totalSatang = Math.round(absValue * 100);
+
+      if (totalSatang === 0) {
+        return 'ศูนย์บาทถ้วน';
+      }
+
+      const bahtPart = Math.floor(totalSatang / 100);
+      const satangPart = totalSatang % 100;
+
+      const THAI_DIGITS = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
+      const THAI_UNITS = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+
+      function readGroupOfSix(n) {
+        const digits = String(n).split('').map(Number);
+        const len = digits.length;
+        let result = '';
+
+        for (let i = 0; i < len; i++) {
+          const digit = digits[i];
+          const pos = len - 1 - i;
+
+          if (digit === 0) continue;
+
+          if (pos === 0 && digit === 1 && len > 1) {
+            result += 'เอ็ด';
+          } else if (pos === 1 && digit === 2) {
+            result += 'ยี่สิบ';
+          } else if (pos === 1 && digit === 1) {
+            result += 'สิบ';
+          } else {
+            result += THAI_DIGITS[digit] + THAI_UNITS[pos];
+          }
+        }
+        return result;
+      }
+
+      function readInteger(n) {
+        if (n === 0) return '';
+        const groups = [];
+        let remaining = n;
+        while (remaining > 0) {
+          groups.unshift(remaining % 1000000);
+          remaining = Math.floor(remaining / 1000000);
+        }
+
+        let output = '';
+        for (let i = 0; i < groups.length; i++) {
+          const groupVal = groups[i];
+          if (groupVal > 0) {
+            if (i === groups.length - 1 && groups.length > 1 && groupVal === 1) {
+              output += 'เอ็ด';
+            } else {
+              output += readGroupOfSix(groupVal);
+            }
+          }
+          if (i < groups.length - 1) {
+            output += 'ล้าน';
+          }
+        }
+        return output;
+      }
+
+      let text = isNegative ? 'ลบ' : '';
+      if (bahtPart > 0) {
+        text += readInteger(bahtPart) + 'บาท';
+      }
+      if (satangPart === 0) {
+        text += 'ถ้วน';
+      } else {
+        text += readGroupOfSix(satangPart) + 'สตางค์';
+      }
+
+      return text;
+    }
+
+    /* =========================================================================
+       3. CORE CONTRACT RENDERER: renderContractDocument(data)
+       ========================================================================= */
+
+    function renderContractDocument(data) {
+      const container = document.getElementById('contractPaper');
+      if (!container) return;
+
+      const d = data || {};
+      const type = d.contract_type === 'consignment' || d.contract_type === 'co_broker'
+        ? d.contract_type
+        : 'exclusive';
+
+      const askingPriceNum = Number(d.asking_price) || 0;
+      const commissionRateNum = Number(d.commission_rate) || 0;
+      const commissionAmountNum = (askingPriceNum * commissionRateNum) / 100;
+
+      const f = {
+        id: safeText(d.id),
+        contract_place: safeText(d.contract_place),
+        contract_date: safeText(d.contract_date),
+        contract_duration: safeText(d.contract_duration),
+        end_date: safeText(d.end_date),
+
+        company_name: safeText(d.company_name),
+        company_address: safeText(d.company_address),
+        company_tax_id: safeText(d.company_tax_id),
+
+        owner_name: safeText(d.owner_name),
+        owner_id_card: safeText(d.owner_id_card),
+        owner_address: safeText(d.owner_address),
+        owner_phone: safeText(d.owner_phone),
+        owner_line_id: safeText(d.owner_line_id),
+
+        deed_no: safeText(d.deed_no),
+        land_no: safeText(d.land_no, ''),
+        survey_no: safeText(d.survey_no, ''),
+        rawang_no: safeText(d.rawang_no, ''),
+        deed_location: safeText(d.deed_location),
+        property_title: safeText(d.property_title),
+        usable_area: safeText(d.usable_area),
+        land_size: safeText(d.land_size),
+        asking_price_fmt: escapeHtml(formatCurrency(askingPriceNum)),
+        asking_price_text: escapeHtml(bahtText(askingPriceNum)),
+        commission_rate_fmt: escapeHtml(formatCurrency(commissionRateNum)),
+        commission_amount_fmt: escapeHtml(formatCurrency(commissionAmountNum)),
+        commission_amount_text: escapeHtml(bahtText(commissionAmountNum)),
+
+        caretaker_name: safeText(d.caretaker_name),
+        caretaker_code: safeText(d.caretaker_code),
+        caretaker_phone: safeText(d.caretaker_phone),
+        caretaker_id_card: safeText(d.caretaker_id_card),
+        caretaker_address: safeText(d.caretaker_address),
+        witness_display: d.witness_name ? safeText(d.witness_name) : '................................................................',
+        owner_sig_img: safePngDataUrl(d.owner_signature),
+        agent_sig_img: safePngDataUrl(d.agent_signature)
+      };
+
+      const deedExtras = [
+        f.land_no ? `เลขที่ดิน: <strong>${f.land_no}</strong>` : '',
+        f.survey_no ? `หน้าสำรวจ: <strong>${f.survey_no}</strong>` : '',
+        f.rawang_no ? `ระวาง: <strong>${f.rawang_no}</strong>` : ''
+      ].filter(Boolean).join(' &nbsp;|&nbsp; ');
+      const ownerSigHtml = f.owner_sig_img
+        ? `<img src="${f.owner_sig_img}" alt="ลายเซ็นผู้ให้สัญญา" style="height:44px;margin:0 auto -6px;display:block;object-fit:contain;">`
+        : '';
+      const agentSigHtml = f.agent_sig_img
+        ? `<img src="${f.agent_sig_img}" alt="ลายเซ็นตัวแทน" style="height:44px;margin:0 auto -6px;display:block;object-fit:contain;">`
+        : '';
+
+      const letterheadHtml = `
+        <div class="doc-letterhead">
+          <div class="doc-letterhead-left">
+            <img src="assets/daimond.svg" alt="Siwasup" class="doc-letterhead-logo" onerror="this.style.display='none'">
+            <div>
+              <div class="doc-letterhead-org">${f.company_name}</div>
+              <div class="doc-letterhead-sub">Siwasup Co-Broker OS • มาตรฐานสัญญาตัวแทนอสังหาริมทรัพย์</div>
+            </div>
+          </div>
+          <div class="doc-letterhead-ref">
+            <div>เลขที่สัญญา: ${f.id}</div>
+            <div>ผู้ดูแล: ${f.caretaker_code}</div>
+          </div>
+        </div>
+      `;
+
+      const propertySummaryTableHtml = `
+        <table class="property-table" aria-label="ตารางสรุปรายละเอียดทรัพย์สินตามสัญญา">
+          <tbody>
+            <tr>
+              <th>รายละเอียดทรัพย์สิน</th>
+              <td><strong>${f.property_title}</strong></td>
+            </tr>
+            <tr>
+              <th>เอกสารสิทธิ์ / โฉนดเลขที่</th>
+              <td>เลขที่ <strong>${f.deed_no}</strong>${deedExtras ? ' &nbsp;|&nbsp; ' + deedExtras : ''} &nbsp;|&nbsp; ที่ตั้ง: ${f.deed_location}</td>
+            </tr>
+            <tr>
+              <th>ขนาดที่ดิน / พื้นที่ใช้สอย</th>
+              <td>เนื้อที่ดิน <strong>${f.land_size}</strong> &nbsp;|&nbsp; พื้นที่ใช้สอย <strong>${f.usable_area}</strong></td>
+            </tr>
+            <tr>
+              <th>ราคาเสนอขายตามสัญญา</th>
+              <td class="num-val">
+                ${f.asking_price_fmt} บาท
+                <span style="font-weight:400;">(${f.asking_price_text})</span>
+              </td>
+            </tr>
+            <tr>
+              <th>อัตราค่าบำเหน็จ / คอมมิชชัน</th>
+              <td class="num-val">
+                ร้อยละ ${f.commission_rate_fmt}% ของราคาซื้อขายจริง
+                (ประมาณการ ${f.commission_amount_fmt} บาท / ${f.commission_amount_text})
+              </td>
+            </tr>
+            <tr>
+              <th>ระยะเวลาสัญญา</th>
+              <td>
+                <strong>${f.contract_duration}</strong>
+                (ตั้งแต่วันที่ ${f.contract_date} ถึงวันที่ ${f.end_date})
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      let html = '';
+
+      if (type === 'exclusive') {
+        html = `
+          ${letterheadHtml}
+          <div class="doc-header">
+            <h2 class="doc-title-th">สัญญาแต่งตั้งนายหน้าแต่เพียงผู้เดียว</h2>
+            <p class="doc-title-en">Exclusive Brokerage Agreement</p>
+          </div>
+
+          <div class="doc-meta-right">
+            <div class="doc-meta-line">ทำที่ <span class="doc-field-val">${f.contract_place}</span></div>
+            <div class="doc-meta-line">วันที่ <span class="doc-field-val">${f.contract_date}</span></div>
+          </div>
+
+          <p class="doc-paragraph">
+            สัญญาฉบับนี้ทำขึ้นระหว่างคู่สัญญาทั้งสองฝ่าย ดังรายละเอียดต่อไปนี้
+          </p>
+
+          <div class="party-box">
+            <div class="party-label">ฝ่ายที่หนึ่ง: เจ้าของทรัพย์สิน (ซึ่งต่อไปในสัญญานี้เรียกว่า "ผู้ให้สัญญา")</div>
+            <div>
+              ชื่อ-นามสกุล / นิติบุคคล: <strong>${f.owner_name}</strong>
+              &nbsp;|&nbsp; เลขประจำตัวประชาชน / ผู้เสียภาษี: <strong>${f.owner_id_card}</strong><br>
+              ที่อยู่: ${f.owner_address}<br>
+              โทรศัพท์: ${f.owner_phone} &nbsp;|&nbsp; Line ID: ${f.owner_line_id}
+            </div>
+          </div>
+
+          <div class="party-box">
+            <div class="party-label">ฝ่ายที่สอง: บริษัทตัวแทนนายหน้า (ซึ่งต่อไปในสัญญานี้เรียกว่า "ผู้รับสัญญา" หรือ "นายหน้า")</div>
+            <div>
+              ชื่อบริษัท: <strong>${f.company_name}</strong>
+              &nbsp;|&nbsp; เลขประจำตัวผู้เสียภาษี: <strong>${f.company_tax_id}</strong><br>
+              สำนักงานตั้งอยู่เลขที่: ${f.company_address}<br>
+              ตัวแทนผู้ดูแลทรัพย์ (Caretaker): <strong>${f.caretaker_name}</strong>
+              (รหัสตัวแทน: ${f.caretaker_code} &nbsp;|&nbsp; เลขบัตร: ${f.caretaker_id_card} &nbsp;|&nbsp; โทร: ${f.caretaker_phone})<br>
+              ที่อยู่ตัวแทนผู้ดูแลทรัพย์: ${f.caretaker_address}
+            </div>
+          </div>
+
+          <p class="doc-paragraph">
+            คู่สัญญาทั้งสองฝ่ายตกลงทำสัญญากันโดยมีข้อความและเงื่อนไขดังต่อไปนี้
+          </p>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 1. การแต่งตั้งนายหน้าแต่เพียงผู้เดียวและรายละเอียดทรัพย์สิน</p>
+            <p class="doc-paragraph">
+              ผู้ให้สัญญาตกลงแต่งตั้งให้ผู้รับสัญญาเป็นนายหน้าแต่เพียงผู้เดียว (Exclusive Broker) ในการทำการตลาด โฆษณา ประชาสัมพันธ์ นำเสนอขาย และประสานงานเจรจาเพื่อจำหน่ายอสังหาริมทรัพย์ตามรายละเอียดในตารางด้านล่างนี้ โดยผู้ให้สัญญาตกลงไม่แต่งตั้งบุคคลอื่นหรือบริษัทนายหน้ารายอื่นให้ดำเนินการซ้ำซ้อนตลอดอายุสัญญานี้
+            </p>
+            ${propertySummaryTableHtml}
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 2. ราคาเสนอขายและการเจรจาต่อรอง</p>
+            <p class="doc-paragraph">
+              ผู้ให้สัญญากำหนดราคาเสนอขายทรัพย์สินในราคา <strong>${f.asking_price_fmt} บาท (${f.asking_price_text})</strong>
+              ทั้งนี้ หากผู้จะซื้อเสนอราคาหรือเงื่อนไขอื่นที่แตกต่างจากที่กำหนด ผู้รับสัญญาจะนำเสนอต่อผู้ให้สัญญาเพื่อพิจารณาอนุมัติเป็นลายลักษณ์อักษรก่อนทำสัญญาจะซื้อจะขายทุกครั้ง
+            </p>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 3. ระยะเวลาของสัญญา</p>
+            <p class="doc-paragraph">
+              สัญญานี้มีกำหนดระยะเวลา <strong>${f.contract_duration}</strong>
+              เริ่มตั้งแต่วันที่ <strong>${f.contract_date}</strong> และสิ้นสุดในวันที่ <strong>${f.end_date}</strong>
+              หากครบกำหนดระยะเวลาดังกล่าวแล้วคู่สัญญาประสงค์จะต่ออายุสัญญา ให้จัดทำบันทึกข้อตกลงต่อท้ายสัญญาเป็นลายลักษณ์อักษร
+            </p>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 4. บำเหน็จนายหน้าและเงื่อนไขการชำระเงิน</p>
+            <ol class="clause-sublist">
+              <li>
+                เมื่อมีการทำสัญญาจะซื้อจะขายและ/หรือจดทะเบียนโอนกรรมสิทธิ์ทรัพย์สินสำเร็จ ผู้ให้สัญญาตกลงชำระค่าบำเหน็จนายหน้าให้แก่ผู้รับสัญญาในอัตรา <strong>ร้อยละ ${f.commission_rate_fmt}%</strong> ของราคาซื้อขายจริง (หากขายได้ตามราคาเสนอขาย คิดเป็นเงินจำนวน <strong>${f.commission_amount_fmt} บาท (${f.commission_amount_text})</strong>) โดยชำระในวันจดทะเบียนโอนกรรมสิทธิ์ ณ สำนักงานที่ดิน
+              </li>
+              <li>
+                หากผู้ให้สัญญาจำหน่ายทรัพย์สินให้แก่ผู้ซื้อที่ผู้รับสัญญาได้เคยนำชมหรือลงทะเบียนไว้ภายในระยะเวลา 90 วันนับแต่วันที่สัญญานี้สิ้นสุดลง ผู้ให้สัญญายังคงมีหน้าที่ชำระค่าบำเหน็จนายหน้าในอัตราตามวรรคหนึ่งให้แก่ผู้รับสัญญา
+              </li>
+            </ol>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 5. หน้าที่ของนายหน้าและตัวแทนผู้ดูแลทรัพย์</p>
+            <p class="doc-paragraph">
+              ผู้รับสัญญาโดยตัวแทนผู้ดูแลทรัพย์ <strong>${f.caretaker_name}</strong> (รหัส ${f.caretaker_code} โทรศัพท์ ${f.caretaker_phone})
+              จะดำเนินการจัดทำสื่อประชาสัมพันธ์ คัดกรองผู้ซื้อที่มีศักยภาพ นัดหมายเข้าชมทรัพย์สิน รายงานความคืบหน้าให้ผู้ให้สัญญาทราบเป็นระยะ และอำนวยความสะดวกด้านเอกสารจนถึงวันโอนกรรมสิทธิ์
+            </p>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 6. คำรับรองของผู้ให้สัญญา</p>
+            <p class="doc-paragraph">
+              ผู้ให้สัญญารับรองว่าเป็นเจ้าของกรรมสิทธิ์โดยชอบด้วยกฎหมายหรือได้รับมอบอำนาจโดยถูกต้องในการจำหน่ายทรัพย์สินตามสัญญานี้ ทรัพย์สินปราศจากภาระผูกพันที่มิได้เปิดเผย และตกลงอำนวยความสะดวกในการเข้าชมทรัพย์สินตามวันและเวลาที่นัดหมายล่วงหน้า
+            </p>
+          </div>
+
+          <p class="closing-statement">
+            สัญญานี้ทำขึ้นเป็นสองฉบับมีข้อความถูกต้องตรงกัน คู่สัญญาทั้งสองฝ่ายได้อ่านและเข้าใจข้อความในสัญญานี้โดยตลอดแล้วเห็นว่าถูกต้องตรงตามเจตนา จึงได้ลงลายมือชื่อและประทับตรา (ถ้ามี) ไว้เป็นสำคัญต่อหน้าพยาน และยึดถือไว้ฝ่ายละหนึ่งฉบับ
+          </p>
+
+          <section class="signature-section" aria-label="ส่วนลงลายมือชื่อคู่สัญญาและพยาน">
+            <div class="signature-grid">
+              <div class="sig-box">
+                ${ownerSigHtml}
+                <div class="sig-line">ลงชื่อ ................................................................ ผู้ให้สัญญา</div>
+                <div class="sig-name">( ${f.owner_name} )</div>
+                <div class="sig-role">เจ้าของทรัพย์สิน</div>
+              </div>
+              <div class="sig-box">
+                ${agentSigHtml}
+                <div class="sig-line">ลงชื่อ ................................................................ ผู้รับสัญญา</div>
+                <div class="sig-name">( ${f.company_name} )</div>
+                <div class="sig-role">ผู้มีอำนาจลงนาม / นายหน้า</div>
+              </div>
+              <div class="sig-box">
+                <div class="sig-line">ลงชื่อ ................................................................ พยาน</div>
+                <div class="sig-name">( ${f.caretaker_name} )</div>
+                <div class="sig-role">ตัวแทนผู้ดูแลทรัพย์ รหัส ${f.caretaker_code}</div>
+              </div>
+              <div class="sig-box">
+                <div class="sig-line">ลงชื่อ ................................................................ พยาน</div>
+                <div class="sig-name">( ${f.witness_display} )</div>
+                <div class="sig-role">พยาน</div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="doc-footer-note">
+            <span>แบบฟอร์ม: สัญญาแต่งตั้งนายหน้า (Exclusive Brokerage Agreement)</span>
+            <span>รหัสตัวแทนผู้ดูแล: ${f.caretaker_code}</span>
+          </footer>
+        `;
+      } else {
+        const isCoBroker = type === 'co_broker';
+        const titleTh = isCoBroker
+          ? 'สัญญาร่วมค้าและแบ่งผลประโยชน์นายหน้าอสังหาริมทรัพย์'
+          : 'สัญญาฝากขายอสังหาริมทรัพย์ / สัญญาระหว่างบริษัท';
+        const titleEn = isCoBroker
+          ? 'Co-Brokerage & Commission Sharing Agreement'
+          : 'Property Consignment & Co-Broker Agreement';
+
+        html = `
+          ${letterheadHtml}
+          <div class="doc-header">
+            <h2 class="doc-title-th">${escapeHtml(titleTh)}</h2>
+            <p class="doc-title-en">${escapeHtml(titleEn)}</p>
+          </div>
+
+          <div class="doc-meta-right">
+            <div class="doc-meta-line">ทำที่ <span class="doc-field-val">${f.contract_place}</span></div>
+            <div class="doc-meta-line">วันที่ <span class="doc-field-val">${f.contract_date}</span></div>
+          </div>
+
+          <p class="doc-paragraph">
+            สัญญาฉบับนี้ทำขึ้นเพื่อกำหนดเงื่อนไขการฝากขายและ/หรือการร่วมมือทางธุรกิจนายหน้าอสังหาริมทรัพย์ ระหว่างคู่สัญญาทั้งสองฝ่าย ดังต่อไปนี้
+          </p>
+
+          <div class="party-box">
+            <div class="party-label">ฝ่ายที่หนึ่ง: ผู้ฝากขาย / เจ้าของทรัพย์สิน หรือบริษัทต้นทาง (ต่อไปเรียกว่า "ผู้ฝากขาย")</div>
+            <div>
+              ชื่อ-นามสกุล / นิติบุคคล: <strong>${f.owner_name}</strong>
+              &nbsp;|&nbsp; เลขประจำตัวประชาชน / ผู้เสียภาษี: <strong>${f.owner_id_card}</strong><br>
+              ที่อยู่: ${f.owner_address}<br>
+              โทรศัพท์: ${f.owner_phone} &nbsp;|&nbsp; Line ID: ${f.owner_line_id}
+            </div>
+          </div>
+
+          <div class="party-box">
+            <div class="party-label">ฝ่ายที่สอง: ผู้รับฝากขาย / บริษัทตัวแทนร่วมค้า (ต่อไปเรียกว่า "บริษัทตัวแทน")</div>
+            <div>
+              ชื่อบริษัท: <strong>${f.company_name}</strong>
+              &nbsp;|&nbsp; เลขประจำตัวผู้เสียภาษี: <strong>${f.company_tax_id}</strong><br>
+              สำนักงานตั้งอยู่เลขที่: ${f.company_address}<br>
+              ผู้ประสานงานหลัก / ตัวแทนผู้ดูแลทรัพย์: <strong>${f.caretaker_name}</strong>
+              (รหัส: ${f.caretaker_code} &nbsp;|&nbsp; เลขบัตร: ${f.caretaker_id_card} &nbsp;|&nbsp; โทร: ${f.caretaker_phone})<br>
+              ที่อยู่ผู้ประสานงาน: ${f.caretaker_address}
+            </div>
+          </div>
+
+          <p class="doc-paragraph">
+            คู่สัญญาทั้งสองฝ่ายตกลงผูกพันตามข้อกำหนดและเงื่อนไขดังต่อไปนี้
+          </p>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 1. วัตถุประสงค์และขอบเขตการฝากขาย / ร่วมค้า</p>
+            <p class="doc-paragraph">
+              ผู้ฝากขายตกลงมอบหมายให้บริษัทตัวแทนดำเนินการเสนอขาย ทำการตลาด และประสานงานร่วมกับเครือข่ายนายหน้า (Co-Broker) สำหรับอสังหาริมทรัพย์ตามรายละเอียดด้านล่างนี้ โดยผู้ฝากขายยังคงสิทธิ์ในการบริหารจัดการทรัพย์สินร่วมกับช่องทางอื่นได้ภายใต้เงื่อนไขการคุ้มครองลูกค้าในข้อ 5
+            </p>
+            ${propertySummaryTableHtml}
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 2. ราคาเสนอขายและเงื่อนไขทางการเงิน</p>
+            <p class="doc-paragraph">
+              ราคาเสนอขายทรัพย์สินกำหนดไว้ที่ <strong>${f.asking_price_fmt} บาท (${f.asking_price_text})</strong>
+              บริษัทตัวแทนไม่มีสิทธิ์ปรับลดหรือเปลี่ยนแปลงราคาและเงื่อนไขการชำระเงิน เว้นแต่จะได้รับความยินยอมเป็นลายลักษณ์อักษรจากผู้ฝากขายล่วงหน้า
+            </p>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 3. ระยะเวลาของสัญญา</p>
+            <p class="doc-paragraph">
+              สัญญานี้มีผลบังคับใช้เป็นระยะเวลา <strong>${f.contract_duration}</strong>
+              นับตั้งแต่วันที่ <strong>${f.contract_date}</strong> จนถึงวันที่ <strong>${f.end_date}</strong>
+              เว้นแต่ฝ่ายใดฝ่ายหนึ่งจะบอกเลิกสัญญาเป็นลายลักษณ์อักษรล่วงหน้าไม่น้อยกว่า 15 วัน ทั้งนี้ การบอกเลิกสัญญาไม่กระทบต่อสิทธิ์ในค่าตอบแทนของลูกค้าที่ลงทะเบียนไว้ก่อนวันสิ้นสุดสัญญา
+            </p>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 4. ค่าตอบแทนและการแบ่งผลประโยชน์ระหว่างบริษัท</p>
+            <ol class="clause-sublist">
+              <li>
+                เมื่อการซื้อขายทรัพย์สินสำเร็จลุล่วงจากผู้ซื้อที่บริษัทตัวแทนหรือเครือข่ายร่วมค้านำเสนอ ผู้ฝากขายตกลงชำระค่าตอบแทนนายหน้าในอัตรา <strong>ร้อยละ ${f.commission_rate_fmt}%</strong> ของราคาซื้อขายจริง (คำนวณจากราคาเสนอขายเท่ากับ <strong>${f.commission_amount_fmt} บาท (${f.commission_amount_text})</strong>) ในวันจดทะเบียนโอนกรรมสิทธิ์
+              </li>
+              <li>
+                กรณีเป็นธุรกรรมร่วมค้าระหว่างบริษัท (Co-Broker) การจัดสรรสัดส่วนค่าคอมมิชชันและภาษีหัก ณ ที่จ่าย ให้เป็นไปตามใบแจ้งหนี้และหลักเกณฑ์ทางบัญชีของนิติบุคคลทั้งสองฝ่าย
+              </li>
+            </ol>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 5. การลงทะเบียนลูกค้าและการห้ามติดต่อข้ามหน้า (Non-Circumvention)</p>
+            <p class="doc-paragraph">
+              คู่สัญญาทั้งสองฝ่ายตกลงเคารพสิทธิ์ในฐานข้อมูลลูกค้าและทรัพย์สินของอีกฝ่ายหนึ่ง เมื่อบริษัทตัวแทนได้แจ้งรายชื่อลูกค้าผู้สนใจเป็นลายลักษณ์อักษร (Client Registration) ผู้ฝากขายตกลงไม่ติดต่อเจรจาทำสัญญาซื้อขายกับลูกค้าดังกล่าวโดยตรงเพื่อหลีกเลี่ยงการชำระค่าตอบแทนตามสัญญานี้เป็นระยะเวลา 180 วันนับแต่วันลงทะเบียน
+            </p>
+          </div>
+
+          <div class="clause-block">
+            <p class="clause-heading">ข้อ 6. การประสานงานและการรักษาความลับ</p>
+            <p class="doc-paragraph">
+              การนัดหมายเข้าชมทรัพย์สินและการส่งมอบเอกสารประกอบการซื้อขายให้ดำเนินการผ่านตัวแทนผู้ดูแลทรัพย์ <strong>${f.caretaker_name}</strong> (รหัส ${f.caretaker_code} โทรศัพท์ ${f.caretaker_phone}) ทั้งสองฝ่ายตกลงเก็บรักษาข้อมูลส่วนบุคคล เอกสารสิทธิ์ และเงื่อนไขทางธุรกิจไว้เป็นความลับอย่างเคร่งครัด
+            </p>
+          </div>
+
+          <p class="closing-statement">
+            คู่สัญญาทั้งสองฝ่ายได้ตรวจสอบข้อความในสัญญาฉบับนี้โดยละเอียดแล้วเห็นว่าถูกต้องตรงตามเจตนาทุกประการ จึงได้ลงลายมือชื่อพร้อมประทับตราสำคัญของบริษัท (ถ้ามี) ไว้เป็นหลักฐานต่อหน้าพยาน และถือไว้ฝ่ายละหนึ่งฉบับ
+          </p>
+
+          <section class="signature-section" aria-label="ส่วนลงลายมือชื่อคู่สัญญาและพยาน">
+            <div class="signature-grid">
+              <div class="sig-box">
+                ${ownerSigHtml}
+                <div class="sig-line">ลงชื่อ ................................................................ ผู้ฝากขาย</div>
+                <div class="sig-name">( ${f.owner_name} )</div>
+                <div class="sig-role">เจ้าของทรัพย์สิน / ผู้มีอำนาจลงนามฝ่ายที่หนึ่ง</div>
+              </div>
+              <div class="sig-box">
+                ${agentSigHtml}
+                <div class="sig-line">ลงชื่อ ................................................................ ผู้รับฝากขาย</div>
+                <div class="sig-name">( ${f.company_name} )</div>
+                <div class="sig-role">บริษัทตัวแทน / ผู้มีอำนาจลงนามฝ่ายที่สอง</div>
+              </div>
+              <div class="sig-box">
+                <div class="sig-line">ลงชื่อ ................................................................ พยาน</div>
+                <div class="sig-name">( ${f.caretaker_name} )</div>
+                <div class="sig-role">ผู้ประสานงาน / รหัสตัวแทน ${f.caretaker_code}</div>
+              </div>
+              <div class="sig-box">
+                <div class="sig-line">ลงชื่อ ................................................................ พยาน</div>
+                <div class="sig-name">( ${f.witness_display} )</div>
+                <div class="sig-role">พยาน</div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="doc-footer-note">
+            <span>แบบฟอร์ม: ${escapeHtml(titleTh)}</span>
+            <span>รหัสผู้ประสานงาน: ${f.caretaker_code}</span>
+          </footer>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* =========================================================================
+       4. BACKEND / LOCALSTORE DATA LOADER (Siwasup OS Integration)
+       ========================================================================= */
+
+    let currentContractData = { ...MOCK_SAMPLE_DATA };
+
+    function getAuthToken() {
+      try {
+        return localStorage.getItem('siwasup_session')
+          || sessionStorage.getItem('auth_token')
+          || localStorage.getItem('auth_token')
+          || '';
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function setDataModeBadge(text, stateClass) {
+      const badge = document.getElementById('dataModeBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = 'data-mode-badge' + (stateClass ? ' ' + stateClass : '');
+    }
+
+    function findLocalContractById(id) {
+      try {
+        const list = JSON.parse(localStorage.getItem('siwasup_my_contracts') || '[]');
+        if (!Array.isArray(list)) return null;
+        return list.find(c => String(c && c.id || '') === String(id)) || null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function renderLoadErrorNotice(title, detail) {
+      const container = document.getElementById('contractPaper');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="status-box" style="max-width:520px;margin:40px auto;border:1px solid #fecaca;background:#fef2f2;border-radius:10px;padding:28px;">
+          <div style="font-size:1.15em;font-weight:700;color:#991b1b;margin-bottom:8px;">${escapeHtml(title)}</div>
+          <div style="font-size:0.95em;color:#7f1d1d;margin-bottom:18px;">${escapeHtml(detail)}</div>
+          <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="exclusive_contracts.html" style="padding:8px 16px;border-radius:8px;background:#990000;color:#fff;text-decoration:none;font-weight:600;font-size:0.9em;">กลับหน้าจัดการสัญญา</a>
+            <button type="button" id="btnShowSamplePreview" style="padding:8px 16px;border-radius:8px;background:#fff;color:#334155;border:1px solid #cbd5e1;cursor:pointer;font-weight:600;font-size:0.9em;">ดูแบบฟอร์มตัวอย่าง</button>
+          </div>
+        </div>
+      `;
+      const btnSample = document.getElementById('btnShowSamplePreview');
+      if (btnSample) {
+        btnSample.addEventListener('click', function () {
+          currentContractData = { ...MOCK_SAMPLE_DATA };
+          setDataModeBadge('ข้อมูลตัวอย่าง (Sample Data)', '');
+          syncModeButtons(currentContractData.contract_type);
+          renderContractDocument(currentContractData);
+        });
+      }
+    }
+
+    async function loadContractFromBackendOrSample() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+
+      if (id) {
+        const localHit = findLocalContractById(id);
+        if (localHit) {
+          currentContractData = normalizeContractRecord(localHit);
+          setDataModeBadge('ข้อมูลสัญญาในระบบ (ID: ' + id + ')', 'is-live');
+          syncModeButtons(currentContractData.contract_type);
+          renderContractDocument(currentContractData);
+          return;
+        }
+
+        const token = getAuthToken();
+        if (BACKEND_URL && token) {
+          try {
+            const response = await fetch(
+              BACKEND_URL + '/api/contracts/list',
+              {
+                method: 'GET',
+                headers: {
+                  'Accept': 'application/json',
+                  'Authorization': 'Bearer ' + token
+                }
+              }
+            );
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const payload = await response.json();
+            const contracts = Array.isArray(payload && payload.contracts) ? payload.contracts : [];
+            const matched = contracts.find(c => String(c && c.id || '') === String(id));
+            if (!matched) throw new Error('ไม่พบเลขที่สัญญา ' + id);
+            currentContractData = normalizeContractRecord(matched);
+            setDataModeBadge('ข้อมูลสัญญาจาก Cloud (ID: ' + id + ')', 'is-live');
+            syncModeButtons(currentContractData.contract_type);
+            renderContractDocument(currentContractData);
+            return;
+          } catch (err) {
+            console.error('Failed to fetch contract data:', err);
+            setDataModeBadge('ไม่พบสัญญา ID: ' + id, 'is-error');
+            renderLoadErrorNotice('ไม่สามารถโหลดข้อมูลสัญญา ID: ' + id, 'กรุณาตรวจสอบการเข้าสู่ระบบหรือเปิดพิมพ์จากหน้าจัดการสัญญาอีกครั้ง');
+            return;
+          }
+        } else {
+          setDataModeBadge('กรุณาเข้าสู่ระบบก่อนพิมพ์สัญญา', 'is-error');
+          renderLoadErrorNotice('ยังไม่ได้เข้าสู่ระบบ', 'กรุณาเข้าสู่ระบบผ่านหน้าจัดการสัญญาก่อนเปิดพิมพ์เอกสารเลขที่ ' + id);
+          return;
+        }
+      } else {
+        currentContractData = { ...MOCK_SAMPLE_DATA };
+        setDataModeBadge('ข้อมูลตัวอย่าง (Sample Data)', '');
+      }
+
+      syncModeButtons(currentContractData.contract_type);
+      renderContractDocument(currentContractData);
+    }
+
+    /* =========================================================================
+       5. INTERACTIVE CONTROLS (Format Switcher, Font Size, Print)
+       ========================================================================= */
+
+    function syncModeButtons(contractType) {
+      const btnExclusive = document.getElementById('btnModeExclusive');
+      const btnConsignment = document.getElementById('btnModeConsignment');
+      if (!btnExclusive || !btnConsignment) return;
+
+      const isSecondMode = contractType === 'consignment' || contractType === 'co_broker';
+
+      btnExclusive.classList.toggle('active', !isSecondMode);
+      btnExclusive.setAttribute('aria-selected', String(!isSecondMode));
+
+      btnConsignment.classList.toggle('active', isSecondMode);
+      btnConsignment.setAttribute('aria-selected', String(isSecondMode));
+    }
+
+    function bindToolbarEvents() {
+      const btnExclusive = document.getElementById('btnModeExclusive');
+      const btnConsignment = document.getElementById('btnModeConsignment');
+      const fontSizeSelect = document.getElementById('fontSizeSelect');
+      const btnPrint = document.getElementById('btnPrint');
+
+      if (btnExclusive) {
+        btnExclusive.addEventListener('click', function () {
+          currentContractData = { ...currentContractData, contract_type: 'exclusive' };
+          syncModeButtons('exclusive');
+          renderContractDocument(currentContractData);
+        });
+      }
+
+      if (btnConsignment) {
+        btnConsignment.addEventListener('click', function () {
+          const nextType = currentContractData.contract_type === 'co_broker' ? 'co_broker' : 'consignment';
+          currentContractData = { ...currentContractData, contract_type: nextType };
+          syncModeButtons(nextType);
+          renderContractDocument(currentContractData);
+        });
+      }
+
+      if (fontSizeSelect) {
+        fontSizeSelect.addEventListener('change', function (e) {
+          const allowed = ['14px', '15px', '16px'];
+          const selected = allowed.includes(e.target.value) ? e.target.value : '15px';
+          document.documentElement.style.setProperty('--doc-font-size', selected);
+        });
+      }
+
+      if (btnPrint) {
+        btnPrint.addEventListener('click', function () {
+          window.print();
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      bindToolbarEvents();
+      loadContractFromBackendOrSample();
+    });
+  </script>
+</body>
+</html>
