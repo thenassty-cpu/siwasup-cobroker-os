@@ -8881,14 +8881,15 @@
     "bank_source": "Siwasup",
     "status": "available",
     "bua_verified": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "หลักสี่",
+    "search_keywords": "หลักสี่ กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.86565,
+    "lng": 100.55456,
+    "latitude": 13.86565,
+    "longitude": 100.55456,
+    "coord_source": "auto_centroid_district",
+    "district_th": "หลักสี่"
   },
   {
     "id": "1331174",
@@ -8906,14 +8907,15 @@
     "bank_source": "Siwasup",
     "status": "available",
     "bua_verified": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "บางขุนเทียน",
+    "search_keywords": "บางขุนเทียน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.6394,
+    "lng": 100.4345,
+    "latitude": 13.6394,
+    "longitude": 100.4345,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางขุนเทียน"
   },
   {
     "id": "1100927",
@@ -9285,16 +9287,17 @@
     "bank_source": "Siwasup",
     "status": "available",
     "bua_verified": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
-    "province_th": "สมุทรสาคร",
+    "location": "บางขุนเทียน",
+    "search_keywords": "บางขุนเทียน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "province_th": "กรุงเทพมหานคร",
     "original_price": "6,610,000 บาท",
     "special_price": "5,800,000 บาท",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.6394,
+    "lng": 100.4345,
+    "latitude": 13.6394,
+    "longitude": 100.4345,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางขุนเทียน"
   },
   {
     "id": "1331383",
@@ -9496,14 +9499,15 @@
     "bank_source": "Siwasup",
     "status": "available",
     "bua_verified": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "คลองสาน",
+    "search_keywords": "คลองสาน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "province_th": "กรุงเทพมหานคร",
-    "lat": 13.7154,
-    "lng": 100.48057,
-    "latitude": 13.7154,
-    "longitude": 100.48057,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.72263,
+    "lng": 100.50151,
+    "latitude": 13.72263,
+    "longitude": 100.50151,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คลองสาน"
   },
   {
     "id": "1322433",
@@ -9623,18 +9627,19 @@
     "bua_verified": true,
     "description": "[✓ บัวตรวจสถานะพร้อมขาย 30 ต.ค. 69] ",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "location": "คันนายาว",
+    "search_keywords": "คันนายาว กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/35b775f49e5d02687e.png"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.80969,
+    "lng": 100.68032,
+    "latitude": 13.80969,
+    "longitude": 100.68032,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คันนายาว"
   },
   {
     "id": "1316575",
@@ -9658,18 +9663,19 @@
     "bua_verified": true,
     "description": "[✓ บัวตรวจสถานะพร้อมขาย 30 ต.ค. 69] ",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "มีนบุรี",
+    "search_keywords": "มีนบุรี กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/f1929ca60a87a8eb2c.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.79953,
+    "lng": 100.74386,
+    "latitude": 13.79953,
+    "longitude": 100.74386,
+    "coord_source": "auto_centroid_district",
+    "district_th": "มีนบุรี"
   },
   {
     "id": "1315507",
@@ -9728,8 +9734,8 @@
     "bua_verified": true,
     "description": "[✓ บัวตรวจสถานะพร้อมขาย 30 ต.ค. 69] ",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
+    "location": "ลาดพร้าว",
+    "search_keywords": "ลาดพร้าว กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/ff9a267d370f4745a6.png"
     ],
@@ -9739,7 +9745,8 @@
     "lng": 100.59713,
     "latitude": 13.81903,
     "longitude": 100.59713,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "ลาดพร้าว"
   },
   {
     "id": "1314483",
@@ -9868,18 +9875,19 @@
     "bua_verified": true,
     "description": "[✓ บัวตรวจสถานะพร้อมขาย 30 ต.ค. 69] ",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "ตลิ่งชัน",
+    "search_keywords": "ตลิ่งชัน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/a6ece5de6951c9318c.png"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.77929,
+    "lng": 100.44769,
+    "latitude": 13.77929,
+    "longitude": 100.44769,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ตลิ่งชัน"
   },
   {
     "id": "1308092",
@@ -10008,8 +10016,8 @@
     "bua_verified": true,
     "description": "[✓ บัวตรวจสถานะพร้อมขาย 30 ต.ค. 69] ",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางซื่อ",
+    "search_keywords": "บางซื่อ กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/57463f6d9475f8717f.jpg"
     ],
@@ -10019,7 +10027,8 @@
     "lng": 100.52652,
     "latitude": 13.81755,
     "longitude": 100.52652,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางซื่อ"
   },
   {
     "id": "1297062",
@@ -10078,18 +10087,19 @@
     "bua_verified": true,
     "description": "[✓ บัวตรวจสถานะพร้อมขาย 30 ต.ค. 69] ",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "สวนหลวง",
+    "search_keywords": "สวนหลวง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/b25aed71f9420d8c65.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.72506,
+    "lng": 100.63685,
+    "latitude": 13.72506,
+    "longitude": 100.63685,
+    "coord_source": "auto_centroid_district",
+    "district_th": "สวนหลวง"
   },
   {
     "id": "1295323",
@@ -10348,14 +10358,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "ปากเกร็ด",
+    "search_keywords": "ปากเกร็ด นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "province_th": "นนทบุรี",
     "lat": 13.91908,
     "lng": 100.49358,
     "latitude": 13.91908,
     "longitude": 100.49358,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "ปากเกร็ด"
   },
   {
     "id": "1100614",
@@ -10416,14 +10427,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "บางกรวย",
+    "search_keywords": "บางกรวย นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "province_th": "นนทบุรี",
+    "lat": 13.81256,
+    "lng": 100.44022,
+    "latitude": 13.81256,
+    "longitude": 100.44022,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางกรวย"
   },
   {
     "id": "1100905",
@@ -10439,14 +10451,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "บางละมุง",
+    "search_keywords": "บางละมุง ชลบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "ชลบุรี",
+    "lat": 12.95037,
+    "lng": 100.95638,
+    "latitude": 12.95037,
+    "longitude": 100.95638,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางละมุง"
   },
   {
     "id": "1100907",
@@ -10462,14 +10475,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "บางเขน",
+    "search_keywords": "บางเขน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.86772,
+    "lng": 100.65032,
+    "latitude": 13.86772,
+    "longitude": 100.65032,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางเขน"
   },
   {
     "id": "1106060",
@@ -10577,14 +10591,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "สายไหม",
+    "search_keywords": "สายไหม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.9043,
+    "lng": 100.65305,
+    "latitude": 13.9043,
+    "longitude": 100.65305,
+    "coord_source": "auto_centroid_district",
+    "district_th": "สายไหม"
   },
   {
     "id": "1140343",
@@ -10623,14 +10638,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "ธัญบุรี",
+    "search_keywords": "ธัญบุรี ปทุมธานี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "ปทุมธานี",
+    "lat": 14.02717,
+    "lng": 100.7555,
+    "latitude": 14.02717,
+    "longitude": 100.7555,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ธัญบุรี"
   },
   {
     "id": "1140348",
@@ -10646,14 +10662,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "วัฒนา",
+    "search_keywords": "วัฒนา กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.731,
+    "lng": 100.58789,
+    "latitude": 13.731,
+    "longitude": 100.58789,
+    "coord_source": "auto_centroid_district",
+    "district_th": "วัฒนา"
   },
   {
     "id": "1162874",
@@ -10739,14 +10756,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "ปากเกร็ด",
+    "search_keywords": "ปากเกร็ด นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "province_th": "นนทบุรี",
     "lat": 13.91908,
     "lng": 100.49358,
     "latitude": 13.91908,
     "longitude": 100.49358,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "ปากเกร็ด"
   },
   {
     "id": "1178451",
@@ -10855,14 +10873,15 @@
     "is_image_soldout": true,
     "status": "sold_archive",
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "เมืองสมุทรสาคร",
+    "search_keywords": "เมืองสมุทรสาคร สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.53783,
+    "lng": 100.25056,
+    "latitude": 13.53783,
+    "longitude": 100.25056,
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองสมุทรสาคร"
   },
   {
     "id": "1183447",
@@ -10878,14 +10897,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "หลักสี่",
+    "search_keywords": "หลักสี่ กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.86565,
+    "lng": 100.55456,
+    "latitude": 13.86565,
+    "longitude": 100.55456,
+    "coord_source": "auto_centroid_district",
+    "district_th": "หลักสี่"
   },
   {
     "id": "1186862",
@@ -10924,14 +10944,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "คันนายาว",
+    "search_keywords": "คันนายาว กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.80969,
+    "lng": 100.68032,
+    "latitude": 13.80969,
+    "longitude": 100.68032,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คันนายาว"
   },
   {
     "id": "1193362",
@@ -11108,8 +11129,8 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "location": "สายไหม",
+    "search_keywords": "สายไหม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
     "province_th": "กรุงเทพมหานคร",
     "original_price": "57,375,000 บาท",
     "special_price": "48,000,000 บาท",
@@ -11117,7 +11138,8 @@
     "lng": 100.65305,
     "latitude": 13.9043,
     "longitude": 100.65305,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "สายไหม"
   },
   {
     "id": "1230955",
@@ -11133,14 +11155,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "ธนบุรี",
+    "search_keywords": "ธนบุรี กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.7154,
+    "lng": 100.48057,
+    "latitude": 13.7154,
+    "longitude": 100.48057,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ธนบุรี"
   },
   {
     "id": "1237274",
@@ -11179,14 +11202,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
+    "location": "บางแค",
+    "search_keywords": "บางแค กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
     "province_th": "กรุงเทพมหานคร",
     "lat": 13.70434,
     "lng": 100.39797,
     "latitude": 13.70434,
     "longitude": 100.39797,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางแค"
   },
   {
     "id": "1239881",
@@ -11202,14 +11226,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "หนองแขม",
+    "search_keywords": "หนองแขม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.6985,
+    "lng": 100.35028,
+    "latitude": 13.6985,
+    "longitude": 100.35028,
+    "coord_source": "auto_centroid_district",
+    "district_th": "หนองแขม"
   },
   {
     "id": "1242258",
@@ -11249,14 +11274,15 @@
     "is_image_soldout": true,
     "status": "sold_archive",
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "ธนบุรี",
+    "search_keywords": "ธนบุรี กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.7154,
+    "lng": 100.48057,
+    "latitude": 13.7154,
+    "longitude": 100.48057,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ธนบุรี"
   },
   {
     "id": "1252678",
@@ -11295,14 +11321,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "ตาก",
+    "location": "ปากช่อง",
+    "search_keywords": "ปากช่อง นครราชสีมา พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "นครราชสีมา",
     "lat": 16.84676,
     "lng": 98.82924,
     "latitude": 16.84676,
     "longitude": 98.82924,
-    "coord_source": "auto_centroid_province"
+    "coord_source": "auto_centroid_province",
+    "district_th": "ปากช่อง"
   },
   {
     "id": "1254156",
@@ -11364,14 +11391,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "ทุ่งครุ",
+    "search_keywords": "ทุ่งครุ กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.62593,
+    "lng": 100.49855,
+    "latitude": 13.62593,
+    "longitude": 100.49855,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ทุ่งครุ"
   },
   {
     "id": "1261510",
@@ -11388,14 +11416,15 @@
     "is_image_soldout": true,
     "status": "sold_archive",
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
+    "location": "บางกะปิ",
+    "search_keywords": "บางกะปิ กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
     "province_th": "กรุงเทพมหานคร",
-    "lat": 13.81903,
-    "lng": 100.59713,
-    "latitude": 13.81903,
-    "longitude": 100.59713,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.75972,
+    "lng": 100.63629,
+    "latitude": 13.75972,
+    "longitude": 100.63629,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางกะปิ"
   },
   {
     "id": "1266548",
@@ -11459,14 +11488,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "ห้วยขวาง",
+    "search_keywords": "ห้วยขวาง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.77119,
+    "lng": 100.58478,
+    "latitude": 13.77119,
+    "longitude": 100.58478,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ห้วยขวาง"
   },
   {
     "id": "1271319",
@@ -11530,14 +11560,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "เมืองนนทบุรี",
+    "search_keywords": "เมืองนนทบุรี นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "นนทบุรี",
+    "lat": 13.8508,
+    "lng": 100.4852,
+    "latitude": 13.8508,
+    "longitude": 100.4852,
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองนนทบุรี"
   },
   {
     "id": "1271651",
@@ -11666,14 +11697,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
+    "location": "กระทุ่มแบน",
+    "search_keywords": "กระทุ่มแบน สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
     "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.6554,
+    "lng": 100.2682,
+    "latitude": 13.6554,
+    "longitude": 100.2682,
+    "coord_source": "auto_centroid_district",
+    "district_th": "กระทุ่มแบน"
   },
   {
     "id": "1284730",
@@ -11896,14 +11928,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "ลาดกระบัง",
+    "search_keywords": "ลาดกระบัง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "province_th": "กรุงเทพมหานคร",
     "lat": 13.75146,
     "lng": 100.7649,
     "latitude": 13.75146,
     "longitude": 100.7649,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "ลาดกระบัง"
   },
   {
     "id": "1325577",
@@ -11920,14 +11953,15 @@
     "is_image_soldout": false,
     "bank_source": "Siwasup",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "บางกรวย",
+    "search_keywords": "บางกรวย นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "นนทบุรี",
+    "lat": 13.81256,
+    "lng": 100.44022,
+    "latitude": 13.81256,
+    "longitude": 100.44022,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางกรวย"
   },
   {
     "id": "1325614",
@@ -11991,14 +12025,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "เมืองนนทบุรี",
+    "search_keywords": "เมืองนนทบุรี นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "นนทบุรี",
+    "lat": 13.8508,
+    "lng": 100.4852,
+    "latitude": 13.8508,
+    "longitude": 100.4852,
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองนนทบุรี"
   },
   {
     "id": "1329860",
@@ -12106,16 +12141,17 @@
     ],
     "is_image_soldout": true,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
+    "location": "สวนหลวง",
+    "search_keywords": "สวนหลวง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
     "status": "sold_archive",
     "audit_retired_round": "round_2026-11-15_bua",
-    "province_th": "เลย",
+    "province_th": "กรุงเทพมหานคร",
     "lat": 17.41151,
     "lng": 101.64483,
     "latitude": 17.41151,
     "longitude": 101.64483,
-    "coord_source": "auto_centroid_province"
+    "coord_source": "auto_centroid_province",
+    "district_th": "สวนหลวง"
   },
   {
     "id": "1334351",
@@ -12154,14 +12190,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "ห้วยขวาง",
+    "search_keywords": "ห้วยขวาง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.77119,
+    "lng": 100.58478,
+    "latitude": 13.77119,
+    "longitude": 100.58478,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ห้วยขวาง"
   },
   {
     "id": "2206121-land-bang-kruai-sai-noi",
@@ -12177,14 +12214,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "ไทรน้อย",
+    "search_keywords": "ไทรน้อย นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "province_th": "นนทบุรี",
-    "lat": 13.81256,
-    "lng": 100.44022,
-    "latitude": 13.81256,
-    "longitude": 100.44022,
-    "coord_source": "auto_centroid_district"
+    "lat": 14.00086,
+    "lng": 100.31314,
+    "latitude": 14.00086,
+    "longitude": 100.31314,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ไทรน้อย"
   },
   {
     "id": "2207125-land-praya-surane-21",
@@ -12201,14 +12239,15 @@
     "is_image_soldout": true,
     "status": "sold_archive",
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "คลองสามวา",
+    "search_keywords": "คลองสามวา กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.8565,
+    "lng": 100.73255,
+    "latitude": 13.8565,
+    "longitude": 100.73255,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คลองสามวา"
   },
   {
     "id": "code-2001039",
@@ -12270,14 +12309,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "สาทร",
+    "search_keywords": "สาทร กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "province_th": "กรุงเทพมหานคร",
     "lat": 13.7207,
     "lng": 100.529,
     "latitude": 13.7563,
     "longitude": 100.5018,
-    "coord_source": "auto_centroid_province"
+    "coord_source": "auto_centroid_province",
+    "district_th": "สาทร"
   },
   {
     "id": "code-2004049",
@@ -12338,14 +12378,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "คลองเตย",
+    "search_keywords": "คลองเตย กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.71513,
+    "lng": 100.58818,
+    "latitude": 13.71513,
+    "longitude": 100.58818,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คลองเตย"
   },
   {
     "id": "code-2004056",
@@ -12382,14 +12423,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "บึงกุ่ม",
+    "search_keywords": "บึงกุ่ม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.8023,
+    "lng": 100.65029,
+    "latitude": 13.8023,
+    "longitude": 100.65029,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บึงกุ่ม"
   },
   {
     "id": "code-2009081",
@@ -12428,14 +12470,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
-    "province_th": "ตาก",
+    "location": "จอมทอง",
+    "search_keywords": "จอมทอง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "province_th": "กรุงเทพมหานคร",
     "lat": 16.84676,
     "lng": 98.82924,
     "latitude": 16.84676,
     "longitude": 98.82924,
-    "coord_source": "auto_centroid_province"
+    "coord_source": "auto_centroid_province",
+    "district_th": "จอมทอง"
   },
   {
     "id": "code-2103102",
@@ -12495,14 +12538,15 @@
     ],
     "is_image_soldout": false,
     "bank_source": "Siwasup",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "location": "ดอนเมือง",
+    "search_keywords": "ดอนเมือง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.92788,
+    "lng": 100.58684,
+    "latitude": 13.92788,
+    "longitude": 100.58684,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ดอนเมือง"
   },
   {
     "id": "1336545",
@@ -12521,18 +12565,19 @@
     "bank_origin_code": "SIWA-1336545",
     "bank_source": "Siwasup",
     "status": "available",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "บึงกุ่ม",
+    "search_keywords": "บึงกุ่ม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/df6382793f9d0efd18.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.8023,
+    "lng": 100.65029,
+    "latitude": 13.8023,
+    "longitude": 100.65029,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บึงกุ่ม"
   },
   {
     "id": "1336482",
@@ -12580,18 +12625,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "สะพานสูง",
+    "search_keywords": "สะพานสูง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/8bc029844cd1d745ef.png"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.74331,
+    "lng": 100.70041,
+    "latitude": 13.74331,
+    "longitude": 100.70041,
+    "coord_source": "auto_centroid_district",
+    "district_th": "สะพานสูง"
   },
   {
     "id": "1336234",
@@ -12764,20 +12810,21 @@
     "bank_origin_code": "SIWA-code-2009084",
     "bank_source": "Siwasup",
     "status": "sold_archive",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "บางขุนเทียน",
+    "search_keywords": "บางขุนเทียน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://shop-image.readyplanet.com/Zb1EcR9mPbFGuaZ6QUjyX7vjhf0=/500x500/ae464051cd81493a8df5b306fb2e54c4"
     ],
     "gallery_count": 1,
     "is_image_soldout": true,
     "audit_retired_round": "round_2026-11-14",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.6394,
+    "lng": 100.4345,
+    "latitude": 13.6394,
+    "longitude": 100.4345,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางขุนเทียน"
   },
   {
     "id": "code-2007071",
@@ -12795,8 +12842,8 @@
     "bank_origin_code": "SIWA-code-2007071",
     "bank_source": "Siwasup",
     "status": "sold_archive",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "ลำลูกกา",
+    "search_keywords": "ลำลูกกา ปทุมธานี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://shop-image.readyplanet.com/i1RhWKUJJvcMunH13G4UjOnzx5A=/500x500/ae0a6806170e49e59533dffbcb5e67c8"
     ],
@@ -12808,7 +12855,8 @@
     "lng": 100.78375,
     "latitude": 13.97587,
     "longitude": 100.78375,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "ลำลูกกา"
   },
   {
     "id": "code-2112112",
@@ -12888,20 +12936,21 @@
     "bank_origin_code": "SIWA-code-2005059",
     "bank_source": "Siwasup",
     "status": "sold_archive",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางคอแหลม",
+    "search_keywords": "บางคอแหลม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://shop-image.readyplanet.com/rvulNDpZwdGXikMrKI0gEaX02IA=/500x500/f3752b0cc3cc4188b1b82f4a5e07207f"
     ],
     "gallery_count": 1,
     "is_image_soldout": true,
     "audit_retired_round": "round_2026-11-14",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.6952,
+    "lng": 100.49592,
+    "latitude": 13.6952,
+    "longitude": 100.49592,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางคอแหลม"
   },
   {
     "id": "1336529",
@@ -13066,8 +13115,8 @@
     "bank_origin_code": "SIWA-1090983",
     "bank_source": "Siwasup",
     "status": "sold_archive",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "เมืองสมุทรสาคร",
+    "search_keywords": "เมืองสมุทรสาคร สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://shop-image.readyplanet.com/W34VN5D0NFL1RKJxAiMwxv0N_Y8=/500x500/5934d0c5f0e24f11b8cb947411a9b182"
     ],
@@ -13075,11 +13124,12 @@
     "is_image_soldout": true,
     "audit_retired_round": "round_2026-11-14",
     "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.53783,
+    "lng": 100.25056,
+    "latitude": 13.53783,
+    "longitude": 100.25056,
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองสมุทรสาคร"
   },
   {
     "id": "1090909",
@@ -13128,20 +13178,21 @@
     "bank_origin_code": "SIWA-1090890",
     "bank_source": "Siwasup",
     "status": "pending_rephoto",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "location": "สายไหม",
+    "search_keywords": "สายไหม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
     "gallery": [
       "https://shop-image.readyplanet.com/LmhjjpHRQco-fsq1_f7TAICmJ_I=/500x500/885b73d529474e3fa16419fffd73ba89"
     ],
     "gallery_count": 1,
     "is_image_soldout": true,
     "audit_note": "ซ่อนชั่วคราว รอลงรูปใหม่แทนรูปเดิมที่ถูกลบ (บัวแจ้ง 2026-11-15)",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.9043,
+    "lng": 100.65305,
+    "latitude": 13.9043,
+    "longitude": 100.65305,
+    "coord_source": "auto_centroid_district",
+    "district_th": "สายไหม"
   },
   {
     "id": "1090866",
@@ -13188,18 +13239,19 @@
     "bank_origin_code": "SIWA-1090844",
     "bank_source": "Siwasup",
     "status": "available",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "คลองสามวา",
+    "search_keywords": "คลองสามวา กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/3d4586d335a09218a0.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.8565,
+    "lng": 100.73255,
+    "latitude": 13.8565,
+    "longitude": 100.73255,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คลองสามวา"
   },
   {
     "id": "1090843",
@@ -13277,8 +13329,8 @@
     "bank_origin_code": "SIWA-1165872",
     "bank_source": "Siwasup",
     "status": "sold_archive",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "เมืองสมุทรสาคร",
+    "search_keywords": "เมืองสมุทรสาคร สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://shop-image.readyplanet.com/B2W2YKq2kk6SXrH0QGCd1RnwwJI=/500x500/4d47c1cae255472db59231daa3cf2a60"
     ],
@@ -13290,7 +13342,8 @@
     "lng": 100.25056,
     "latitude": 13.53783,
     "longitude": 100.25056,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองสมุทรสาคร"
   },
   {
     "id": "1908024-land-buengkum",
@@ -13399,20 +13452,21 @@
     "bank_origin_code": "SIWA-1140347",
     "bank_source": "Siwasup",
     "status": "sold_archive",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
+    "location": "ธนบุรี",
+    "search_keywords": "ธนบุรี กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
     "gallery": [
       "https://shop-image.readyplanet.com/khcmmshOQ7pazyhDv9CdOzcphag=/500x500/23a1fe36b632414a9e57c5241da28377"
     ],
     "gallery_count": 1,
     "is_image_soldout": true,
     "audit_retired_round": "round_2026-11-14",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.7154,
+    "lng": 100.48057,
+    "latitude": 13.7154,
+    "longitude": 100.48057,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ธนบุรี"
   },
   {
     "id": "code-2011087",
@@ -13430,18 +13484,19 @@
     "bank_origin_code": "SIWA-code-2011087",
     "bank_source": "Siwasup",
     "status": "available",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "ธนบุรี",
+    "search_keywords": "ธนบุรี กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/6acbe0d5c9e87982da.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.7154,
+    "lng": 100.48057,
+    "latitude": 13.7154,
+    "longitude": 100.48057,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ธนบุรี"
   },
   {
     "id": "code-2101098",
@@ -13459,20 +13514,21 @@
     "bank_origin_code": "SIWA-code-2101098",
     "bank_source": "Siwasup",
     "status": "sold_archive",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "เมืองนนทบุรี",
+    "search_keywords": "เมืองนนทบุรี นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://shop-image.readyplanet.com/eKEwrZFn_Wx76vmwGQtWmauehMk=/500x500/37cad42717084c9eb8c277cc2beb912c"
     ],
     "gallery_count": 1,
     "is_image_soldout": true,
     "audit_retired_round": "round_2026-11-14",
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "นนทบุรี",
+    "lat": 13.8508,
+    "lng": 100.4852,
+    "latitude": 13.8508,
+    "longitude": 100.4852,
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองนนทบุรี"
   },
   {
     "id": "code-2101097",
@@ -13550,18 +13606,19 @@
     "bank_origin_code": "SIWA-785317",
     "bank_source": "Siwasup",
     "status": "available",
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "บางคอแหลม",
+    "search_keywords": "บางคอแหลม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/e0f5a7ca61b6a5164f.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.6952,
+    "lng": 100.49592,
+    "latitude": 13.6952,
+    "longitude": 100.49592,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางคอแหลม"
   },
   {
     "id": "1335567",
@@ -13614,18 +13671,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "ห้วยขวาง",
+    "search_keywords": "ห้วยขวาง กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/c091d7f6c0a7674a7c.jpg"
     ],
     "gallery_count": 1,
     "province_th": "กรุงเทพมหานคร",
-    "lat": 13.77222,
-    "lng": 100.57001,
-    "latitude": 13.77222,
-    "longitude": 100.57001,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.77119,
+    "lng": 100.58478,
+    "latitude": 13.77119,
+    "longitude": 100.58478,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ห้วยขวาง"
   },
   {
     "id": "1319823",
@@ -13740,18 +13798,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "location": "คันนายาว",
+    "search_keywords": "คันนายาว กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/2d71356bf59f4827b1.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.80969,
+    "lng": 100.68032,
+    "latitude": 13.80969,
+    "longitude": 100.68032,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คันนายาว"
   },
   {
     "id": "1315193",
@@ -13992,8 +14051,8 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "เมืองชลบุรี",
+    "search_keywords": "เมืองชลบุรี ชลบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/f60e738deaf3e8e174.jpg"
     ],
@@ -14003,7 +14062,8 @@
     "lng": 101.11239,
     "latitude": 13.2737,
     "longitude": 101.11239,
-    "coord_source": "auto_centroid_province"
+    "coord_source": "auto_centroid_province",
+    "district_th": "เมืองชลบุรี"
   },
   {
     "id": "1307285",
@@ -14152,18 +14212,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางซื่อ",
+    "search_keywords": "บางซื่อ กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/5562458068e1f04fc8.png"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.81755,
+    "lng": 100.52652,
+    "latitude": 13.81755,
+    "longitude": 100.52652,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางซื่อ"
   },
   {
     "id": "1305811",
@@ -14406,18 +14467,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางกอกน้อย",
+    "search_keywords": "บางกอกน้อย กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/7418e1f2962cced2a4.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.75862,
+    "lng": 100.47107,
+    "latitude": 13.75862,
+    "longitude": 100.47107,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางกอกน้อย"
   },
   {
     "id": "1300280",
@@ -14502,8 +14564,8 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี",
+    "location": "บางใหญ่",
+    "search_keywords": "บางใหญ่ นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/42658ce02e522b93f1.jpg"
     ],
@@ -14513,7 +14575,8 @@
     "lng": 100.38883,
     "latitude": 13.8555,
     "longitude": 100.38883,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางใหญ่"
   },
   {
     "id": "1300247",
@@ -14566,8 +14629,8 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 กระทุ่มแบน เพชรเกษม อ้อมน้อย พุทธสาคร สมุทรสาคร เมืองสมุทรสาคร พระราม 2 มหาชัย เอกชัย สมุทรสาคร",
+    "location": "เมืองสมุทรสาคร",
+    "search_keywords": "เมืองสมุทรสาคร สมุทรสาคร พระราม 2 กระทุ่มแบน เพชรเกษม อ้อมน้อย พุทธสาคร สมุทรสาคร เมืองสมุทรสาคร พระราม 2 มหาชัย เอกชัย สมุทรสาคร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/3ac1ac2c7a0ff46b83.jpg"
     ],
@@ -14577,7 +14640,8 @@
     "lng": 100.25056,
     "latitude": 13.53783,
     "longitude": 100.25056,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองสมุทรสาคร"
   },
   {
     "id": "1299849",
@@ -14631,18 +14695,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางขุนเทียน",
+    "search_keywords": "บางขุนเทียน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/5d641355b523a607c9.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.6394,
+    "lng": 100.4345,
+    "latitude": 13.6394,
+    "longitude": 100.4345,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางขุนเทียน"
   },
   {
     "id": "1299157",
@@ -14663,8 +14728,8 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "location": "สายไหม",
+    "search_keywords": "สายไหม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/3b66e3c988d22d7b83.jpg"
     ],
@@ -14674,7 +14739,8 @@
     "lng": 100.65305,
     "latitude": 13.9043,
     "longitude": 100.65305,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "สายไหม"
   },
   {
     "id": "1299050",
@@ -14883,8 +14949,8 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "สันป่าตอง",
+    "search_keywords": "สันป่าตอง เชียงใหม่ พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/47814bd0b440ead2fb.jpg"
     ],
@@ -14894,7 +14960,8 @@
     "lng": 98.88309,
     "latitude": 18.60191,
     "longitude": 98.88309,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "สันป่าตอง"
   },
   {
     "id": "1297605",
@@ -15105,18 +15172,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "location": "คันนายาว",
+    "search_keywords": "คันนายาว กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/d9d45808eeb8a909d0.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.80969,
+    "lng": 100.68032,
+    "latitude": 13.80969,
+    "longitude": 100.68032,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คันนายาว"
   },
   {
     "id": "1296650",
@@ -15297,18 +15365,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางพลัด",
+    "search_keywords": "บางพลัด กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/1ce3e4838bbca9784a.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.79378,
+    "lng": 100.50065,
+    "latitude": 13.79378,
+    "longitude": 100.50065,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางพลัด"
   },
   {
     "id": "1295190",
@@ -15647,18 +15716,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "คลองสาน",
+    "search_keywords": "คลองสาน กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/803df6791b835c05bb.jpg"
     ],
     "gallery_count": 1,
     "province_th": "กรุงเทพมหานคร",
-    "lat": 13.7154,
-    "lng": 100.48057,
-    "latitude": 13.7154,
-    "longitude": 100.48057,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.72263,
+    "lng": 100.50151,
+    "latitude": 13.72263,
+    "longitude": 100.50151,
+    "coord_source": "auto_centroid_district",
+    "district_th": "คลองสาน"
   },
   {
     "id": "1292465",
@@ -15744,18 +15814,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางพลัด",
+    "search_keywords": "บางพลัด กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/10ca8135f2b4f2ce47.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.79378,
+    "lng": 100.50065,
+    "latitude": 13.79378,
+    "longitude": 100.50065,
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางพลัด"
   },
   {
     "id": "1291947",
@@ -15872,18 +15943,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
+    "location": "เมืองสมุทรปราการ",
+    "search_keywords": "เมืองสมุทรปราการ สมุทรปราการ พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/ebc59338d1e9545e70.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "สมุทรปราการ",
+    "lat": 13.5906,
+    "lng": 100.6229,
+    "latitude": 13.5906,
+    "longitude": 100.6229,
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองสมุทรปราการ"
   },
   {
     "id": "1291054",
@@ -15936,8 +16008,8 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
+    "location": "บางแค",
+    "search_keywords": "บางแค กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/f8657432e3c3343866.jpg"
     ],
@@ -15947,7 +16019,8 @@
     "lng": 100.39797,
     "latitude": 13.70434,
     "longitude": 100.39797,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางแค"
   },
   {
     "id": "1340323",
@@ -16084,18 +16157,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
+    "location": "สายไหม",
+    "search_keywords": "สายไหม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางเขน รามอินทรา พหลโยธิน วัชรพล สายไหม สะพานใหม่",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/0fe40a15f82988793f.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.9043,
+    "lng": 100.65305,
+    "latitude": 13.9043,
+    "longitude": 100.65305,
+    "coord_source": "auto_centroid_district",
+    "district_th": "สายไหม"
   },
   {
     "id": "1290197",
@@ -16116,18 +16190,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "ยานนาวา",
+    "search_keywords": "ยานนาวา กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/72d892ae05ead8ea11.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.68521,
+    "lng": 100.53727,
+    "latitude": 13.68521,
+    "longitude": 100.53727,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ยานนาวา"
   },
   {
     "id": "1289672",
@@ -16148,8 +16223,8 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
+    "location": "บางแค",
+    "search_keywords": "บางแค กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/34d6f1c1aed7e781fa.jpg"
     ],
@@ -16159,7 +16234,8 @@
     "lng": 100.39797,
     "latitude": 13.70434,
     "longitude": 100.39797,
-    "coord_source": "auto_centroid_district"
+    "coord_source": "auto_centroid_district",
+    "district_th": "บางแค"
   },
   {
     "id": "1289493",
@@ -16622,18 +16698,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี",
+    "location": "สายไหม",
+    "search_keywords": "สายไหม กรุงเทพมหานคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/afd68fa922ba7faf25.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "กรุงเทพมหานคร",
+    "lat": 13.9043,
+    "lng": 100.65305,
+    "latitude": 13.9043,
+    "longitude": 100.65305,
+    "coord_source": "auto_centroid_district",
+    "district_th": "สายไหม"
   },
   {
     "id": "1284350",
@@ -16718,18 +16795,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "เมืองนนทบุรี",
+    "search_keywords": "เมืองนนทบุรี นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/4bcc0b4e3d1cf57b8d.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "นนทบุรี",
+    "lat": 13.8508,
+    "lng": 100.4852,
+    "latitude": 13.8508,
+    "longitude": 100.4852,
+    "coord_source": "auto_centroid_district",
+    "district_th": "เมืองนนทบุรี"
   },
   {
     "id": "1283188",
@@ -16782,18 +16860,19 @@
     "bank_source": "Siwasup",
     "status": "available",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
+    "location": "ปากเกร็ด",
+    "search_keywords": "ปากเกร็ด นนทบุรี พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/b402867073425a14d1.jpg"
     ],
     "gallery_count": 1,
-    "province_th": "สมุทรสาคร",
-    "lat": 13.60267,
-    "lng": 100.12567,
-    "latitude": 13.60267,
-    "longitude": 100.12567,
-    "coord_source": "auto_centroid_district"
+    "province_th": "นนทบุรี",
+    "lat": 13.91908,
+    "lng": 100.49358,
+    "latitude": 13.91908,
+    "longitude": 100.49358,
+    "coord_source": "auto_centroid_district",
+    "district_th": "ปากเกร็ด"
   },
   {
     "id": "8z3639",

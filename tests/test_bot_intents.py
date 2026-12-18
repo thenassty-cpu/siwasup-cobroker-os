@@ -87,7 +87,7 @@ def run_tests():
     assert w.USER_SEARCH_CONTEXT.get("test_uid_proj_miss", {}).get("missing_project_name") == "โนเบิล", w.USER_SEARCH_CONTEXT.get("test_uid_proj_miss")
 
     # 10. Framed Agent Tools Flex Bubble (3 action buttons <= 20 chars + line.me/R/share)
-    flex_tools = w.build_property_flex_carousel(fps, agent_ref="SW001", view_all_url="https://assets.siwasup.com/catalog.html?ref=SW001")
+    flex_tools = w.build_property_flex_carousel(fps, agent_ref="SW001", view_all_url="https://assets.siwasup.com/catalog.html?ref=SW001", is_agent=True)
     tool_bubble = flex_tools["contents"]["contents"][-1]
     assert "AGENT TOOLS" in tool_bubble["header"]["contents"][0]["text"]
     btns = [c for c in tool_bubble["body"]["contents"][0]["contents"] if c.get("type") == "button"]
