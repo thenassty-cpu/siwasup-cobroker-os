@@ -14596,20 +14596,21 @@
     "bank_origin_code": "42002S20G2B00666",
     "bank_audit_note": "ตรวจสอบตรงกับคลังทางการ SCB (รหัส 42002S20G2B00666) ราคา 4,800,000 บาท",
     "bank_source": "Siwasup",
-    "status": "available",
+    "status": "sold_archive",
     "is_npa_tagged": true,
-    "location": "บ้านแพ้ว",
-    "search_keywords": "บ้านแพ้ว สมุทรสาคร พระราม 2 บางบอน พระราม 2 เอกชัย กาญจนาภิเษก ท่าข้าม บางคอแหลม พระราม 3 เจริญกรุง สาทร",
+    "location": "บางขุนเทียน",
+    "search_keywords": "บางขุนเทียน ท่าข้าม พระราม 2 ซ.47 กรุงเทพมหานคร",
     "gallery": [
       "https://assets.siwasup.com/siwasup_images/ad497678608df307f3.jpg"
     ],
     "gallery_count": 1,
     "province_th": "กรุงเทพมหานคร",
-    "lat": 13.7154,
-    "lng": 100.48057,
-    "latitude": 13.7154,
-    "longitude": 100.48057,
-    "coord_source": "auto_centroid_district"
+    "lat": 13.6588,
+    "lng": 100.4408,
+    "latitude": 13.6588,
+    "longitude": 100.4408,
+    "coord_source": "corrected_bang_khun_thian",
+    "is_image_soldout": true
   },
   {
     "id": "1299514",
