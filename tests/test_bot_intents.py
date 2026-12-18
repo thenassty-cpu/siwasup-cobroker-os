@@ -147,7 +147,90 @@ def run_tests():
     flex_p2 = w.build_property_flex_carousels(fps_p2, agent_ref="SW001")
     assert flex_p2 and len(flex_p2) >= 1, flex_p2
 
-    print("ALL 16 REGRESSION TEST SUITES PASSED!")
+    # 17. Single-Corridor Roads (รังสิต-นครนายก / บางนา-ตราด), Conflict Context Retention & Sukhumvit Zone Guard
+    assert w._detect_conflicting_zones("ลูกค้าสนใจบ้านย่านรังสิตนครนายกราคาไม่เกิน3.5ล้าน") == []
+    assert w._detect_conflicting_zones("หาบ้าน ถ.รังสิต-นครนายก") == []
+    assert w._detect_conflicting_zones("หาบ้าน บางนา-ตราด") == []
+    assert len(w._detect_conflicting_zones("หาบ้าน รังสิต จ.นครนายก")) == 2
+
+    w.USER_SEARCH_CONTEXT.pop("test_uid_conf_mem", None)
+    if w.V2_SESSIONS:
+        w.V2_SESSIONS._store.pop("test_uid_conf_mem", None)
+    _, m_cf1 = w.search_properties("ลูกค้าสนใจบ้านย่านทุ่งครุ มีนบุรี ราคาไม่เกิน3.5ล้าน", "test_uid_conf_mem")
+    assert str(m_cf1).startswith("GEO_CONFLICT_CONFIRM:"), m_cf1
+    res_cf2, m_cf2 = w.search_properties("ทุ่งครุ", "test_uid_conf_mem")
+    assert len(res_cf2) > 0 and not str(m_cf2).startswith("GEO_CONFLICT_CONFIRM:"), (m_cf2, res_cf2)
+    for _p in res_cf2:
+        assert w._parse_prop_price_int(_p.get("price")) <= 3500000, _p
+        assert "อาคารพาณิชย์" not in str(_p.get("type", "")) and "คอนโด" not in str(_p.get("type", "")), _p
+
+    w.USER_SEARCH_CONTEXT.pop("test_uid_skv", None)
+    if w.V2_SESSIONS:
+        w.V2_SESSIONS._store.pop("test_uid_skv", None)
+    res_skv, _ = w.search_properties("หาบ้านแถวสุขุมวิท", "test_uid_skv")
+    assert len(res_skv) > 0, res_skv
+    sess_skv = w.V2_SESSIONS.get("test_uid_skv") if w.V2_SESSIONS else None
+    if sess_skv:
+        for _pid in sess_skv.matched_ids:
+            _sp = w.V2_ENGINE.get_active(_pid)
+            _d, _pr = w._resolve_sp_dist_prov(_sp)
+            assert _pr == "กรุงเทพมหานคร", (_pid, _d, _pr)
+            assert "บางบ่อ" not in _d and "ประเวศ" not in _d, (_pid, _d, _pr)
+    assert w._format_sp_loc_display({"location": "บางนา", "province_th": "กรุงเทพมหานคร"}) == "บางนา กรุงเทพมหานคร"
+    assert w._resolve_sp_dist_prov({"location": "บางนา"}) == ("บางนา", "กรุงเทพมหานคร")
+    assert w._resolve_sp_dist_prov({"title": "โรงแรมใกล้หาดหัวหิน", "location": ""}) == ("", "")
+
+    # 18. MrX Edge Cases: Session Precedence on Conflict, Old min_p Reset, V2 Features/Banks, Bangna-Trat, Baan-* & SAM
+    assert w._detect_conflicting_zones("หาบ้าน บริหารสินทรัพย์สุขุมวิท เชียงใหม่") == []
+    assert w._detect_conflicting_zones("หาบ้าน ลำลูกกา-นครนายก") == []
+
+    # Turn 1 has min_p=4M..5M & house; Turn 2 conflicts with Condo + SCB + <=3.5M; Turn 3 picks zone -> must NOT keep min_p=4M or house!
+    w.USER_SEARCH_CONTEXT.pop("test_uid_mrx1", None)
+    if w.V2_SESSIONS:
+        w.V2_SESSIONS._store.pop("test_uid_mrx1", None)
+    w.search_properties("หาบ้าน ลำลูกกา งบ 4-5 ล้าน", "test_uid_mrx1")
+    _, m_mrx_c = w.search_properties("สนใจทาวน์โฮม แบงค์ม่วง ทุ่งครุ มีนบุรี ไม่เกิน 3.5 ล้าน", "test_uid_mrx1")
+    assert str(m_mrx_c).startswith("GEO_CONFLICT_CONFIRM:"), m_mrx_c
+    res_mrx_ok, _ = w.search_properties("ทุ่งครุ", "test_uid_mrx1")
+    assert len(res_mrx_ok) > 0, res_mrx_ok
+    assert w.USER_SEARCH_CONTEXT["test_uid_mrx1"].get("min_p") is None
+    for _p in res_mrx_ok:
+        assert "SCB" in str(_p.get("bank", "")).upper(), _p
+        assert w._parse_prop_price_int(_p.get("price")) <= 3500000, _p
+        assert "ทาวน์" in str(_p.get("type", "")), _p
+
+    # Turn 1 has budget <=2M; Turn 2 conflicts on new zones WITHOUT budget -> Turn 3 must clear old 2M budget
+    w.USER_SEARCH_CONTEXT.pop("test_uid_mrx2", None)
+    if w.V2_SESSIONS:
+        w.V2_SESSIONS._store.pop("test_uid_mrx2", None)
+    w.search_properties("หาบ้าน ลำลูกกา ไม่เกิน 2 ล้าน", "test_uid_mrx2")
+    w.search_properties("คอนโด ทุ่งครุ มีนบุรี", "test_uid_mrx2")
+    w.search_properties("มีนบุรี", "test_uid_mrx2")
+    assert w.USER_SEARCH_CONTEXT["test_uid_mrx2"].get("max_p") is None
+
+    # Turn 1 searches LAND in Chonburi; Turn 2 refines to "แถวบ้านบึง" -> must stay LAND (not overwritten by "บ้าน" inside บ้านบึง)
+    w.USER_SEARCH_CONTEXT.pop("test_uid_mrx3", None)
+    if w.V2_SESSIONS:
+        w.V2_SESSIONS._store.pop("test_uid_mrx3", None)
+    w.search_properties("หาที่ดิน ชลบุรี", "test_uid_mrx3")
+    w.search_properties("แถวบ้านบึง งบไม่เกิน 10 ล้าน", "test_uid_mrx3")
+    assert w.USER_SEARCH_CONTEXT["test_uid_mrx3"].get("types") == ["LAND"], w.USER_SEARCH_CONTEXT["test_uid_mrx3"]
+    w.search_properties("แนะนำโซน บ้านเดี่ยว บางนา งบ 5 ล้าน", "test_uid_mrx3_sdh")
+    assert w.USER_SEARCH_CONTEXT["test_uid_mrx3_sdh"].get("types") == ["SDH"], w.USER_SEARCH_CONTEXT["test_uid_mrx3_sdh"]
+
+    # Bangna-Trat V2 cross-province corridor (Bangkok Bang Na + Samut Prakan Bang Phli/Bang Sao Thong/Bang Bo)
+    w.USER_SEARCH_CONTEXT.pop("test_uid_bnt", None)
+    if w.V2_SESSIONS:
+        w.V2_SESSIONS._store.pop("test_uid_bnt", None)
+    res_bnt, _ = w.search_properties("บ้านเดี่ยว บางนา-ตราด", "test_uid_bnt")
+    assert len(res_bnt) > 0, res_bnt
+    sess_bnt = w.V2_SESSIONS.get("test_uid_bnt") if w.V2_SESSIONS else None
+    assert sess_bnt is not None and sess_bnt.filters.get("zone") == "บางนา-ตราด", sess_bnt
+    for _pid in sess_bnt.matched_ids:
+        _d, _pr = w._resolve_sp_dist_prov(w.V2_ENGINE.get_active(_pid))
+        assert _pr in ("กรุงเทพมหานคร", "สมุทรปราการ"), (_pid, _d, _pr)
+
+    print("ALL 18 REGRESSION TEST SUITES PASSED!")
 
 
 if __name__ == "__main__":

@@ -243,6 +243,42 @@ class TestV3Pipeline(unittest.TestCase):
         merged = merge_session_filters(f_bts, prev_cm)
         self.assertIsNone(merged.province)
 
+    def test_corridors_baan_place_guard_and_zone_prefix_resolution(self):
+        from v3_nlu_router import _enforce_bkk_road_guard
+
+        # 1. Cross-province Bangna-Trat & Lamlukka-NakhonNayok corridors
+        sf_bnt = _enforce_bkk_road_guard("หาบ้าน บางนา-ตราด งบ 4 ล้าน", SearchFilter(province="ตราด", zone="บางนา-ตราด"))
+        self.assertIsNone(sf_bnt.province)
+        self.assertEqual(sf_bnt.zone, "บางนา-ตราด")
+        self.assertEqual(sf_bnt.norm_types, ["บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม"])
+
+        p_bnt, d_bnt, _ = self.engine.resolve_zone("บางนา-ตราด", None, None)
+        self.assertEqual(p_bnt, "")
+        self.assertEqual(d_bnt, ["บางนา", "บางพลี", "บางเสาธง", "บางบ่อ"])
+
+        p_bnt_sp, d_bnt_sp, _ = self.engine.resolve_zone("ย่านบางนา-ตราด", "สมุทรปราการ", None)
+        self.assertEqual(p_bnt_sp, "สมุทรปราการ")
+        self.assertEqual(d_bnt_sp, ["บางพลี", "บางเสาธง", "บางบ่อ"])
+
+        sf_llk = _enforce_bkk_road_guard("หาบ้าน ลำลูกกา-นครนายก", SearchFilter(province="นครนายก"))
+        self.assertEqual(sf_llk.province, "ปทุมธานี")
+        self.assertEqual(sf_llk.zone, "ลำลูกกา-นครนายก")
+
+        # 2. Prefix-stripped Sukhumvit zone ("แถวสุขุมวิท" / "โซนสุขุมวิท")
+        p_skv, d_skv, _ = self.engine.resolve_zone("แถวสุขุมวิท", None, None)
+        self.assertEqual(p_skv, "กรุงเทพมหานคร")
+        self.assertEqual(d_skv, ["วัฒนา", "คลองเตย", "พระโขนง", "บางนา"])
+
+        # 3. Baan-* district names ("แถวบ้านบึง", "บ้านแพ้ว") must NOT inject house types, while "หาบ้านแถวบ้านบึง" must
+        sf_bb = _enforce_bkk_road_guard("แนะนำทำเลแถวบ้านบึง งบ 3 ล้าน", SearchFilter())
+        self.assertEqual(sf_bb.norm_types, [])
+        sf_bb_house = _enforce_bkk_road_guard("หาบ้านแถวบ้านบึง งบ 3 ล้าน", SearchFilter())
+        self.assertEqual(sf_bb_house.norm_types, ["บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม"])
+
+        # 4. SAM full company name ("บริหารสินทรัพย์สุขุมวิท") must not force zone="สุขุมวิท"
+        sf_sam = _enforce_bkk_road_guard("หาบ้าน บริหารสินทรัพย์สุขุมวิท เชียงใหม่", SearchFilter(province="เชียงใหม่", zone="สุขุมวิท"))
+        self.assertIsNone(sf_sam.zone)
+
 
 if __name__ == "__main__":
     unittest.main()

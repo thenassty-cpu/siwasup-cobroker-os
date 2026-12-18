@@ -156,7 +156,10 @@ _THAI_SPECIAL_ZONE_COORDS = {
     "ฟิวเจอร์": ("ปทุมธานี", "ธัญบุรี", 13.9888, 100.6184),
     "เซียร์รังสิต": ("ปทุมธานี", "ลำลูกกา", 13.9619, 100.6222),
     "ธรรมศาสตร์": ("ปทุมธานี", "คลองหลวง", 14.0734, 100.6015),
+    "รังสิต-นครนายก": ("ปทุมธานี", "ธัญบุรี", 14.0065, 100.6789),
     "รังสิต": ("ปทุมธานี", "ธัญบุรี", 13.9888, 100.6184),
+    "สุขุมวิท": ("กรุงเทพมหานคร", "วัฒนา", 13.7244, 100.5786),
+    "บางนา-ตราด": ("สมุทรปราการ", "บางพลี", 13.6464, 100.6803),
     "ศาลายา": ("นครปฐม", "พุทธมณฑล", 13.8022, 100.3219),
     "เวสต์เกต": ("นนทบุรี", "บางใหญ่", 13.8772, 100.4114),
     "เมืองทอง": ("นนทบุรี", "ปากเกร็ด", 13.9122, 100.5486),
@@ -263,9 +266,15 @@ def _extract_thai_geo(text: str) -> dict | None:
     if not text or not _THAI_GEO.get("subdistricts"):
         return None
     raw_text = str(text)
-    # Collapse single-corridor road names (e.g. ถ.บางกรวย-ไทรน้อย, ภัสสร บางกรวย ไทรน้อย)
-    # before stripping geo prefixes, so 'อ.บางกรวย อ.ไทรน้อย' still triggers conflict.
-    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางกรวย\s*(?:[-–]|\s)+\s*ไทรน้อย', ' บางกรวย ', raw_text)
+    # Strip company name "บริหารสินทรัพย์สุขุมวิท" (SAM) so "สุขุมวิท" inside it never collides with Sukhumvit road
+    sanitized_raw = raw_text.replace("บริหารสินทรัพย์สุขุมวิท", " SAM ")
+    # Collapse single-corridor road names (e.g. ถ.บางกรวย-ไทรน้อย, รังสิต-นครนายก, บางนา-ตราด)
+    # before stripping geo prefixes, while keeping explicit 'อ.บางกรวย อ.ไทรน้อย' or 'จ.นครนายก' as distinct zones.
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางกรวย\s*[-–/\s]*(?!อ\.|อำเภอ)ไทรน้อย', ' บางกรวย ', sanitized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*รังสิต\s*[-–/\s]*(?!จ\.|จังหวัด)นครนายก', ' รังสิต-นครนายก ', normalized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*ลำลูกกา\s*[-–/\s]*(?!จ\.|จังหวัด)นครนายก', ' ลำลูกกา ', normalized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางนา\s*[-–/\s]*(?!จ\.|จังหวัด)ตราด', ' บางนา-ตราด ', normalized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*ปิ่นเกล้า\s*[-–/\s]*(?!อ\.|อำเภอ)นครชัยศรี', ' ปิ่นเกล้า ', normalized_raw)
     has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', normalized_raw))
     clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', normalized_raw)
     clean = re.sub(r'(?:อาคารพาณิชย์|อาคารพาณิช|พาณิชย์|พาณิช|ทาวน์โฮม|ทาวน์เฮ้าส์|บ้านเดี่ยว|บ้านแฝด|คอนโดมิเนียม|คอนโด|โชว์รูม|อพาร์ทเม้นท์|สำนักงาน|โฮมออฟฟิศ|โรงงาน|โกดัง|ที่ดิน)', ' ', clean)
@@ -358,9 +367,15 @@ def _detect_conflicting_zones(text: str, threshold_km: float = 20.0) -> list[str
     if not text or not _THAI_GEO.get("districts"):
         return []
     raw_text = str(text)
-    # Collapse single-corridor road names (e.g. ถ.บางกรวย-ไทรน้อย, ภัสสร บางกรวย ไทรน้อย)
-    # before stripping geo prefixes, so 'อ.บางกรวย อ.ไทรน้อย' still triggers conflict.
-    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางกรวย\s*(?:[-–]|\s)+\s*ไทรน้อย', ' บางกรวย ', raw_text)
+    # Strip company name "บริหารสินทรัพย์สุขุมวิท" (SAM) so "สุขุมวิท" inside it never collides with Sukhumvit road
+    sanitized_raw = raw_text.replace("บริหารสินทรัพย์สุขุมวิท", " SAM ")
+    # Collapse single-corridor road names (e.g. ถ.บางกรวย-ไทรน้อย, รังสิต-นครนายก, บางนา-ตราด)
+    # before stripping geo prefixes, while keeping explicit 'อ.บางกรวย อ.ไทรน้อย' or 'จ.นครนายก' as distinct zones.
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางกรวย\s*[-–/\s]*(?!อ\.|อำเภอ)ไทรน้อย', ' บางกรวย ', sanitized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*รังสิต\s*[-–/\s]*(?!จ\.|จังหวัด)นครนายก', ' รังสิต-นครนายก ', normalized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*ลำลูกกา\s*[-–/\s]*(?!จ\.|จังหวัด)นครนายก', ' ลำลูกกา ', normalized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*บางนา\s*[-–/\s]*(?!จ\.|จังหวัด)ตราด', ' บางนา-ตราด ', normalized_raw)
+    normalized_raw = re.sub(r'(?:ถนน|ถ\.)?\s*ปิ่นเกล้า\s*[-–/\s]*(?!อ\.|อำเภอ)นครชัยศรี', ' ปิ่นเกล้า ', normalized_raw)
     has_geo_prefix = bool(re.search(r'(?:จังหวัด|จ\.|อำเภอ|อ\.|เขต|ตำบล|ต\.|แขวง|โซน|แถว|ย่าน)', normalized_raw))
     clean = re.sub(r'(?:ตำบล|ต\.|แขวง|อำเภอ|อ\.|เขต|จังหวัด|จ\.)', ' ', normalized_raw)
     clean = re.sub(r'(?:อาคารพาณิชย์|อาคารพาณิช|พาณิชย์|พาณิช|ทาวน์โฮม|ทาวน์เฮ้าส์|บ้านเดี่ยว|บ้านแฝด|คอนโดมิเนียม|คอนโด|โชว์รูม|อพาร์ทเม้นท์|สำนักงาน|โฮมออฟฟิศ|โรงงาน|โกดัง|ที่ดิน)', ' ', clean)
@@ -468,7 +483,7 @@ def _find_nearest_siwasup_props(target_lat: float, target_lng: float, allowed_ca
     for dist_km, sp, pr in scored[:limit]:
         loc_parts = [x.strip() for x in (sp.get("location") or "").split("•") if x.strip()]
         dist_name = sp.get("district_th") or (loc_parts[0] if loc_parts else "")
-        prov_name = sp.get("province_th") or (loc_parts[-1] if loc_parts else "")
+        prov_name = sp.get("province_th") or sp.get("province") or (loc_parts[-1] if len(loc_parts) > 1 else "")
         tier = 1 if dist_km <= 5.0 else (2 if dist_km <= 15.0 else 3)
         out.append({
             "code": str(sp.get("id")),
@@ -749,6 +764,7 @@ LOC_MAP = {
     "บางกรวย": ["Bang Kruai", "บางกรวย"],
     "บางกรวย-ไทรน้อย": ["Bang Kruai", "Bang Bua Thong", "Sai Noi", "บางกรวย", "บางบัวทอง", "ไทรน้อย"],
     "บางกรวย ไทรน้อย": ["Bang Kruai", "Bang Bua Thong", "Sai Noi", "บางกรวย", "บางบัวทอง", "ไทรน้อย"],
+    "บางกรวยไทรน้อย": ["Bang Kruai", "Bang Bua Thong", "Sai Noi", "บางกรวย", "บางบัวทอง", "ไทรน้อย"],
     "บางบัวทอง": ["Bang Bua Thong", "บางบัวทอง"],
     "ปากเกร็ด": ["Pak Kret", "ปากเกร็ด"],
     "เมืองทอง": ["Pak Kret", "ปากเกร็ด", "เมืองทอง"],
@@ -756,9 +772,17 @@ LOC_MAP = {
     "บางพลี": ["Bang Phli", "บางพลี"],
     "บางบ่อ": ["Bang Bo", "บางบ่อ"],
     "บางเสาธง": ["Bang Sao Thong", "บางเสาธง"],
+    "บางนา-ตราด": ["บางนา-ตราด", "Bang Na", "Bang Phli", "Bang Sao Thong", "Bang Bo", "บางนา", "บางพลี", "บางเสาธง", "บางบ่อ"],
+    "บางนาตราด": ["บางนา-ตราด", "Bang Na", "Bang Phli", "Bang Sao Thong", "Bang Bo", "บางนา", "บางพลี", "บางเสาธง", "บางบ่อ"],
+    "บางนา ตราด": ["บางนา-ตราด", "Bang Na", "Bang Phli", "Bang Sao Thong", "Bang Bo", "บางนา", "บางพลี", "บางเสาธง", "บางบ่อ"],
     "ปทุมธานี": ["Pathum Thani", "Khlong Luang", "Thanyaburi", "Lam Luk Ka", "ปทุมธานี"],
     "ลำลูกกา": ["ลำลูกกา", "Lam Luk Ka"],
     "ธัญบุรี": ["ธัญบุรี", "Thanyaburi"],
+    "รังสิต-นครนายก": ["รังสิต-นครนายก", "รังสิต", "Rangsit", "Thanyaburi", "Khlong Luang", "ธัญบุรี", "คลองหลวง", "หนองเสือ"],
+    "รังสิตนครนายก": ["รังสิต-นครนายก", "รังสิต", "Rangsit", "Thanyaburi", "Khlong Luang", "ธัญบุรี", "คลองหลวง", "หนองเสือ"],
+    "รังสิต นครนายก": ["รังสิต-นครนายก", "รังสิต", "Rangsit", "Thanyaburi", "Khlong Luang", "ธัญบุรี", "คลองหลวง", "หนองเสือ"],
+    "ถนนรังสิต-นครนายก": ["รังสิต-นครนายก", "รังสิต", "Rangsit", "Thanyaburi", "Khlong Luang", "ธัญบุรี", "คลองหลวง", "หนองเสือ"],
+    "ถ.รังสิต-นครนายก": ["รังสิต-นครนายก", "รังสิต", "Rangsit", "Thanyaburi", "Khlong Luang", "ธัญบุรี", "คลองหลวง", "หนองเสือ"],
     "รังสิต": ["รังสิต", "Rangsit", "Thanyaburi", "Khlong Luang"],
     "คลองหลวง": ["คลองหลวง", "Khlong Luang"],
     "สมุทรสาคร": ["Samut Sakhon", "Mueang Samut Sakhon", "Krathum Baen", "สมุทรสาคร"],
@@ -1260,6 +1284,144 @@ def parse_price_range(text):
     return min_p, max_p
 
 
+_BKK_50_DISTRICTS = {
+    "พระนคร", "ดุสิต", "หนองจอก", "บางรัก", "บางเขน", "บางกะปิ", "ปทุมวัน",
+    "ป้อมปราบศัตรูพ่าย", "พระโขนง", "มีนบุรี", "ลาดกระบัง", "ยานนาวา", "สัมพันธวงศ์",
+    "พญาไท", "ธนบุรี", "บางกอกใหญ่", "ห้วยขวาง", "คลองสาน", "ตลิ่งชัน", "บางกอกน้อย",
+    "บางขุนเทียน", "ภาษีเจริญ", "หนองแขม", "ราษฎร์บูรณะ", "บางพลัด", "ดินแดง",
+    "บึงกุ่ม", "สาทร", "บางซื่อ", "จตุจักร", "บางคอแหลม", "ประเวศ", "คลองเตย",
+    "สวนหลวง", "จอมทอง", "ดอนเมือง", "ราชเทวี", "ลาดพร้าว", "วัฒนา", "บางแค",
+    "หลักสี่", "สายไหม", "คันนายาว", "สะพานสูง", "วังทองหลาง", "คลองสามวา",
+    "บางนา", "ทวีวัฒนา", "ทุ่งครุ", "บางบอน",
+}
+
+_NON_HOUSE_TYPE_STRIP_RE = re.compile(
+    r"(?:เปิดบ้าน|ชมบ้าน|กุญแจบ้าน|เข้าบ้าน|ล็อกบ้าน|หน้าบ้าน)(?!เดี่ยว|แฝด)"
+    r"|(?:อำเภอ|อ\.|ตำบล|ต\.|แขวง)\s*บ้าน(?!เดี่ยว|เดียว|แฝด|ทาวน์|มือสอง|เช่า|ขาย|หลัง|หัวมุม|มุม)[ก-๙]+"
+    r"|บ้าน(?:บึง|แพ้ว|ฉาง|โป่ง|นา(?:เดิม|สาร)?|ไผ่|ค่าย|โพธิ์|สร้าง|ลาด|แหลม|หมี่|บัวทอง|ดู่|เป็ด|กรวด|ดุง|ผือ|ไร่|ตาก|โฮ่ง|ธิ|หลวง|หมอ|แพรก|ใหม่|แท่น|แพง|ม่วง|ฝาง|แฮด|เหลื่อม|ด่าน|กร่ำ|เพ|พรุ)"
+)
+
+_BANK_FILTER_MAP = {
+    "KBANK": ("แบงค์เขียว", "แบงก์เขียว", "กสิกรไทย", "กสิกร", "kbank", "k-bank"),
+    "SCB": ("แบงค์ม่วง", "แบงก์ม่วง", "ไทยพาณิชย์", "scb"),
+    "KTB": ("แบงค์ฟ้า", "แบงก์ฟ้า", "กรุงไทย", "ktb"),
+    "TTB": ("แบงค์น้ำเงิน", "แบงก์น้ำเงิน", "แบงค์ส้ม", "แบงก์ส้ม", "ทหารไทย", "ธนชาต", "ttb"),
+    "GSB": ("แบงค์ชมพู", "แบงก์ชมพู", "ออมสิน", "gsb"),
+    "KKP": ("เกียรตินาคินภัทร", "เกียรตินาคิน", "kkp"),
+    "GHB": ("ธอส", "อาคารสงเคราะห์", "ghb"),
+    "SAM": ("บสส", "บริหารสินทรัพย์สุขุมวิท", "sam"),
+    "ALPHA": ("อัลฟ่า", "alpha"),
+    "PAMCO": ("แพมโก้", "pamco"),
+    "BBL": ("แบงค์กรุงเทพ", "แบงก์กรุงเทพ", "ธนาคารกรุงเทพ", "บัวหลวง", "bbl"),
+    "BAY": ("กรุงศรี", "แบงค์เหลือง", "แบงก์เหลือง", "bay"),
+}
+
+
+def _resolve_sp_dist_prov(sp: dict) -> tuple[str, str]:
+    """Resolve non-redundant (district, province) display pair without mislabeling non-BKK items."""
+    loc_raw = str(sp.get("location") or "").strip()
+    prov = str(sp.get("province_th") or sp.get("province") or "").strip()
+    if not prov and "•" in loc_raw:
+        prov = loc_raw.split("•")[-1].strip()
+    dist = str(sp.get("district_th") or "").strip()
+    if not dist and loc_raw:
+        first_part = loc_raw.split("•")[0].strip()
+        if first_part and first_part != prov:
+            dist = first_part
+    if not prov:
+        cand_d = re.sub(r"^(?:เขต|แขวง)\s*", "", (dist or loc_raw)).strip()
+        if cand_d in _BKK_50_DISTRICTS:
+            prov = "กรุงเทพมหานคร"
+    return dist, prov
+
+
+def _format_sp_loc_display(sp: dict) -> str:
+    dist, prov = _resolve_sp_dist_prov(sp)
+    if dist and prov and prov in dist:
+        return dist
+    disp = " ".join(x for x in (dist, prov) if x).strip()
+    return disp or str(sp.get("location") or "").strip() or "-"
+
+
+def _save_pending_conflict_filters(user_id, query: str) -> None:
+    """Persist budget, property type, bank, and feature filters before returning GEO_CONFLICT_CONFIRM."""
+    uid = user_id or "default"
+    q_str = str(query or "")
+    q_low = q_str.lower().strip()
+    q_for_type = _NON_HOUSE_TYPE_STRIP_RE.sub(" ", q_str)
+    p_types = []
+    p_sub_kws = []
+    for syn_group in SUB_TYPE_SYNONYMS:
+        if any(sk in q_for_type.lower() for sk in syn_group):
+            p_sub_kws = list(syn_group)
+            p_types.append("COMM")
+            break
+    if not p_types and any(k in q_for_type for k in ("บ้านเดี่ยว", "บ้านเดียว")):
+        p_types.append("SDH")
+    if "บ้านแฝด" in q_for_type:
+        p_types.append("DUPLEX")
+    if any(k in q_for_type for k in ("ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "ทวาน์โฮม")):
+        p_types.append("TH")
+    if any(k in q_for_type for k in ("คอนโด", "ห้องชุด", "condo")):
+        p_types.append("CD")
+    if any(k in q_for_type for k in ("ที่ดิน", "แปลงที่ดิน")):
+        p_types.append("LAND")
+    if any(k in q_for_type for k in ("อาคารพาณิชย์", "อาคารพาณิช", "ตึกแถว")):
+        p_types.append("COMM")
+    if not p_types and "บ้าน" in q_for_type:
+        p_types.extend(["SDH", "DUPLEX", "TH"])
+    elif not p_types:
+        for k, v in TYPE_MAP.items():
+            if k in q_for_type.lower():
+                p_types.extend(v)
+    p_types = list(dict.fromkeys(p_types))
+
+    p_banks = []
+    for b_code, b_terms in _BANK_FILTER_MAP.items():
+        for bt in b_terms:
+            if re.fullmatch(r'[a-z0-9\-]+', bt):
+                if re.search(r'(?<![a-z0-9])' + re.escape(bt) + r'(?![a-z0-9])', q_low):
+                    p_banks.append(b_code)
+                    break
+            elif bt in q_low:
+                p_banks.append(b_code)
+                break
+    p_banks = list(dict.fromkeys(p_banks))
+    p_clear_banks = any(w in q_low for w in ("ทุกแบงค์", "ทุกแบงก์", "ทุกธนาคาร"))
+
+    p_unlimited = any(
+        w in q_low
+        for w in ("ไม่อั้น", "ทุ่มเพิ่ม", "งบเปิด", "ไม่จำกัด", "เท่าไหร่ก็ได้", "เท่าไรก็ได้", "กี่บาทก็ได้", "แพงแค่ไหน", "ไม่เกี่ยงราคา", "ไม่เกี่ยงงบ")
+    )
+    p_min, p_max = (None, None) if p_unlimited else parse_price_range(q_str)
+    if p_min and not p_max:
+        p_unlimited = True
+    p_has_budget = bool(p_unlimited or p_min is not None or p_max is not None)
+
+    p_features = []
+    if any(w in q_low for w in ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม")):
+        p_features.append("CORNER_UNIT")
+    if any(w in q_low for w in ("น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง")):
+        p_features.append("NO_FLOOD")
+
+    ctx = USER_SEARCH_CONTEXT.setdefault(uid, {
+        "types": [], "sub_kws": [], "locs": [], "max_p": None, "unlimited": False, "updated_at": time.time()
+    })
+    ctx["pending_conflict_filters"] = {
+        "types": p_types,
+        "sub_kws": p_sub_kws,
+        "banks": p_banks,
+        "clear_banks": p_clear_banks,
+        "min_p": p_min,
+        "max_p": p_max,
+        "unlimited": p_unlimited,
+        "has_budget": p_has_budget,
+        "features": p_features,
+        "ts": time.time(),
+    }
+    ctx["updated_at"] = time.time()
+
+
 def search_properties(query, user_id=None):
     q_low = query.lower().strip()
 
@@ -1272,6 +1434,7 @@ def search_properties(query, user_id=None):
     # Guard against conflicting distant zones in one query (e.g. "ขอบ้าน ทุ่งครุ มีนบุรี")
     conflicts = _detect_conflicting_zones(query, threshold_km=20.0)
     if len(conflicts) >= 2:
+        _save_pending_conflict_filters(user_id, query)
         return [], "GEO_CONFLICT_CONFIRM:" + "|".join(conflicts)
 
     # Detect requested quantity (e.g. "ขอ 5", "ขอไป 5", "20 กว่าหลัง", "ขอ 20 หลัง", "ขอมากกว่าห้าหลัง")
@@ -1610,6 +1773,28 @@ def search_properties(query, user_id=None):
     ctx.setdefault("page_start", 0)
     ctx.setdefault("page_end", 0)
 
+    # Consume pending filters saved when previous turn triggered GEO_CONFLICT_CONFIRM
+    _pend_conflict = ctx.pop("pending_conflict_filters", None)
+    if isinstance(_pend_conflict, dict) and (time.time() - _pend_conflict.get("ts", 0) <= 1800):
+        if _pend_conflict.get("types"):
+            ctx["types"] = list(_pend_conflict["types"])
+            ctx["sub_kws"] = list(_pend_conflict.get("sub_kws") or [])
+        if _pend_conflict.get("banks"):
+            ctx["banks"] = list(_pend_conflict["banks"])
+        elif _pend_conflict.get("clear_banks") or _pend_conflict.get("types"):
+            ctx["banks"] = []
+        if _pend_conflict.get("unlimited"):
+            ctx["unlimited"] = True
+            ctx["min_p"] = None
+            ctx["max_p"] = None
+        elif _pend_conflict.get("has_budget"):
+            ctx["unlimited"] = False
+            ctx["min_p"] = _pend_conflict.get("min_p")
+            ctx["max_p"] = _pend_conflict.get("max_p")
+    else:
+        _pend_conflict = None
+    _pend_has_budget = bool(_pend_conflict and _pend_conflict.get("has_budget"))
+
     # Zero-recompute Cursor Fast Path for "ขอเพิ่ม / ขอมากกว่านี้ / ดูต่อ" on an active snapshot
     if is_next_batch and not _type_or_budget_changed and USE_V2_SEARCH_ENGINE and V2_SESSIONS is not None and V2_ENGINE is not None:
         _adv = V2_SESSIONS.advance_cursor(uid, count=target_count)
@@ -1638,12 +1823,13 @@ def search_properties(query, user_id=None):
                 _sp = V2_ENGINE.get_active(_pid)
                 if not _sp:
                     continue
+                _d_res, _p_res = _resolve_sp_dist_prov(_sp)
                 out_v2_fast.append({
                     "code": str(_sp.get("id")),
                     "bank": _sp.get("bank_source") or "Siwasup",
                     "type": _sp.get("category") or "บ้านเดี่ยว",
-                    "district": _sp.get("district_th") or (_sp.get("location") or _sp.get("title") or "กรุงเทพฯ").split("•")[0].strip(),
-                    "province": _sp.get("province_th") or (_sp.get("location") or "กรุงเทพมหานคร").split("•")[-1].strip(),
+                    "district": _d_res,
+                    "province": _p_res,
                     "price": _format_prop_price_text(_sp.get("price")),
                     "land_sqw": (_sp.get("size") or "-").replace(" ตร.ว.", ""),
                     "living_sqm": (_sp.get("usable_area") or "-").replace(" ตร.ม.", ""),
@@ -1692,8 +1878,8 @@ def search_properties(query, user_id=None):
     if any(q_low == trigger or q_low.startswith(trigger) for trigger in ["มีไหม", "มีมั้ย", "มีหรือเปล่า", "มีมั่งไหม", "ขอดูหน่อย", "ส่งมาดู"]) and ctx.get("last_matched"):
         return ctx["last_matched"], "MULTI_TURN_PROJECT_FOLLOWUP"
 
-    # Clean query for type check (strip non-search viewing/keybox verbs without breaking บ้านเดี่ยว/บ้านแฝด/ดูบ้าน)
-    q_for_type = re.sub(r'(?:เปิดบ้าน|ชมบ้าน|กุญแจบ้าน|เข้าบ้าน|ล็อกบ้าน|หน้าบ้าน)(?!เดี่ยว|แฝด)', '', query)
+    # Clean query for type check (strip non-search viewing/keybox verbs & Baan-* place names without breaking บ้านเดี่ยว/บ้านแฝด/ดูบ้าน)
+    q_for_type = _NON_HOUSE_TYPE_STRIP_RE.sub(" ", query)
 
     # Detect new types in current message (Strict type discrimination + Commercial Sub-Type Synonyms)
     new_types = []
@@ -1727,11 +1913,14 @@ def search_properties(query, user_id=None):
         ctx["sub_kws"] = detected_sub_kws
 
     # Detect new locations in current message (precomputed longest LOC_MAP keys first + all districts/provinces + fuzzy typo match)
+    # Strip "บริหารสินทรัพย์สุขุมวิท" (SAM) so "สุขุมวิท" inside company name never triggers Sukhumvit road filter
+    q_for_geo = query.replace("บริหารสินทรัพย์สุขุมวิท", " SAM ")
+    q_for_geo_low = q_for_geo.lower().strip()
     ctx["fuzzy_typo_note"] = None
     new_locs = []
     matched_loc_keys = []
     for k in _LOC_KEYS_SORTED:
-        if k in query and not any(k in prev_k for prev_k in matched_loc_keys):
+        if k in q_for_geo and not any(k in prev_k for prev_k in matched_loc_keys):
             matched_loc_keys.append(k)
             new_locs.extend(LOC_MAP[k])
 
@@ -1750,7 +1939,7 @@ def search_properties(query, user_id=None):
                         if len(val) >= 4 and val not in _geo_stop_terms:
                             geo_map.setdefault(val.lower(), val)
                 for sp in SIWASUP_PROPS:
-                    for fld in ("subdistrict_th", "district_th", "province_th"):
+                    for fld in ("subdistrict_th", "district_th", "province_th", "province"):
                         val = str(sp.get(fld) or "").strip()
                         val_clean = re.sub(r'^(?:ต\.|อ\.|จ\.|แขวง|เขต|อำเภอ|จังหวัด)\s*', '', val).strip()
                         if len(val_clean) >= 4 and not val_clean.isdigit() and val_clean not in _geo_stop_terms:
@@ -1762,10 +1951,10 @@ def search_properties(query, user_id=None):
 
     # Direct match against known district/province names (longest first, avoid partial prefix collisions like 'บ้านบัว' inside 'บ้านบัวทอง')
     for gk, gval in sorted(geo_terms.items(), key=lambda kv: len(kv[0]), reverse=True):
-        if gk in q_low and gval not in new_locs:
+        if gk in q_for_geo_low and gval not in new_locs:
             if any(gk in mk.lower() for mk in matched_loc_keys) or any(gk in str(nl).lower() for nl in new_locs):
                 continue
-            if re.search(rf'{re.escape(gk)}[ก-๙]', q_low):
+            if re.search(rf'{re.escape(gk)}[ก-๙]', q_for_geo_low):
                 continue
             new_locs.append(gval)
 
@@ -1910,7 +2099,7 @@ def search_properties(query, user_id=None):
                 break
     if new_banks:
         ctx["banks"] = list(dict.fromkeys(new_banks))
-    elif any(w in q_low for w in ("ทุกแบงค์", "ทุกแบงก์", "ทุกธนาคาร")) or (new_types and new_locs):
+    elif any(w in q_low for w in ("ทุกแบงค์", "ทุกแบงก์", "ทุกธนาคาร")) or (new_types and new_locs and not (_pend_conflict and _pend_conflict.get("banks"))):
         ctx["banks"] = []
 
     # Detect budget changes
@@ -1925,7 +2114,7 @@ def search_properties(query, user_id=None):
             ctx["min_p"] = parsed_min_p
             ctx["max_p"] = parsed_max_p
             ctx["unlimited"] = bool(parsed_min_p and not parsed_max_p)
-        elif new_locs and not any(w in q_low for w in ("งบเดิม", "งบเท่าเดิม", "ราคานี้", "งบนี้", "งบเท่านี้")):
+        elif new_locs and not _pend_has_budget and not any(w in q_low for w in ("งบเดิม", "งบเท่าเดิม", "ราคานี้", "งบนี้", "งบเท่านี้")):
             ctx["min_p"] = None
             ctx["max_p"] = None
             ctx["unlimited"] = False
@@ -2014,7 +2203,9 @@ def search_properties(query, user_id=None):
         except (TypeError, ValueError):
             pass
         _idist = str(item_dict.get("district_th") or "").strip()
-        _iprov = str(item_dict.get("province_th") or "").strip()
+        _iprov = str(item_dict.get("province_th") or item_dict.get("province") or "").strip()
+        if not _iprov and "•" in str(item_dict.get("location") or ""):
+            _iprov = str(item_dict.get("location")).split("•")[-1].strip()
         if not _idist and _iprov == "กรุงเทพมหานคร":
             _blob = f"{item_dict.get('location') or ''} {item_dict.get('title') or ''}"
             for _drow in _THAI_GEO.get("districts", []):
@@ -2039,6 +2230,29 @@ def search_properties(query, user_id=None):
             if _v3_sf is not None:
                 _v3_prev = V2_SESSIONS.get(uid)
                 _v3_merged = _v3_merge_session(_v3_sf, _v3_prev.filters if _v3_prev else None)
+                if _pend_conflict:
+                    _pend_type_map = {"SDH": "บ้านเดี่ยว", "DUPLEX": "บ้านแฝด", "TH": "ทาวน์โฮม", "CD": "คอนโด", "LAND": "ที่ดิน", "COMM": "อาคารพาณิชย์"}
+                    if not _v3_sf.norm_types and _pend_conflict.get("types"):
+                        _v3_merged.norm_types = [_pend_type_map[t] for t in _pend_conflict["types"] if t in _pend_type_map]
+                        if not _v3_sf.sub_type:
+                            _p_sub = ""
+                            for _st_cand in ("โรงแรม", "โกดัง", "หอพัก", "สำนักงาน"):
+                                if any(_st_cand in sk for sk in (_pend_conflict.get("sub_kws") or [])):
+                                    _p_sub = _st_cand
+                                    _v3_merged.norm_types = []
+                                    break
+                            _v3_merged.sub_type = _p_sub or None
+                    if _v3_sf.min_p is None and _v3_sf.max_p is None and not (parsed_min_p or parsed_max_p):
+                        if eff_unlimited or _pend_conflict.get("unlimited"):
+                            _v3_merged.min_p = None
+                            _v3_merged.max_p = None
+                        elif _pend_has_budget:
+                            _v3_merged.min_p = _pend_conflict.get("min_p")
+                            _v3_merged.max_p = _pend_conflict.get("max_p")
+                        elif _v3_sf.province or _v3_sf.district or _v3_sf.zone or new_locs:
+                            _v3_merged.min_p = None
+                            _v3_merged.max_p = None
+                    _v3_merged.features = list(dict.fromkeys(list(_pend_conflict.get("features") or []) + list(_v3_sf.features or [])))
                 _v3_ref_coords = _v3_resolve_ref_coords(_v3_merged.zone, _v3_merged.district, _v3_merged.province) if (_v3_merged.sort_by_distance or _v3_merged.zone) else None
 
                 _v3_res = V2_ENGINE.search_v3(
@@ -2108,12 +2322,13 @@ def search_properties(query, user_id=None):
                         _sp = V2_ENGINE.get_active(_pid)
                         if not _sp:
                             continue
+                        _d_res, _p_res = _resolve_sp_dist_prov(_sp)
                         out_v3.append({
                             "code": str(_sp.get("id")),
                             "bank": _sp.get("bank_source") or "Siwasup",
                             "type": _sp.get("category") or "บ้านเดี่ยว",
-                            "district": _sp.get("district_th") or (_sp.get("location") or _sp.get("title") or "กรุงเทพฯ").split("•")[0].strip(),
-                            "province": _sp.get("province_th") or (_sp.get("location") or "กรุงเทพมหานคร").split("•")[-1].strip(),
+                            "district": _d_res,
+                            "province": _p_res,
                             "price": _format_prop_price_text(_sp.get("price")),
                             "land_sqw": (_sp.get("size") or "-").replace(" ตร.ว.", ""),
                             "living_sqm": (_sp.get("usable_area") or "-").replace(" ตร.ม.", ""),
@@ -2184,6 +2399,10 @@ def search_properties(query, user_id=None):
                         break
 
         _v2_features = list(_v2_prev_features)
+        if _pend_conflict and _pend_conflict.get("features"):
+            for _pf in _pend_conflict["features"]:
+                if _pf not in _v2_features:
+                    _v2_features.append(_pf)
         if any(w in q_low for w in ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม")) and "CORNER_UNIT" not in _v2_features:
             _v2_features.append("CORNER_UNIT")
         if any(w in q_low for w in ("น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง")) and "NO_FLOOD" not in _v2_features:
@@ -2266,12 +2485,13 @@ def search_properties(query, user_id=None):
                     _sp = V2_ENGINE.get_active(_pid)
                     if not _sp:
                         continue
+                    _d_res, _p_res = _resolve_sp_dist_prov(_sp)
                     out_v2.append({
                         "code": str(_sp.get("id")),
                         "bank": _sp.get("bank_source") or "Siwasup",
                         "type": _sp.get("category") or "บ้านเดี่ยว",
-                        "district": _sp.get("district_th") or (_sp.get("location") or _sp.get("title") or "กรุงเทพฯ").split("•")[0].strip(),
-                        "province": _sp.get("province_th") or (_sp.get("location") or "กรุงเทพมหานคร").split("•")[-1].strip(),
+                        "district": _d_res,
+                        "province": _p_res,
                         "price": _format_prop_price_text(_sp.get("price")),
                         "land_sqw": (_sp.get("size") or "-").replace(" ตร.ว.", ""),
                         "living_sqm": (_sp.get("usable_area") or "-").replace(" ตร.ม.", ""),
@@ -2304,7 +2524,9 @@ def search_properties(query, user_id=None):
             if "คอนโด" in sp_cat.lower() and "CD" not in eff_types:
                 continue
         if eff_provinces:
-            sp_prov = str(sp.get("province_th") or "").strip().lower()
+            sp_prov = str(sp.get("province_th") or sp.get("province") or "").strip().lower()
+            if not sp_prov and "•" in str(sp.get("location") or ""):
+                sp_prov = str(sp.get("location")).split("•")[-1].strip().lower()
             if sp_prov and not any(ep in sp_prov for ep in eff_provinces):
                 continue
         pr = _parse_prop_price_int(sp.get("price"))
@@ -2321,7 +2543,7 @@ def search_properties(query, user_id=None):
             str(sp.get("location") or ""),
             str(sp.get("subdistrict_th") or ""),
             str(sp.get("district_th") or ""),
-            str(sp.get("province_th") or ""),
+            str(sp.get("province_th") or sp.get("province") or ""),
         ]).lower()
         loc_haystack = " ".join([
             str(sp.get("title") or ""),
@@ -2345,12 +2567,13 @@ def search_properties(query, user_id=None):
             kw_boost += 1
         if "วัดเสด็จ" in q_low and "วัดเสด็จ" not in haystack:
             kw_boost += 1
+        _d_res, _p_res = _resolve_sp_dist_prov(sp)
         web_results.append({
             "c": str(sp.get("id")),
             "b": sp.get("bank_source") or "Siwasup",
             "tn": sp.get("category") or "บ้านเดี่ยว",
-            "d": sp.get("district_th") or (sp.get("location") or sp.get("title") or "กรุงเทพฯ").split("•")[0].strip(),
-            "p": sp.get("province_th") or (sp.get("location") or "กรุงเทพมหานคร").split("•")[-1].strip(),
+            "d": _d_res,
+            "p": _p_res,
             "pr": pr,
             "sqw": (sp.get("size") or "-").replace(" ตร.ว.", ""),
             "sqm": (sp.get("usable_area") or "-").replace(" ตร.ม.", ""),
@@ -2717,7 +2940,12 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                 _code_disp = _mp.get("code") or "-"
                 _bk_disp = _mp.get("bank") or "Siwasup"
                 _type_disp = _mp.get("type") or _mp.get("category") or "บ้าน"
-                _loc_disp = " ".join(x for x in (_mp.get("district"), _mp.get("province")) if x).strip() or (_mp.get("location") or "-")
+                _mp_d = str(_mp.get("district") or "").strip()
+                _mp_p = str(_mp.get("province") or "").strip()
+                if _mp_d and _mp_p and _mp_p in _mp_d:
+                    _loc_disp = _mp_d
+                else:
+                    _loc_disp = " ".join(x for x in (_mp_d, _mp_p) if x).strip() or (_mp.get("location") or "-")
                 _price_disp = _mp.get("price") or "-"
                 _bk_tag = f" ({_bk_disp})" if is_agent else ""
                 _lines.append(f"• รหัส {_code_disp}{_bk_tag} - {_type_disp} {_loc_disp} ราคา {_price_disp}")
@@ -9242,7 +9470,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 _raw_id = str(_sp.get("id") or "")
                                 _code_disp = _raw_id if is_agent_user else _mask_client_prop_code(_raw_id)
                                 _bk_tag = f" ({_sp.get('bank_source') or 'Siwasup'})" if is_agent_user else ""
-                                _loc_disp = " ".join(x for x in (_sp.get("district_th"), _sp.get("province_th")) if x).strip() or (_sp.get("location") or "-")
+                                _loc_disp = _format_sp_loc_display(_sp)
                                 lines.append(f"• รหัส {_code_disp}{_bk_tag} - {_sp.get('category') or 'บ้าน'} {_loc_disp} ราคา {_format_prop_price_text(_sp.get('price'))}")
                             _pb_fb_ids = slice_ids if is_agent_user else [_mask_client_prop_code(x) for x in slice_ids]
                             prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(pb_uid, {}), agent_ref=req_agent_ref, fallback_ids=_pb_fb_ids)
@@ -9453,6 +9681,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     conflicts = _detect_conflicting_zones(text_raw, threshold_km=20.0)
                                     ambig = _link_geo_hit.get("ambiguous") or []
                                     if len(conflicts) >= 2:
+                                        _save_pending_conflict_filters(uid, text_raw)
                                         z_str = " กับ ".join(conflicts[:2]) if len(conflicts) == 2 else ", ".join(conflicts)
                                         ai_reply = (
                                             f"📍 เห็นระบุมา {len(conflicts)} โซนที่อยู่คนละฝั่งกัน ({z_str}) — "

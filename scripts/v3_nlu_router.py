@@ -162,6 +162,8 @@ _GEMINI_SYSTEM_PROMPT = (
     "- แปลง 'ล้าน'/'M' เป็นบาทเต็ม (เช่น 4-6 ล้าน -> min_p=4000000, max_p=6000000)\n"
     "- อย่าใส่จังหวัดเองหากผู้ใช้บอกแค่ชื่ออำเภอที่ซ้ำหลายจังหวัด (เช่น จอมทอง)\n"
     "- ถ้าระบุ 'บ้านเดี่ยว' ห้ามเติม 'บ้านแฝด' เข้า norm_types\n"
+    "- ถ้าระบุคำว่า 'บ้าน' กว้างๆ (ไม่ได้เจาะจงบ้านเดี่ยว/บ้านแฝด/ทาวน์โฮม) ให้ใส่ norm_types=['บ้านเดี่ยว', 'บ้านแฝด', 'ทาวน์โฮม'] (ห้ามรวมคอนโด อาคารพาณิชย์ หรือที่ดิน)\n"
+    "- ถนนสายเดียวที่พาดชื่อจังหวัด/อำเภอ เช่น รังสิต-นครนายก / ลำลูกกา-นครนายก (province='ปทุมธานี'), บางนา-ตราด (province=null, zone='บางนา-ตราด'), ปิ่นเกล้า-นครชัยศรี (province=null, zone='ปิ่นเกล้า-นครชัยศรี') ห้ามใส่จังหวัดตราดหรือนครนายก เว้นแต่ระบุ จ.ตราด / จ.นครนายก\n"
     "- ฟิลด์ที่ไม่ได้ระบุให้เป็น null หรือ []\n"
     "- features ที่รองรับ: NEAR_TRANSIT, DIRECT_INSTALL, PET_FRIENDLY, CORNER_UNIT, RENOVATED, NO_FLOOD\n"
     "- ถ้าผู้ใช้ระบุใกล้รถไฟฟ้าหรือสายรถไฟฟ้า ให้ใส่ NEAR_TRANSIT ใน features และใส่ชื่อสาย/สถานีใน zone\n"
@@ -368,16 +370,71 @@ _BKK_ROAD_PROVINCE_COLLISION_RE = re.compile(
 )
 
 
+_RANGSIT_NAKHONNAYOK_CORRIDOR_RE = re.compile(
+    r"(?:ถนน|ถ\.)?\s*รังสิต\s*[-–/\s]*(?!จ\.|จังหวัด)นครนายก",
+    re.IGNORECASE,
+)
+_LAMLUKKA_NAKHONNAYOK_CORRIDOR_RE = re.compile(
+    r"(?:ถนน|ถ\.)?\s*ลำลูกกา\s*[-–/\s]*(?!จ\.|จังหวัด)นครนายก",
+    re.IGNORECASE,
+)
+_BANGNA_TRAT_CORRIDOR_RE = re.compile(
+    r"(?:ถนน|ถ\.)?\s*บางนา\s*[-–/\s]*(?!จ\.|จังหวัด)ตราด",
+    re.IGNORECASE,
+)
+_PINKLAO_NAKHONCHAISI_CORRIDOR_RE = re.compile(
+    r"(?:ถนน|ถ\.)?\s*ปิ่นเกล้า\s*[-–/\s]*(?!อ\.|อำเภอ)นครชัยศรี",
+    re.IGNORECASE,
+)
+_BAAN_PLACE_PREFIX_RE = re.compile(
+    r"(?:เปิดบ้าน|ชมบ้าน|กุญแจบ้าน|เข้าบ้าน|ล็อกบ้าน|หน้าบ้าน)(?!เดี่ยว|แฝด)"
+    r"|(?:อำเภอ|อ\.|ตำบล|ต\.|แขวง)\s*บ้าน(?!เดี่ยว|เดียว|แฝด|ทาวน์|มือสอง|เช่า|ขาย|หลัง|หัวมุม|มุม)[ก-๙]+"
+    r"|บ้าน(?:บึง|แพ้ว|ฉาง|โป่ง|นา(?:เดิม|สาร)?|ไผ่|ค่าย|โพธิ์|สร้าง|ลาด|แหลม|หมี่|บัวทอง|ดู่|เป็ด|กรวด|ดุง|ผือ|ไร่|ตาก|โฮ่ง|ธิ|หลวง|หมอ|แพรก|ใหม่|แท่น|แพง|ม่วง|ฝาง|แฮด|เหลื่อม|ด่าน|กร่ำ|เพ|พรุ)"
+)
+
+
 def _enforce_bkk_road_guard(raw_text: str, sf: Optional[SearchFilter]) -> Optional[SearchFilter]:
     if sf is None:
         return None
-    m = _BKK_ROAD_PROVINCE_COLLISION_RE.search(raw_text or "")
+    sanitized_text = (raw_text or "").replace("บริหารสินทรัพย์สุขุมวิท", " SAM ")
+    if "บริหารสินทรัพย์สุขุมวิท" in (raw_text or "") and "สุขุมวิท" not in sanitized_text:
+        if sf.zone and "สุขุมวิท" in sf.zone:
+            sf.zone = None
+    m = _BKK_ROAD_PROVINCE_COLLISION_RE.search(sanitized_text)
     if m:
         road_name = m.group(1) if m.group(1) else "เพชรบุรีตัดใหม่"
         sf.province = "กรุงเทพมหานคร"
         sf.district = None
         sf.zone = road_name if road_name == "เพชรบุรีตัดใหม่" else f"ถนน{road_name}"
-    raw_low = (raw_text or "").lower()
+    elif _RANGSIT_NAKHONNAYOK_CORRIDOR_RE.search(sanitized_text):
+        sf.province = "ปทุมธานี"
+        sf.district = None
+        sf.zone = "รังสิต-นครนายก"
+    elif _LAMLUKKA_NAKHONNAYOK_CORRIDOR_RE.search(sanitized_text):
+        sf.province = "ปทุมธานี"
+        sf.district = None
+        sf.zone = "ลำลูกกา-นครนายก"
+    elif _BANGNA_TRAT_CORRIDOR_RE.search(sanitized_text):
+        if sf.province == "ตราด":
+            sf.province = None
+        sf.district = None
+        sf.zone = "บางนา-ตราด"
+    elif _PINKLAO_NAKHONCHAISI_CORRIDOR_RE.search(sanitized_text):
+        sf.province = None
+        sf.district = None
+        sf.zone = "ปิ่นเกล้า-นครชัยศรี"
+    raw_low = sanitized_text.lower()
+    if not sf.norm_types and not sf.sub_type:
+        _q_type_clean = _BAAN_PLACE_PREFIX_RE.sub(" ", sanitized_text)
+        if "บ้าน" in _q_type_clean and not any(
+            w in raw_low
+            for w in (
+                "คอนโด", "ห้องชุด", "condo", "ที่ดิน", "อาคารพาณิชย์", "อาคารพาณิช", "ตึกแถว",
+                "โฮมออฟฟิศ", "โรงแรม", "รีสอร์ท", "โกดัง", "โรงงาน", "หอพัก", "อพาร์ท",
+                "สำนักงาน", "ออฟฟิศ", "ทรัพย์",
+            )
+        ):
+            sf.norm_types = ["บ้านเดี่ยว", "บ้านแฝด", "ทาวน์โฮม"]
     _corner_kws = ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม")
     if any(w in raw_low for w in _corner_kws):
         if "CORNER_UNIT" not in sf.features:
