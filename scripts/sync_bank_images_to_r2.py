@@ -16,6 +16,7 @@ import os
 import random
 import shutil
 import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -50,16 +51,53 @@ def _build_headers(url: str) -> dict:
     return headers
 
 
+def _fetch_via_curl(url: str, headers: dict):
+    cmd = [
+        "curl.exe", "-sSL", "--max-time", "25",
+        "-A", headers.get("User-Agent", "Mozilla/5.0"),
+        "-w", "\n%{http_code}",
+    ]
+    if headers.get("Referer"):
+        cmd.extend(["-e", headers["Referer"]])
+    cmd.append(url)
+    res = subprocess.run(cmd, capture_output=True)
+    raw = res.stdout or b""
+    idx = raw.rfind(b"\n")
+    if idx == -1:
+        return b"", (0 if res.returncode else 200)
+    body = raw[:idx]
+    try:
+        code = int(raw[idx + 1:].strip())
+    except ValueError:
+        code = 0
+    return body, code
+
+
 def mirror_one(url: str, folder: str, delay: float = 0.0):
     slug = hashlib.sha1(url.encode("utf-8")).hexdigest()[:18]
+    use_curl_first = ("kkpfg.com" in url or "kasikornbank.com" in url)
     for attempt in range(2):
         try:
             if delay > 0:
                 time.sleep(random.uniform(delay * 0.6, delay * 1.5))
-            req = urllib.request.Request(url, headers=_build_headers(url))
-            with urllib.request.urlopen(req, context=SSL_CTX, timeout=20) as r:
-                data = r.read()
-                ctype = r.headers.get("Content-Type", "")
+            hdrs = _build_headers(url)
+            ctype = ""
+            if use_curl_first:
+                data, code = _fetch_via_curl(url, hdrs)
+                if code in (403, 429):
+                    if attempt == 0:
+                        time.sleep(2.5)
+                        continue
+                    return url, None, code
+                if code < 200 or code >= 300:
+                    if attempt == 1:
+                        return url, None, code
+                    continue
+            else:
+                req = urllib.request.Request(url, headers=hdrs)
+                with urllib.request.urlopen(req, context=SSL_CTX, timeout=20) as r:
+                    data = r.read()
+                    ctype = r.headers.get("Content-Type", "")
             if len(data) < 500:
                 return url, None, 0
             ext, final_ctype = detect_ext_and_ctype(data, ctype)
@@ -69,6 +107,7 @@ def mirror_one(url: str, folder: str, delay: float = 0.0):
                 return url, f"{CDN_BASE}/{key}", 200
         except urllib.error.HTTPError as he:
             if he.code in (403, 429):
+                use_curl_first = True
                 if attempt == 0:
                     time.sleep(2.5)
                     continue
