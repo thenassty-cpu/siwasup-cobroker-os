@@ -673,9 +673,9 @@ LOC_MAP = {
     "ทองหล่อ": ["Watthana", "ทองหล่อ", "สุขุมวิท 55"],
     "เอกมัย": ["Watthana", "เอกมัย", "สุขุมวิท 63"],
     "คลองเตย": ["Khlong Toei", "คลองเตย", "พระราม 4"],
-    "สาทร": ["Sa Thon", "สาทร", "Sathon", "สีลม"],
-    "สีลม": ["Bang Rak", "สีลม", "Bangrak"],
-    "บางรัก": ["Bang Rak", "บางรัก", "สีลม"],
+    "สาทร": ["สาทร", "Sa Thon", "Sathon", "สีลม"],
+    "สีลม": ["สีลม", "บางรัก", "Bang Rak", "Bangrak"],
+    "บางรัก": ["บางรัก", "Bang Rak", "Bangrak", "สีลม"],
     "ยานนาวา": ["Yannawa", "ยานนาวา", "พระราม 3", "ช่องนนทรี"],
     "พระราม 3": ["Yannawa", "Bang Kho Laem", "ยานนาวา", "บางคอแหลม", "พระราม 3", "พระราม3"],
     "พระราม3": ["Yannawa", "Bang Kho Laem", "ยานนาวา", "บางคอแหลม", "พระราม 3", "พระราม3"],
@@ -1423,6 +1423,23 @@ def _save_pending_conflict_filters(user_id, query: str) -> None:
 
 
 def search_properties(query, user_id=None):
+    # Pre-normalize common Thai location spelling variations before tokenizing/routing (prevents 'คอนโดสาธร' -> 'คอนสาร' or 'ถนนสาธร' -> 'คลองถนน')
+    _COMMON_LOC_TYPOS = (
+        ("สาธร", "สาทร"),
+        ("พหลโยธีน", "พหลโยธิน"),
+        ("สุทธิศาร", "สุทธิสาร"),
+        ("รัชดาภิเสก", "รัชดาภิเษก"),
+        ("รามอินทา", "รามอินทรา"),
+        ("ลาดพราว", "ลาดพร้าว"),
+        ("สุขุมวิทย์", "สุขุมวิท"),
+        ("สุขุมวิฑ", "สุขุมวิท"),
+        ("เพชรเกสม", "เพชรเกษม"),
+    )
+    _pre_typo_pairs = []
+    for _bad_sp, _good_sp in _COMMON_LOC_TYPOS:
+        if _bad_sp in query:
+            query = query.replace(_bad_sp, _good_sp)
+            _pre_typo_pairs.append((_bad_sp, _good_sp))
     q_low = query.lower().strip()
 
     # Guard: policy / commission / rules / general FAQ queries (e.g. Quick Action "กฎเหล็ก & ค่าคอม") must never attach property cards
@@ -1628,6 +1645,7 @@ def search_properties(query, user_id=None):
         ("คาซ่า", "casa"),
         ("ภัสสร", "passorn"),
         ("เดอะแพลนท์", "the plant"),
+        ("เออร์บานา", "เออร์บาน่า", "urbana"),
     ]
 
     def _brand_in_query(term: str, text_low: str) -> bool:
@@ -1916,7 +1934,10 @@ def search_properties(query, user_id=None):
     # Strip "บริหารสินทรัพย์สุขุมวิท" (SAM) so "สุขุมวิท" inside company name never triggers Sukhumvit road filter
     q_for_geo = query.replace("บริหารสินทรัพย์สุขุมวิท", " SAM ")
     q_for_geo_low = q_for_geo.lower().strip()
-    ctx["fuzzy_typo_note"] = None
+    ctx["fuzzy_typo_note"] = (
+        f"💡 ปรับคำค้นโซน '{_pre_typo_pairs[0][0]}' เป็น '{_pre_typo_pairs[0][1]}' ให้เรียบร้อยครับ"
+        if _pre_typo_pairs else None
+    )
     new_locs = []
     matched_loc_keys = []
     for k in _LOC_KEYS_SORTED:
@@ -2010,8 +2031,15 @@ def search_properties(query, user_id=None):
         }
         tokens_raw = re.findall(r'[ก-๙a-zA-Z]{4,24}', query)
         tokens_chk = []
+        _GLUED_PREFIX_RE = re.compile(
+            r'^(?:คอนโดมิเนียม|คอนโด|บ้านเดี่ยว|บ้านเดียว|บ้านแฝด|ทาวน์โฮม|ทาวน์เฮ้าส์|ทาวน์เฮาส์|'
+            r'อาคารพาณิชย์|ตึกแถว|ที่ดินเปล่า|ที่ดิน|หมู่บ้าน|โครงการ|ถนน|ซอย|แถว|โซน|ย่าน|ทำเล|เขต|แขวง|อำเภอ)+'
+        )
         for _t in tokens_raw:
             _tc = re.sub(r'(?:นะครับ|นะคะ|ครับ|คับ|ค่ะ|จ้า|จ๊ะ|นะ|หน่อย|ที)$', '', _t).strip()
+            _tc_stripped = _GLUED_PREFIX_RE.sub('', _tc).strip()
+            if len(_tc_stripped) >= 3:
+                _tc = _tc_stripped
             if len(_tc) >= 4 and _tc not in _fuzzy_geo_stop:
                 tokens_chk.append(_tc)
         for tok in tokens_chk[:6]:
@@ -2031,6 +2059,9 @@ def search_properties(query, user_id=None):
                         f"(น้องศิวาคัดรายการโซน '{c_hit}' มาให้ดูก่อนนะครับ)"
                     )
                     query = query.replace(tok, c_hit, 1)
+                    q_low = query.lower().strip()
+                if c_hit not in matched_loc_keys:
+                    matched_loc_keys.append(c_hit)
                 if c_hit in LOC_MAP:
                     new_locs.extend(LOC_MAP[c_hit])
                 elif c_hit not in new_locs:
@@ -2137,7 +2168,18 @@ def search_properties(query, user_id=None):
         and _v3_route_query is not None
         and _v3_extract_filters is not None
     )
+    _KNOWN_FAST_BKK_ROADS = (
+        "ถนนสาทร", "ถ.สาทร", "ถนนสีลม", "ถ.สีลม", "ถนนสุขุมวิท", "ถ.สุขุมวิท",
+        "ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย",
+        "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร",
+    )
     _v3_pre_route = _v3_route_query(query, _V3_KNOWN_TYPES, _V3_KNOWN_GEOS)[0] if _v3_eligible else "fast_path"
+    if _v3_pre_route == "gemini" and any(rd in q_low for rd in _KNOWN_FAST_BKK_ROADS) and not _want_special_features:
+        _q_without_road = query
+        for _rd in _KNOWN_FAST_BKK_ROADS:
+            _q_without_road = re.sub(re.escape(_rd), " ", _q_without_road, flags=re.IGNORECASE)
+        if _v3_route_query(_q_without_road.strip() or "บ้าน", _V3_KNOWN_TYPES, _V3_KNOWN_GEOS)[0] == "fast_path":
+            _v3_pre_route = "fast_path"
     _v3_has_active_sess = bool(_v3_eligible and V2_SESSIONS.get(uid) is not None)
     _v3_bypass_v1_guards = bool(_v3_eligible and (_v3_pre_route == "gemini" or _want_special_features or _v3_has_active_sess))
 
@@ -2363,7 +2405,7 @@ def search_properties(query, user_id=None):
                 "นครปฐม", "เชียงใหม่", "ชลบุรี", "สงขลา", "สุราษฎร์", "นครราชสีมา", "โคราช", "ขอนแก่น",
             )
         )
-        for _bkk_road in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร"):
+        for _bkk_road in ("ถนนสาทร", "ถ.สาทร", "ถนนสีลม", "ถ.สีลม", "ถนนสุขุมวิท", "ถ.สุขุมวิท", "ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร"):
             if _bkk_road in q_low and _bkk_road in _V2_ZONE_ALIAS:
                 _v2_zone = _bkk_road
                 _v2_prov = "กรุงเทพมหานคร"
@@ -2409,7 +2451,7 @@ def search_properties(query, user_id=None):
             _v2_features.append("NO_FLOOD")
         _v2_extra_kws = [detected_brand_label] if detected_brand_label else []
         if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks or _v2_features or _v2_extra_kws:
-            _use_v3_bkk_fb = _v2_zone in ("ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
+            _use_v3_bkk_fb = _v2_zone in ("ถนนสาทร", "ถ.สาทร", "ถนนสีลม", "ถ.สีลม", "ถนนสุขุมวิท", "ถ.สุขุมวิท", "ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
             if _use_v3_bkk_fb or _v2_features or _v2_extra_kws:
                 _v2_res = V2_ENGINE.search_v3(
                     province=_v2_prov or None,
@@ -2536,7 +2578,7 @@ def search_properties(query, user_id=None):
             continue
         if not eff_max_p and not eff_unlimited:
             _is_comm_or_land = any(t in eff_types for t in ("COMM", "LAND")) or bool(eff_sub_kws)
-            _default_max_p = 500000000 if _is_comm_or_land else 15000000
+            _default_max_p = 500000000 if _is_comm_or_land else 60000000
             if pr < 800000 or pr > _default_max_p:
                 continue
         admin_haystack = " ".join([
@@ -2596,6 +2638,9 @@ def search_properties(query, user_id=None):
             )
             if nearest_pool:
                 from collections import Counter as _Counter
+                _req_area_lbl = (matched_loc_keys[0] if matched_loc_keys else (eff_locs[0] if eff_locs else (geo_hit.get("district") or geo_hit.get("province") or "")))
+                if _req_area_lbl:
+                    ctx["v2_fallback_note"] = f"📍 ยังไม่พบทรัพย์ในเขต '{_req_area_lbl}' โดยตรง น้องศิวาจึงคัดรายการในพื้นที่ใกล้เคียงมาให้ดูก่อนนะครับ"
                 ctx["last_total_matched"] = len(nearest_pool)
                 ctx["last_bank_counts"] = dict(_Counter(str(x.get("bank") or "Siwasup") for x in nearest_pool).most_common())
                 ctx["snapshot_results"] = []
@@ -7371,8 +7416,25 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             ret = query.get("return", ["register"])[0]
             if ret not in FRONTEND_URLS:
                 ret = "register"
+            raw_qs = query.get("qs", [""])[0]
+            safe_qs = ""
+            if raw_qs and ret == "catalog":
+                _allowed_qs_keys = {"q", "cat", "type", "loc", "province", "budget", "bank", "id", "property", "code", "prop", "ids", "post_auth"}
+                _clean_pairs = []
+                for _qk, _qv in urllib.parse.parse_qsl(raw_qs, keep_blank_values=False):
+                    if _qk in _allowed_qs_keys and _qv:
+                        _sv = re.sub(r"[\r\n\t<>\"'`]", "", str(_qv)).strip()[:300]
+                        if _sv:
+                            _clean_pairs.append((_qk, _sv))
+                if _clean_pairs:
+                    _enc_qs = urllib.parse.urlencode(_clean_pairs)
+                    if len(_enc_qs) <= 600:
+                        safe_qs = _enc_qs
             nonce = secrets.token_urlsafe(16)
-            state = make_token({"n": nonce, "r": ret}, 600)
+            state_payload = {"n": nonce, "r": ret}
+            if safe_qs:
+                state_payload["q"] = safe_qs
+            state = make_token(state_payload, 600)
             params = urllib.parse.urlencode({
                 "response_type": "code",
                 "client_id": LINE_LOGIN_CHANNEL_ID,
@@ -7436,7 +7498,12 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 except Exception as _sl_e:
                     print(f"[Seller Upsert Warn]: {_sl_e}")
             session = make_token({"sub": sub, "name": name, "picture": picture}, SESSION_TTL)
-            self._redirect(FRONTEND_URLS[st.get("r", "register")] + "#session=" + session, clear_cookie)
+            base_ret_url = FRONTEND_URLS[st.get("r", "register")]
+            saved_qs = str(st.get("q") or "").strip()
+            if saved_qs:
+                sep = "&" if "?" in base_ret_url else "?"
+                base_ret_url = base_ret_url + sep + saved_qs
+            self._redirect(base_ret_url + "#session=" + session, clear_cookie)
             return
 
         if path in ["/logs", "/api/export-logs"]:
@@ -8445,13 +8512,21 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 submitted_by_name = ""
                 submitted_by_line_id = ""
                 s = self._session()
+                lobby = None
                 if s and s.get("sub"):
                     lobby = load_lobby_data()
                     mem = next((a for a in lobby.get("approved", []) if a.get("lineUserId") == s.get("sub")), None)
-                    if mem:
+                    if mem and is_real_agent_member(mem):
                         submitted_by_ref = mem.get("code") or mem.get("id") or submitted_by_ref
                         submitted_by_name = mem.get("nickname") or mem.get("name") or ""
                         submitted_by_line_id = mem.get("lineUserId") or ""
+                if not submitted_by_name and submitted_by_ref:
+                    if lobby is None:
+                        lobby = load_lobby_data()
+                    ref_up = submitted_by_ref.upper()
+                    mem_ref = next((a for a in lobby.get("approved", []) if str(a.get("code") or "").strip().upper() == ref_up or str(a.get("id") or "").strip().upper() == ref_up), None)
+                    if mem_ref:
+                        submitted_by_name = mem_ref.get("nickname") or mem_ref.get("name") or ""
 
                 now_dt = bkk_now()
                 intake_id = f"INTAKE-{now_dt.strftime('%Y%m%d')}-{int(time.time()*1000)%10000:04d}"

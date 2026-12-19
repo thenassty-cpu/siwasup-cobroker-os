@@ -141,6 +141,15 @@ ZONE_ALIAS: Dict[str, Tuple[str, List[str]]] = {
     "เพชรบุรีตัดใหม่": ("กรุงเทพมหานคร", ["ราชเทวี", "ห้วยขวาง", "วัฒนา"]),
     "ถนนนราธิวาส": ("กรุงเทพมหานคร", ["สาทร", "ยานนาวา", "บางรัก"]),
     "ถนนกำแพงเพชร": ("กรุงเทพมหานคร", ["จตุจักร", "บางซื่อ"]),
+    # โซน CBD สาทร / สีลม (ถนนสาทรกั้นระหว่างเขตสาทรและเขตบางรัก เช่น เออร์บานา สาทร อยู่ในเขตบางรัก)
+    "สาทร": ("กรุงเทพมหานคร", ["สาทร", "บางรัก", "ยานนาวา"]),
+    "ถนนสาทร": ("กรุงเทพมหานคร", ["สาทร", "บางรัก"]),
+    "ถ.สาทร": ("กรุงเทพมหานคร", ["สาทร", "บางรัก"]),
+    "สาทรเหนือ": ("กรุงเทพมหานคร", ["บางรัก", "สาทร"]),
+    "สาทรใต้": ("กรุงเทพมหานคร", ["สาทร", "บางรัก"]),
+    "สีลม": ("กรุงเทพมหานคร", ["บางรัก", "สาทร"]),
+    "ถนนสีลม": ("กรุงเทพมหานคร", ["บางรัก", "สาทร"]),
+    "ถ.สีลม": ("กรุงเทพมหานคร", ["บางรัก", "สาทร"]),
 }
 
 _ISAN_PROVINCES: List[str] = [
@@ -644,6 +653,7 @@ class PropertyEngine:
         if raw_zone:
             key = re.sub(r"^(?:โซน|แถว|ย่าน|ทำเล)\s*", "", raw_zone.strip()).strip()
             key_low = key.lower()
+            zone_kw_clean = re.sub(r"^(?:ถนน|ถ\.)\s*", "", key_low).strip() or key_low
             alias_hit = ZONE_ALIAS.get(key) or ZONE_ALIAS.get(key_low)
             if alias_hit:
                 p, dists = alias_hit
@@ -651,10 +661,10 @@ class PropertyEngine:
                     if prov:
                         prov_dists = set(self.province_districts.get(prov, []))
                         scoped = [d for d in dists if d in prov_dists]
-                        return prov, (scoped if scoped else list(dists)), key_low
-                    return "", list(dists), key_low
+                        return prov, (scoped if scoped else list(dists)), zone_kw_clean
+                    return "", list(dists), zone_kw_clean
                 if not prov or prov == p:
-                    return p, list(dists), key_low
+                    return p, list(dists), zone_kw_clean
         dists = [clean_geo(district)] if district else []
         return prov, dists, (raw_zone.strip().lower() if raw_zone else "")
 
@@ -751,14 +761,14 @@ class PropertyEngine:
             params.append(max_p)
         elif not unlimited:
             is_comm_or_land = bool(sub_type) or any(t in (norm_types or []) for t in ("อาคารพาณิชย์", "ที่ดิน"))
-            default_max = 500_000_000 if is_comm_or_land else 15_000_000
+            default_max = 500_000_000 if is_comm_or_land else 60_000_000
             where.append("has_price = 1 AND price >= 800000 AND price <= ?")
             params.append(default_max)
 
         order_parts = []
         if zone_kw:
-            order_parts.append("(zone_text LIKE ?) DESC")
-            params.append(f"%{zone_kw}%")
+            order_parts.append("(district = ? OR zone_text LIKE ?) DESC")
+            params.extend([zone_kw, f"%{zone_kw}%"])
         if unlimited:
             order_parts.append("has_price DESC, price DESC")
         elif target_p is not None:
@@ -898,7 +908,7 @@ class PropertyEngine:
             params.append(max_p)
         elif not unlimited:
             is_comm_or_land = bool(sub_type) or any(t in (norm_types or []) for t in ("อาคารพาณิชย์", "ที่ดิน"))
-            default_max = 500_000_000 if is_comm_or_land else 15_000_000
+            default_max = 500_000_000 if is_comm_or_land else 60_000_000
             where.append("has_price = 1 AND price >= 800000 AND price <= ?")
             params.append(default_max)
         if req_mask > 0:
@@ -910,8 +920,8 @@ class PropertyEngine:
 
         order_parts = []
         if zone_kw:
-            order_parts.append("(zone_text LIKE ?) DESC")
-            params.append(f"%{zone_kw}%")
+            order_parts.append("(district = ? OR zone_text LIKE ?) DESC")
+            params.extend([zone_kw, f"%{zone_kw}%"])
         if unlimited:
             order_parts.append("has_price DESC, price DESC")
         elif target_p is not None:

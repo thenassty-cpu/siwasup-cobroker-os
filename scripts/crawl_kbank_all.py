@@ -7,7 +7,9 @@ from playwright.sync_api import sync_playwright
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROPS_PATH = os.path.join(BASE_DIR, "siwasup_all_properties.json")
+PROPS_JS_PATH = os.path.join(BASE_DIR, "siwasup_all_properties.js")
 BACKUP_PATH = os.path.join(BASE_DIR, "backups", "siwasup_all_properties_pre_kbank.json")
+BACKUP_JS_PATH = os.path.join(BASE_DIR, "backups", "siwasup_all_properties_pre_kbank.js")
 KBANK_MASTER_PATH = os.path.join(BASE_DIR, "data", "kbank_property_master.json")
 CATALOG_INDEX_PATH = os.path.join(BASE_DIR, "data", "catalog_index.json")
 
@@ -194,6 +196,8 @@ def main():
     if not os.environ.get("CI"):
         os.makedirs(os.path.dirname(BACKUP_PATH), exist_ok=True)
         shutil.copy2(PROPS_PATH, BACKUP_PATH)
+        if os.path.exists(PROPS_JS_PATH):
+            shutil.copy2(PROPS_JS_PATH, BACKUP_JS_PATH)
         print(f"[Backup] Saved to {BACKUP_PATH}")
 
     if from_master and os.path.exists(KBANK_MASTER_PATH):
@@ -264,7 +268,7 @@ def main():
             json.dump(normalized, f, ensure_ascii=False, indent=2)
         print(f"[KBANK Master] Saved {len(normalized)} normalized items to {KBANK_MASTER_PATH}")
 
-    # Select top 500 available items for main web catalog (Promo-First in BKK+Vicinity, highest discount % first)
+    # Include ALL available BKK+Vicinity KBANK items (prevents dropping CBD condos like Urbana Sathorn)
     def promo_score(p):
         is_bkk = 1 if any(bv in p.get("province_th", "") for bv in BKK_VICINITY) else 0
         orig = int(re.sub(r"[^0-9]", "", str(p.get("original_price") or "0").split(".")[0]) or 0)
@@ -275,7 +279,8 @@ def main():
 
     avail = [p for p in normalized if p.get("status") == "available"]
     avail.sort(key=promo_score, reverse=True)
-    for_catalog = avail[:500]
+    bkk_vic_avail = [p for p in avail if any(bv in p.get("province_th", "") for bv in BKK_VICINITY)]
+    for_catalog = bkk_vic_avail if bkk_vic_avail else avail[:500]
     for p in normalized:
         p.pop("_eff_price", None)
 
@@ -286,9 +291,22 @@ def main():
     main_props = [p for p in main_props if p.get("bank_source") != "KBANK"]
     main_props.extend(for_catalog)
 
+    json_payload = json.dumps(main_props, ensure_ascii=False, indent=2)
     with open(PROPS_PATH, "w", encoding="utf-8") as f:
-        json.dump(main_props, f, ensure_ascii=False, indent=2)
-    print(f"[Main Catalog] Added {len(for_catalog)} KBANK items -> Total={len(main_props)}")
+        f.write(json_payload)
+    js_footer = (
+        ";\n\n"
+        'if (typeof window !== "undefined") {\n'
+        "  window.SIWASUP_PROPERTIES = ALL_PROPERTIES_DATA;\n"
+        "  window.ALL_PROPERTIES_DATA = ALL_PROPERTIES_DATA;\n"
+        "}\n"
+        'if (typeof module !== "undefined" && module.exports) {\n'
+        "  module.exports = ALL_PROPERTIES_DATA;\n"
+        "}\n"
+    )
+    with open(PROPS_JS_PATH, "w", encoding="utf-8") as f:
+        f.write("var ALL_PROPERTIES_DATA = " + json_payload + js_footer)
+    print(f"[Main Catalog] Added {len(for_catalog)} KBANK BKK+Vicinity items -> Total={len(main_props)} (.json + .js synced)")
 
     # Sync to data/catalog_index.json for LINE bot
     if os.path.exists(CATALOG_INDEX_PATH):

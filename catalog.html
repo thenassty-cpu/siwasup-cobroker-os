@@ -474,7 +474,7 @@
             </button>
 
             <!-- ปุ่มเข้าสู่ระบบตัวแทน (สำหรับบุคคลทั่วไปที่ยังไม่ล็อกอิน) -->
-            <a id="btn-header-agent-login" href="agent_registration.html?mode=login" class="hidden h-6 px-2.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold items-center gap-1.5 transition shrink-0" title="เข้าสู่ระบบตัวแทนด้วย LINE">
+            <a id="btn-header-agent-login" href="agent_registration.html?mode=login" onclick="return startCatalogAgentLogin(event)" class="hidden h-6 px-2.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold items-center gap-1.5 transition shrink-0" title="เข้าสู่ระบบตัวแทนด้วย LINE">
               <i data-lucide="key-round" class="w-3.5 h-3.5 stroke-[2] text-current shrink-0"></i>
               <span>เข้าสู่ระบบตัวแทน</span>
             </a>
@@ -577,8 +577,8 @@
                   <div id="filter-bank-wrapper" class="px-3 py-0.5 lg:border-l border-neutral-200/80">
                     <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">สถาบัน/เจ้าของ</label>
                     <select id="filter-bank" onchange="syncBankToChips(this.value); applyAllFilters()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
-                      <option value="all">ทุกสถาบัน / เจ้าของ (8,695 หลัง)</option>
-                      <option value="KBANK">KBANK กสิกรไทย (3,536 หลัง)</option>
+                      <option value="all">ทุกสถาบัน / เจ้าของ (8,973 หลัง)</option>
+                      <option value="KBANK">KBANK กสิกรไทย (3,576 หลัง)</option>
                       <option value="PAMCO">PAMCO (1,312 หลัง)</option>
                       <option value="KTB">KTB กรุงไทย (886 หลัง)</option>
                       <option value="ALPHA">ALPHA อัลฟ่า (601 หลัง)</option>
@@ -597,6 +597,8 @@
                     <select id="filter-location" onchange="onLocationFilterChange()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
                       <option value="all">ทุกทำเล (ทั้งหมด)</option>
                       <option value="bkk_metro">กทม. + ปริมณฑล (ทุกโซน)</option>
+                      <option value="สาทร">สีลม / สาทร / บางรัก / พระราม 3</option>
+                      <option value="สุขุมวิท">สุขุมวิท / อโศก / ทองหล่อ / ปทุมวัน</option>
                       <option value="พระราม 2">พระราม 2 / ท่าข้าม / บางขุนเทียน</option>
                       <option value="ท่าพระ">ฝั่งธน / ท่าพระ / บางแค / เพชรเกษม</option>
                       <option value="รามอินทรา">รามอินทรา / สายไหม / บางเขน / มีนบุรี</option>
@@ -741,7 +743,7 @@
         </div>
         <div class="flex items-center gap-3 shrink-0 self-end sm:self-auto text-[11px]">
           <span id="vip-agent-info" class="text-amber-800 font-semibold">ดูแลโดย: ศิวาทรัพย์ แอสเซท</span>
-          <a href="index.html" class="underline text-neutral-600 hover:text-neutral-900 font-semibold">ดูทรัพย์ทั้งหมด &rarr;</a>
+          <button type="button" onclick="clearVipBundleFilter()" class="underline text-neutral-600 hover:text-neutral-900 font-semibold cursor-pointer">ดูทรัพย์ทั้งหมด &rarr;</button>
         </div>
       </div>
     </div>
@@ -768,7 +770,7 @@
             <span>เปิดสเปกเต็ม</span>
           </button>
           <button type="button" onclick="clearSinglePropertyFocus()" class="px-3 py-1.5 rounded-xl bg-white border border-neutral-300 hover:bg-neutral-100 text-neutral-700 font-semibold transition active:scale-95 text-xs">
-            ดูทรัพย์ทั้งหมด (995 หลัง) &rarr;
+            ดูทรัพย์ทั้งหมด &rarr;
           </button>
         </div>
       </div>
@@ -1108,7 +1110,7 @@
   <script src="siwasup_agents.js?v=20261203-0115"></script>
   <script src="modals.js?v=20261207-1204"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
-  <script src="siwasup_all_properties.js?v=20261212-1155"></script>
+  <script src="siwasup_all_properties.js?v=20261219-1820"></script>
   <script src="js/saved_cart.js?v=20261216-1838"></script>
   <script src="js/farming_zone.js?v=20261216-1748"></script>
   <script>
@@ -1142,7 +1144,7 @@
         allProperties = window.SIWASUP_PROPERTIES;
       } else {
         try {
-          const resp = await fetch('siwasup_all_properties.json?v=20261212-1155');
+          const resp = await fetch('siwasup_all_properties.json?v=20261219-1820');
           if (resp.ok) {
             allProperties = await resp.json();
           }
@@ -1861,13 +1863,94 @@
       }
     }
 
+    function buildCurrentCatalogRestoreQuery() {
+      try {
+        const srcParams = new URLSearchParams(window.location.search);
+        const out = new URLSearchParams();
+        const qVal = (document.getElementById('search-input')?.value || srcParams.get('q') || '').trim();
+        const catVal = document.getElementById('filter-category')?.value || srcParams.get('cat') || srcParams.get('type') || 'all';
+        const locVal = document.getElementById('filter-location')?.value || srcParams.get('loc') || 'all';
+        const upVal = document.getElementById('filter-upcountry-province')?.value || srcParams.get('province') || 'all';
+        const budgetVal = document.getElementById('filter-budget')?.value || srcParams.get('budget') || 'all';
+        const bankVal = document.getElementById('filter-bank')?.value || srcParams.get('bank') || 'all';
+        const singleId = window.activeSinglePropertyFocus || srcParams.get('id') || srcParams.get('property') || srcParams.get('code') || srcParams.get('prop') || '';
+
+        const hasVerifiedAgentNow = Boolean(window._siwasupVerifiedMember) && !isVerifiedCustomerMember(window._siwasupVerifiedMember);
+        const mustMaskClientCodes = (typeof currentMode !== 'undefined' && currentMode === 'client') || !hasVerifiedAgentNow || (typeof isWhiteLabelMode === 'function' && isWhiteLabelMode());
+        const maskCodeSafe = (rawCode) => {
+          const s = String(rawCode || '').trim();
+          if (!s) return '';
+          return (mustMaskClientCodes && typeof maskClientPropCode === 'function') ? maskClientPropCode(s) : s;
+        };
+
+        if (qVal) out.set('q', qVal);
+        if (catVal && catVal !== 'all') out.set('cat', catVal);
+        if (locVal && locVal !== 'all') out.set('loc', locVal);
+        if ((locVal === 'upcountry' && upVal && upVal !== 'all') || (!locVal || locVal === 'all') && srcParams.get('province')) {
+          const pv = (upVal && upVal !== 'all') ? upVal : srcParams.get('province');
+          if (pv) out.set('province', pv);
+        }
+        if (budgetVal && budgetVal !== 'all') out.set('budget', budgetVal);
+        if (!mustMaskClientCodes && bankVal && bankVal !== 'all') out.set('bank', bankVal);
+
+        if (singleId) {
+          out.set('id', maskCodeSafe(singleId));
+        } else if (activeBundleFilter && activeBundleFilter.length > 0) {
+          out.set('ids', activeBundleFilter.map(maskCodeSafe).filter(Boolean).join(','));
+        } else if (srcParams.get('ids') || srcParams.get('bundle')) {
+          const rawIds = String(srcParams.get('ids') || srcParams.get('bundle') || '').split(',').map(maskCodeSafe).filter(Boolean).join(',');
+          if (rawIds) out.set('ids', rawIds);
+        }
+        out.set('post_auth', '1');
+        return out.toString();
+      } catch (e) {
+        return 'post_auth=1';
+      }
+    }
+
+    function startCatalogAgentLogin(evt) {
+      if (evt && typeof evt.preventDefault === 'function') evt.preventDefault();
+      if (window._siwasupVerifiedMember && !isVerifiedCustomerMember(window._siwasupVerifiedMember)) {
+        switchBackToAgentMode();
+        return false;
+      }
+      const qs = buildCurrentCatalogRestoreQuery();
+      try {
+        const payload = JSON.stringify({ qs, ts: Date.now() });
+        if (typeof _siwasupSafeStorage === 'function') {
+          _siwasupSafeStorage('local', 'set', 'siwasup_post_login_restore', payload);
+        } else {
+          localStorage.setItem('siwasup_post_login_restore', payload);
+        }
+      } catch (e) {}
+      const authUrl = 'https://siwasup-cobroker-os.onrender.com/api/auth/line/start?return=catalog' + (qs ? '&qs=' + encodeURIComponent(qs) : '');
+      window.location.href = authUrl;
+      return false;
+    }
+
+    function clearVipBundleFilter() {
+      activeBundleFilter = null;
+      const vipBanner = document.getElementById('vip-bundle-banner');
+      if (vipBanner) vipBanner.classList.add('hidden');
+      try {
+        const cleanParams = new URLSearchParams(window.location.search);
+        ['ids', 'bundle', 'for'].forEach(k => cleanParams.delete(k));
+        const qs = cleanParams.toString();
+        history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || ''));
+      } catch (e) {}
+      renderProperties();
+      if (typeof showToast === 'function') {
+        showToast('แสดงรายการทรัพย์ทั้งหมดในคลังเรียบร้อย');
+      }
+    }
+
     function promptAgentModeLogin() {
-      if (window._siwasupVerifiedMember) {
+      if (window._siwasupVerifiedMember && !isVerifiedCustomerMember(window._siwasupVerifiedMember)) {
         switchBackToAgentMode();
         return;
       }
       if (confirm('ยืนยันตัวตนตัวแทนศิวาทรัพย์ผ่าน LINE Login เพื่อสลับกลับไปดูข้อมูลหลังบ้าน (แบงก์/รหัส/ค่าคอม)?')) {
-        window.location.href = 'https://siwasup-cobroker-os.onrender.com/api/auth/line/start?return=catalog';
+        startCatalogAgentLogin();
       }
     }
 
@@ -2179,12 +2262,19 @@
       const searchPillGrid = document.getElementById('search-pill-grid');
       const vipBanner = document.getElementById('vip-bundle-banner');
 
-      // VIP Banner: ซ่อนเสมอเมื่ออยู่ในโหมด Admin / Agent / Trainee (แสดงเฉพาะโหมดลูกค้าเมื่อมีลิงก์ VIP เท่านั้น)
+      // VIP Banner: แสดงเมื่อมีชุดทรัพย์คัดสรรหลายหลัง (?ids=...) และไม่ซ้อนกับแบนเนอร์ดูทรัพย์เดี่ยว
       if (vipBanner) {
-        if (mode !== 'client' || !activeBundleFilter || activeBundleFilter.length === 0) {
+        const hasMultiBundle = Boolean(activeBundleFilter && activeBundleFilter.length > 0 && !window.activeSinglePropertyFocus);
+        if (!hasMultiBundle) {
           vipBanner.classList.add('hidden');
         } else {
           vipBanner.classList.remove('hidden');
+          const vipTitleEl = document.getElementById('vip-client-title');
+          if (vipTitleEl) {
+            vipTitleEl.textContent = (mode === 'client')
+              ? 'รายการทรัพย์คัดสรรเฉพาะสำหรับคุณ (VIP Curated)'
+              : `กำลังแสดงเฉพาะชุดทรัพย์ที่เปิดจากลิงก์คัดสรร (${activeBundleFilter.length} รายการ)`;
+          }
         }
       }
 
@@ -2276,6 +2366,44 @@
             leaderboardBtn.classList.remove('flex');
           }
         }
+      }
+
+      // เมื่อสลับออกจากโหมดลูกค้าโดยตัวแทน/แอดมินที่ยืนยันตัวตนแล้ว ให้ล้างพารามิเตอร์ view=client ใน URL แต่คงค่าค้นหา (q, cat, loc, id, ids) ไว้ครบ
+      if (mode !== 'client' && window._siwasupVerifiedMember && !isVerifiedCustomerMember(window._siwasupVerifiedMember)) {
+        try {
+          const cleanParams = new URLSearchParams(window.location.search);
+          let changedUrl = false;
+          ['view', 'mode', 'ref', 'agent', 'src', 't', 'c', 'post_auth'].forEach(k => {
+            if (cleanParams.has(k)) { cleanParams.delete(k); changedUrl = true; }
+          });
+          if (changedUrl) {
+            const qs = cleanParams.toString();
+            history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+          }
+        } catch (e) {}
+      }
+
+      // อัปเดตชื่อและรหัสทรัพย์ในแบนเนอร์ดูทรัพย์เดี่ยวและ Modal รายละเอียดที่เปิดค้างอยู่ทันทีตามโหมดใหม่
+      if (window.activeSinglePropertyFocus) {
+        const titleEl = document.getElementById('single-focus-title');
+        const subEl = document.getElementById('single-focus-subtitle');
+        const list = (window.allProperties && window.allProperties.length > 0) ? window.allProperties : (allProperties || []);
+        const targetClean = String(window.activeSinglePropertyFocus).trim().toLowerCase();
+        const found = list.find(it => it && (String(it.id || '').toLowerCase() === targetClean || String(it.code || '').toLowerCase() === targetClean));
+        if (found) {
+          if (titleEl) {
+            const displayTitle = (typeof getDisplayTitle === 'function') ? getDisplayTitle(found) : (found.title || found.id);
+            titleEl.textContent = `กำลังดูข้อมูลทรัพย์: ${displayTitle}`;
+          }
+          if (subEl) {
+            const displayPropId = (mode === 'client' && typeof maskClientPropCode === 'function') ? maskClientPropCode(found.id) : found.id;
+            subEl.textContent = `รหัส #${displayPropId} • ${found.category || 'อสังหาฯ'} • ${found.location || ''} • ฿ ${formatPriceClean(found.price)}`;
+          }
+        }
+      }
+      const detailModalEl = document.getElementById('property-detail-modal');
+      if (detailModalEl && !detailModalEl.classList.contains('hidden') && typeof activeDetailPropertyId !== 'undefined' && activeDetailPropertyId && typeof openPropertyDetailModal === 'function') {
+        openPropertyDetailModal(activeDetailPropertyId);
       }
 
       if (typeof syncClientToAgentSwitchButton === 'function') {
@@ -3437,13 +3565,17 @@
       if (cat && cat !== 'all') parts.push(cat);
       if (currentMode !== 'client' && bank && bank !== 'all') parts.push(bank);
       if (loc && loc !== 'all') {
+        const locShortLabels = {
+          'สาทร': 'สีลม/สาทร/บางรัก',
+          'สุขุมวิท': 'สุขุมวิท/ปทุมวัน',
+        };
         if (loc === 'bkk_metro') parts.push('กทม.+ปริมณฑล');
         else if (loc === 'upcountry') {
           const upProvEl = document.getElementById('filter-upcountry-province');
           const upVal = upProvEl ? upProvEl.value : 'all';
           parts.push(upVal && upVal !== 'all' ? upVal : 'ต่างจังหวัด');
         } else {
-          parts.push(loc);
+          parts.push(locShortLabels[loc] || loc);
         }
       }
       if (budget && budget !== 'all') {
@@ -3452,7 +3584,11 @@
       }
 
       if (parts.length > 0) {
-        summaryEl.innerHTML = `<span class="text-[#8B0000] font-bold truncate">กรอง: ${parts.join(' • ')}</span>`;
+        summaryEl.textContent = '';
+        const spanEl = document.createElement('span');
+        spanEl.className = 'text-[#8B0000] font-bold truncate';
+        spanEl.textContent = `กรอง: ${parts.join(' • ')}`;
+        summaryEl.appendChild(spanEl);
       } else {
         summaryEl.textContent = 'ค้นหาทำเล, ธนาคาร, งบประมาณ...';
       }
@@ -3728,7 +3864,7 @@
           }
         }
 
-        // Location Filter (BKK+Metro zones + Contextual Upcountry Province)
+        // Location Filter (BKK+Metro zones + CBD grouped zones + Contextual Upcountry Province)
         if (loc !== 'all') {
           const pv = (p.province_th || p.province || '').trim();
           if (loc === 'bkk_metro') {
@@ -3737,8 +3873,27 @@
             if (!pv || BKK_METRO_PROVINCES.has(pv)) return false;
             if (upProv && upProv !== 'all' && pv !== upProv) return false;
           } else {
+            const LOCATION_ZONE_KEYWORDS = {
+              'สาทร': ['สาทร', 'สีลม', 'บางรัก', 'พระราม 3', 'พระราม3', 'ยานนาวา', 'บางคอแหลม', 'ทุ่งมหาเมฆ', 'สุริยวงศ์', 'สี่พระยา', 'นราธิวาส'],
+              'สุขุมวิท': ['สุขุมวิท', 'อโศก', 'ทองหล่อ', 'เอกมัย', 'พร้อมพงษ์', 'ปทุมวัน', 'เพลินจิต', 'ชิดลม', 'สยาม', 'วัฒนา', 'คลองเตย', 'พญาไท', 'ราชเทวี', 'พระราม 4', 'พระราม4'],
+              'พระราม 2': ['พระราม 2', 'พระราม2', 'ท่าข้าม', 'บางขุนเทียน', 'แสมดำ', 'บางบอน', 'จอมทอง', 'ราษฎร์บูรณะ', 'ทุ่งครุ'],
+              'ท่าพระ': ['ท่าพระ', 'ฝั่งธน', 'บางแค', 'เพชรเกษม', 'ธนบุรี', 'คลองสาน', 'ภาษีเจริญ', 'บางกอกใหญ่', 'บางกอกน้อย', 'ตลิ่งชัน', 'หนองแขม', 'ทวีวัฒนา', 'บางพลัด'],
+              'รามอินทรา': ['รามอินทรา', 'สายไหม', 'บางเขน', 'มีนบุรี', 'วัชรพล', 'คลองสามวา', 'คันนายาว', 'หนองจอก'],
+              'ลาดพร้าว': ['ลาดพร้าว', 'บางกะปิ', 'นวมินทร์', 'รามคำแหง', 'วังทองหลาง', 'บึงกุ่ม', 'สะพานสูง', 'โชคชัย 4', 'โชคชัย4'],
+              'พระราม 9': ['พระราม 9', 'พระราม9', 'รัชดา', 'ห้วยขวาง', 'ดินแดง', 'สุทธิสาร'],
+              'วิภาวดี': ['วิภาวดี', 'จตุจักร', 'ดอนเมือง', 'แจ้งวัฒนะ', 'หลักสี่', 'พหลโยธิน', 'รัชโยธิน', 'บางซื่อ', 'ลาดยาว'],
+              'บางนา': ['บางนา', 'ศรีนครินทร์', 'สมุทรปราการ', 'แบริ่ง', 'ลาซาล', 'เทพารักษ์', 'บางพลี', 'เมืองสมุทรปราการ', 'อุดมสุข'],
+              'ลาดกระบัง': ['ลาดกระบัง', 'อ่อนนุช', 'สุวรรณภูมิ', 'ประเวศ', 'สวนหลวง', 'พระโขนง', 'พัฒนาการ'],
+              'บางใหญ่': ['บางใหญ่', 'บางบัวทอง', 'นนทบุรี', 'บางกรวย', 'ปากเกร็ด', 'ไทรน้อย', 'รัตนาธิเบศร์'],
+              'รังสิต': ['รังสิต', 'ลำลูกกา', 'คลองหลวง', 'ปทุมธานี', 'ธัญบุรี', 'เมืองปทุมธานี']
+            };
             const haystack = ((p.title || '') + ' ' + (p.description || '') + ' ' + (p.location || '') + ' ' + pv + ' ' + (p.search_keywords || '')).toLowerCase();
-            if (!haystack.includes(loc.toLowerCase())) return false;
+            const zoneKws = LOCATION_ZONE_KEYWORDS[loc];
+            if (zoneKws && zoneKws.length > 0) {
+              if (!zoneKws.some(kw => haystack.includes(kw.toLowerCase()))) return false;
+            } else if (!haystack.includes(loc.toLowerCase())) {
+              return false;
+            }
           }
         }
 
@@ -5083,7 +5238,14 @@
         const stBadge = INTAKE_STATUS_BADGES[c.status] || INTAKE_STATUS_BADGES.pending_review;
         const modeLabel = CONTRACT_MODE_LABELS[c.contract_mode] || '';
         const swcTag = c.swc_code ? `<span class="bg-emerald-700 text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">${escapeHtmlIntake(c.swc_code)}</span>` : '';
-        const submitterTag = c.submitted_by_ref ? `<span class="text-[10px] text-indigo-700 font-semibold">ส่งโดย: ${escapeHtmlIntake(c.submitted_by_name || c.submitted_by_ref)}</span>` : '';
+        const subName = String(c.submitted_by_name || '').trim();
+        const subRef = String(c.submitted_by_ref || '').trim();
+        const subLabel = (subName && subRef && subName.toUpperCase() !== subRef.toUpperCase())
+          ? `${subName} (${subRef})`
+          : (subName || subRef);
+        const isDirectAgentSubmit = (c.source === 'agent_intake') || Boolean(c.submitted_by_line_id);
+        const subPrefix = isDirectAgentSubmit ? 'ตัวแทนผู้ส่งงาน' : 'ลูกค้าฝากผ่านลิงก์';
+        const submitterTag = subLabel ? `<span class="text-[10px] text-indigo-700 font-semibold">${subPrefix}: ${escapeHtmlIntake(subLabel)}</span>` : '';
         return `
           <div class="p-3 bg-gray-50 rounded-xl border border-gray-200 space-y-1.5 relative">
             <div class="flex justify-between items-start gap-2">
@@ -8842,7 +9004,33 @@
 
     // --- INIT & URL QUERY PARSER ---
     function checkUrlParameters() {
+      // กู้คืนสถานะการค้นหา/ทรัพย์ที่เปิดดูค้างไว้ก่อนไปยืนยันตัวตน LINE Login (กรณีเบราว์เซอร์ไม่ได้ส่ง qs กลับมา)
+      try {
+        const rawRestore = (typeof _siwasupSafeStorage === 'function')
+          ? _siwasupSafeStorage('local', 'get', 'siwasup_post_login_restore')
+          : localStorage.getItem('siwasup_post_login_restore');
+        if (rawRestore) {
+          if (typeof _siwasupSafeStorage === 'function') {
+            _siwasupSafeStorage('local', 'remove', 'siwasup_post_login_restore');
+          } else {
+            localStorage.removeItem('siwasup_post_login_restore');
+          }
+          const parsed = JSON.parse(rawRestore);
+          const hasIncomingAuthHash = Boolean(window.location.hash && window.location.hash.includes('session='));
+          if (parsed && parsed.qs && (Date.now() - Number(parsed.ts || 0) < 15 * 60 * 1000) && (hasIncomingAuthHash || !window.location.search)) {
+            const curParams = new URLSearchParams(window.location.search);
+            const savedParams = new URLSearchParams(parsed.qs);
+            savedParams.forEach((v, k) => {
+              if (!curParams.has(k)) curParams.set(k, v);
+            });
+            const mergedQs = curParams.toString();
+            history.replaceState(null, '', window.location.pathname + (mergedQs ? '?' + mergedQs : '') + (window.location.hash || ''));
+          }
+        }
+      } catch (e) {}
+
       const params = new URLSearchParams(window.location.search);
+      const isPostAuthReturn = params.get('post_auth') === '1';
       
       // Store ref & agent into memory & auto-switch to Client View (do NOT overwrite siwasup_my_agent_ref)
       const incomingRef = params.get('agent') || params.get('ref');
@@ -8877,7 +9065,7 @@
             showToast('🤝 คุณกำลังลงทะเบียนเป็นตัวแทนภายใต้การแนะนำของ [' + inviter + ']');
           }
         }, 800);
-      } else if (view === 'client' || ((params.has('ref') || params.has('agent')) && !view) || params.has('bundle') || params.has('ids')) {
+      } else if (!isPostAuthReturn && (view === 'client' || ((params.has('ref') || params.has('agent')) && !view) || params.has('bundle') || params.has('ids'))) {
         if (typeof setMode === 'function') setMode('client');
       } else if (typeof isAdminSession === 'function' && isAdminSession()) {
         if (typeof setMode === 'function') {
@@ -8913,11 +9101,26 @@
       try {
         const urlQ = params.get('q');
         const urlProv = params.get('province');
+        const urlLoc = params.get('loc');
+        const urlBank = params.get('bank');
         const urlCat = params.get('cat') || params.get('type');
         const urlBudget = params.get('budget');
         if (urlQ) {
           const sEl = document.getElementById('search-input');
           if (sEl) sEl.value = urlQ;
+        }
+        if (urlBank) {
+          const bkEl = document.getElementById('filter-bank');
+          if (bkEl && Array.from(bkEl.options).some(o => o.value === urlBank)) {
+            bkEl.value = urlBank;
+            if (typeof syncBankToChips === 'function') syncBankToChips(urlBank);
+          }
+        }
+        if (urlLoc) {
+          const locEl = document.getElementById('filter-location');
+          if (locEl && Array.from(locEl.options).some(o => o.value === urlLoc)) {
+            locEl.value = urlLoc;
+          }
         }
         if (urlCat) {
           const cEl = document.getElementById('filter-category');
@@ -8974,7 +9177,7 @@
             }
           }
         }
-        if ((urlQ || urlCat || urlBudget || urlProv) && typeof updateMiniBarSummary === 'function') {
+        if ((urlQ || urlCat || urlBudget || urlProv || urlLoc || urlBank) && typeof updateMiniBarSummary === 'function') {
           updateMiniBarSummary();
         }
       } catch (e) { console.warn('URL filter init warn:', e); }
@@ -9161,7 +9364,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261207-1701').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261219-1820').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
