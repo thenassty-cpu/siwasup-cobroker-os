@@ -862,21 +862,63 @@ def _build_prefiltered_catalog_url(ctx: dict, agent_ref: str = "SW001", fallback
             params["cat"] = "บ้าน"
         elif types[0] in cat_map:
             params["cat"] = cat_map[types[0]]
+    _catalog_loc_options = {
+        "สาทร", "สุขุมวิท", "พระราม 2", "ท่าพระ", "รามอินทรา", "ลาดพร้าว",
+        "พระราม 9", "วิภาวดี", "บางนา", "ลาดกระบัง", "บางใหญ่", "รังสิต",
+        "ชลบุรี", "ระยอง", "ฉะเชิงเทรา", "ภูเก็ต", "นครราชสีมา", "ขอนแก่น",
+        "เชียงใหม่", "ราชบุรี",
+    }
     q_parts = []
     if sub_kws:
         q_parts.append(sub_kws[0])
     if locs:
         thai_loc = next((str(x) for x in locs if re.search(r'[ก-๙]', str(x))), str(locs[0]))
-        q_parts.append(thai_loc)
+        thai_loc_clean = re.sub(r"^(?:ถนน|ถ\.|โซน|แถว|ย่าน|ทำเล)\s*", "", thai_loc).strip() or thai_loc
+        if thai_loc_clean in _catalog_loc_options:
+            params["loc"] = thai_loc_clean
+        else:
+            q_parts.append(thai_loc_clean)
     if q_parts:
         params["q"] = " ".join(q_parts)
-    elif (ctx or {}).get("provinces"):
+    elif "loc" not in params and (ctx or {}).get("provinces"):
         params["province"] = str(ctx["provinces"][0])
     if max_p:
         params["budget"] = str(int(max_p))
-    if fallback_ids and not any(k in params for k in ("cat", "q", "budget")):
+    if fallback_ids and not any(k in params for k in ("cat", "q", "loc", "budget")):
         params["ids"] = ",".join(str(x) for x in fallback_ids[:10] if x)
     return "https://assets.siwasup.com/catalog.html?" + urlencode(params)
+
+
+def _build_session_aware_catalog_url(uid: str, sess, agent_ref: str = "SW001", fallback_ids: list = None) -> str:
+    """Build exact-ID curated URL when V2 session result fits LINE's 1000-char URI limit, else build filter URL from active session filters."""
+    from urllib.parse import urlencode as _urlencode
+    _all_ids = getattr(sess, "matched_ids", None) or []
+    if _all_ids and 0 < len(_all_ids) <= 70:
+        _exact_masked = [_mask_client_prop_code(str(_x)) for _x in _all_ids if _x]
+        if _exact_masked:
+            _cand_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
+                "view": "client",
+                "ref": agent_ref or "SW000",
+                "ids": ",".join(_exact_masked),
+            })
+            if len(_cand_url) <= 950:
+                return _cand_url
+    # Fallback for >70 items: derive filter context directly from sess.filters so stale USER_SEARCH_CONTEXT types/provinces never leak
+    _s_flt = getattr(sess, "filters", None) if sess else None
+    if isinstance(_s_flt, dict) and _s_flt:
+        _rev_type = {"บ้านเดี่ยว": "SDH", "บ้านแฝด": "DUPLEX", "ทาวน์โฮม": "TH", "คอนโด": "CD", "ที่ดิน": "LAND", "อาคารพาณิชย์": "COMM"}
+        _nt = _s_flt.get("norm_types") or []
+        _z_or_d = _s_flt.get("district") or _s_flt.get("zone") or ""
+        _z_clean = re.sub(r"^(?:ถนน|ถ\.|โซน|แถว|ย่าน|ทำเล)\s*", "", str(_z_or_d)).strip()
+        _syn_ctx = {
+            "types": [_rev_type[t] for t in _nt if t in _rev_type],
+            "sub_kws": [str(_s_flt["sub_type"])] if _s_flt.get("sub_type") else [],
+            "locs": [_z_clean] if _z_clean else [],
+            "provinces": [str(_s_flt["province"])] if _s_flt.get("province") else [],
+            "max_p": _s_flt.get("max_p"),
+        }
+        return _build_prefiltered_catalog_url(_syn_ctx, agent_ref=agent_ref, fallback_ids=fallback_ids)
+    return _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=agent_ref, fallback_ids=fallback_ids)
 
 
 def get_line_profile(user_id):
@@ -2355,7 +2397,8 @@ def search_properties(query, user_id=None):
                     ctx["v2_ambiguous_provinces"] = list(_v3_res.ambiguous_provinces)
                     if _v3_res.selected_province:
                         ctx["provinces"] = [_v3_res.selected_province]
-                    ctx["locs"] = [_v3_res.selected_district] if _v3_res.selected_district else []
+                    _eff_v3_loc = _v3_res.selected_district or re.sub(r"^(?:ถนน|ถ\.|โซน|แถว|ย่าน|ทำเล)\s*", "", str(_v3_merged.zone or "")).strip()
+                    ctx["locs"] = [_eff_v3_loc] if _eff_v3_loc else []
                     ctx["quick_reply_items"] = _v2_build_quick_replies(_v3_sess, len(_slice_ids))
                     if user_id:
                         USER_LAST_SEARCH_QUERY[user_id] = query
@@ -2518,7 +2561,8 @@ def search_properties(query, user_id=None):
                 ctx["v2_ambiguous_provinces"] = list(_v2_res.ambiguous_provinces)
                 if _v2_res.selected_province:
                     ctx["provinces"] = [_v2_res.selected_province]
-                ctx["locs"] = [_v2_res.selected_district] if _v2_res.selected_district else []
+                _eff_v2_loc = _v2_res.selected_district or re.sub(r"^(?:ถนน|ถ\.|โซน|แถว|ย่าน|ทำเล)\s*", "", str(_v2_zone or "")).strip()
+                ctx["locs"] = [_eff_v2_loc] if _eff_v2_loc else []
                 ctx["quick_reply_items"] = _v2_build_quick_replies(_v2_sess, len(_slice_ids))
                 if user_id:
                     USER_LAST_SEARCH_QUERY[user_id] = query
@@ -3669,7 +3713,7 @@ def build_property_flex_carousel(props, client_name="คุณลูกค้า
     )
 
 
-def build_property_flex_carousels(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url="", is_agent=False, more_buttons=None):
+def build_property_flex_carousels(props, client_name="คุณลูกค้า", agent_ref="SW000", view_all_url="", is_agent=False, more_buttons=None, all_props=None):
     return _mod_flex_carousels(
         props,
         client_name=client_name,
@@ -3680,6 +3724,7 @@ def build_property_flex_carousels(props, client_name="คุณลูกค้�
         shortlink_fn=create_shortlink,
         is_agent=is_agent,
         more_buttons=more_buttons,
+        all_props=all_props,
     )
 
 
@@ -9548,10 +9593,12 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 _loc_disp = _format_sp_loc_display(_sp)
                                 lines.append(f"• รหัส {_code_disp}{_bk_tag} - {_sp.get('category') or 'บ้าน'} {_loc_disp} ราคา {_format_prop_price_text(_sp.get('price'))}")
                             _pb_fb_ids = slice_ids if is_agent_user else [_mask_client_prop_code(x) for x in slice_ids]
-                            prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(pb_uid, {}), agent_ref=req_agent_ref, fallback_ids=_pb_fb_ids)
+                            _pb_masked_ids = [_mask_client_prop_code(x) for x in slice_ids]
+                            prefiltered_url = _build_session_aware_catalog_url(pb_uid, sess, agent_ref=req_agent_ref, fallback_ids=_pb_masked_ids)
+                            _pb_all_active = [V2_ENGINE.get_active(pid) for pid in (sess.matched_ids[:70] if getattr(sess, "matched_ids", None) else []) if V2_ENGINE.get_active(pid)] or None
                             qr = _v2_build_quick_replies(sess, end)
                             _pb_more_btns = [it["action"] for it in (qr or []) if it.get("action", {}).get("type") == "postback" and "action=page" in it.get("action", {}).get("data", "")][:3]
-                            flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_pb_more_btns)
+                            flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_pb_more_btns, all_props=_pb_all_active)
                             reply_text = "\n".join(lines)
                             reply_line(rtoken, reply_text, flex_message=flex_carousel, quick_reply_items=qr)
                             try:
@@ -9998,24 +10045,12 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                                     })
                                                 else:
                                                     _v2_s_all = V2_SESSIONS.get(uid) if (USE_V2_SEARCH_ENGINE and V2_SESSIONS is not None and uid) else None
-                                                    _v2_all_ids = getattr(_v2_s_all, "matched_ids", None) or []
-                                                    if _v2_all_ids and 0 < len(_v2_all_ids) <= 50:
-                                                        from urllib.parse import urlencode as _urlencode
-                                                        _exact_masked = [_mask_client_prop_code(str(_x)) for _x in _v2_all_ids]
-                                                        _cand_url = "https://assets.siwasup.com/catalog.html?" + _urlencode({
-                                                            "view": "client",
-                                                            "ref": req_agent_ref or "SW000",
-                                                            "ids": ",".join(x for x in _exact_masked if x)
-                                                        })
-                                                        if len(_cand_url) <= 950:
-                                                            prefiltered_url = _cand_url
-                                                        else:
-                                                            prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
-                                                    else:
-                                                        prefiltered_url = _build_prefiltered_catalog_url(USER_SEARCH_CONTEXT.get(uid, {}), agent_ref=req_agent_ref, fallback_ids=fb_ids)
+                                                    prefiltered_url = _build_session_aware_catalog_url(uid, _v2_s_all, agent_ref=req_agent_ref, fallback_ids=fb_ids)
+                                                _msg_s_cur = V2_SESSIONS.get(uid) if (USE_V2_SEARCH_ENGINE and V2_SESSIONS is not None and uid and search_mode not in ("PROJECT_NAME_MATCH", "MULTI_TURN_PROJECT_FOLLOWUP")) else None
+                                                _msg_all_active = [V2_ENGINE.get_active(pid) for pid in (_msg_s_cur.matched_ids[:70] if _msg_s_cur and getattr(_msg_s_cur, "matched_ids", None) else []) if V2_ENGINE.get_active(pid)] or None
                                                 _msg_qr_src = USER_SEARCH_CONTEXT.get(uid, {}).get("quick_reply_items") if uid else None
                                                 _msg_more_btns = [it["action"] for it in (_msg_qr_src or []) if it.get("action", {}).get("type") == "postback" and "action=page" in it.get("action", {}).get("data", "")][:3]
-                                                flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_msg_more_btns)
+                                                flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_msg_more_btns, all_props=_msg_all_active)
                             else:
                                 if not req_agent_ref:
                                     req_agent_ref = ""

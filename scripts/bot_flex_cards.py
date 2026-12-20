@@ -172,6 +172,15 @@ def build_property_flex_carousel(
             short_code = short_share_url.rsplit("/g/", 1)[-1] if "/g/" in short_share_url else ""
             share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{short_share_url}"
             share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
+            if len(share_uri) > 950:
+                safe_ref = _url_quote(str(agent_ref or "SW000"), safe="")
+                fallback_url = view_all_url or f"https://assets.siwasup.com/catalog.html?view=client&ref={safe_ref}"
+                share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{fallback_url}"
+                share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
+                if len(share_uri) > 950:
+                    fallback_url = f"https://assets.siwasup.com/catalog.html?view=client&ref={safe_ref}"
+                    share_text = f"คัดสรรทรัพย์น่าสนใจไว้ให้เลือกชมแล้วครับ 👇\n{fallback_url}"
+                    share_uri = f"https://line.me/R/share?text={_url_quote(share_text, safe='')}"
             copy_action = (
                 {"type": "postback", "label": "รับลิงก์ในแชต ❐", "data": f"copy_shortlink:{short_code}"}
                 if short_code
@@ -278,11 +287,13 @@ def build_property_flex_carousels(
     shortlink_fn=None,
     is_agent=False,
     more_buttons=None,
+    all_props=None,
 ):
     """Build 1 or 2 Flex Carousels (up to 20 property cards total + AGENT TOOLS/view-all card at the end)."""
     clean_props = [p for p in (props or []) if p][:20]
     if not clean_props:
         return []
+    full_curated = [p for p in (all_props or []) if p] if all_props is not None else None
     if len(clean_props) <= 10:
         c = build_property_flex_carousel(
             clean_props,
@@ -294,6 +305,7 @@ def build_property_flex_carousels(
             shortlink_fn=shortlink_fn,
             is_agent=is_agent,
             include_tools_card=True,
+            all_props=full_curated,
             more_buttons=more_buttons,
         )
         return [c] if c else []
@@ -318,7 +330,7 @@ def build_property_flex_carousels(
         shortlink_fn=shortlink_fn,
         is_agent=is_agent,
         include_tools_card=True,
-        all_props=clean_props,
+        all_props=full_curated if full_curated is not None else clean_props,
         more_buttons=more_buttons,
     )
     return [c for c in (c1, c2) if c]
