@@ -5752,8 +5752,13 @@ def format_img_error_report(hours: int = 24) -> str:
 
 
 def _should_send_client_alert(raw_vid: str, event_type: str, property_id: str = "", ref: str = "SW001") -> bool:
-    cooldown = 300 if event_type == "property_click" else 900
-    key = (raw_vid, event_type, property_id if event_type == "property_click" else "")
+    if event_type in ("line_click", "call_click", "inquiry_submit"):
+        cooldown = 60
+    elif event_type == "property_click":
+        cooldown = 300
+    else:
+        cooldown = 900
+    key = (raw_vid, event_type, property_id if event_type in ("property_click", "line_click", "inquiry_submit") else "")
     ref_key = str(ref or "SW001").strip().upper()
     now_ts = time.time()
     with _CLIENT_ALERT_LOCK:
@@ -5957,7 +5962,7 @@ def record_client_tracking_event(payload: dict) -> dict:
     tag_token = str(payload.get("t") or "").strip()
     ref = re.sub(r"[^A-Za-z0-9_\-]", "", str(payload.get("ref") or "SW001").strip())[:24] or "SW001"
     event_type = str(payload.get("event") or "catalog_open").strip()[:32]
-    if event_type not in ("catalog_open", "property_click"):
+    if event_type not in ("catalog_open", "property_click", "line_click", "call_click", "inquiry_submit"):
         event_type = "catalog_open"
     property_id = re.sub(r"[^A-Za-z0-9_\-]", "", str(payload.get("property_id") or "").strip())[:40]
     property_title = re.sub(r"[\r\n\t]+", " ", str(payload.get("property_title") or "")).strip()[:120]
@@ -6020,6 +6025,10 @@ def record_client_tracking_event(payload: dict) -> dict:
             vis["click_count"] = int(vis.get("click_count") or 0) + 1
             if property_id and property_id not in vis.setdefault("viewed_properties", []):
                 vis["viewed_properties"].append(property_id)
+        elif event_type in ("line_click", "call_click", "inquiry_submit"):
+            vis["contact_count"] = int(vis.get("contact_count") or 0) + 1
+            if property_id and property_id not in vis.setdefault("viewed_properties", []):
+                vis["viewed_properties"].append(property_id)
         else:
             vis["open_count"] = int(vis.get("open_count") or 0) + 1
 
@@ -6054,16 +6063,39 @@ def record_client_tracking_event(payload: dict) -> dict:
     eff_score = cons_vis.get("trust_score", score)
     eff_label = cons_vis.get("trust_label", label)
 
-    # Async LINE Push Notification to owning agent (identified leads only; raw traffic is logged without push)
-    if is_identified and _should_send_client_alert(raw_vid, event_type, property_id, ref=ref):
+    # Async LINE Push Notification to owning agent + Office Group (identified leads, or hot contact events)
+    is_hot_contact = event_type in ("line_click", "call_click", "inquiry_submit")
+    if (is_identified or is_hot_contact) and _should_send_client_alert(raw_vid, event_type, property_id, ref=ref):
         target_uid = find_agent_line_uid(ref)
-        if target_uid and LINE_ACCESS_TOKEN:
+        office_gid = (os.environ.get("ADMIN_GROUP_ID") or os.environ.get("LINE_ADMIN_GROUP_ID") or "").strip()
+        if (target_uid or office_gid) and LINE_ACCESS_TOKEN:
             eff_note = cons_vis.get("agent_note") or ""
             disp_name = (eff_name if eff_name.startswith("คุณ") else f"คุณ{eff_name}") if eff_name else "ลูกค้า (ลิงก์รวมไม่ระบุชื่อ)"
             merged_tag = f" (พ่วงจาก #{raw_vid})" if root_vid != raw_vid else ""
             warn_line = "\n⚠️ หมายเหตุ: เครื่องนี้เคยเปิดจากหลายชื่อ (อาจส่งลิงก์ต่อ หรือพิมพ์แก้ไขชื่อ)" if cons_vis.get("shared_link_warning") else ""
             note_line = f"\n📝 โน้ต: {eff_note}" if eff_note else ""
-            if event_type == "property_click" and property_id:
+            prop_line = f"\n📌 [{property_id}] {property_title}" if property_id else (f"\n📌 {property_title}" if property_title else "")
+            if event_type == "line_click":
+                alert_text = (
+                    f"💬 ลูกค้ากดปุ่ม LINE ติดต่อเซลล์!\n"
+                    f"👤 {disp_name} [#{root_vid}]{merged_tag}{note_line}"
+                    f"{prop_line}\n"
+                    f"🏷️ ผู้ดูแล: {ref} | 📱 {ua_type} • เวลา {now_hm} น.{warn_line}"
+                )
+            elif event_type == "call_click":
+                alert_text = (
+                    f"📞 ลูกค้ากดปุ่มโทรติดต่อเซลล์!\n"
+                    f"👤 {disp_name} [#{root_vid}]{merged_tag}{note_line}\n"
+                    f"🏷️ ผู้ดูแล: {ref} | 📱 {ua_type} • เวลา {now_hm} น.{warn_line}"
+                )
+            elif event_type == "inquiry_submit":
+                alert_text = (
+                    f"📅 ลูกค้าฝากข้อความ/นัดดูบ้านด่วน!\n"
+                    f"👤 {disp_name} [#{root_vid}]{merged_tag}{note_line}"
+                    f"{prop_line}\n"
+                    f"🏷️ ผู้ดูแล: {ref} | 📱 {ua_type} • เวลา {now_hm} น.{warn_line}"
+                )
+            elif event_type == "property_click" and property_id:
                 alert_text = (
                     f"🏠 ลูกค้ากำลังเปิดดูรายละเอียดบ้าน!\n"
                     f"👤 {disp_name} [#{root_vid}]{merged_tag}{note_line}\n"
@@ -6078,7 +6110,10 @@ def record_client_tracking_event(payload: dict) -> dict:
                     f"🛡️ {eff_label}\n"
                     f"📱 {ua_type} • เวลา {now_hm} น.{warn_line}"
                 )
-            threading.Thread(target=_push_line_message, args=(target_uid, alert_text), daemon=True).start()
+            if target_uid:
+                threading.Thread(target=_push_line_message, args=(target_uid, alert_text), daemon=True).start()
+            if office_gid and office_gid != target_uid:
+                threading.Thread(target=_push_line_message, args=(office_gid, alert_text), daemon=True).start()
 
     # Never expose agent_note or historical backend names in public tracking response
     return {

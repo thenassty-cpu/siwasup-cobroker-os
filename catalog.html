@@ -8213,6 +8213,15 @@
       const date = document.getElementById('inquiry-date').value;
       const ref = getStoredAgentRef();
       const src = getStoredSource();
+      if (typeof window.sendSiwasupClientBeacon === 'function') {
+        window.sendSiwasupClientBeacon('inquiry_submit', {
+          property_id: (pendingInquiryProp && pendingInquiryProp.id) ? String(pendingInquiryProp.id) : '',
+          property_title: (pendingInquiryProp && pendingInquiryProp.title) ? String(pendingInquiryProp.title) : '',
+          inquiry_name: name,
+          inquiry_phone: phone,
+          inquiry_date: date
+        });
+      }
 
       closeInquiryModal();
 
