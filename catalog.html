@@ -692,8 +692,7 @@
               </svg>
             </button>
 
-            <div id="bank-quick-chips" data-open="false"
-              class="flex items-center gap-1.5 shrink-0 overflow-hidden max-w-0 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+            <div id="bank-quick-chips" data-open="false" style="max-width: 0px; opacity: 0; pointer-events: none; transition: max-width 280ms ease-out, opacity 200ms ease-out;" class="flex items-center gap-1.5 shrink-0 overflow-hidden">
               <button type="button" onclick="selectBankChip('all', this)" class="bank-chip active h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-[#1D1D1D] text-white shadow-sm shrink-0 inline-flex items-center cursor-pointer">ทั้งหมด</button>
               <button type="button" onclick="selectBankChip('PAMCO', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#ED1C24] hover:bg-red-50 border border-red-200 shrink-0 inline-flex items-center cursor-pointer">PAMCO</button>
               <button type="button" onclick="selectBankChip('Siwasup', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#8C734B] hover:bg-[#FAF7F2] border border-[#DEC084]/40 gap-1 shrink-0 inline-flex items-center cursor-pointer">
@@ -2517,27 +2516,28 @@
       });
     }
 
-    function toggleQuickChipsBar(forceState) {
+    function toggleQuickChipsBar(forceOpen) {
       const chips = document.getElementById('bank-quick-chips');
+      const chev = document.getElementById('quick-chips-chevron');
       const btn = document.getElementById('btn-toggle-quick-chips');
-      const chevron = document.getElementById('quick-chips-chevron');
-      if (!chips || !btn) return;
+      if (!chips) return;
 
       const isOpen = chips.dataset.open === 'true';
-      const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+      const willShow = typeof forceOpen === 'boolean' ? forceOpen : !isOpen;
 
-      chips.dataset.open = String(nextOpen);
-      btn.setAttribute('aria-expanded', String(nextOpen));
+      chips.dataset.open = String(willShow);
+      if (btn) btn.setAttribute('aria-expanded', String(willShow));
 
-      if (nextOpen) {
-        chips.classList.remove('max-w-0', 'opacity-0', 'pointer-events-none');
-        chips.classList.add('max-w-[1200px]', 'opacity-100', 'pointer-events-auto');
-        if (chevron) chevron.classList.add('rotate-180');
+      if (willShow) {
+        chips.style.maxWidth = chips.scrollWidth + 'px';
+        chips.style.opacity = '1';
+        chips.style.pointerEvents = 'auto';
       } else {
-        chips.classList.remove('max-w-[1200px]', 'opacity-100', 'pointer-events-auto');
-        chips.classList.add('max-w-0', 'opacity-0', 'pointer-events-none');
-        if (chevron) chevron.classList.remove('rotate-180');
+        chips.style.maxWidth = '0px';
+        chips.style.opacity = '0';
+        chips.style.pointerEvents = 'none';
       }
+      if (chev) chev.style.transform = willShow ? 'rotate(90deg)' : 'rotate(0deg)';
     }
 
     function selectBankChip(bankVal, btnEl) {
