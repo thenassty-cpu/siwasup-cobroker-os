@@ -426,7 +426,7 @@
         <div id="pfGuidedFlowBar" class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-[#FAF7F2] border border-[#E5D5B5] text-[11px] font-bold text-center">
           <button type="button" onclick="document.getElementById('pfCondition')?.scrollIntoView({behavior:'smooth',block:'center'})" class="py-1.5 px-2 rounded-lg bg-[#990000] text-white cursor-pointer">1. ข้อมูลทรัพย์</button>
           <button type="button" onclick="document.getElementById('pfContractRow')?.scrollIntoView({behavior:'smooth',block:'center'})" class="py-1.5 px-2 rounded-lg bg-white text-[#6E5A44] border border-[#D8C39A] cursor-pointer">2. สัญญา / คลัง</button>
-          <button type="button" onclick="document.getElementById('pfPdpaIdCardInput')?.scrollIntoView({behavior:'smooth',block:'center'})" class="py-1.5 px-2 rounded-lg bg-white text-[#6E5A44] border border-[#D8C39A] cursor-pointer">3. บัตร PDPA &amp; บันทึก</button>
+          <button type="button" onclick="document.getElementById('pfPdpaIdCardInput')?.scrollIntoView({behavior:'smooth',block:'center'})" class="py-1.5 px-2 rounded-lg bg-white text-[#6E5A44] border border-[#D8C39A] cursor-pointer">3. ยืนยันตัวตนเซลล์ &amp; บันทึก</button>
         </div>
         <div id="pfContractRow" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
@@ -452,7 +452,7 @@
             </div>
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="font-bold text-[#6E5A44]">📎 แนบไฟล์สัญญา / แชทอนุญาตลงขาย (จบในหน้านี้ ไม่ต้องไปกดซ้ำ)</span>
+                <span class="font-bold text-[#6E5A44]">📎 แนบไฟล์สัญญาฝากขาย / สำเนาบัตรเจ้าของทรัพย์ (ผู้ฝากขาย)</span>
                 <label class="px-2.5 py-1 rounded-lg bg-white border border-[#C2A460] text-[#7A5B22] hover:bg-[#FAF2E1] text-[11px] font-bold cursor-pointer shrink-0 transition">
                   <span>+ เลือกไฟล์สัญญา</span>
                   <input id="pfContractFilesInput" type="file" accept="image/*,.pdf" multiple onchange="handlePfContractFilesQueued(event)" class="hidden" />
@@ -462,7 +462,7 @@
             </div>
           </div>
           <div>
-            <label for="pfPdpaIdCardInput" class="font-bold block mb-1 text-[#6E5A44]">🪪 แนบรูปบัตรประชาชน (คาดแถบดำปิดศาสนา + ลายน้ำ PDPA อัตโนมัติ)</label>
+            <label for="pfPdpaIdCardInput" class="font-bold block mb-1 text-[#6E5A44]">🪪 บัตรประชาชนของเซลล์ผู้ส่งทรัพย์ (ดึงจากโปรไฟล์ตัวแทนอัตโนมัติ — คาดแถบดำ + ลายน้ำ PDPA)</label>
             <div id="pfPdpaVaultStatus" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 mb-1.5">
               <span id="pfPdpaVaultStatusText"></span>
               <button type="button" onclick="document.getElementById('pfPdpaIdCardInput').click()" class="px-2 py-0.5 rounded bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-[10px] font-bold shrink-0">เปลี่ยนรูปบัตรใหม่</button>
@@ -673,7 +673,7 @@
       <label class="block border-2 border-dashed border-[#C2A460] rounded-2xl p-5 text-center bg-[#FAF7F2] hover:bg-[#FAF2E1] cursor-pointer transition">
         <input type="file" id="contractFileInput" accept="image/*,.pdf" multiple class="hidden" onchange="handleContractFilesSelected(event)">
         <i data-lucide="paperclip" class="w-7 h-7 mx-auto mb-1 text-[#967332]" stroke-width="1.25"></i>
-        <div class="text-xs font-bold text-[#7A5B22]">คลิกแนบไฟล์สัญญา (รูปภาพ / PDF / แชทอนุญาตลงขาย)</div>
+        <div class="text-xs font-bold text-[#7A5B22]">คลิกแนบไฟล์สัญญาฝากขาย / สำเนาบัตรเจ้าของทรัพย์ / แชทอนุญาตลงขาย</div>
         <div class="text-[11px] text-[#6E5A44] mt-1">ไฟล์สัญญาจะถูกซ่อนจากลูกค้าและตัวแทนทั่วไปอัตโนมัติ</div>
       </label>
 
@@ -2490,7 +2490,7 @@
         window._pdpaRedactedIdCardDataUrl = savedImg;
         input.classList.add('hidden');
         if (statusBox && statusText) {
-          statusText.textContent = '✅ ใช้บัตรประชาชน PDPA จากคลังโปรไฟล์อัตโนมัติแล้ว';
+          statusText.textContent = '✅ บัตรประชาชนของเซลล์ผู้ส่งทรัพย์: ดึงจากคลังโปรไฟล์ตัวแทนอัตโนมัติแล้ว';
           statusBox.classList.remove('hidden');
         }
       } else {
@@ -2526,7 +2526,7 @@
                 try { localStorage.setItem(`siwasup_profile_idcard_img_${code}`, dataUrl); } catch (_) {}
               }
               if (statusBox && statusText) {
-                statusText.textContent = '✅ ดึงบัตรประชาชน PDPA จากคลังโปรไฟล์ R2 อัตโนมัติแล้ว';
+                statusText.textContent = '✅ บัตรประชาชนของเซลล์ผู้ส่งทรัพย์: ดึงจากคลังโปรไฟล์ R2 อัตโนมัติแล้ว';
                 statusBox.classList.remove('hidden');
               }
             };
@@ -2569,8 +2569,8 @@
           input.classList.add('hidden');
           if (statusBox && statusText) {
             statusText.textContent = syncedToVault
-              ? '✅ อัปเดตและซิงก์บัตรประชาชน PDPA เข้าคลังโปรไฟล์แล้ว'
-              : '✅ เตรียมรูปบัตรประชาชน PDPA สำหรับรายการนี้แล้ว';
+              ? '✅ บัตรประชาชนของเซลล์ผู้ส่งทรัพย์: อัปเดตและซิงก์เข้าคลังโปรไฟล์ตัวแทนแล้ว'
+              : '✅ เตรียมรูปบัตรประชาชนของเซลล์ผู้ส่งทรัพย์ (PDPA) แล้ว';
             statusBox.classList.remove('hidden');
           }
         };

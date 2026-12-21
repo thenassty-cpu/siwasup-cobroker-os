@@ -338,7 +338,7 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-amber-500/20 text-[#D4BA7A] text-xs font-black flex items-center justify-center">1</span>
-            <h2 class="text-xs sm:text-sm font-bold text-white">ถ่ายรูปหลักฐานหน้างาน (AI Zero-Typing)</h2>
+            <h2 class="text-xs sm:text-sm font-bold text-white">ถ่ายรูปเอกสารของ "เจ้าของทรัพย์" หน้างาน (AI Zero-Typing)</h2>
           </div>
           <span class="text-[10px] text-amber-300 font-medium">⚡ Gemini Vision อ่าน 2 วินาทีเสร็จ</span>
         </div>
@@ -347,14 +347,14 @@
           <!-- Card 1: Thai ID Card -->
           <div class="border border-dashed border-slate-700 hover:border-amber-500/50 rounded-xl p-3 bg-slate-900/40 text-center space-y-2 transition">
             <div class="flex items-center justify-between text-xs text-slate-300 font-semibold">
-              <span class="flex items-center gap-1.5"><i data-lucide="id-card" class="w-3.5 h-3.5 text-amber-400"></i> บัตรประจำตัวประชาชน</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="id-card" class="w-3.5 h-3.5 text-amber-400"></i> บัตรประชาชนเจ้าของทรัพย์ (ผู้ฝากขาย)</span>
               <span id="badge-id-status" class="text-[10px] text-slate-500">รอถ่ายรูป</span>
             </div>
             <div onclick="document.getElementById('input-id-file').click()" class="relative w-full h-28 bg-slate-950/60 rounded-lg flex items-center justify-center overflow-hidden border border-slate-800 cursor-pointer">
               <img id="preview-id-img" class="w-full h-full object-contain hidden">
               <div id="placeholder-id" class="text-center space-y-1 pointer-events-none">
                 <i data-lucide="camera" class="w-6 h-6 text-slate-500 mx-auto"></i>
-                <div class="text-[10px] text-slate-400">กดถ่ายรูป หรือเลือกรูปบัตร ปชช.</div>
+                <div class="text-[10px] text-slate-400">กดถ่ายรูป / เลือกรูปบัตร ปชช. ของเจ้าของทรัพย์</div>
               </div>
             </div>
             <input type="file" id="input-id-camera" accept="image/*" capture="environment" onchange="handleFileUpload(event, 'id_card')" class="hidden">
@@ -381,7 +381,7 @@
           <!-- Card 2: Title Deed -->
           <div class="border border-dashed border-slate-700 hover:border-amber-500/50 rounded-xl p-3 bg-slate-900/40 text-center space-y-2 transition">
             <div class="flex items-center justify-between text-xs text-slate-300 font-semibold">
-              <span class="flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 text-emerald-400"></i> โฉนดที่ดิน (น.ส. 4 จ.)</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 text-emerald-400"></i> โฉนดที่ดินของทรัพย์ที่ฝากขาย (น.ส. 4 จ.)</span>
               <span id="badge-deed-status" class="text-[10px] text-slate-500">รอถ่ายรูป</span>
             </div>
             <div onclick="document.getElementById('input-deed-file').click()" class="relative w-full h-28 bg-slate-950/60 rounded-lg flex items-center justify-center overflow-hidden border border-slate-800 cursor-pointer">
@@ -593,7 +593,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-bold text-indigo-300 flex items-center gap-1.5">
                 <i data-lucide="folder-key" class="w-3.5 h-3.5"></i>
-                <span>ดึงข้อมูลจาก Profile &amp; คลังเอกสารตัวแทน (Auto-fill)</span>
+                <span>ข้อมูลตัวแทน / เซลล์ผู้รับฝากขาย (ดึงจากโปรไฟล์เซลล์อัตโนมัติ — ไม่ต้องถ่ายบัตรเซลล์ซ้ำ)</span>
               </span>
               <div class="flex items-center gap-1.5">
                 <select id="autofill-agent-select" class="glass-input px-2.5 py-1.5 rounded-lg text-[11px] font-semibold">
@@ -608,7 +608,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
               <label class="block text-slate-400 mb-1">เซลล์ผู้ดูแล (เว้นว่างได้หากไม่มี):</label>
-              <input type="text" id="caretaker_name" placeholder="เช่น คุณบัว / พี่ไห้ (SW_HAI) หรือเว้นว่าง" class="glass-input w-full p-2.5 rounded-xl">
+              <input type="text" id="caretaker_name" placeholder="เช่น คุณบัว (SA001) หรือเลือกตัวแทนด้านบน" class="glass-input w-full p-2.5 rounded-xl">
             </div>
             <div>
               <label class="block text-slate-400 mb-1">ชื่อพยาน (ถ้ามี):</label>

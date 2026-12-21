@@ -1944,9 +1944,9 @@
                 <div id="mission-item-1" class="flex items-center justify-between gap-2 text-slate-700"><span>⬜ 1. ยืนยันชื่อ-นามสกุลบนนามบัตร</span></div>
                 <div id="mission-item-2" class="flex items-center justify-between gap-2 text-slate-700"><span>⬜ 2. ตั้งค่าโซนทำเลหลัก (Farming Zone)</span></div>
                 <div id="mission-item-3" class="space-y-1.5 text-slate-700">
-                  <div class="flex items-center justify-between gap-2"><span id="mission-item-3-label">⬜ 3. เลขบัตร ปชช. 13 หลัก + รูปบัตร PDPA</span></div>
+                  <div class="flex items-center justify-between gap-2"><span id="mission-item-3-label">⬜ 3. บัตรประชาชนของฉัน (ตัวแทน/เซลล์) — เลข 13 หลัก + รูป PDPA</span></div>
                   <div class="flex items-center gap-1.5">
-                    <input type="text" id="my-profile-idcard-input" maxlength="13" inputmode="numeric" placeholder="เลขบัตรประชาชน 13 หลัก" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] text-slate-900" />
+                    <input type="text" id="my-profile-idcard-input" maxlength="13" inputmode="numeric" placeholder="เลขบัตรประชาชนของตัวแทน 13 หลัก" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] text-slate-900" />
                     <button type="button" onclick="saveMyProfileIdCard()" class="px-2.5 py-1 rounded-lg bg-[#990000] text-white text-[10px] font-bold shrink-0 cursor-pointer">บันทึกเลข</button>
                   </div>
                   <input type="file" id="my-profile-idcard-file" accept="image/*" onchange="handleProfilePdpaIdCardUpload(this)" class="w-full text-[10px] text-slate-600" />

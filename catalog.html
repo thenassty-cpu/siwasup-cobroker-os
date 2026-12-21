@@ -1138,7 +1138,7 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261222-0050"></script>
+  <script src="modals.js?v=20261222-0145"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261219-1820"></script>
   <script src="js/saved_cart.js?v=20261216-1838"></script>
@@ -7460,7 +7460,7 @@
       const done3 = hasIdNo && hasIdImg;
       if (m1) m1.innerHTML = `<span>${hasCardName ? '✅' : '⬜'} 1. ยืนยันชื่อ-นามสกุลบนนามบัตร</span>`;
       if (m2) m2.innerHTML = `<span>${hasZone ? '✅' : '⬜'} 2. ตั้งค่าโซนทำเลหลัก (Farming Zone)</span>`;
-      if (m3) m3.textContent = `${done3 ? '✅' : '⬜'} 3. เลขบัตร ปชช. 13 หลัก + รูปบัตร PDPA`;
+      if (m3) m3.textContent = `${done3 ? '✅' : '⬜'} 3. บัตรประชาชนของฉัน (ตัวแทน/เซลล์) — เลข 13 หลัก + รูป PDPA`;
       const count = (hasCardName ? 1 : 0) + (hasZone ? 1 : 0) + (done3 ? 1 : 0);
       if (prog) prog.textContent = count === 3 ? '✅ ครบ 3/3 ภารกิจ' : `${count}/3 ภารกิจ`;
     }
@@ -10059,7 +10059,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261219-1820').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261222-0145').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
