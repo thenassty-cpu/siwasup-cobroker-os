@@ -408,63 +408,70 @@
             </div>
           </div>
 
-          <!-- ขวา: เมนูเครื่องมือ -->
-          <div id="header-right-tools" class="flex items-center gap-1 sm:gap-1.5 shrink-0 text-[11px] overflow-x-auto no-scrollbar">
-            <!-- กระดิ่งแจ้งเตือนทรัพย์ฝากขายใหม่ (Owner) -->
-            <button id="btn-owner-leads-notify" onclick="openOwnerLeadsModal()" class="hidden h-6 px-1.5 sm:px-2.5 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 items-center gap-1 transition cursor-pointer active:scale-95 shrink-0" title="ดูรายการทรัพย์ฝากขายใหม่">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-              <span class="hidden sm:inline">ฝากขาย</span>
-              <span class="text-[10px] font-mono text-rose-300">(<span id="consign-count-badge">1</span>)</span>
-            </button>
+          <!-- ขวา: เมนูเครื่องมือ (Hamburger Menu + Profile) -->
+          <div id="header-right-tools" class="flex items-center gap-1.5 shrink-0 text-[11px]">
+            <!-- ปุ่ม Hamburger รวมเครื่องมือตัวแทน/แอดมิน -->
+            <div class="relative">
+              <button id="btn-agent-hamburger" type="button" onclick="toggleAgentHamburgerMenu(event)" class="h-6 px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 flex items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="เมนูเครื่องมือตัวแทน">
+                <svg class="w-3.5 h-3.5 text-[#E5C985]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                <span class="font-semibold">เมนู</span>
+              </button>
+              <div id="agent-hamburger-menu" onclick="if(event.target.closest('a,button')) toggleAgentHamburgerMenu(null, false)" class="hidden fixed right-3 top-10 w-60 bg-neutral-950 border border-neutral-800 rounded-2xl shadow-2xl p-2 z-[9998] flex flex-col gap-1 text-xs">
+                <!-- กระดิ่งแจ้งเตือนทรัพย์ฝากขายใหม่ (Owner) -->
+                <button id="btn-owner-leads-notify" onclick="openOwnerLeadsModal()" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 items-center justify-between gap-2 transition cursor-pointer" title="ดูรายการทรัพย์ฝากขายใหม่">
+                  <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span><span>แจ้งเตือนฝากขาย</span></span>
+                  <span class="text-[10px] font-mono text-rose-300">(<span id="consign-count-badge">1</span>)</span>
+                </button>
 
-            <!-- แอดมินจัดกลุ่มสัตว์ 4 กลุ่ม -->
-            <button id="btn-owner-archetype-shortcut" type="button" onclick="openAgentLeaderboardModal('animal_matrix')" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 items-center gap-1 transition cursor-pointer active:scale-95 shrink-0" title="วิเคราะห์ศักยภาพตัวแทน 4 กลุ่มสัตว์ (Animal Matrix)">
-              <img src="assets/characters/badge_eagle.png" alt="Matrix" class="w-3.5 h-3.5 object-contain">
-              <span class="hidden sm:inline">4 สาย</span>
-            </button>
+                <!-- แอดมินจัดกลุ่มสัตว์ 4 กลุ่ม -->
+                <button id="btn-owner-archetype-shortcut" type="button" onclick="openAgentLeaderboardModal('animal_matrix')" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 items-center gap-2 transition cursor-pointer" title="วิเคราะห์ศักยภาพตัวแทน 4 กลุ่มสัตว์ (Animal Matrix)">
+                  <img src="assets/characters/badge_eagle.png" alt="Matrix" class="w-4 h-4 object-contain">
+                  <span>4 สาย (Animal Matrix)</span>
+                </button>
 
-            <!-- ปุ่มสัญญาและงานฝากขายของฉัน (แสดงเมื่อล็อกอินแล้ว และไม่ใช่โหมดลูกค้า) -->
-            <button id="btn-header-my-contracts" type="button" onclick="openMyContractsModal()" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ดูสัญญาและงานฝากขายที่รับผิดชอบ">
-              <i data-lucide="file-text" class="w-3.5 h-3.5 stroke-[2] text-[#E5C985] shrink-0"></i>
-              <span class="hidden sm:inline">สัญญา</span>
-            </button>
+                <!-- ปุ่มสัญญาและงานฝากขายของฉัน -->
+                <button id="btn-header-my-contracts" type="button" onclick="openMyContractsModal()" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 items-center gap-2 transition cursor-pointer" title="ดูสัญญาและงานฝากขายที่รับผิดชอบ">
+                  <i data-lucide="file-text" class="w-4 h-4 stroke-[2] text-[#E5C985] shrink-0"></i>
+                  <span>สัญญาของฉัน</span>
+                </button>
 
-            <!-- ปุ่มส่งบ้านฝากขายของฉัน (Sandbox ส่วนตัว — แสดงเฉพาะตัวแทน/ทีมงานที่ล็อกอินแล้ว) -->
-            <a id="btn-header-my-consignment" href="admin_consignment.html" target="_blank" rel="noopener" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-amber-500/35 text-[#E5C985] items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ส่งบ้านฝากขายของฉัน (Sandbox + อัปโหลดรูป/สัญญา)">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-              <span class="hidden sm:inline font-semibold">ฝากขาย</span>
-            </a>
+                <!-- ปุ่มส่งบ้านฝากขายของฉัน -->
+                <a id="btn-header-my-consignment" href="admin_consignment.html" target="_blank" rel="noopener" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-amber-500/35 text-[#E5C985] items-center gap-2 transition cursor-pointer" title="ส่งบ้านฝากขายของฉัน (Sandbox + อัปโหลดรูป/สัญญา)">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <span class="font-semibold">ส่งบ้านฝากขาย</span>
+                </a>
 
-            <!-- ปุ่มเข้าหน้า Lobby จัดการตัวแทน (Admin Only) -->
-            <a id="btn-header-admin-lobby" href="admin_lobby_manager.html" target="_blank" rel="noopener" class="hidden relative h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-amber-500/40 text-[#E5C985] items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="เข้าหน้า Lobby จัดการ & อนุมัติตัวแทน">
-              <i data-lucide="landmark" class="w-3.5 h-3.5 stroke-[2] text-current shrink-0"></i>
-              <span class="hidden sm:inline font-bold">Lobby</span>
-              <span id="header-lobby-pending-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px] font-black leading-tight">0</span>
-            </a>
+                <!-- ปุ่มเข้าหน้า Lobby จัดการตัวแทน (Admin Only) -->
+                <a id="btn-header-admin-lobby" href="admin_lobby_manager.html" target="_blank" rel="noopener" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-amber-500/40 text-[#E5C985] items-center justify-between gap-2 transition cursor-pointer" title="เข้าหน้า Lobby จัดการ & อนุมัติตัวแทน">
+                  <span class="flex items-center gap-2"><i data-lucide="landmark" class="w-4 h-4 stroke-[2] text-current shrink-0"></i><span class="font-bold">Lobby จัดการตัวแทน</span></span>
+                  <span id="header-lobby-pending-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[9px] font-black leading-tight">0</span>
+                </a>
 
-            <!-- ปุ่มเข้าหน้าตารางเรตค่าคอมฯ ธนาคาร (กูล / ครูเจี๊ยบ / พี่ลิลลี่ / พี่ต้น) -->
-            <a id="btn-header-bank-rates" href="admin_bank_rates.html" target="_blank" rel="noopener" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-amber-500/40 text-[#E5C985] items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ตั้งค่าตารางเรตค่าคอมฯ ธนาคาร (Admin Rate Table)">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-              <span class="hidden sm:inline font-bold">เรตแบงก์</span>
-            </a>
+                <!-- ปุ่มเข้าหน้าตารางเรตค่าคอมฯ ธนาคาร -->
+                <a id="btn-header-bank-rates" href="admin_bank_rates.html" target="_blank" rel="noopener" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-amber-500/40 text-[#E5C985] items-center gap-2 transition cursor-pointer" title="ตั้งค่าตารางเรตค่าคอมฯ ธนาคาร (Admin Rate Table)">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                  <span class="font-bold">ตารางเรตแบงก์</span>
+                </a>
 
-            <!-- ปุ่มดูสถิติติดตามลูกค้า (Client Tracking Phase 2 - เฉพาะตัวแทนที่ล็อกอิน/แอดมิน) -->
-            <a id="btn-header-client-tracking" href="client_tracking.html" target="_blank" rel="noopener" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-emerald-500/40 text-emerald-300 items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ติดตามพฤติกรรมลูกค้ารายคน (Client Tracking)">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              <span class="hidden sm:inline font-bold">เช็กลูกค้า</span>
-            </a>
+                <!-- ปุ่มดูสถิติติดตามลูกค้า -->
+                <a id="btn-header-client-tracking" href="client_tracking.html" target="_blank" rel="noopener" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-emerald-500/40 text-emerald-300 items-center gap-2 transition cursor-pointer" title="ติดตามพฤติกรรมลูกค้ารายคน (Client Tracking)">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                  <span class="font-bold">เช็กลูกค้า (Tracking)</span>
+                </a>
 
-            <!-- ปุ่มกุญแจ NPA -->
-            <button id="btn-header-npa-key" type="button" onclick="openNpaKeyModal()" class="h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 flex items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ระบบเบิกกุญแจ NPA & Messenger">
-              <i data-lucide="key-round" class="w-3.5 h-3.5 stroke-[2] text-[#D4BC8B] shrink-0"></i>
-              <span class="hidden md:inline">กุญแจ</span>
-            </button>
+                <!-- ปุ่มกุญแจ NPA -->
+                <button id="btn-header-npa-key" type="button" onclick="openNpaKeyModal()" class="w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 flex items-center gap-2 transition cursor-pointer" title="ระบบเบิกกุญแจ NPA & Messenger">
+                  <i data-lucide="key-round" class="w-4 h-4 stroke-[2] text-[#D4BC8B] shrink-0"></i>
+                  <span>เบิกกุญแจ NPA</span>
+                </button>
 
-            <!-- ทำเนียบตัวแทน 125 -->
-            <button id="btn-header-leaderboard" type="button" onclick="openAgentLeaderboardModal()" class="hidden h-6 px-1.5 sm:px-2 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-[#E5C985] font-semibold items-center gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ทำเนียบตัวแทน 125 ท่าน">
-              <i data-lucide="crown" class="w-3.5 h-3.5 stroke-[2] text-current shrink-0"></i>
-              <span>125</span>
-            </button>
+                <!-- ทำเนียบตัวแทน 125 -->
+                <button id="btn-header-leaderboard" type="button" onclick="openAgentLeaderboardModal()" class="hidden w-full px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-[#E5C985] font-semibold items-center gap-2 transition cursor-pointer" title="ทำเนียบตัวแทน 125 ท่าน">
+                  <i data-lucide="crown" class="w-4 h-4 stroke-[2] text-current shrink-0"></i>
+                  <span>ทำเนียบตัวแทน 125</span>
+                </button>
+              </div>
+            </div>
 
             <!-- โปรไฟล์ตัวแทน (ซ่อนไว้จนกว่าจะยืนยันสิทธิ์เสร็จ เพื่อไม่ให้กระพริบ S90) -->
             <button type="button" onclick="openMyProfileModal()" id="btn-header-profile" class="hidden h-6 pl-1 pr-1.5 sm:pr-2.5 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 items-center gap-1 sm:gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="กระเป๋าคะแนน & โปรไฟล์">
@@ -545,7 +552,7 @@
 
               <!-- Full Filter Box (ทรงแคปซูลสีขาวตามภาพต้นแบบ) -->
               <div id="search-filter-drawer" class="hidden lg:block bg-white rounded-2xl lg:rounded-full p-2.5 lg:py-1.5 lg:px-3 shadow-md transition-all">
-                <div class="grid grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr_auto] items-center gap-1.5 lg:gap-0" id="search-pill-grid">
+                <div class="grid grid-cols-2 lg:grid-cols-[1.35fr_0.95fr_1.35fr_0.95fr_auto] items-center gap-1.5 lg:gap-0" id="search-pill-grid">
                   
                   <!-- ช่องที่ 1: ค้นหาทรัพย์ -->
                   <div class="col-span-2 lg:col-span-1 px-3 py-0.5 relative">
@@ -573,8 +580,8 @@
                     </select>
                   </div>
 
-                  <!-- ช่องที่ 3: สถาบัน/เจ้าของ -->
-                  <div id="filter-bank-wrapper" class="px-3 py-0.5 lg:border-l border-neutral-200/80">
+                  <!-- ช่องที่ 3: สถาบัน/เจ้าของ (ซ่อนจากแคปซูลหลัก ใช้แถวกรองด่วนด้านล่างแทนเพื่อลดความซ้ำซ้อน) -->
+                  <div id="filter-bank-wrapper" class="hidden">
                     <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">สถาบัน/เจ้าของ</label>
                     <select id="filter-bank" onchange="syncBankToChips(this.value); applyAllFilters()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
                       <option value="all">ทุกสถาบัน / เจ้าของ (8,973 หลัง)</option>
@@ -585,7 +592,8 @@
                       <option value="SAM">SAM (581 หลัง)</option>
                       <option value="SCB">SCB (568 หลัง)</option>
                       <option value="KKP">KKP เกียรตินาคินภัทร (511 หลัง)</option>
-                      <option value="Siwasup">ศิวาทรัพย์ รีโนเวท (280 หลัง)</option>
+                      <option value="Siwasup">Siwasup</option>
+                      <option value="Renovate">Renovate</option>
                       <option value="TTB">TTB (267 หลัง)</option>
                       <option value="GSB">GSB (153 หลัง)</option>
                     </select>
@@ -680,7 +688,11 @@
               <button type="button" onclick="selectBankChip('PAMCO', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#ED1C24] hover:bg-red-50 border border-red-200 shadow-2xs shrink-0 inline-flex items-center">PAMCO</button>
               <button type="button" onclick="selectBankChip('Siwasup', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#8C734B] hover:bg-[#FAF7F2] shadow-xs flex items-center gap-1 shrink-0 inline-flex items-center">
                 <span>✦</span>
-                <span>ศิวาทรัพย์ รีโนเวท</span>
+                <span>Siwasup</span>
+              </button>
+              <button type="button" onclick="selectBankChip('Renovate', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-emerald-700 hover:bg-emerald-50 border border-emerald-200 shadow-xs flex items-center gap-1 shrink-0 inline-flex items-center">
+                <span>✨</span>
+                <span>Renovate</span>
               </button>
               <button type="button" onclick="selectBankChip('SAM', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">SAM</button>
               <button type="button" onclick="selectBankChip('SCB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">SCB</button>
@@ -3812,7 +3824,20 @@
       selectScbRegion('all');
     }
 
+    function toggleAgentHamburgerMenu(e, forceState) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('agent-hamburger-menu');
+      if (!menu) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldOpen);
+    }
+
     document.addEventListener('click', (e) => {
+      const menu = document.getElementById('agent-hamburger-menu');
+      const btn = document.getElementById('btn-agent-hamburger');
+      if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+        menu.classList.add('hidden');
+      }
       const pop = document.getElementById('scb-loc-popover');
       const trig = document.getElementById('scb-loc-trigger');
       if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && (!trig || !trig.contains(e.target))) {
@@ -4140,11 +4165,16 @@
           if (scope === 'consign_only' && !isConsign) return false;
         }
 
-        // Bank NPA Filter (เฉพาะโหมดที่ไม่ใช่ลูกค้า)
+        // Bank NPA Filter (เฉพาะโหมดที่ไม่ใช่ลูกค้า) + Renovate Split
         if (currentMode !== 'client' && bank !== 'all') {
-          const pBank = (p.bank_source || '').toLowerCase();
-          const targetBank = bank.toLowerCase();
-          if (!pBank.includes(targetBank)) return false;
+          if (bank === 'Renovate') {
+            const rText = ((p.title || '') + ' ' + (p.description || '') + ' ' + (p.ribbon_text || '')).toLowerCase();
+            if (!rText.includes('รีโนเวท') && !rText.includes('renovate')) return false;
+          } else {
+            const pBank = (p.bank_source || '').toLowerCase();
+            const targetBank = bank.toLowerCase();
+            if (!pBank.includes(targetBank)) return false;
+          }
         }
 
         // Category Filter (supports grouped 'บ้าน' and 'โรงงาน / โกดัง')
