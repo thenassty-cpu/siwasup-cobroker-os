@@ -3943,7 +3943,7 @@
               'บางใหญ่': ['บางใหญ่', 'บางบัวทอง', 'นนทบุรี', 'บางกรวย', 'ปากเกร็ด', 'ไทรน้อย', 'รัตนาธิเบศร์'],
               'รังสิต': ['รังสิต', 'ลำลูกกา', 'คลองหลวง', 'ปทุมธานี', 'ธัญบุรี', 'เมืองปทุมธานี']
             };
-            const haystack = ((p.title || '') + ' ' + (p.description || '') + ' ' + (p.location || '') + ' ' + pv + ' ' + (p.search_keywords || '')).toLowerCase();
+            const haystack = ((p.location || '') + ' ' + (p.district_th || '') + ' ' + (p.subdistrict_th || '') + ' ' + pv + ' ' + (p.title || '')).toLowerCase();
             const zoneKws = LOCATION_ZONE_KEYWORDS[loc];
             if (zoneKws && zoneKws.length > 0) {
               if (!zoneKws.some(kw => haystack.includes(kw.toLowerCase()))) return false;
