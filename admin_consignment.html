@@ -442,7 +442,7 @@
               <option value="exclusive_contract">สัญญาปิด (Exclusive)</option>
             </select>
           </div>
-          <div>
+          <div class="hidden">
             <label class="font-bold block mb-1">วันหมดสัญญา (ถ้ามี)</label>
             <input id="pfExpiry" type="date" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
@@ -526,7 +526,7 @@
             <p class="text-[10px] text-[#8A6D2F] mt-1">💡 ระบบดึงข้อมูลตำบล/อำเภอ/หมู่บ้านมาเติมให้ก่อนโดยไม่บล็อก สามารถตรวจและแก้ไขเองได้ตามจริงหน้างาน</p>
           </div>
         </div>
-        <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
+        <div id="pfAffiliationWrap" class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
           <div>
             <label class="font-bold block mb-1 text-purple-950">สังกัดผู้ส่งทรัพย์ / กติกา Co-Broker *</label>
             <select id="pfAffiliation" onchange="toggleExternalCoAgentBox()" class="w-full p-2.5 rounded-xl bg-white border border-purple-200 font-semibold text-purple-950">
@@ -2068,6 +2068,20 @@
       if (isAgentOnly && sel.value === 'no_contract') {
         sel.value = 'open_contract';
       }
+      const affWrap = document.getElementById('pfAffiliationWrap');
+      const affSel = document.getElementById('pfAffiliation');
+      if (affWrap && affSel) {
+        if (isAgentOnly) {
+          const me = window._siwasupMe || {};
+          const rc = String(me.role_code || '').toUpperCase();
+          affSel.value = (rc === 'FREE_AGENT') ? 'external_co_agent' : 'affiliated';
+          affWrap.classList.add('hidden');
+        } else {
+          affWrap.classList.remove('hidden');
+        }
+      }
+      const lsWrap = document.getElementById('pfListingSourceWrap');
+      if (lsWrap) lsWrap.classList.add('hidden');
     }
 
     function populateMyContractVault() {
