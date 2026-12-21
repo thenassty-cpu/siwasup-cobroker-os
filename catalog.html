@@ -591,36 +591,29 @@
                     </select>
                   </div>
 
-                  <!-- ช่องที่ 4: โซนทำเล -->
-                  <div class="px-3 py-0.5 lg:border-l border-neutral-200/80">
-                    <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">โซนทำเล</label>
-                    <select id="filter-location" onchange="onLocationFilterChange()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
-                      <option value="all">ทุกทำเล (ทั้งหมด)</option>
-                      <option value="bkk_metro">กทม. + ปริมณฑล (ทุกโซน)</option>
-                      <option value="สาทร">สีลม / สาทร / บางรัก / พระราม 3</option>
-                      <option value="สุขุมวิท">สุขุมวิท / อโศก / ทองหล่อ / ปทุมวัน</option>
-                      <option value="พระราม 2">พระราม 2 / ท่าข้าม / บางขุนเทียน</option>
-                      <option value="ท่าพระ">ฝั่งธน / ท่าพระ / บางแค / เพชรเกษม</option>
-                      <option value="รามอินทรา">รามอินทรา / สายไหม / บางเขน / มีนบุรี</option>
-                      <option value="ลาดพร้าว">ลาดพร้าว / บางกะปิ / นวมินทร์ / รามคำแหง</option>
-                      <option value="พระราม 9">รัชดา / พระราม 9 / ห้วยขวาง</option>
-                      <option value="วิภาวดี">วิภาวดี / จตุจักร / ดอนเมือง / แจ้งวัฒนะ</option>
-                      <option value="บางนา">บางนา / ศรีนครินทร์ / สมุทรปราการ</option>
-                      <option value="ลาดกระบัง">ลาดกระบัง / อ่อนนุช / สุวรรณภูมิ</option>
-                      <option value="บางใหญ่">บางใหญ่ / บางบัวทอง / นนทบุรี</option>
-                      <option value="รังสิต">รังสิต / ลำลูกกา / คลองหลวง / ปทุมธานี</option>
-                      <optgroup label="หัวเมืองใหญ่ (ต่างจังหวัด)">
-                        <option value="ชลบุรี">ชลบุรี / พัทยา / ศรีราชา</option>
-                        <option value="ระยอง">ระยอง</option>
-                        <option value="ฉะเชิงเทรา">ฉะเชิงเทรา</option>
-                        <option value="ภูเก็ต">ภูเก็ต</option>
-                        <option value="นครราชสีมา">นครราชสีมา (โคราช)</option>
-                        <option value="ขอนแก่น">ขอนแก่น</option>
-                        <option value="เชียงใหม่">เชียงใหม่</option>
-                        <option value="ราชบุรี">ราชบุรี</option>
-                      </optgroup>
-                      <option value="upcountry">ต่างจังหวัด (เลือกจังหวัดอื่น...)</option>
-                    </select>
+                  <!-- ช่องที่ 4: ทำเลที่ตั้ง (SCB 2-Step Cascading: จังหวัด → เขต/อำเภอ) -->
+                  <div class="relative px-3 py-0.5 lg:border-l border-neutral-200/80">
+                    <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">ทำเลที่ตั้ง</label>
+                    <input type="hidden" id="filter-location" value="all">
+                    <input type="hidden" id="filter-district" value="all">
+                    <button type="button" id="scb-loc-trigger" onclick="toggleScbLocationPopover(event)" class="w-full flex items-center justify-between gap-1 bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer text-left">
+                      <span id="scb-loc-label" class="truncate">ทุกจังหวัด / ทุกเขต</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-neutral-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div id="scb-loc-popover" class="hidden fixed sm:absolute left-3 right-3 sm:left-0 sm:right-auto top-auto mt-2 sm:w-[460px] bg-white border border-slate-200 rounded-2xl shadow-2xl z-[95] overflow-hidden">
+                      <div class="p-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        <input type="text" id="scb-loc-search" oninput="renderScbProvinceList(this.value)" placeholder="พิมพ์ชื่อจังหวัด หรือ เขต/อำเภอ..." class="w-full bg-transparent text-xs text-slate-800 focus:outline-none placeholder:text-slate-400">
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 max-h-[300px]">
+                        <div id="scb-prov-list" class="overflow-y-auto max-h-[150px] sm:max-h-[300px] p-1.5 space-y-0.5 text-xs"></div>
+                        <div id="scb-dist-list" class="overflow-y-auto max-h-[150px] sm:max-h-[300px] p-1.5 space-y-0.5 text-xs bg-slate-50/40"></div>
+                      </div>
+                      <div class="px-3 py-2 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-[11px]">
+                        <button type="button" onclick="clearScbLocation()" class="text-slate-500 hover:text-red-600 font-semibold cursor-pointer">ล้างทำเล</button>
+                        <button type="button" onclick="toggleScbLocationPopover(event, false)" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-semibold cursor-pointer">ปิด</button>
+                      </div>
+                    </div>
                   </div>
 
                   <!-- ช่องที่ 5: งบประมาณ -->
@@ -635,11 +628,17 @@
                     </select>
                   </div>
 
-                  <!-- ช่องที่ 6: ปุ่มค้นหาสีดำกลม -->
-                  <div class="col-span-2 lg:col-span-1 flex justify-end p-0.5">
+                  <!-- ช่องที่ 6: ปุ่มค้นหาสีดำกลม + ปุ่มเคลียร์ -->
+                  <div class="col-span-2 lg:col-span-1 flex items-center justify-end gap-1.5 p-0.5">
+                    <button
+                      type="button"
+                      onclick="resetAllSearchFilters()"
+                      class="px-2.5 h-8 rounded-xl lg:rounded-full border border-neutral-200 hover:bg-neutral-100 text-neutral-500 hover:text-neutral-900 text-[11px] font-semibold transition cursor-pointer shrink-0"
+                      title="ล้างตัวกรองทั้งหมด"
+                    >เคลียร์</button>
                     <button 
                       onclick="applyAllFilters(); toggleMobileSearchDrawer(false);" 
-                      class="w-full lg:w-8 h-8 rounded-xl lg:rounded-full bg-[#1D1D1D] hover:bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-xs cursor-pointer ml-1" 
+                      class="w-full lg:w-8 h-8 rounded-xl lg:rounded-full bg-[#1D1D1D] hover:bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-xs cursor-pointer" 
                       title="ค้นหา"
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
