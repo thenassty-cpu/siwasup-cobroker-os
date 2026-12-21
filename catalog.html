@@ -3581,6 +3581,159 @@
     let isSearchDrawerOpen = false;
     let drawerLockUntil = 0;
 
+    // --- SCB-STYLE 2-STEP CASCADING LOCATION PICKER ---
+    let _scbLocIndex = null;
+    let _scbActiveProv = 'all';
+
+    function extractPropProvinceDistrict(p) {
+      let pv = (p.province_th || p.province || '').trim();
+      const rawLoc = (p.location || '').trim();
+      const parts = rawLoc.split('•').map(s => s.trim()).filter(Boolean);
+      if (!pv && parts.length >= 2) pv = parts[parts.length - 1];
+      if (!pv && rawLoc && !rawLoc.includes('•')) pv = 'กรุงเทพมหานคร';
+      if (pv === 'กทม.' || pv === 'กรุงเทพฯ' || pv === 'กรุงเทพ') pv = 'กรุงเทพมหานคร';
+      let dist = (p.district_th || (parts.length > 0 ? parts[0] : '') || '').replace(/^(เขต|อำเภอ|อ\.)\s*/g, '').trim();
+      if (dist === pv) dist = '';
+      return { province: pv, district: dist };
+    }
+
+    function buildScbLocationIndex() {
+      const idx = new Map();
+      if (!Array.isArray(allProperties)) return idx;
+      allProperties.forEach(p => {
+        const { province, district } = extractPropProvinceDistrict(p);
+        if (!province) return;
+        if (!idx.has(province)) idx.set(province, { total: 0, districts: new Map() });
+        const entry = idx.get(province);
+        entry.total += 1;
+        if (district) entry.districts.set(district, (entry.districts.get(district) || 0) + 1);
+      });
+      _scbLocIndex = idx;
+      return idx;
+    }
+
+    function toggleScbLocationPopover(e, forceState) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById('scb-loc-popover');
+      if (!pop) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : pop.classList.contains('hidden');
+      if (shouldOpen) {
+        if (!_scbLocIndex || _scbLocIndex.size === 0) buildScbLocationIndex();
+        const curLoc = document.getElementById('filter-location')?.value || 'all';
+        _scbActiveProv = (_scbLocIndex && _scbLocIndex.has(curLoc)) ? curLoc : 'all';
+        const sInput = document.getElementById('scb-loc-search');
+        if (sInput) sInput.value = '';
+        renderScbProvinceList('');
+        renderScbDistrictList(_scbActiveProv, '');
+        pop.classList.remove('hidden');
+      } else {
+        pop.classList.add('hidden');
+      }
+    }
+
+    function renderScbProvinceList(searchText = '') {
+      const el = document.getElementById('scb-prov-list');
+      if (!el) return;
+      if (!_scbLocIndex || _scbLocIndex.size === 0) buildScbLocationIndex();
+      const q = (searchText || '').trim().toLowerCase();
+      const pinned = ['กรุงเทพมหานคร', 'นนทบุรี', 'ปทุมธานี', 'สมุทรปราการ', 'สมุทรสาคร', 'นครปฐม'];
+      const entries = Array.from(_scbLocIndex.entries()).sort((a, b) => {
+        const ia = pinned.indexOf(a[0]);
+        const ib = pinned.indexOf(b[0]);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return b[1].total - a[1].total;
+      });
+
+      const filtered = q
+        ? entries.filter(([prov, data]) => prov.toLowerCase().includes(q) || Array.from(data.districts.keys()).some(d => d.toLowerCase().includes(q)))
+        : entries;
+
+      let html = `<button type="button" onclick="selectScbProvince('all')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition cursor-pointer ${_scbActiveProv === 'all' ? 'bg-slate-900 text-white font-bold' : 'hover:bg-slate-100 text-slate-700'}"><span>ทุกจังหวัด</span><span class="text-[10px] opacity-70">${allProperties.length}</span></button>`;
+      html += filtered.map(([prov, data]) => `
+        <button type="button" onclick="selectScbProvince('${prov.replace(/'/g, "\\'")}')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition cursor-pointer ${_scbActiveProv === prov ? 'bg-[#990000] text-white font-bold' : 'hover:bg-slate-100 text-slate-700'}">
+          <span class="truncate">${prov}</span>
+          <span class="text-[10px] opacity-75 shrink-0 ml-1">${data.total}</span>
+        </button>
+      `).join('');
+      el.innerHTML = html;
+      if (q && filtered.length > 0) renderScbDistrictList(_scbActiveProv === 'all' ? filtered[0][0] : _scbActiveProv, q);
+    }
+
+    function renderScbDistrictList(prov, searchText = '') {
+      const el = document.getElementById('scb-dist-list');
+      if (!el) return;
+      if (!prov || prov === 'all' || !_scbLocIndex || !_scbLocIndex.has(prov)) {
+        el.innerHTML = `<div class="p-4 text-center text-slate-400 text-[11px]">เลือกจังหวัดทางซ้ายเพื่อดูเขต/อำเภอ</div>`;
+        return;
+      }
+      const data = _scbLocIndex.get(prov);
+      const q = (searchText || '').trim().toLowerCase();
+      const curDist = document.getElementById('filter-district')?.value || 'all';
+      const dists = Array.from(data.districts.entries())
+        .filter(([d]) => !q || d.toLowerCase().includes(q) || prov.toLowerCase().includes(q))
+        .sort((a, b) => b[1] - a[1]);
+
+      let html = `<button type="button" onclick="selectScbDistrict('${prov.replace(/'/g, "\\'")}', 'all')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition cursor-pointer ${curDist === 'all' ? 'bg-amber-100 text-amber-900 font-bold' : 'hover:bg-white text-slate-700'}"><span>ทุกเขต/อำเภอ ใน${prov}</span><span class="text-[10px] opacity-70">${data.total}</span></button>`;
+      html += dists.map(([d, cnt]) => `
+        <button type="button" onclick="selectScbDistrict('${prov.replace(/'/g, "\\'")}', '${d.replace(/'/g, "\\'")}')" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition cursor-pointer ${curDist === d ? 'bg-slate-900 text-white font-bold' : 'hover:bg-white text-slate-700'}">
+          <span class="truncate">${d}</span>
+          <span class="text-[10px] opacity-70 shrink-0 ml-1">${cnt}</span>
+        </button>
+      `).join('');
+      el.innerHTML = html;
+    }
+
+    function selectScbProvince(prov) {
+      _scbActiveProv = prov;
+      const locEl = document.getElementById('filter-location');
+      const distEl = document.getElementById('filter-district');
+      const lblEl = document.getElementById('scb-loc-label');
+      if (locEl) locEl.value = prov;
+      if (distEl) distEl.value = 'all';
+      if (lblEl) lblEl.textContent = prov === 'all' ? 'ทุกจังหวัด / ทุกเขต' : prov;
+      renderScbProvinceList(document.getElementById('scb-loc-search')?.value || '');
+      renderScbDistrictList(prov, document.getElementById('scb-loc-search')?.value || '');
+      applyAllFilters();
+      if (prov === 'all') toggleScbLocationPopover(null, false);
+    }
+
+    function selectScbDistrict(prov, dist) {
+      const locEl = document.getElementById('filter-location');
+      const distEl = document.getElementById('filter-district');
+      const lblEl = document.getElementById('scb-loc-label');
+      if (locEl) locEl.value = prov;
+      if (distEl) distEl.value = dist;
+      if (lblEl) lblEl.textContent = dist === 'all' ? prov : `${prov}, ${dist}`;
+      toggleScbLocationPopover(null, false);
+      applyAllFilters();
+    }
+
+    function clearScbLocation() {
+      selectScbProvince('all');
+    }
+
+    function resetAllSearchFilters() {
+      const qEl = document.getElementById('search-input');
+      const catEl = document.getElementById('filter-category');
+      const bankEl = document.getElementById('filter-bank');
+      const budgetEl = document.getElementById('filter-budget');
+      if (qEl) qEl.value = '';
+      if (catEl) catEl.value = 'all';
+      if (bankEl) bankEl.value = 'all';
+      if (budgetEl) budgetEl.value = 'all';
+      selectScbProvince('all');
+    }
+
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('scb-loc-popover');
+      const trig = document.getElementById('scb-loc-trigger');
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && (!trig || !trig.contains(e.target))) {
+        pop.classList.add('hidden');
+      }
+    });
+
     function toggleMobileSearchDrawer(forceOpen = null) {
       toggleSearchDrawer(forceOpen);
     }
@@ -3835,6 +3988,7 @@
       const query = (document.getElementById('search-input') ? document.getElementById('search-input').value : '').trim().toLowerCase();
       const bank = document.getElementById('filter-bank') ? document.getElementById('filter-bank').value : 'all';
       const loc = document.getElementById('filter-location') ? document.getElementById('filter-location').value : 'all';
+      const dist = (document.getElementById('filter-district') && document.getElementById('filter-district').value) || 'all';
       const upProv = (loc === 'upcountry' && document.getElementById('filter-upcountry-province'))
         ? document.getElementById('filter-upcountry-province').value
         : 'all';
@@ -3848,7 +4002,7 @@
       }
 
       // Reset visible count to 16 whenever any filter criteria changes
-      const currentFilterKey = `${currentMode}|${query}|${bank}|${loc}|${upProv}|${budget}|${cat}|${(activeBundleFilter || []).join(',')}|${showSoldArchiveInOwnerMode}|${showTransferredInOwnerMode}|${showBookedInOwnerMode}`;
+      const currentFilterKey = `${currentMode}|${query}|${bank}|${loc}|${dist}|${upProv}|${budget}|${cat}|${(activeBundleFilter || []).join(',')}|${showSoldArchiveInOwnerMode}|${showTransferredInOwnerMode}|${showBookedInOwnerMode}`;
       if (currentFilterKey !== lastFilterKey) {
         propertiesVisibleCount = PROPERTIES_PAGE_SIZE;
         lastFilterKey = currentFilterKey;
@@ -3919,14 +4073,18 @@
           }
         }
 
-        // Location Filter (BKK+Metro zones + CBD grouped zones + Contextual Upcountry Province)
+        // Location Filter (SCB 2-Step Province -> District + Legacy Zone Deep-Link Support)
         if (loc !== 'all') {
-          const pv = (p.province_th || p.province || '').trim();
+          const pd = extractPropProvinceDistrict(p);
+          const pv = pd.province;
           if (loc === 'bkk_metro') {
             if (!BKK_METRO_PROVINCES.has(pv)) return false;
           } else if (loc === 'upcountry') {
             if (!pv || BKK_METRO_PROVINCES.has(pv)) return false;
             if (upProv && upProv !== 'all' && pv !== upProv) return false;
+          } else if (_scbLocIndex && _scbLocIndex.has(loc)) {
+            if (pv !== loc) return false;
+            if (dist !== 'all' && pd.district !== dist) return false;
           } else {
             const LOCATION_ZONE_KEYWORDS = {
               'สาทร': ['สาทร', 'สีลม', 'บางรัก', 'พระราม 3', 'พระราม3', 'ยานนาวา', 'บางคอแหลม', 'ทุ่งมหาเมฆ', 'สุริยวงศ์', 'สี่พระยา', 'นราธิวาส'],
