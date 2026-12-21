@@ -677,32 +677,45 @@
 
           </div>
 
-          <!-- แถวที่ 2: แถบกรองด่วนธนาคาร (ซ่อนไว้ก่อน กดเปิดได้ชัดเจน) -->
+          <!-- แถวที่ 2: แถบกรองด่วนธนาคาร (เริ่มต้นพับเก็บ คลิกแรกสไลด์ยื่นออกขวา) -->
           <div id="quick-chips-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 min-w-0">
-            <button id="btn-toggle-quick-chips" type="button" onclick="toggleQuickChipsBar()" class="h-6 sm:h-7 px-3 rounded-full bg-black/25 hover:bg-black/40 border border-[#DEC084]/50 text-[#FFE8B3] text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer">
-              <span>⚡ กรองด่วน</span>
-              <span id="quick-chips-active-label" class="px-1.5 py-0.2 rounded-full bg-[#DEC084] text-[#4A0B08] text-[10px] font-extrabold">ทั้งหมด</span>
-              <svg id="quick-chips-chevron" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <button id="btn-toggle-quick-chips" type="button" onclick="toggleQuickChipsBar()"
+              aria-expanded="false" aria-controls="bank-quick-chips"
+              class="h-6 sm:h-7 px-3 rounded-full bg-black/25 hover:bg-black/40 border border-[#DEC084]/50 text-[#FFE8B3] text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>กรองด่วน</span>
+              <span id="quick-chips-active-label" class="px-1.5 py-0.5 rounded-full bg-[#DEC084] text-[#4A0B08] text-[10px] font-extrabold leading-none">ทั้งหมด</span>
+              <svg id="quick-chips-chevron" class="w-3.5 h-3.5 shrink-0 transition-transform duration-250" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
             </button>
-            <div id="bank-quick-chips" class="hidden flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="selectBankChip('all', this)" class="bank-chip active h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-[#1D1D1D] text-white shadow-sm shrink-0 inline-flex items-center">ทั้งหมด</button>
-              <button type="button" onclick="selectBankChip('PAMCO', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#ED1C24] hover:bg-red-50 border border-red-200 shadow-2xs shrink-0 inline-flex items-center">PAMCO</button>
-              <button type="button" onclick="selectBankChip('Siwasup', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#8C734B] hover:bg-[#FAF7F2] shadow-xs flex items-center gap-1 shrink-0 inline-flex items-center">
-                <span>✦</span>
+
+            <div id="bank-quick-chips" data-open="false"
+              class="flex items-center gap-1.5 shrink-0 overflow-hidden max-w-0 opacity-0 pointer-events-none transition-all duration-300 ease-out">
+              <button type="button" onclick="selectBankChip('all', this)" class="bank-chip active h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-[#1D1D1D] text-white shadow-sm shrink-0 inline-flex items-center cursor-pointer">ทั้งหมด</button>
+              <button type="button" onclick="selectBankChip('PAMCO', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#ED1C24] hover:bg-red-50 border border-red-200 shrink-0 inline-flex items-center cursor-pointer">PAMCO</button>
+              <button type="button" onclick="selectBankChip('Siwasup', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#8C734B] hover:bg-[#FAF7F2] border border-[#DEC084]/40 gap-1 shrink-0 inline-flex items-center cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
                 <span>Siwasup</span>
               </button>
-              <button type="button" onclick="selectBankChip('Renovate', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-emerald-700 hover:bg-emerald-50 border border-emerald-200 shadow-xs flex items-center gap-1 shrink-0 inline-flex items-center">
-                <span>✨</span>
+              <button type="button" onclick="selectBankChip('Renovate', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-emerald-700 hover:bg-emerald-50 border border-emerald-200 gap-1 shrink-0 inline-flex items-center cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                </svg>
                 <span>Renovate</span>
               </button>
-              <button type="button" onclick="selectBankChip('SAM', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">SAM</button>
-              <button type="button" onclick="selectBankChip('SCB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">SCB</button>
-              <button type="button" onclick="selectBankChip('KKP', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">KKP</button>
-              <button type="button" onclick="selectBankChip('KBANK', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">KBANK</button>
-              <button type="button" onclick="selectBankChip('KTB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">KTB</button>
-              <button type="button" onclick="selectBankChip('ALPHA', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">ALPHA</button>
-              <button type="button" onclick="selectBankChip('GSB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">GSB</button>
-              <button type="button" onclick="selectBankChip('TTB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 shadow-xs shrink-0 inline-flex items-center">TTB</button>
+              <button type="button" onclick="selectBankChip('SAM', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">SAM</button>
+              <button type="button" onclick="selectBankChip('SCB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">SCB</button>
+              <button type="button" onclick="selectBankChip('KKP', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">KKP</button>
+              <button type="button" onclick="selectBankChip('KBANK', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">KBANK</button>
+              <button type="button" onclick="selectBankChip('KTB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">KTB</button>
+              <button type="button" onclick="selectBankChip('ALPHA', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">ALPHA</button>
+              <button type="button" onclick="selectBankChip('GSB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">GSB</button>
+              <button type="button" onclick="selectBankChip('TTB', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-neutral-800 hover:bg-neutral-100 border border-slate-200 shrink-0 inline-flex items-center cursor-pointer">TTB</button>
             </div>
           </div>
 
@@ -2504,13 +2517,27 @@
       });
     }
 
-    function toggleQuickChipsBar() {
+    function toggleQuickChipsBar(forceState) {
       const chips = document.getElementById('bank-quick-chips');
-      const chev = document.getElementById('quick-chips-chevron');
-      if (!chips) return;
-      const willShow = chips.classList.contains('hidden');
-      chips.classList.toggle('hidden', !willShow);
-      if (chev) chev.style.transform = willShow ? 'rotate(90deg)' : 'rotate(0deg)';
+      const btn = document.getElementById('btn-toggle-quick-chips');
+      const chevron = document.getElementById('quick-chips-chevron');
+      if (!chips || !btn) return;
+
+      const isOpen = chips.dataset.open === 'true';
+      const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+
+      chips.dataset.open = String(nextOpen);
+      btn.setAttribute('aria-expanded', String(nextOpen));
+
+      if (nextOpen) {
+        chips.classList.remove('max-w-0', 'opacity-0', 'pointer-events-none');
+        chips.classList.add('max-w-[1200px]', 'opacity-100', 'pointer-events-auto');
+        if (chevron) chevron.classList.add('rotate-180');
+      } else {
+        chips.classList.remove('max-w-[1200px]', 'opacity-100', 'pointer-events-auto');
+        chips.classList.add('max-w-0', 'opacity-0', 'pointer-events-none');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
     }
 
     function selectBankChip(bankVal, btnEl) {
