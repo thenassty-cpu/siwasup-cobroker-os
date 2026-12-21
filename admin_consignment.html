@@ -471,29 +471,54 @@
           </div>
         </div>
         <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5D5B5] space-y-2">
-          <div class="font-bold text-[#6E5A44]">📍 ที่อยู่แยกส่วน &amp; ข้อมูลโฉนด (กรอกทีหลังได้ใน Sandbox)</div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-[#6E5A44]">📍 ที่อยู่แยกส่วน &amp; ข้อมูลโฉนด (กรอกทีหลังได้ใน Sandbox)</div>
+            <label class="px-2.5 py-1 rounded-lg bg-[#990000] text-white text-[11px] font-bold cursor-pointer hover:bg-[#7D0000] transition">
+              <span>📸 เลือกรูปโฉนด (แถบซูมโฟกัส)</span>
+              <input id="pfDeedZoomFileInput" type="file" accept="image/*" onchange="loadDeedZoomImage(this)" class="hidden" />
+            </label>
+          </div>
+          <div id="deedZoomStripContainer" class="hidden sticky top-2 z-30 bg-white/95 backdrop-blur-xs border-2 border-[#C2A460] rounded-xl p-2 shadow-lg space-y-1.5">
+            <div id="deedZoomViewport" class="relative w-full h-40 sm:h-48 overflow-hidden rounded-lg bg-slate-900 touch-none cursor-grab">
+              <img id="deedZoomImg" src="" draggable="false" class="w-full h-auto select-none pointer-events-none" style="transform-origin: 0 0;" alt="ซูมโฉนด" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-bold">
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="focusDeedPreset('header')" class="px-2 py-1 rounded-lg bg-[#990000] text-white cursor-pointer">🔍 ระวาง/โฉนด</button>
+                <button type="button" onclick="focusDeedPreset('location')" class="px-2 py-1 rounded-lg bg-[#FAF7F2] text-[#6E5A44] border border-[#D8C39A] cursor-pointer">🔍 ตำบล/อำเภอ</button>
+                <button type="button" onclick="focusDeedPreset('area')" class="px-2 py-1 rounded-lg bg-[#FAF7F2] text-[#6E5A44] border border-[#D8C39A] cursor-pointer">🔍 เนื้อที่</button>
+                <button type="button" onclick="focusDeedPreset('full')" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 cursor-pointer">🔄 เต็มใบ</button>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="stepDeedZoom(-0.4)" class="w-6 h-6 rounded bg-slate-200 text-slate-900 font-black cursor-pointer">-</button>
+                <span id="deedZoomLevelLabel" class="font-mono text-slate-700 min-w-[34px] text-center">1.0x</span>
+                <button type="button" onclick="stepDeedZoom(0.4)" class="w-6 h-6 rounded bg-slate-200 text-slate-900 font-black cursor-pointer">+</button>
+                <button type="button" onclick="document.getElementById('deedZoomStripContainer').classList.add('hidden')" class="w-6 h-6 rounded bg-rose-100 text-rose-700 font-bold cursor-pointer">✕</button>
+              </div>
+            </div>
+          </div>
           <div class="grid grid-cols-2 gap-2">
             <input id="pfProjectName" type="text" placeholder="ชื่อโครงการ / หมู่บ้าน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
             <input id="pfHouseNo" type="text" placeholder="บ้านเลขที่" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="pfSubdistrict" type="text" placeholder="แขวง / ตำบล" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="pfDistrict" type="text" placeholder="เขต / อำเภอ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfSubdistrict" type="text" onfocus="if(window._deedZoomLoaded) focusDeedPreset('location')" placeholder="แขวง / ตำบล" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfDistrict" type="text" onfocus="if(window._deedZoomLoaded) focusDeedPreset('location')" placeholder="เขต / อำเภอ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <input id="pfDeedNo" type="text" placeholder="เลขโฉนด" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="pfLandNo" type="text" placeholder="เลขที่ดิน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
-            <input id="pfSurveyPage" type="text" placeholder="หน้าสำรวจ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfDeedNo" type="text" onfocus="if(window._deedZoomLoaded) focusDeedPreset('header')" placeholder="เลขโฉนด" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfLandNo" type="text" onfocus="if(window._deedZoomLoaded) focusDeedPreset('header')" placeholder="เลขที่ดิน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
+            <input id="pfSurveyPage" type="text" onfocus="if(window._deedZoomLoaded) focusDeedPreset('header')" placeholder="หน้าสำรวจ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
           </div>
           <div class="pt-1">
             <label class="text-[11px] font-bold text-[#6E5A44] block mb-1">เลขระวาง (Map Sheet — เลือกเลขโรมันได้ทันที)</label>
             <div class="flex items-center gap-1">
-              <input id="pfMapSheetPart1" type="text" maxlength="6" oninput="syncMapSheetFull()" placeholder="5136" class="w-16 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
+              <input id="pfMapSheetPart1" type="text" maxlength="6" onfocus="if(window._deedZoomLoaded) focusDeedPreset('header')" oninput="syncMapSheetFull()" placeholder="5136" class="w-16 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
               <select id="pfMapSheetRoman" onchange="syncMapSheetFull()" class="p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-bold text-[#990000]">
                 <option value="I">I</option>
                 <option value="II">II</option>
                 <option value="III">III</option>
                 <option value="IV">IV</option>
               </select>
-              <input id="pfMapSheetPart2" type="text" maxlength="6" oninput="syncMapSheetFull()" placeholder="1234" class="w-16 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
+              <input id="pfMapSheetPart2" type="text" maxlength="6" onfocus="if(window._deedZoomLoaded) focusDeedPreset('header')" oninput="syncMapSheetFull()" placeholder="1234" class="w-16 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
               <span class="text-xs font-bold text-[#6E5A44]">-</span>
               <input id="pfMapSheetPart3" type="text" maxlength="4" oninput="syncMapSheetFull()" placeholder="00" class="w-12 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
               <input id="pfMapSheetFull" type="hidden" value="">
@@ -2110,6 +2135,85 @@
         prev.src = URL.createObjectURL(redactedBlob);
         prev.classList.remove('hidden');
       } catch (e) {}
+    }
+
+    let _deedZoomScale = 1;
+    let _deedZoomX = 0;
+    let _deedZoomY = 0;
+    let _deedDragActive = false;
+    let _deedDragStartX = 0;
+    let _deedDragStartY = 0;
+
+    function loadDeedZoomImage(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const img = document.getElementById('deedZoomImg');
+      const box = document.getElementById('deedZoomStripContainer');
+      if (!img || !box) return;
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        window._deedZoomLoaded = true;
+        box.classList.remove('hidden');
+        focusDeedPreset('header');
+        bindDeedZoomPan();
+      };
+      img.src = url;
+    }
+
+    function applyDeedZoomTransform() {
+      const img = document.getElementById('deedZoomImg');
+      const lbl = document.getElementById('deedZoomLevelLabel');
+      if (img) img.style.transform = `translate(${_deedZoomX}px, ${_deedZoomY}px) scale(${_deedZoomScale})`;
+      if (lbl) lbl.textContent = `${_deedZoomScale.toFixed(1)}x`;
+    }
+
+    function focusDeedPreset(preset) {
+      const vp = document.getElementById('deedZoomViewport');
+      const w = vp ? vp.clientWidth : 360;
+      const h = vp ? vp.clientHeight : 160;
+      if (preset === 'header') {
+        _deedZoomScale = 2.8;
+        _deedZoomX = -w * 0.25;
+        _deedZoomY = -h * 0.08;
+      } else if (preset === 'location') {
+        _deedZoomScale = 2.6;
+        _deedZoomX = -w * 0.2;
+        _deedZoomY = -h * 0.55;
+      } else if (preset === 'area') {
+        _deedZoomScale = 2.8;
+        _deedZoomX = -w * 0.25;
+        _deedZoomY = -h * 0.95;
+      } else {
+        _deedZoomScale = 1.0;
+        _deedZoomX = 0;
+        _deedZoomY = 0;
+      }
+      applyDeedZoomTransform();
+    }
+
+    function stepDeedZoom(delta) {
+      _deedZoomScale = Math.max(1.0, Math.min(4.5, _deedZoomScale + delta));
+      applyDeedZoomTransform();
+    }
+
+    function bindDeedZoomPan() {
+      const vp = document.getElementById('deedZoomViewport');
+      if (!vp || vp.dataset.panBound) return;
+      vp.dataset.panBound = '1';
+      vp.addEventListener('pointerdown', e => {
+        _deedDragActive = true;
+        _deedDragStartX = e.clientX - _deedZoomX;
+        _deedDragStartY = e.clientY - _deedZoomY;
+        vp.setPointerCapture(e.pointerId);
+      });
+      vp.addEventListener('pointermove', e => {
+        if (!_deedDragActive) return;
+        _deedZoomX = e.clientX - _deedDragStartX;
+        _deedZoomY = e.clientY - _deedDragStartY;
+        applyDeedZoomTransform();
+      });
+      vp.addEventListener('pointerup', () => { _deedDragActive = false; });
+      vp.addEventListener('pointercancel', () => { _deedDragActive = false; });
     }
 
     function syncMapSheetFull() {
