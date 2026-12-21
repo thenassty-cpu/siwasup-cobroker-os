@@ -7549,6 +7549,7 @@
         const rawZone = (verified && verified.zone) || agent.zone || 'ทุกพื้นที่ / ทั่วประเทศ';
         fzLblEl.textContent = String(rawZone).split(',')[0].replace(/\s*\(หลัก\)\s*/g, '').trim() || 'ทุกพื้นที่ / ทั่วประเทศ';
       }
+      if (typeof refreshMyProfileMissions === 'function') refreshMyProfileMissions(cleanCode);
       const lineEl = document.getElementById('profile-line');
 
       if (avatarEl) avatarEl.textContent = agent.code;
