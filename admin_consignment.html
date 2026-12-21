@@ -352,12 +352,11 @@
 
       <div class="space-y-2 text-xs">
         <label class="font-bold text-[#2C2218] block">เลือกผู้ดูแลลูกค้าสำหรับบ้านหลังนี้:</label>
+        <input id="assignAgentSearchInput" type="text" oninput="renderAssignAgentOptions()" placeholder="พิมพ์ค้นหาชื่อเล่น, ชื่อจริง หรือรหัสสมาชิก (เช่น SW, SA)..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#D8C39A] text-xs placeholder:text-slate-400">
         <select id="assignAgentSelect" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-semibold">
-          <option value="">คุณบัวดูแลเอง (ค่าเริ่มต้น)</option>
-          <option value="SW_HAI|สิทธิชัย (ไห้)">สิทธิชัย (ไห้) — Free Agent</option>
-          <option value="SW001|คุณเจี๊ยบ (กูล)">คุณเจี๊ยบ (กูล) — CEO</option>
-          <option value="SW_POPPY|ป๊อบปี้ (ทีมซัพพอร์ต)">ป๊อบปี้ — ทีมซัพพอร์ต</option>
+          <option value="">คุณบัวดูแลเอง (ค่าเริ่มต้น • SA001)</option>
         </select>
+        <p id="assignAgentLoadHint" class="text-[11px] text-[#6E5A44]"></p>
       </div>
 
       <div class="flex items-center gap-2 pt-2">
@@ -1214,9 +1213,8 @@
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const isRealAgent = (actualRole === 'agent');
       const isSimAgent = (actualRole === 'founder' && simRole === 'agent');
-      const SIM_AGENT_CODE = 'SW_HAI';
       const list = properties.filter(p => {
-        if (isSimAgent && (p.status !== 'available' || p.assigned_agent_code !== SIM_AGENT_CODE)) return false;
+        if (isSimAgent && p.status !== 'available') return false;
         if (currentFilter === 'hold_draft' && p.status !== 'hold_draft') return false;
         if (currentFilter === 'pending_gool_approval' && p.status !== 'pending_gool_approval') return false;
         if (currentFilter === 'pending_photos' && p.status !== 'pending_photos') return false;
@@ -1743,15 +1741,133 @@
       closeContractModal();
     }
 
-    function openAssignModal(id) {
+    let cachedAssignRoster = null;
+
+    function mapLobbyMemberToAssignEntry(m) {
+      if (!m || m.suspended) return null;
+      const perms = m.permissions || {};
+      const rc = String(m.role_code || '').trim().toUpperCase();
+      if (perms.vipClient || perms.sellerClient || rc === 'VIP_CLIENT' || rc === 'SELLER') return null;
+      const mid = String(m.id || '').trim().toLowerCase();
+      let code = String(m.code || m.agent_ref || '').trim().toUpperCase();
+      if (mid === 'app_office_004' && !code) code = 'SA000';
+      else if (mid === 'app_office_001' && !code) code = 'SW001';
+      else if (mid === 'app_office_002' && !code) code = 'SA001';
+      else if (mid === 'app_office_003' && !code) code = 'SA002';
+      if (!code) code = String(m.id || '').trim().toUpperCase();
+      if (!code || code === 'SA001' || mid === 'app_office_002') return null; // SA001 (คุณบัว) เป็นค่าเริ่มต้นบรรทัดแรกอยู่แล้ว
+
+      const nick = String(m.nickname || '').replace(/[|]/g, '').trim();
+      const fullName = String(m.name || m.full_name || '').replace(/[|]/g, '').trim();
+      let roleLabel = 'ตัวแทนศิวาทรัพย์';
+      if (mid === 'app_office_001' || code === 'SW001' || perms.executiveAuthority) roleLabel = 'CEO / ผู้บริหาร';
+      else if (mid === 'app_office_004' || code === 'SA000' || perms.systemAdmin) roleLabel = 'Tech Architect';
+      else if (perms.keyboxAdmin) roleLabel = 'Key Master';
+      else if (perms.standardAdmin) roleLabel = 'ทีมงาน / Admin';
+      else if (rc === 'CONTRACT_AGENT' || perms.contractAgent) roleLabel = 'Contract Agent';
+      else if (rc === 'FREE_AGENT' || perms.freeAgent) roleLabel = 'Free Agent';
+
+      let identityText = '';
+      if (nick && fullName && nick !== fullName && !fullName.includes(nick)) {
+        identityText = `${nick} • ${fullName}`;
+      } else {
+        identityText = fullName || nick || code;
+      }
+      const savedName = nick ? `${nick} (${code})` : `${identityText} (${code})`;
+      const label = `${identityText} (${code}) — ${roleLabel}`;
+      return {
+        code,
+        savedName,
+        label,
+        searchHay: `${code} ${nick} ${fullName} ${roleLabel}`.toLowerCase()
+      };
+    }
+
+    async function ensureAssignRosterLoaded() {
+      if (Array.isArray(cachedAssignRoster)) return cachedAssignRoster;
+      const sess = localStorage.getItem(SESSION_KEY) || '';
+      let approved = null;
+      if (sess) {
+        try {
+          const res = await fetch(`${API_BASE}/api/lobby/list`, {
+            headers: { 'Authorization': 'Bearer ' + sess },
+            cache: 'no-store'
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.approved)) approved = data.approved;
+          }
+        } catch (_) {}
+      }
+      if (!approved) {
+        try {
+          const res = await fetch('data/lobby_applicants.json?t=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.approved)) approved = data.approved;
+          }
+        } catch (_) {}
+      }
+      const seen = new Set();
+      const list = [];
+      (approved || []).forEach(m => {
+        const entry = mapLobbyMemberToAssignEntry(m);
+        if (entry && !seen.has(entry.code)) {
+          seen.add(entry.code);
+          list.push(entry);
+        }
+      });
+      list.sort((a, b) => a.code.localeCompare(b.code, 'en', { numeric: true }));
+      if (approved) cachedAssignRoster = list;
+      return list;
+    }
+
+    function renderAssignAgentOptions(preselectCode = null, preselectName = '') {
+      const sel = document.getElementById('assignAgentSelect');
+      if (!sel) return;
+      const p = activeAssignTargetId ? properties.find(x => x.id === activeAssignTargetId) : null;
+      const targetCode = String(preselectCode !== null ? preselectCode : ((p && p.assigned_agent_code) || '')).trim().toUpperCase();
+      const targetName = String(preselectName || ((p && p.assigned_agent_name) || '')).replace(/[|]/g, '').trim();
+      const q = String((document.getElementById('assignAgentSearchInput')?.value) || '').trim().toLowerCase();
+      const roster = Array.isArray(cachedAssignRoster) ? cachedAssignRoster : [];
+
+      const opts = ['<option value="">คุณบัวดูแลเอง (ค่าเริ่มต้น • SA001)</option>'];
+      let matchedTarget = !targetCode;
+      roster.forEach(item => {
+        const isCurrent = (targetCode && item.code === targetCode);
+        if (q && !isCurrent && !item.searchHay.includes(q)) return;
+        if (isCurrent) matchedTarget = true;
+        const val = `${item.code}|${item.savedName}`;
+        opts.push(`<option value="${escapeHtml(val)}"${isCurrent ? ' selected' : ''}>${escapeHtml(item.label)}</option>`);
+      });
+      if (!matchedTarget && targetCode) {
+        const fallbackVal = `${targetCode}|${targetName || targetCode}`;
+        opts.push(`<option value="${escapeHtml(fallbackVal)}" selected>${escapeHtml(targetName || targetCode)} (${escapeHtml(targetCode)})</option>`);
+      }
+      sel.innerHTML = opts.join('');
+    }
+
+    async function openAssignModal(id) {
       if (simRole !== 'bua' || actualRole !== 'founder') return alert('สิทธิ์แจกผู้ดูแลสงวนไว้เฉพาะผู้บริหารเท่านั้น');
       activeAssignTargetId = id;
       const p = properties.find(x => x.id === id);
       if (!p) return;
       document.getElementById('assignModalTitle').textContent = `${p.id} • ${p.title}`;
-      document.getElementById('assignAgentSelect').value = p.assigned_agent_code ? `${p.assigned_agent_code}|${p.assigned_agent_name}` : '';
+      const searchInp = document.getElementById('assignAgentSearchInput');
+      if (searchInp) searchInp.value = '';
+      const hintEl = document.getElementById('assignAgentLoadHint');
       document.getElementById('assignModal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
+      if (!Array.isArray(cachedAssignRoster) && hintEl) {
+        hintEl.textContent = 'กำลังดึงรายชื่อสมาชิกและตัวแทนจริงจากระบบ Lobby...';
+      }
+      const list = await ensureAssignRosterLoaded();
+      renderAssignAgentOptions(p.assigned_agent_code || '', p.assigned_agent_name || '');
+      if (hintEl) {
+        hintEl.textContent = list.length > 0
+          ? `ดึงรายชื่อทีมงานและตัวแทนจริงที่อนุมัติแล้วในระบบ (${list.length} ท่าน)`
+          : 'ไม่พบรายชื่อตัวแทนเพิ่มเติมในระบบ (ใช้ค่าเริ่มต้น คุณบัว SA001)';
+      }
     }
     function closeAssignModal() { document.getElementById('assignModal').classList.add('hidden'); }
     async function confirmAssignAgent() {
