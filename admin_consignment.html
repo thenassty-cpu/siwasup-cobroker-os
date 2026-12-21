@@ -1794,7 +1794,7 @@
       subEl.textContent = isEdit ? `${p.id} • ออฟฟิศโพสต์ขายได้ ${Number(p.office_post_commission || 1)}%` : '';
       subEl.classList.toggle('hidden', !isEdit);
       document.getElementById('pfContractRow').classList.remove('hidden');
-      document.getElementById('pfListingSourceWrap').classList.toggle('hidden', actualRole === 'agent' || simRole === 'agent');
+      document.getElementById('pfListingSourceWrap').classList.add('hidden');
       document.getElementById('pfCaretakerWrap').classList.toggle('hidden', !isEdit || actualRole === 'agent');
       document.getElementById('pfSaveBtnText').textContent = isEdit ? 'บันทึกการแก้ไข' : 'บันทึกเข้า Sandbox';
 
@@ -2110,7 +2110,7 @@
         affWrap.classList.remove('hidden');
       }
       const lsWrap = document.getElementById('pfListingSourceWrap');
-      if (lsWrap) lsWrap.classList.toggle('hidden', isAgentOnly);
+      if (lsWrap) lsWrap.classList.add('hidden');
     }
 
     function populateMyContractVault() {
