@@ -9719,6 +9719,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             if text.strip().lower() in ("/groupid", "/gid", "groupid"):
                                 reply_line(reply_token, f"🆔 Group ID: {group_id or user_id}")
                                 return
+                            if group_id:
+                                return
                             matched_member = None
                             try:
                                 matched_member = auto_heal_member_line_profile(uid, prof, text if mtype == 'text' else "")
