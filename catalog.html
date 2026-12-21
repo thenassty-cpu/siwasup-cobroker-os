@@ -2246,7 +2246,8 @@
       } else {
         // โหมดทีมงาน/เอเจนต์/แอดมิน: กู้คืนปุ่มเครื่องมือเอเจนต์ และแสดงเบอร์สำนักงาน
         if (npaKeyBtn) npaKeyBtn.classList.remove('hidden');
-        if (leaderboardBtn) leaderboardBtn.classList.remove('hidden');
+        // Hidden until live Keybox/Tracking leaderboard is ready
+        if (leaderboardBtn) leaderboardBtn.classList.add('hidden');
         if (profileBtn) profileBtn.classList.remove('hidden');
         const trackingHeaderBtn = document.getElementById('btn-header-client-tracking');
         if (trackingHeaderBtn) {
@@ -2444,13 +2445,8 @@
           }
         }
         if (leaderboardBtn) {
-          if (showMockDirectory) {
-            leaderboardBtn.classList.remove('hidden');
-            leaderboardBtn.classList.add('flex');
-          } else {
-            leaderboardBtn.classList.add('hidden');
-            leaderboardBtn.classList.remove('flex');
-          }
+          leaderboardBtn.classList.add('hidden');
+          leaderboardBtn.classList.remove('flex');
         }
       }
 
