@@ -330,7 +330,7 @@
           + เพิ่มคลิป (Poppy / Admin)
         </button>
       </div>
-      <div id="video-clips-strip" class="flex overflow-x-auto gap-3 pb-2"></div>
+      <div id="video-clips-strip" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
@@ -374,12 +374,12 @@
             ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${esc(c.title)}" class="w-full h-full object-cover" />`
             : `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-neutral-900 to-[#990000] flex flex-col items-center justify-center text-white p-3 text-center"><span class="text-2xl mb-1">${isTk ? '🎵' : '▶️'}</span><span class="text-[10px] font-bold text-[#E5C985] uppercase">${isTk ? 'TikTok Clip' : 'Video Clip'}</span></div>`;
           return `
-            <a href="${esc(c.url)}" target="_blank" rel="noopener" class="shrink-0 w-44 sm:w-52 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-md transition group">
-              <div class="relative h-28 sm:h-32 bg-slate-900 overflow-hidden">
+            <a href="${esc(c.url)}" target="_blank" rel="noopener" class="w-full rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-lg transition group flex flex-col">
+              <div class="relative aspect-video bg-slate-900 overflow-hidden">
                 ${thumb}
-                <span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-black/70 text-white text-xs flex items-center justify-center">▶</span>
+                <span class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-black/75 text-white text-sm flex items-center justify-center shadow">▶</span>
               </div>
-              <div class="p-2.5 text-xs font-bold text-slate-900 line-clamp-2 group-hover:text-[#990000]">${esc(c.title)}</div>
+              <div class="p-3.5 text-sm font-bold text-slate-900 line-clamp-2 group-hover:text-[#990000]">${esc(c.title)}</div>
             </a>`;
         }).join('');
       };
