@@ -1938,7 +1938,7 @@
             <div id="my-profile-missions-box" class="pt-2 border-t border-amber-200/60 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-extrabold text-slate-900">🎯 ภารกิจย่อยโปรไฟล์ (ดึงใช้ทำสัญญาทันที)</span>
-                <span id="profile-mission-progress" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">0/4 ภารกิจ</span>
+                <span id="profile-mission-progress" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">0/3 ภารกิจ</span>
               </div>
               <div class="space-y-1.5 text-[11px] bg-white/80 rounded-xl p-2.5 border border-amber-200/60">
                 <div id="mission-item-1" class="flex items-center justify-between gap-2 text-slate-700"><span>⬜ 1. ยืนยันชื่อ-นามสกุลบนนามบัตร</span></div>
@@ -1952,11 +1952,11 @@
                   <input type="file" id="my-profile-idcard-file" accept="image/*" onchange="handleProfilePdpaIdCardUpload(this)" class="w-full text-[10px] text-slate-600" />
                   <img id="my-profile-idcard-preview" class="hidden max-h-24 rounded-lg border border-slate-200 object-contain" alt="บัตรประชาชน PDPA" />
                 </div>
-                <div id="mission-item-4" class="flex items-center justify-between gap-2 text-slate-700">
-                  <span>⬜ 4. เตรียมคลังสัญญาของฉัน</span>
-                  <a href="admin_consignment.html" target="_blank" rel="noopener" class="text-[10px] font-bold text-[#990000] underline shrink-0">เปิดคลังสัญญา ↗</a>
-                </div>
               </div>
+              <a href="admin_consignment.html" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between transition">
+                <span>📂 เปิดคลังสัญญาของฉัน (Consignment Sandbox)</span>
+                <span class="text-[#990000]">↗</span>
+              </a>
             </div>
             <div class="pt-1.5">
               <button type="button" onclick="openMyCatalogQrCardModal()" class="w-full bg-white hover:bg-amber-50/90 text-neutral-900 border border-amber-400/70 font-bold text-xs py-2 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-95" title="สร้างรูปการ์ด QR Code สำหรับวางในคอมเมนต์ Facebook แทนการแปะลิงก์">
@@ -1981,8 +1981,8 @@
             </div>
           </div>
 
-          <!-- 4 Archetype Stage Visual Selector (Bear -> Wolf -> Lion -> Eagle) -->
-          <div class="bg-slate-950/95 p-3 rounded-2xl border border-amber-500/30 text-white space-y-2 shadow-sm">
+          <!-- 4 Archetype Stage Visual Selector (Hidden until Keybox/Leaderboard launch) -->
+          <div class="hidden bg-slate-950/95 p-3 rounded-2xl border border-amber-500/30 text-white space-y-2 shadow-sm">
             <div class="flex items-center justify-between text-xs font-bold text-amber-300">
               <span class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -2028,55 +2028,35 @@
             <div id="profile-animal-desc" class="text-[11px] text-slate-200 font-normal leading-relaxed"></div>
           </div>
 
-          <!-- Dual-Track Milestone Checkpoints (Activity 0->50->100 & Performance 0->150->300) -->
-          <div class="bg-slate-950/85 rounded-xl p-3 border border-slate-800 space-y-2.5">
-            <div class="text-[10.5px] font-bold text-amber-300 flex items-center justify-between">
-              <span>🎯 หลอดเช็กพอยท์อัปเกรดสายตัวละคร (Dual-Track Evolution)</span>
-              <span class="text-[9px] text-slate-400 font-normal">ขยับทุกครั้งที่ทำภารกิจ</span>
+          <!-- Dual-Track Milestone Checkpoints (Minimal Modern Pro Light Card) -->
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-2.5">
+            <div class="text-xs font-extrabold text-slate-900 flex items-center justify-between">
+              <span>📊 คะแนน &amp; เกจพลังตัวแทน</span>
+              <span class="text-[10px] text-slate-500 font-normal">อัปเดตตามกิจกรรมจริง</span>
             </div>
 
             <!-- Track 1: Activity Evolution Bar -->
             <div class="space-y-1">
-              <div class="flex justify-between items-center text-[10px]">
-                <span class="font-bold text-emerald-400 flex items-center gap-1">
-                  <span>🎪 หลอดความขยัน (Activity)</span>
-                </span>
-                <span id="profile-act-checkpoint-label" class="font-mono font-bold text-emerald-300">0 / 100 แต้ม</span>
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="font-bold text-slate-700">ความขยัน (Activity)</span>
+                <span id="profile-act-checkpoint-label" class="font-mono font-bold text-[#8C6D2E]">0 / 100 แต้ม</span>
               </div>
-              <div class="relative w-full bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
-                <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-400/70 z-10" title="เช็กพอยท์ 50 แต้ม: หมีตื่นตัว"></div>
-                <div id="profile-act-evo-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+              <div class="relative w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+                <div id="profile-act-evo-bar" class="bg-[#C2A460] h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
               </div>
-              <div class="flex justify-between text-[8.5px] text-slate-400 font-medium px-0.5">
-                <span>0 เริ่มต้น</span>
-                <span id="chk-act-50" class="text-emerald-300 font-bold">📍50 หมีตื่นตัว</span>
-                <span id="chk-act-100" class="text-slate-500">🐺100 หมาป่าพิทักษ์</span>
-              </div>
-              <div id="profile-act-quest-Breakdown" class="text-[9.5px] text-emerald-200/90 bg-emerald-950/50 border border-emerald-800/50 rounded-lg px-2 py-1">
-                🔥 <strong>ผ่านครึ่งทางแล้ว!</strong> ขาดอีก <strong>25 แต้ม</strong> เพื่อปลดล็อกร่างหมาป่าพิทักษ์ ➔ ติดป้ายอีก 2 จุด (+15) หรือแชร์ทรัพย์ (+5)
-              </div>
+              <div id="profile-act-quest-Breakdown" class="hidden"></div>
             </div>
 
             <!-- Track 2: Performance Evolution Bar -->
-            <div class="space-y-1 pt-1.5 border-t border-slate-800/90">
-              <div class="flex justify-between items-center text-[10px]">
-                <span class="font-bold text-amber-400 flex items-center gap-1">
-                  <span>💰 หลอดผลงานปิดดีล (Performance)</span>
-                </span>
-                <span id="profile-perf-checkpoint-label" class="font-mono font-bold text-amber-300">0 / 300 แต้ม</span>
+            <div class="space-y-1 pt-1.5 border-t border-slate-100">
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="font-bold text-slate-700">ผลงานปิดดีล (Performance)</span>
+                <span id="profile-perf-checkpoint-label" class="font-mono font-bold text-[#990000]">0 / 300 แต้ม</span>
               </div>
-              <div class="relative w-full bg-slate-800 rounded-full h-2.5 overflow-hidden border border-slate-700">
-                <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-400/70 z-10" title="เช็กพอยท์ 150 แต้ม: นักเจรจาเปิดดีล"></div>
-                <div id="profile-perf-evo-bar" class="bg-gradient-to-r from-amber-500 via-yellow-400 to-orange-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+              <div class="relative w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+                <div id="profile-perf-evo-bar" class="bg-[#990000] h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
               </div>
-              <div class="flex justify-between text-[8.5px] text-slate-400 font-medium px-0.5">
-                <span>0 เริ่มต้น</span>
-                <span id="chk-perf-150" class="text-amber-300 font-bold">📍150 เปิดดีล/กู้ผ่าน</span>
-                <span id="chk-perf-300" class="text-slate-500">🦁/🦅300 สิงห์ & อินทรี</span>
-              </div>
-              <div id="profile-perf-quest-Breakdown" class="text-[9.5px] text-amber-200/90 bg-amber-950/50 border border-amber-800/50 rounded-lg px-2 py-1">
-                🔥 <strong>ใกล้ปลดล็อกร่างพญาอินทรี!</strong> ขาดอีกเพียง <strong>90 แต้ม</strong> ➔ ปิดใบจอง 1 เคส (+100) หรือพาชมบ้าน 2 นัด (+50)
-              </div>
+              <div id="profile-perf-quest-Breakdown" class="hidden"></div>
             </div>
 
             <!-- 🛡️ Automated Real-Action Scoring Notice -->
