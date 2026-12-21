@@ -8106,6 +8106,12 @@
     function triggerClientCall() {
       const storedRef = (typeof getStoredAgentRef === 'function') ? getStoredAgentRef() : 'SW000';
       const profile = (typeof getAgentProfile === 'function') ? getAgentProfile(storedRef) : null;
+      if (typeof window.sendSiwasupClientBeacon === 'function') {
+        window.sendSiwasupClientBeacon('call_click', {
+          agent_ref: storedRef,
+          agent_name: profile ? profile.name : storedRef
+        });
+      }
       if (typeof openCallModal === 'function') {
         openCallModal(profile ? profile.agentId : storedRef, 'ติดต่อ ' + (profile ? profile.name : storedRef));
       } else {
@@ -8131,10 +8137,16 @@
       const agentLineId = (profile && profile.lineId) ? String(profile.lineId).trim() : '';
       const isOfficeRef = ['SW000', 'SW001', 'SA000', 'SA001'].includes(String(ref || '').toUpperCase());
       if (agentLineId && !isOfficeRef) {
+        if (/^https?:\/\//i.test(agentLineId)) {
+          return agentLineId;
+        }
         if (agentLineId.startsWith('@')) {
           return `https://line.me/R/oaMessage/${encodeURIComponent(agentLineId)}/?${encodeURIComponent(msg)}`;
         }
-        return `https://line.me/ti/p/~${encodeURIComponent(agentLineId)}`;
+        const cleanedId = agentLineId.replace(/^~+/, '').trim();
+        if (cleanedId && !/[\s\/]/.test(cleanedId)) {
+          return `https://line.me/ti/p/~${encodeURIComponent(cleanedId)}`;
+        }
       }
       return `https://line.me/R/oaMessage/@siwasup/?${encodeURIComponent(msg)}`;
     }
@@ -8165,6 +8177,14 @@
         msg = `${prefix}${cleanTitle} (รหัส ${maskedId}) [Ref: ${ref} | ${src}]`;
       }
       const lineUrl = buildAgentAwareLineUrl(msg, ref);
+      if (typeof window.sendSiwasupClientBeacon === 'function') {
+        window.sendSiwasupClientBeacon('line_click', {
+          property_id: id === 'general' ? '' : String(id || ''),
+          property_title: cleanTitle,
+          target_url: lineUrl,
+          is_reserve: Boolean(isReserve)
+        });
+      }
       openLineUrlSafe(lineUrl);
     }
 
