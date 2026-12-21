@@ -1927,6 +1927,12 @@
           properties = properties.filter(x => x.id !== tempId);
           return;
         }
+        renderCards();
+        closePropertyFormModal();
+        if (typeof openSandboxDetailTabs === 'function') {
+          openSandboxDetailTabs(newProp.id);
+        }
+        return;
       }
       renderCards();
       closePropertyFormModal();
