@@ -470,9 +470,14 @@
             <input id="pfOwnerPhone" type="tel" placeholder="08X-XXX-XXXX" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
         </div>
-        <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5D5B5] space-y-2">
+        <details id="pfDeedSectionDetails" class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#E5D5B5]">
+          <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 select-none font-bold text-[#6E5A44] text-xs">
+            <span>📍 ข้อมูลโฉนด &amp; ที่อยู่แยกส่วน (คลิกเปิดตอนกรอกโฉนด)</span>
+            <span class="text-[10px] font-semibold text-[#8A6D2F]">+ เปิด/ซ่อน</span>
+          </summary>
+          <div class="mt-2.5 pt-2.5 border-t border-[#E5D5B5]/70 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-bold text-[#6E5A44]">📍 ที่อยู่แยกส่วน &amp; ข้อมูลโฉนด (กรอกทีหลังได้ใน Sandbox)</div>
+            <div class="text-[11px] font-semibold text-[#6E5A44]">อัปโหลดรูปโฉนดเพื่อซูมดูเลขระวางได้ทันที</div>
             <label class="px-2.5 py-1 rounded-lg bg-[#990000] text-white text-[11px] font-bold cursor-pointer hover:bg-[#7D0000] transition">
               <span>📸 เลือกรูปโฉนด (แถบซูมโฟกัส)</span>
               <input id="pfDeedZoomFileInput" type="file" accept="image/*" onchange="loadDeedZoomImage(this)" class="hidden" />
@@ -525,7 +530,8 @@
             </div>
             <p class="text-[10px] text-[#8A6D2F] mt-1">💡 ระบบดึงข้อมูลตำบล/อำเภอ/หมู่บ้านมาเติมให้ก่อนโดยไม่บล็อก สามารถตรวจและแก้ไขเองได้ตามจริงหน้างาน</p>
           </div>
-        </div>
+          </div>
+        </details>
         <div id="pfAffiliationWrap" class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
           <div>
             <label class="font-bold block mb-1 text-purple-950">สังกัดผู้ส่งทรัพย์ / กติกา Co-Broker *</label>
