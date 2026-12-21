@@ -7406,12 +7406,24 @@
             const d = (res && (res.data || res)) || {};
             const rawId = d.id_card_no || d.id_card || d.id_number || '';
             const digits = String(rawId).replace(/\D/g, '').slice(0, 13);
+            const ocrRawName = (d.first_name_th && d.last_name_th) ? `${d.first_name_th} ${d.last_name_th}` : (d.full_name_th || '');
+            const ocrCleanName = String(ocrRawName).replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/g, '').replace(/\s+/g, ' ').trim();
+            const cardNameInput = document.getElementById('my-profile-card-name-input');
+            const curCardName = String((cardNameInput && cardNameInput.value) || localStorage.getItem(`siwasup_custom_card_name_${code}`) || (window._siwasupVerifiedMember && window._siwasupVerifiedMember.name) || '').replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/g, '').replace(/\s+/g, ' ').trim();
+            if (ocrCleanName && (!cardNameInput || !cardNameInput.value.trim()) && !localStorage.getItem(`siwasup_custom_card_name_${code}`)) {
+              if (cardNameInput) cardNameInput.value = ocrCleanName;
+              try { localStorage.setItem(`siwasup_custom_card_name_${code}`, ocrCleanName); } catch (e) {}
+            }
             if (digits.length === 13) {
               const idInput = document.getElementById('my-profile-idcard-input');
               if (idInput) idInput.value = digits;
               try { localStorage.setItem(`siwasup_profile_idcard_no_${code}`, digits); } catch (e) {}
               refreshMyProfileMissions(code);
-              if (typeof showToast === 'function') showToast('✅ อ่านและบันทึกเลขบัตรประชาชน 13 หลักอัตโนมัติแล้ว!');
+              if (ocrCleanName && curCardName && ocrCleanName !== curCardName) {
+                if (typeof showToast === 'function') showToast(`⚠️ ชื่อบนบัตร (${ocrCleanName}) ไม่ตรงกับชื่อบนนามบัตร (${curCardName}) กรุณาตรวจสอบครับ`);
+              } else if (typeof showToast === 'function') {
+                showToast(ocrCleanName ? '✅ อ่านเลขบัตร 13 หลัก + ชื่อจริงตรงกับบัตรประชาชนแล้ว!' : '✅ อ่านและบันทึกเลขบัตรประชาชน 13 หลักอัตโนมัติแล้ว!');
+              }
             } else if (typeof showToast === 'function') {
               showToast('🛡️ บันทึกรูปบัตร PDPA แล้ว (กรุณากรอกเลข 13 หลักเพิ่มเติม)');
             }
