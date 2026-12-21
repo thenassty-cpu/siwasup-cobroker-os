@@ -610,7 +610,7 @@
                       <span id="scb-loc-label" class="truncate">ทุกจังหวัด / ทุกเขต</span>
                       <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-neutral-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </button>
-                    <div id="scb-loc-popover" class="hidden fixed bg-white border border-slate-200 rounded-2xl shadow-2xl z-[9999] overflow-hidden">
+                    <div id="scb-loc-popover" onclick="event.stopPropagation()" class="hidden fixed bg-white border border-slate-200 rounded-2xl shadow-2xl z-[9999] overflow-hidden">
                       <div class="p-2.5 border-b border-slate-100 bg-slate-50/80 flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                         <input type="text" id="scb-loc-search" oninput="onScbLocSearch(this.value)" placeholder="พิมพ์ชื่อจังหวัด หรือ เขต/อำเภอ..." class="w-full bg-transparent text-xs text-slate-800 focus:outline-none placeholder:text-slate-400">
