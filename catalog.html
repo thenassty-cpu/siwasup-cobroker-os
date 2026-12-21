@@ -3356,7 +3356,7 @@
       document.getElementById('detail-category-badge').textContent = p.category || 'อสังหาฯ';
       document.getElementById('detail-bank-badge').innerHTML = isWhiteLabelMode() ? '' : getBankBadge(p.bank_source);
       document.getElementById('detail-title').textContent = modalHeadingTitle;
-      document.getElementById('detail-location').textContent = p.location || 'กรุงเทพฯ และปริมณฑล';
+      document.getElementById('detail-location').textContent = formatPropertyLocation(p);
       document.getElementById('detail-desc').textContent = compactDesc;
 
       // Render multi-image slider + thumbnail strip & full property specs
@@ -4616,7 +4616,7 @@
                 <!-- Location with Pin -->
                 <div class="flex items-center gap-1.5 text-xs text-slate-500 pt-0.5 truncate">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                  <span class="hover:underline hover:text-rose-600 transition" onclick="event.stopPropagation(); openPropertyMapDirect('${p.id}')" title="คลิกเปิดแผนที่/นำทาง">${p.location || 'กรุงเทพฯ และปริมณฑล'}</span>
+                  <span class="hover:underline hover:text-rose-600 transition" onclick="event.stopPropagation(); openPropertyMapDirect('${p.id}')" title="คลิกเปิดแผนที่/นำทาง">${formatPropertyLocation(p)}</span>
                 </div>
 
                 <!-- Specs (Area, Usable/Floors, Bed & Bath) -->
@@ -6777,6 +6777,50 @@
       }
     }
 
+    function formatPropertyLocation(p) {
+      if (!p) return 'กรุงเทพฯ และปริมณฑล';
+      const loc = (p.location || '').trim();
+      const dist = (p.district_th || p.district || '').replace(/^(เขต|อำเภอ|อ\.)\s*/g, '').trim();
+      const prov = (p.province_th || p.province || '').trim();
+      const isGenericProv = !loc || loc === prov || loc === 'กรุงเทพมหานคร' || loc === 'กรุงเทพฯ';
+      if (isGenericProv && dist) {
+        return prov ? `${dist} • ${prov}` : dist;
+      }
+      if (loc && !loc.includes('•') && prov && !loc.includes(prov) && !(prov === 'กรุงเทพมหานคร' && (loc.includes('กทม') || loc.includes('กรุงเทพ')))) {
+        return `${loc} • ${prov}`;
+      }
+      return loc || [dist, prov].filter(Boolean).join(' • ') || 'กรุงเทพฯ และปริมณฑล';
+    }
+
+    async function savePngBlobCrossPlatform(blob, filename, shareTitle) {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const isTouchApple = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isMobileOrTablet = isTouchApple || /android|line\//.test(ua);
+      if (isMobileOrTablet && navigator.canShare) {
+        try {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: shareTitle || filename });
+            return 'shared';
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return 'cancelled';
+        }
+      }
+      if (ua.includes('line/') && !navigator.canShare) {
+        return 'manual_longpress';
+      }
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      return 'downloaded';
+    }
+
     async function downloadQrImage() {
       if (!currentShareProp) return;
       const refInput = document.getElementById('agent-ref-input');
@@ -6785,26 +6829,33 @@
       const safePropId = encodeURIComponent(maskClientPropCode(currentShareProp.id));
       const tParam = (typeof ensureActiveShareTrackParam === 'function') ? await ensureActiveShareTrackParam() : '';
       const qrUrl = `${getBaseUrl()}?view=client&prop=${safePropId}&ref=${ref}&src=qr_sign${tParam}`;
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrUrl)}`;
-      
+      const filename = `QR_${maskClientPropCode(currentShareProp.id)}_${rawRef || 'SW000'}.png`;
+
       showToast('⏳ กำลังเตรียมไฟล์รูป QR Code...');
-      fetch(qrSrc)
-        .then(res => res.blob())
-        .then(blob => {
-          const blobUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = blobUrl;
-          a.download = `QR_${maskClientPropCode(currentShareProp.id)}_${rawRef}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(blobUrl);
+      try {
+        let blob = null;
+        if (window.QRCode && typeof window.QRCode.toDataURL === 'function') {
+          const dataUrl = await window.QRCode.toDataURL(qrUrl, { width: 500, margin: 2 });
+          const res = await fetch(dataUrl);
+          blob = await res.blob();
+        } else {
+          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrUrl)}`;
+          const res = await fetch(qrSrc);
+          blob = await res.blob();
+        }
+        const status = await savePngBlobCrossPlatform(blob, filename, 'QR Code ทรัพย์ Siwasup');
+        if (status === 'shared') {
+          showToast('📤 เลือก "บันทึกรูปภาพ" ในเมนูเพื่อเก็บลงเครื่องได้เลย');
+        } else if (status === 'downloaded') {
           showToast('📥 ดาวน์โหลดภาพ QR Code เรียบร้อยแล้ว');
-        })
-        .catch(() => {
-          window.open(qrSrc, '_blank');
-          showToast('เปิดรูป QR ในแท็บใหม่แล้ว สามารถกดบันทึกรูปได้เลย');
-        });
+        } else if (status === 'manual_longpress') {
+          showToast('💡 กดค้างที่รูป QR Code เพื่อบันทึกลงเครื่องได้เลยครับ');
+        }
+      } catch (e) {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrUrl)}`;
+        window.open(qrSrc, '_blank');
+        showToast('เปิดรูป QR ในแท็บใหม่แล้ว สามารถกดบันทึกรูปได้เลย');
+      }
     }
 
     // ==============================================================================
@@ -7041,21 +7092,30 @@
       ctx.fillStyle = '#1E293B';
       ctx.font = '700 25px "Prompt", "Kanit", sans-serif';
       ctx.fillText(`สอบถามโดยตรง • LINE: ${agentLine}  |  @siwasup`, W / 2, footY + 88, W - 200);
+
+      const previewImg = document.getElementById('catalog-qr-card-preview');
+      if (previewImg) {
+        try {
+          previewImg.src = canvas.toDataURL('image/png');
+        } catch (e) {}
+      }
     }
 
-    function downloadMyCatalogQrCard() {
+    async function downloadMyCatalogQrCard() {
       const canvas = document.getElementById('catalog-qr-card-canvas');
       if (!canvas) return;
       const code = resolveMyProfileShareCode() || 'SW001';
       try {
-        const dataUrl = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = `Siwasup_QR_Comment_${code}.png`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        if (typeof showToast === 'function') showToast(`📥 บันทึกการ์ด QR (${code}) เรียบร้อย! นำไปแนบคอมเมนต์ Facebook ได้เลย`);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('no_blob');
+        const status = await savePngBlobCrossPlatform(blob, `Siwasup_QR_Comment_${code}.png`, `การ์ด QR (${code})`);
+        if (status === 'shared') {
+          if (typeof showToast === 'function') showToast(`📤 เลือก "บันทึกรูปภาพ" เพื่อเก็บการ์ด QR (${code}) ลงเครื่องได้เลย`);
+        } else if (status === 'downloaded') {
+          if (typeof showToast === 'function') showToast(`📥 บันทึกการ์ด QR (${code}) เรียบร้อย! นำไปแนบคอมเมนต์ Facebook ได้เลย`);
+        } else if (status === 'manual_longpress') {
+          if (typeof showToast === 'function') showToast('💡 กดค้างที่รูปการ์ด QR ด้านบนแล้วเลือก "บันทึกรูปภาพ" ได้เลยครับ');
+        }
       } catch (e) {
         if (typeof showToast === 'function') showToast('⚠️ ไม่สามารถบันทึกรูปได้ กรุณากดค้างที่รูปเพื่อบันทึก');
       }
@@ -9675,9 +9735,68 @@
       if (typeof updateProfileButtons === 'function' && typeof getActiveAgentRef === 'function') {
         updateProfileButtons(getActiveAgentRef());
       }
+      if (typeof maybeShowAgentIntroModal === 'function') {
+        maybeShowAgentIntroModal();
+      }
       if (window.lucide) {
         lucide.createIcons();
       }
+    }
+
+    function closeAgentIntroModal() {
+      const modal = document.getElementById('modal-agent-intro');
+      if (modal) modal.classList.add('hidden');
+      const ref = (typeof getActiveAgentRef === 'function') ? getActiveAgentRef() : '';
+      if (ref) {
+        try { sessionStorage.setItem('siwasup_agent_intro_seen_' + ref, '1'); } catch (e) {}
+      }
+    }
+
+    function maybeShowAgentIntroModal() {
+      if (typeof currentMode === 'undefined' || currentMode !== 'client') return;
+      if (window._siwasupVerifiedMember) return;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('prop') || params.get('property')) return;
+      const ref = (typeof getActiveAgentRef === 'function') ? getActiveAgentRef() : '';
+      if (!ref || ref === 'SW000') return;
+      try {
+        if (sessionStorage.getItem('siwasup_agent_intro_seen_' + ref) === '1') return;
+      } catch (e) {}
+
+      const agent = (typeof getAgentInfo === 'function') ? getAgentInfo(ref) : (window.AGENTS_DB && window.AGENTS_DB[ref]) || null;
+      if (!agent) return;
+
+      const modal = document.getElementById('modal-agent-intro');
+      if (!modal) return;
+      const avatarEl = document.getElementById('intro-agent-avatar');
+      const nameEl = document.getElementById('intro-agent-name');
+      const codeEl = document.getElementById('intro-agent-code');
+      const lineBtn = document.getElementById('intro-agent-line-btn');
+      const callBtn = document.getElementById('intro-agent-call-btn');
+
+      if (avatarEl) avatarEl.src = agent.avatar || agent.photo || 'assets/icons/icon-192.png';
+      if (nameEl) nameEl.textContent = agent.name || agent.nickname || ref;
+      if (codeEl) codeEl.textContent = ref;
+      if (lineBtn) {
+        const lineUrl = (typeof buildAgentAwareLineUrl === 'function') ? buildAgentAwareLineUrl(agent, '') : 'https://line.me/R/ti/p/@siwasup';
+        lineBtn.href = lineUrl;
+        lineBtn.onclick = () => {
+          if (typeof sendClientBeacon === 'function') sendClientBeacon('line_click', { ref, source: 'agent_intro_popup' });
+        };
+      }
+      if (callBtn) {
+        if (agent.phone) {
+          callBtn.href = `tel:${agent.phone.replace(/[^0-9+]/g, '')}`;
+          callBtn.classList.remove('hidden');
+          callBtn.onclick = () => {
+            if (typeof sendClientBeacon === 'function') sendClientBeacon('call_click', { ref, source: 'agent_intro_popup' });
+          };
+        } else {
+          callBtn.classList.add('hidden');
+        }
+      }
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
     }
 
     // Execute immediately and on DOM/Window ready

@@ -2612,7 +2612,8 @@
           </div>
 
           <div class="bg-white p-2.5 rounded-2xl border border-neutral-200 shadow-inner flex flex-col items-center">
-            <canvas id="catalog-qr-card-canvas" width="1080" height="1080" class="w-full max-w-[320px] aspect-square rounded-xl shadow-md bg-[#0B0F19]"></canvas>
+            <canvas id="catalog-qr-card-canvas" width="1080" height="1080" class="hidden"></canvas>
+            <img id="catalog-qr-card-preview" alt="การ์ด QR ส่วนตัว" class="w-full max-w-[320px] aspect-square rounded-xl shadow-md bg-[#0B0F19] object-contain" />
             <p id="qr-card-target-caption" class="text-[10px] text-neutral-500 font-mono mt-2 truncate max-w-full"></p>
           </div>
 
@@ -2629,6 +2630,50 @@
           <p class="text-[10px] text-neutral-500 text-center leading-relaxed">
             📱 กด <strong>บันทึกรูป (PNG)</strong> แล้วแนบรูปในช่องคอมเมนต์ Facebook ได้เลย<span class="hidden sm:inline"><br>💻 บนคอมพ์: กด <strong>Copy รูป</strong> แล้วกด <kbd class="px-1 py-0.5 bg-neutral-200 rounded text-[9px] font-mono">Ctrl+V</kbd> ในช่องคอมเมนต์ได้ทันที</span>
           </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENT INTRO POPUP (Shared Client Link Welcome Modal) -->
+    <div id="modal-agent-intro" onclick="if(event.target === this) closeAgentIntroModal()" class="hidden fixed inset-0 z-[10065] bg-neutral-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" style="word-break: keep-all;">
+      <div class="bg-white rounded-3xl w-full max-w-sm shadow-2xl border border-slate-200 overflow-hidden my-auto">
+        <div class="bg-[#990000] px-5 py-4 border-b-2 border-[#C2A460] flex items-center justify-between">
+          <div class="flex items-center gap-2 text-white">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#C2A460] shrink-0"></i>
+            <span class="text-xs font-extrabold tracking-wide uppercase">Siwasup Asset</span>
+          </div>
+          <button type="button" onclick="closeAgentIntroModal()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer" aria-label="ปิด">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="p-5 text-center space-y-3.5">
+          <div class="relative inline-block">
+            <img id="intro-agent-avatar" src="assets/icons/icon-192.png" alt="ที่ปรึกษาอสังหาริมทรัพย์" class="w-20 h-20 rounded-full object-cover border-2 border-[#C2A460] shadow-md mx-auto bg-slate-100" />
+          </div>
+          <div class="space-y-1">
+            <span id="intro-agent-code" class="inline-block px-2.5 py-0.5 rounded-full bg-[#FDFBF7] border border-[#C2A460]/60 text-[#8C6D2E] text-[11px] font-bold font-mono">SW001</span>
+            <h3 id="intro-agent-name" class="text-lg font-extrabold text-slate-900 leading-snug">ที่ปรึกษาอสังหาริมทรัพย์</h3>
+            <p class="text-xs font-semibold text-slate-500">ที่ปรึกษาอสังหาริมทรัพย์ ศิวาทรัพย์ แอสเซท</p>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
+            ยินดีต้อนรับครับ/ค่ะ สามารถเลือกชมทรัพย์คัดพิเศษกว่า 5,000+ รายการทั่วไทย และทักสอบถามหรือนัดชมบ้านได้โดยตรงเลยนะครับ/คะ
+          </p>
+          <div class="space-y-2 pt-1">
+            <button type="button" onclick="closeAgentIntroModal()" class="w-full py-2.5 px-4 rounded-xl bg-[#990000] hover:bg-[#7D0000] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+              <i data-lucide="home" class="w-4 h-4 text-[#C2A460]"></i>
+              <span>เริ่มชมทรัพย์เลย</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="intro-agent-line-btn" href="#" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>แอดไลน์ / ทักแชต</span>
+              </a>
+              <a id="intro-agent-call-btn" href="#" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-[#990000]"></i>
+                <span>โทรติดต่อ</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
