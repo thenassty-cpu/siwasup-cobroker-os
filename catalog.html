@@ -1138,7 +1138,7 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261222-0005"></script>
+  <script src="modals.js?v=20261222-0025"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261219-1820"></script>
   <script src="js/saved_cart.js?v=20261216-1838"></script>
@@ -3395,7 +3395,7 @@
       }
       if (promoBadgeEl) {
         if (pInfo.isPromo) {
-          promoBadgeEl.textContent = `ราคาพิเศษ${pInfo.discountPct > 0 ? ` -${pInfo.discountPct}%` : ''}`;
+          promoBadgeEl.textContent = `โปรดสอบถาม${pInfo.discountPct > 0 ? ` -${pInfo.discountPct}%` : ''}`;
           promoBadgeEl.classList.remove('hidden');
         } else {
           promoBadgeEl.classList.add('hidden');
@@ -4645,7 +4645,7 @@
               <div class="pt-2.5 border-t border-slate-100 space-y-1 mt-2">
                 <div class="flex items-start justify-between text-xs gap-2">
                   <span class="text-neutral-500 flex items-center gap-1.5 font-medium pt-0.5">
-                    ${pInfo.isPromo ? `<span class="px-1.5 py-0.5 rounded bg-[#990000] text-white text-[9.5px] font-extrabold leading-none">ราคาพิเศษ${pInfo.discountPct > 0 ? ` -${pInfo.discountPct}%` : ''}</span>` : `<span class="w-4 h-4 rounded-full border border-[#C2A460]/40 text-[#8A6A1F] font-bold text-[10px] inline-flex items-center justify-center leading-none select-none bg-[#F8F3E6] shrink-0">฿</span><span>${currentMode === 'owner' ? 'ราคาตั้งขาย' : 'ราคาก่อนต่อรอง'}</span>`}
+                    ${pInfo.isPromo ? `<span class="px-1.5 py-0.5 rounded bg-[#990000] text-white text-[9.5px] font-extrabold leading-none">โปรดสอบถาม${pInfo.discountPct > 0 ? ` -${pInfo.discountPct}%` : ''}</span>` : `<span class="w-4 h-4 rounded-full border border-[#C2A460]/40 text-[#8A6A1F] font-bold text-[10px] inline-flex items-center justify-center leading-none select-none bg-[#F8F3E6] shrink-0">฿</span><span>${currentMode === 'owner' ? 'ราคาตั้งขาย' : 'ราคาก่อนต่อรอง'}</span>`}
                   </span>
                   <div class="text-right">
                     <span class="text-base font-extrabold ${pInfo.isPromo ? 'text-[#990000]' : 'text-neutral-900'} tracking-tight whitespace-nowrap">฿ ${pInfo.effectiveText}</span>
@@ -9924,6 +9924,8 @@
 
       if (avatarEl) avatarEl.src = agent.avatar || agent.photo || 'assets/icons/icon-192.png';
       if (nameEl) nameEl.textContent = agent.name || agent.nickname || ref;
+      const greetEl = document.getElementById('intro-agent-greeting');
+      if (greetEl) greetEl.textContent = `สวัสดีค่ะ ${agent.nickname || agent.name || ref} จากศิวาทรัพย์ ยินดีให้บริการค่ะ`;
       if (codeEl) codeEl.textContent = ref;
       if (lineBtn) {
         const lineUrl = (typeof buildAgentAwareLineUrl === 'function') ? buildAgentAwareLineUrl(agent, '') : 'https://line.me/R/ti/p/@siwasup';

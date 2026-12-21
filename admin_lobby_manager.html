@@ -1062,7 +1062,7 @@
         .filter(Boolean)
         .map(m => parseInt(m[1], 10));
       const maxNum = nums.length ? Math.max(...nums) : 0;
-      return 'C' + String(maxNum + 1).padStart(3, '0');
+      return 'C' + String(maxNum + 1).padStart(4, '0');
     }
 
     function renderScreeningBadgeHtml(item) {

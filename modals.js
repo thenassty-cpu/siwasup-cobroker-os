@@ -2687,8 +2687,8 @@
             <h3 id="intro-agent-name" class="text-lg font-extrabold text-slate-900 leading-snug">ที่ปรึกษาอสังหาริมทรัพย์</h3>
             <p class="text-xs font-semibold text-slate-500">ที่ปรึกษาอสังหาริมทรัพย์ ศิวาทรัพย์ แอสเซท</p>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
-            ยินดีต้อนรับครับ/ค่ะ สามารถเลือกชมทรัพย์คัดพิเศษกว่า 5,000+ รายการทั่วไทย และทักสอบถามหรือนัดชมบ้านได้โดยตรงเลยนะครับ/คะ
+          <p id="intro-agent-greeting" class="text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-2xl p-3">
+            สวัสดีค่ะ ยินดีต้อนรับสู่ศิวาทรัพย์ ยินดีให้บริการค่ะ
           </p>
           <div class="space-y-2 pt-1">
             <button type="button" onclick="closeAgentIntroModal()" class="w-full py-2.5 px-4 rounded-xl bg-[#990000] hover:bg-[#7D0000] text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
