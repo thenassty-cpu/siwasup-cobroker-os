@@ -7512,7 +7512,8 @@
       const phoneEl = document.getElementById('profile-phone');
       const fzLblEl = document.getElementById('profile-farming-zone-label');
       if (fzLblEl) {
-        fzLblEl.textContent = (verified && verified.zone) || agent.zone || 'ทุกพื้นที่ / ทั่วประเทศ';
+        const rawZone = (verified && verified.zone) || agent.zone || 'ทุกพื้นที่ / ทั่วประเทศ';
+        fzLblEl.textContent = String(rawZone).split(',')[0].replace(/\s*\(หลัก\)\s*/g, '').trim() || 'ทุกพื้นที่ / ทั่วประเทศ';
       }
       const lineEl = document.getElementById('profile-line');
 
