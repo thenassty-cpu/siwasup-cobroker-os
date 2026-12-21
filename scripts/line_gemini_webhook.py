@@ -6928,6 +6928,18 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             if not is_real_agent_member(acting):
                 self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
                 return
+            perms = acting.get("permissions") or {}
+            is_admin = bool(
+                perms.get("systemAdmin")
+                or perms.get("standardAdmin")
+                or perms.get("executiveAuthority")
+                or perms.get("keyboxAdmin")
+                or str(acting.get("role") or "").lower() == "admin"
+            )
+            sales_scope = str(perms.get("salesScope") or "both").strip().lower()
+            if not is_admin and sales_scope == "npa_only":
+                self._send_json(403, {"error": "สิทธิ์ของคุณจำกัดเฉพาะทรัพย์ NPA เท่านั้น"})
+                return
             store = load_consignment_data()
             out = []
             for p in store.get("properties", []):

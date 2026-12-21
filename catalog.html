@@ -1224,8 +1224,61 @@
 
       updateConsignBadge();
       renderProperties();
+      loadLiveConsignmentCatalog();
       if (typeof checkAndOpenTargetProperty === 'function') {
         checkAndOpenTargetProperty();
+      }
+    }
+
+    async function loadLiveConsignmentCatalog() {
+      if (currentMode === 'client') return;
+      const sess = localStorage.getItem('siwasup_line_session') || '';
+      if (!sess) return;
+      if (window._siwasupVerifiedMember && !window._siwasupVerifiedIsAdmin) {
+        const scope = String((window._siwasupVerifiedMember.permissions || {}).salesScope || 'both').trim().toLowerCase();
+        if (scope === 'npa_only') return;
+      }
+      try {
+        const res = await fetch('https://siwasup-cobroker-os.onrender.com/api/consignment/catalog', {
+          headers: { 'Authorization': 'Bearer ' + sess }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const liveProps = Array.isArray(data.properties) ? data.properties : [];
+        if (!liveProps.length) return;
+        const existingIds = new Set(allProperties.map(x => String(x.id || '').trim()));
+        const mapped = [];
+        for (const p of liveProps) {
+          const pid = String(p.id || '').trim();
+          if (!pid || existingIds.has(pid)) continue;
+          existingIds.add(pid);
+          const imgs = Array.isArray(p.images) ? p.images : [];
+          mapped.push({
+            id: pid,
+            code: pid,
+            title: p.title || 'ทรัพย์ฝากขายศิวาทรัพย์',
+            price: Number(p.price) || 0,
+            bank_source: 'Siwasup',
+            category: p.category || 'บ้านเดี่ยว',
+            province: p.province || p.zone || '',
+            province_th: p.province || p.zone || '',
+            district: p.district || p.zone || '',
+            location: [p.subdistrict, p.district, p.province].filter(Boolean).join(' • ') || p.zone || '',
+            images: imgs,
+            image: imgs[0] || '',
+            commission: p.commission_pct ? String(p.commission_pct) + '%' : '',
+            is_consignment: true,
+            consignment_type: p.consignment_type || 'no_contract',
+            status: 'available'
+          });
+        }
+        if (mapped.length > 0) {
+          allProperties = [...mapped, ...allProperties];
+          window.allProperties = allProperties;
+          renderProperties();
+        }
+      } catch (e) {
+        console.warn('Live consignment catalog load skipped:', e);
       }
     }
 
