@@ -7387,7 +7387,39 @@
         const prev = document.getElementById('my-profile-idcard-preview');
         if (prev) { prev.src = dataUrl; prev.classList.remove('hidden'); }
         refreshMyProfileMissions(code);
-        if (typeof showToast === 'function') showToast('🛡️ บันทึกรูปบัตร PDPA (คาดแถบดำ+ลายน้ำ) ลงโปรไฟล์แล้ว');
+        if (typeof showToast === 'function') showToast('🔍 กำลังอ่านเลขบัตรประชาชนจากรูป...');
+        try {
+          const sessToken = localStorage.getItem('siwasup_line_session') || localStorage.getItem('siwasup_agent_session') || '';
+          const headers = { 'Content-Type': 'application/json' };
+          if (sessToken) headers['Authorization'] = `Bearer ${sessToken}`;
+          fetch('https://siwasup-cobroker-os.onrender.com/api/ocr/contract', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              doc_type: 'id_card',
+              image_base64: dataUrl.split(',')[1] || '',
+              mime_type: 'image/jpeg'
+            })
+          })
+          .then(r => r.ok ? r.json() : null)
+          .then(res => {
+            const d = (res && (res.data || res)) || {};
+            const rawId = d.id_card_no || d.id_card || d.id_number || '';
+            const digits = String(rawId).replace(/\D/g, '').slice(0, 13);
+            if (digits.length === 13) {
+              const idInput = document.getElementById('my-profile-idcard-input');
+              if (idInput) idInput.value = digits;
+              try { localStorage.setItem(`siwasup_profile_idcard_no_${code}`, digits); } catch (e) {}
+              refreshMyProfileMissions(code);
+              if (typeof showToast === 'function') showToast('✅ อ่านและบันทึกเลขบัตรประชาชน 13 หลักอัตโนมัติแล้ว!');
+            } else if (typeof showToast === 'function') {
+              showToast('🛡️ บันทึกรูปบัตร PDPA แล้ว (กรุณากรอกเลข 13 หลักเพิ่มเติม)');
+            }
+          })
+          .catch(() => {
+            if (typeof showToast === 'function') showToast('🛡️ บันทึกรูปบัตร PDPA แล้ว');
+          });
+        } catch (e) {}
       };
       img.onerror = () => URL.revokeObjectURL(url);
       img.src = url;
@@ -7402,6 +7434,8 @@
       try {
         hasCardName = Boolean(localStorage.getItem(`siwasup_custom_card_name_${c}`));
         hasZone = Boolean(localStorage.getItem(`siwasup_farming_zones_${c}`) || localStorage.getItem('siwasup_primary_farming_zone'));
+        const fzText = (document.getElementById('profile-farming-zone-label')?.textContent || '').trim();
+        if (fzText && fzText !== 'ทุกพื้นที่ / ทั่วประเทศ') hasZone = true;
         const idNo = localStorage.getItem(`siwasup_profile_idcard_no_${c}`) || '';
         const idImg = localStorage.getItem(`siwasup_profile_idcard_img_${c}`) || '';
         hasIdNo = idNo.length === 13;
