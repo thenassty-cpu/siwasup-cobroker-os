@@ -1016,17 +1016,17 @@
         permissions: { standardAdmin: true, editPrice: false, keyboxAdmin: false, leadInspector: false, executiveAuthority: false, catalogCurator: true, systemAdmin: false }
       },
       contract_agent: {
-        role: "📑 Contract Agent (ตัวแทนสัญญา)",
-        title: "Official Contract Agent",
+        role: "📑 SW-Agent (ตัวแทนสัญญา — ขายได้ทั้งหมด)",
+        title: "Official SW-Agent (NPA + มือสอง)",
         role_code: "CONTRACT_AGENT",
         badges: ["📑 สัญญาสังกัดทางการ", "🎯 รับลีดกลางบริษัท", "📜 บัตรดิจิทัลทางการ", "📅 จองเปิดบ้าน"],
         permissions: { standardAdmin: false, editPrice: false, keyboxAdmin: false, leadInspector: false, executiveAuthority: false, catalogCurator: false, systemAdmin: false, contractAgent: true }
       },
       free_agent: {
-        role: "🤝 Free Agent (ตัวแทนอิสระ)",
-        title: "Certified Free Agent Partner",
+        role: "🤝 Co-Agent (ตัวแทนอิสระ — NPA อย่างเดียว)",
+        title: "Certified Co-Agent (NPA Only)",
         role_code: "FREE_AGENT",
-        badges: ["📜 บัตรดิจิทัลทางการ", "🔒 ล็อกค่านายหน้า 60 วัน", "📅 จองเปิดบ้าน", "🚫 ล็อกแอดมิน"],
+        badges: ["📜 บัตรดิจิทัลทางการ", "🔒 ขาย NPA อย่างเดียว", "📅 จองเปิดบ้าน", "🚫 ซ่อนโฉนด/บ้านเลขที่"],
         permissions: { standardAdmin: false, editPrice: false, keyboxAdmin: false, leadInspector: false, executiveAuthority: false, catalogCurator: false, systemAdmin: false, contractAgent: false }
       },
       vip_client: {
@@ -1044,13 +1044,41 @@
         permissions: { standardAdmin: false, editPrice: false, keyboxAdmin: false, leadInspector: false, executiveAuthority: false, catalogCurator: false, systemAdmin: false, contractAgent: false, vipClient: false, sellerClient: true }
       },
       agent: {
-        role: "🤝 Free Agent (ตัวแทนอิสระ)",
-        title: "Certified Free Agent Partner",
+        role: "🤝 Co-Agent (ตัวแทนอิสระ — NPA อย่างเดียว)",
+        title: "Certified Co-Agent (NPA Only)",
         role_code: "FREE_AGENT",
-        badges: ["📜 บัตรดิจิทัลทางการ", "🔒 ล็อกค่านายหน้า 60 วัน", "📅 จองเปิดบ้าน", "🚫 ล็อกแอดมิน"],
+        badges: ["📜 บัตรดิจิทัลทางการ", "🔒 ขาย NPA อย่างเดียว", "📅 จองเปิดบ้าน", "🚫 ซ่อนโฉนด/บ้านเลขที่"],
         permissions: { standardAdmin: false, editPrice: false, keyboxAdmin: false, leadInspector: false, executiveAuthority: false, catalogCurator: false, systemAdmin: false, contractAgent: false }
       }
     };
+
+    function _escLobbyHtml(str) {
+      return String(str || '').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function generateNextClientCode(list) {
+      const nums = (Array.isArray(list) ? list : [])
+        .map(m => String(m.code || '').match(/^C(\d+)$/i))
+        .filter(Boolean)
+        .map(m => parseInt(m[1], 10));
+      const maxNum = nums.length ? Math.max(...nums) : 0;
+      return 'C' + String(maxNum + 1).padStart(3, '0');
+    }
+
+    function renderScreeningBadgeHtml(item) {
+      if (!item || (!item.screening && !item.referrer)) return '';
+      const sc = item.screening || {};
+      const tier = sc.tier || '';
+      const tierPill = tier === 'TOP_PRIORITY'
+        ? `<span class="px-2 py-0.5 rounded-md bg-rose-50 text-[#990000] border border-rose-200 font-bold text-[10px]">🔥 พร้อมลุย (${Number(sc.score) || 0} คะแนน)</span>`
+        : (tier === 'GOOD_POTENTIAL'
+          ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[10px]">⭐ น่าสนใจ (${Number(sc.score) || 0} คะแนน)</span>`
+          : (tier ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-semibold text-[10px]">🌱 มือใหม่ (${Number(sc.score) || 0} คะแนน)</span>` : ''));
+      const socialPill = sc.has_social ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 font-semibold text-[10px]">📱 มีฐานโซเชียล</span>` : '';
+      const refPill = item.referrer ? `<span class="px-2 py-0.5 rounded-md bg-[#FDFBF7] text-[#8A6D2F] border border-[#C2A460]/40 font-semibold text-[10px]">ผู้แนะนำ: ${_escLobbyHtml(item.referrer)}</span>` : '';
+      if (!tierPill && !socialPill && !refPill) return '';
+      return `<div class="mt-1.5 flex flex-wrap items-center gap-1">${tierPill}${socialPill}${refPill}</div>`;
+    }
 
     function isAdminItem(item) {
       const role = (item.role || '').toLowerCase();
@@ -1761,6 +1789,7 @@
                     <span>•</span>
                     <span class="text-slate-400">${item.submitted_at || 'เมื่อสักครู่'}</span>
                   </div>
+                  ${renderScreeningBadgeHtml(item)}
                 </div>
               </div>
 
@@ -1955,6 +1984,7 @@
                             <span class="truncate">ลูกค้าของ: ${String(item.owner_agent_name || item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))}${item.owner_agent_ref ? ' (' + String(item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])) + ')' : ''}</span>
                           </div>
                           ` : ''}
+                          ${renderScreeningBadgeHtml(item)}
                         </div>
                       </div>
 
@@ -2896,6 +2926,9 @@
       if (mid === 'app_office_002') return 'SA001';
       if (mid === 'app_office_003') return 'SA002';
       if (mid === 'app_office_004') return 'SA000';
+      if (isVipClientItem(item) && (!item.code || !/^C\d+$/i.test(item.code))) {
+        return generateNextClientCode(typeof approvedList !== 'undefined' ? approvedList : []);
+      }
       return '';
     }
 

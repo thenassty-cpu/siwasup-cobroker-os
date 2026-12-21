@@ -4033,6 +4033,17 @@
       onLocationFilterChange();
     }
 
+    function isCoAgentOnly() {
+      if (typeof currentMode === 'undefined' || currentMode !== 'free_agent') return false;
+      const m = window._siwasupVerifiedMember;
+      if (!m) return true;
+      const perms = m.permissions || {};
+      if (perms.contractAgent || perms.standardAdmin || perms.executiveAuthority || m.role_code === 'CONTRACT_AGENT') {
+        return false;
+      }
+      return true;
+    }
+
     function applyAllFilters() {
       if (window.activeSinglePropertyFocus) {
         window.activeSinglePropertyFocus = null;
@@ -4173,7 +4184,9 @@
         lastFilterKey = currentFilterKey;
       }
 
+      const isCoOnly = isCoAgentOnly();
       const filtered = allProperties.filter(p => {
+        if (isCoOnly && (p.source_type === 'consignment' || p.bank_source === 'Consignment')) return false;
         // คัดกรองทรัพย์ที่มีภาพปั๊ม 'Sold Out' จากระบบเก่าออกอัตโนมัติ (ยกเว้นแอดมินกดเปิดดูแฟ้มประวัติ Sold Out เก่า)
         if (p.is_image_soldout || p.status === 'sold_archive') {
           if (!(currentMode === 'owner' && showSoldArchiveInOwnerMode)) {
@@ -7326,6 +7339,22 @@
           showToast(`⚪ [${code} ${agent.nickname || ''}] ปิดรับเคสประกบคู่ชั่วคราวแล้ว`);
         }
       }
+    }
+
+    function saveMyCardDisplayName() {
+      const input = document.getElementById('my-profile-card-name-input');
+      if (!input) return;
+      const newName = input.value.trim();
+      const code = resolveMyProfileShareCode() || getActiveAgentRef() || 'SW000';
+      try {
+        if (newName) {
+          localStorage.setItem(`siwasup_custom_card_name_${code}`, newName);
+        } else {
+          localStorage.removeItem(`siwasup_custom_card_name_${code}`);
+        }
+      } catch (e) {}
+      if (typeof renderMyProfile === 'function') renderMyProfile(code);
+      if (typeof showToast === 'function') showToast(newName ? '✅ อัปเดตชื่อบนนามบัตร/การ์ดแล้ว' : '↩️ คืนค่าชื่อเดิมเรียบร้อย');
     }
 
     function renderMyProfile(code) {

@@ -300,6 +300,10 @@
             <span>ชื่อ - นามสกุลจริง (สำหรับออกนามบัตรดิจิทัล) *</span>
           </label>
           <input type="text" id="regName" oninput="evaluateLegacyAgentMatch()" placeholder="ระบุชื่อ - นามสกุลจริงของท่าน" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 transition">
+          <div class="mt-1.5 flex items-start gap-1.5 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 text-[11px] text-amber-900 leading-snug">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
+            <span><strong>สำคัญ:</strong> กรุณากรอกชื่อ-นามสกุลจริงเท่านั้น การใช้ชื่อเล่นหรือชื่อ LINE จะส่งผลต่อความน่าเชื่อถือและความสมบูรณ์ในการบังคับใช้สิทธิ์/สัญญา</span>
+          </div>
         </div>
 
         <!-- Nickname & Phone -->
@@ -466,6 +470,66 @@
             <span>LINE ID สำหรับติดต่อประสานงาน (ถ้ามี)</span>
           </label>
           <input type="text" id="regLineId" placeholder="เช่น line_id หรือ เบอร์โทร" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 transition">
+        </div>
+
+        <!-- MGM Banner + 5-Question Low-Friction Screening -->
+        <div class="rounded-2xl border border-[#C2A460]/50 bg-[#FDFBF7] p-3.5 space-y-3">
+          <div class="flex items-start gap-2 bg-gradient-to-r from-[#990000] to-[#7D0000] text-white rounded-xl px-3 py-2.5 border border-[#C2A460]/60 shadow-xs">
+            <i data-lucide="gift" class="w-4 h-4 text-[#C2A460] shrink-0 mt-0.5"></i>
+            <div class="text-[11px] leading-snug">
+              <strong class="text-[#F3DFAA]">โปรโมชันชวนเพื่อน (MGM):</strong> เซลล์ชวนเพื่อนสมัครเป็นตัวแทน รับส่วนแบ่งค่าคอมมิชชันจากยอดขายของเพื่อนต่อเนื่อง 6 เดือน (ตามเงื่อนไขบริษัท)
+            </div>
+          </div>
+
+          <div class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-[#990000]"></i>
+            <span>ข้อมูลคัดกรองเบื้องต้น (ช่วยให้ทีมงานจัดคิวดูแลได้ตรงจุด)</span>
+          </div>
+
+          <div class="space-y-1">
+            <label for="regReferrer" class="text-[11px] font-bold text-slate-700">1. ผู้แนะนำมาสมัคร (ถ้ามี)</label>
+            <input type="text" id="regReferrer" placeholder="ระบุรหัสตัวแทนหรือชื่อผู้แนะนำ (เช่น SW001)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 transition">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label for="regExpSales" class="text-[11px] font-bold text-slate-700">2. ประสบการณ์ด้านการขาย / อสังหาฯ</label>
+              <select id="regExpSales" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500">
+                <option value="newcomer">มือใหม่ ยังไม่เคยขาย แต่อยากเริ่ม</option>
+                <option value="other_sales">มีประสบการณ์งานขายอื่น (รถ/ประกัน/เซลล์)</option>
+                <option value="real_estate">เคยเป็นนายหน้า / ปิดการขายอสังหาฯ มาก่อน</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label for="regExpLoan" class="text-[11px] font-bold text-slate-700">3. ความเข้าใจเรื่องสินเชื่อ / ธนาคาร</label>
+              <select id="regExpLoan" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500">
+                <option value="none">ยังไม่รู้ พร้อมให้บริษัทสอน</option>
+                <option value="basic">พอรู้พื้นฐานเบื้องต้น</option>
+                <option value="expert">เข้าใจดี / เคยช่วยลูกค้ายื่นกู้</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="regReadiness" class="text-[11px] font-bold text-slate-700">4. ความพร้อมด้านเวลา &amp; การลงพื้นที่</label>
+            <select id="regReadiness" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500">
+              <option value="parttime">ทำเสริม (Part-time) สะดวกเสาร์-อาทิตย์ / นอกเวลางาน</option>
+              <option value="fulltime">ทำเต็มเวลา (Full-time) พร้อมพาลูกค้าดูบ้านได้</option>
+              <option value="online_only">เน้นทำออนไลน์ / แชร์ลิงก์อย่างเดียวก่อน</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5 pt-0.5">
+            <span class="text-[11px] font-bold text-slate-700 block">5. จุดแข็งเพิ่มเติม (เลือกได้มากกว่า 1 ข้อ)</span>
+            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input type="checkbox" id="regHasSocial" class="rounded border-slate-300 text-[#990000] focus:ring-amber-500">
+              <span>เล่น Facebook / TikTok / กลุ่มไลน์บ่อย และกล้าโพสต์ลงหน้าโปรไฟล์ส่วนตัว</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+              <input type="checkbox" id="regHasCar" class="rounded border-slate-300 text-[#990000] focus:ring-amber-500">
+              <span>มีรถส่วนตัวพร้อมพาลูกค้าดูบ้าน</span>
+            </label>
+          </div>
         </div>
 
         <!-- Step 3 Navigation / Submit -->
@@ -897,8 +961,8 @@
       }
       const name = document.getElementById('regName').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
-      if (!name || name.length < 3) {
-        alert('⚠️ กรุณาระบุชื่อ-นามสกุลจริงใน Step 2 ก่อนไปขั้นตอนถัดไปครับ');
+      if (!name || name.length < 3 || !/\s+/.test(name)) {
+        alert('⚠️ กรุณาระบุทั้งชื่อและนามสกุลจริง (เว้นวรรคระหว่างชื่อ-นามสกุล) ใน Step 2 ก่อนไปขั้นตอนถัดไปครับ');
         document.getElementById('regName').focus();
         return;
       }
@@ -998,8 +1062,8 @@
       }
       const affiliation = document.querySelector('input[name="affiliation"]:checked').value;
 
-      if (!name || name.length < 3) {
-        alert("⚠️ กรุณาระบุชื่อ-นามสกุลจริงอย่างถูกต้อง (อย่างน้อย 3 ตัวอักษร) ครับ");
+      if (!name || name.length < 3 || !/\s+/.test(name)) {
+        alert("⚠️ กรุณาระบุทั้งชื่อและนามสกุลจริง (เว้นวรรคระหว่างชื่อ-นามสกุล) เพื่อความสมบูรณ์ในการออกนามบัตรและสัญญาครับ");
         document.getElementById('regName').focus();
         return;
       }
@@ -1014,6 +1078,18 @@
       const randomSuffix = Math.floor(100 + Math.random() * 900);
       const appId = `SW-APP-${randomSuffix}`;
 
+      const expSales = document.getElementById('regExpSales')?.value || 'newcomer';
+      const expLoan = document.getElementById('regExpLoan')?.value || 'none';
+      const readiness = document.getElementById('regReadiness')?.value || 'parttime';
+      const hasSocial = !!document.getElementById('regHasSocial')?.checked;
+      const hasCar = !!document.getElementById('regHasCar')?.checked;
+      const referrer = (document.getElementById('regReferrer')?.value || '').trim();
+      const salesPts = expSales === 'real_estate' ? 3 : (expSales === 'other_sales' ? 2 : 1);
+      const loanPts = expLoan === 'expert' ? 3 : (expLoan === 'basic' ? 2 : 1);
+      const readyPts = readiness === 'fulltime' ? 3 : (readiness === 'parttime' ? 2 : 1);
+      const screeningScore = salesPts + loanPts + readyPts + (hasSocial ? 2 : 0) + (hasCar ? 1 : 0);
+      const screeningTier = screeningScore >= 9 ? 'TOP_PRIORITY' : (screeningScore >= 6 ? 'GOOD_POTENTIAL' : 'NEWCOMER');
+
       const legacyInfo = evaluateLegacyAgentMatch();
       currentApplicant = {
         id: appId,
@@ -1023,6 +1099,16 @@
         line_id: lineId || "ไม่ระบุ",
         zone: zone,
         affiliation: affiliation,
+        referrer: referrer,
+        screening: {
+          exp_sales: expSales,
+          exp_loan: expLoan,
+          readiness: readiness,
+          has_social: hasSocial,
+          has_car: hasCar,
+          score: screeningScore,
+          tier: screeningTier
+        },
         is_legacy_agent: legacyInfo.isLegacy,
         legacy_code: legacyInfo.legacyCode,
         legacy_match_status: legacyInfo.matchStatus,
@@ -1644,6 +1730,12 @@
       if (authErr) alert('เข้าสู่ระบบด้วย LINE ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
       const mode = new URLSearchParams(window.location.search).get('mode');
       if (mode === 'login') currentAuthMode = 'login';
+      const urlParams = new URLSearchParams(window.location.search);
+      const joinRef = (urlParams.get('join_ref') || urlParams.get('ref') || '').trim();
+      const refInput = document.getElementById('regReferrer');
+      if (joinRef && refInput && !refInput.value) {
+        refInput.value = joinRef;
+      }
       const me = await fetchMe();
       await applyMe(me, mode);
     });

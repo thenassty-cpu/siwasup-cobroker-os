@@ -1926,6 +1926,13 @@
                 <span>ตั้งค่าโซนทำเลหลัก</span>
               </button>
             </div>
+            <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
+              <label for="my-profile-card-name-input" class="block text-[11px] font-bold text-slate-800">✏️ แก้ไขชื่อที่แสดงบนนามบัตร / การ์ด:</label>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="my-profile-card-name-input" placeholder="ระบุชื่อ-นามสกุลที่ต้องการแสดงบนการ์ด" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500" />
+                <button type="button" onclick="saveMyCardDisplayName()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-[#E5C985] text-[11px] font-bold shrink-0 cursor-pointer transition active:scale-95">บันทึก</button>
+              </div>
+            </div>
             <div class="pt-1.5">
               <button type="button" onclick="openMyCatalogQrCardModal()" class="w-full bg-white hover:bg-amber-50/90 text-neutral-900 border border-amber-400/70 font-bold text-xs py-2 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-95" title="สร้างรูปการ์ด QR Code สำหรับวางในคอมเมนต์ Facebook แทนการแปะลิงก์">
                 <i data-lucide="qr-code" class="w-4 h-4 text-amber-700"></i>
