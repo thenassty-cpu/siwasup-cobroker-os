@@ -473,9 +473,10 @@
               </div>
             </div>
 
-            <!-- โปรไฟล์ตัวแทน (ซ่อนไว้จนกว่าจะยืนยันสิทธิ์เสร็จ เพื่อไม่ให้กระพริบ S90) -->
-            <button type="button" onclick="openMyProfileModal()" id="btn-header-profile" class="hidden h-6 pl-1 pr-1.5 sm:pr-2.5 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 items-center gap-1 sm:gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="กระเป๋าคะแนน & โปรไฟล์">
-              <img id="header-profile-3d-badge" src="assets/characters/badge_eagle.png" alt="Badge" class="w-3.5 h-3.5 object-contain">
+            <!-- โปรไฟล์ตัวแทน (ไอคอนเฟือง + รหัส/ชื่อ) -->
+            <button type="button" onclick="openMyProfileModal()" id="btn-header-profile" class="hidden h-6 pl-1.5 pr-1.5 sm:pr-2.5 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-200 items-center gap-1 sm:gap-1.5 transition cursor-pointer active:scale-95 shrink-0" title="ตั้งค่า & โปรไฟล์">
+              <img id="header-profile-3d-badge" src="assets/characters/badge_eagle.png" alt="Badge" class="hidden">
+              <svg class="w-3.5 h-3.5 text-[#E5C985] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               <span class="px-1 py-0.2 rounded bg-[#C2A460]/20 text-[#E5C985] text-[9px] font-bold" id="header-profile-avatar">...</span>
               <span id="bar-profile-btn-text" class="hidden sm:inline font-medium">ตัวแทน</span>
             </button>
@@ -580,8 +581,8 @@
                     </select>
                   </div>
 
-                  <!-- ช่องที่ 3: สถาบัน/เจ้าของ (ซ่อนจากแคปซูลหลัก ใช้แถวกรองด่วนด้านล่างแทนเพื่อลดความซ้ำซ้อน) -->
-                  <div id="filter-bank-wrapper" class="hidden">
+                  <!-- ช่องที่ 3: สถาบัน/เจ้าของ (ซ่อนถาวรจากแคปซูลหลัก ใช้แถวกรองด่วนด้านล่างแทนเพื่อลดความซ้ำซ้อน) -->
+                  <div id="filter-bank-wrapper" class="hidden" style="display:none !important">
                     <label class="block text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">สถาบัน/เจ้าของ</label>
                     <select id="filter-bank" onchange="syncBankToChips(this.value); applyAllFilters()" class="w-full bg-transparent text-xs font-bold text-neutral-900 focus:outline-none cursor-pointer truncate">
                       <option value="all">ทุกสถาบัน / เจ้าของ (8,973 หลัง)</option>
@@ -3827,8 +3828,18 @@
     function toggleAgentHamburgerMenu(e, forceState) {
       if (e) e.stopPropagation();
       const menu = document.getElementById('agent-hamburger-menu');
+      const btn = document.getElementById('btn-agent-hamburger');
       if (!menu) return;
       const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+      if (shouldOpen) {
+        if (menu.parentElement !== document.body) document.body.appendChild(menu);
+        if (btn) {
+          const rect = btn.getBoundingClientRect();
+          menu.style.top = Math.round(rect.bottom + 6) + 'px';
+          menu.style.left = Math.max(12, Math.min(Math.round(rect.right - 240), window.innerWidth - 252)) + 'px';
+          menu.style.right = 'auto';
+        }
+      }
       menu.classList.toggle('hidden', !shouldOpen);
     }
 
