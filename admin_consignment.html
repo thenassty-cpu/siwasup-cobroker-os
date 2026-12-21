@@ -859,6 +859,44 @@
       }
     }
 
+    async function deletePropertyPermanently(pid) {
+      const p = properties.find(x => x.id === pid);
+      if (!p) return;
+      if (!confirm(`ยืนยันลบการ์ดบ้าน ${p.id}${p.title ? ' — ' + p.title : ''} ถาวรหรือไม่?\n\n⚠️ การลบนี้ไม่สามารถกู้คืนได้`)) return;
+      const sess = localStorage.getItem(SESSION_KEY) || '';
+      if (sess) {
+        setSyncBadge('กำลังลบรายการ...', true);
+        try {
+          const res = await fetch(`${API_BASE}/api/consignment/save`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + sess
+            },
+            body: JSON.stringify({ action: 'delete_property', property_id: pid })
+          });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error || `HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          properties = properties.filter(x => x.id !== pid);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(properties)); } catch (e) {}
+          setSyncBadge(`ลบแล้ว (${data.updated_at || 'ล่าสุด'})`, true);
+          renderCards();
+          return;
+        } catch (e) {
+          console.warn('Delete property err:', e);
+          setSyncBadge('ลบไม่สำเร็จ: ' + e.message, false);
+          alert('ลบไม่สำเร็จ: ' + e.message);
+          return;
+        }
+      }
+      properties = properties.filter(x => x.id !== pid);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(properties)); } catch (e) {}
+      renderCards();
+    }
+
     async function compressImageDataUrl(file, maxDim = 1600, quality = 0.82) {
       const rawDataUrl = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1197,6 +1235,12 @@
                 <button onclick="toggleExpiredStatus('${pid}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold transition whitespace-nowrap flex items-center justify-center gap-1.5" title="${isExpired ? 'กู้คืนจากหมดสัญญา' : 'พับเก็บเป็นหมดสัญญา'}">
                   <i data-lucide="${isExpired ? 'rotate-ccw' : 'archive'}" class="w-4 h-4" stroke-width="1.25"></i>
                   <span>${isExpired ? 'กู้คืน' : 'หมดสัญญา'}</span>
+                </button>
+              ` : ''}
+              ${isFounderView ? `
+                <button onclick="deletePropertyPermanently('${pid}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 font-bold transition whitespace-nowrap flex items-center justify-center gap-1" title="ลบการ์ดบ้านนี้ถาวร (เฉพาะผู้บริหาร)">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5" stroke-width="1.5"></i>
+                  <span>ลบ</span>
                 </button>
               ` : ''}
               ${(isGoolPending && canApproveThis) ? `

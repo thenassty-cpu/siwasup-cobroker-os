@@ -8421,6 +8421,28 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     if role != "founder":
                         self._send_json(403, {"error": "คำสั่งนี้จำกัดเฉพาะผู้บริหาร"})
                         return
+                    if action == "delete_property":
+                        pid = str(payload.get("property_id") or payload.get("id") or "").strip()
+                        if not pid:
+                            self._send_json(400, {"error": "Missing property_id"})
+                            return
+                        store = load_consignment_data()
+                        props = list(store.get("properties", []))
+                        remaining = [x for x in props if str(x.get("id") or "").strip() != pid]
+                        if len(remaining) == len(props):
+                            self._send_json(404, {"error": "Property not found"})
+                            return
+                        store["properties"] = remaining
+                        store["updated_by"] = actor_name
+                        save_consignment_data(store)
+                        self._send_json(200, {
+                            "status": "success",
+                            "deleted_id": pid,
+                            "updated_at": store.get("updated_at", ""),
+                            "updated_by": store.get("updated_by", ""),
+                            "count": len(remaining),
+                        })
+                        return
                     if action == "reset_seed":
                         store = _default_consignment_store()
                         store["updated_by"] = f"reset:{actor_name}"
