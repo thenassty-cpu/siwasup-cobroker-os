@@ -9717,7 +9717,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             group_id = event.get("source", {}).get("groupId") or event.get("source", {}).get("roomId") or ""
                             print(f"[User Message from {prof.get('displayName')}{f' | groupId={group_id}' if group_id else ''}]: {text}")
                             if text.strip().lower() in ("/groupid", "/gid", "groupid"):
-                                reply_line_message(reply_token, f"🆔 Group ID: {group_id or user_id}")
+                                reply_line(reply_token, f"🆔 Group ID: {group_id or user_id}")
                                 return
                             matched_member = None
                             try:
