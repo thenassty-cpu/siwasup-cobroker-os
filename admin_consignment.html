@@ -191,6 +191,53 @@
       </div>
     </div>
 
+    <!-- MONTHLY INTAKE & SALES ANALYTICS -->
+    <details id="monthlyAnalyticsSection" class="gold-card rounded-2xl p-3 sm:p-4 bg-white border border-[#E5D5B5]">
+      <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 select-none">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#2C2218]">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#990000]"></i>
+          <span>สรุปยอดนำเข้า-ขายออกรายเดือน (แยกตามผู้นำเข้า)</span>
+        </div>
+        <span class="text-[11px] font-semibold text-[#8A6D2F]">คลิกเพื่อเปิด/ซ่อนรายงาน</span>
+      </summary>
+      <div class="mt-3 pt-3 border-t border-[#E5D5B5]/70 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="analyticsMonthFilter" onchange="renderMonthlyAnalytics()" class="px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] text-xs font-bold text-[#2C2218]">
+            <option value="all">ทุกเดือน</option>
+          </select>
+          <select id="analyticsAgentFilter" onchange="renderMonthlyAnalytics()" class="px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] text-xs font-bold text-[#2C2218]">
+            <option value="all">ผู้นำเข้าทุกคน</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-xl bg-[#FAF7F2] border border-[#E5D5B5] p-2.5">
+            <div class="text-[11px] text-[#6E5A44] font-bold">ทรัพย์นำเข้า</div>
+            <div id="anaIntakeCount" class="text-lg sm:text-xl font-black text-[#2C2218]">0</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-2.5">
+            <div class="text-[11px] text-emerald-800 font-bold">ขายออก / โอนแล้ว</div>
+            <div id="anaSoldCount" class="text-lg sm:text-xl font-black text-emerald-700">0</div>
+          </div>
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200 p-2.5">
+            <div class="text-[11px] text-blue-800 font-bold">กำลังดำเนินการ / พร้อมขาย</div>
+            <div id="anaActiveCount" class="text-lg sm:text-xl font-black text-blue-700">0</div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[#E5D5B5] text-[#6E5A44]">
+                <th class="py-1.5 pr-2 font-bold">ผู้นำเข้า (รหัส)</th>
+                <th class="py-1.5 px-2 font-bold text-right">นำเข้า (หลัง)</th>
+                <th class="py-1.5 pl-2 font-bold text-right">ขายออก (หลัง)</th>
+              </tr>
+            </thead>
+            <tbody id="anaAgentTableBody" class="divide-y divide-[#E5D5B5]/50"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
     <!-- FILTER & SEARCH BAR (single-row horizontal scroll on mobile) -->
     <div class="gold-card rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <div class="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 w-full sm:w-auto pb-1 sm:pb-0" id="filterPills">
@@ -381,6 +428,11 @@
             <input id="pfCommission" type="number" step="0.5" min="0" max="10" value="3" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
         </div>
+        <div id="pfGuidedFlowBar" class="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-[#FAF7F2] border border-[#E5D5B5] text-[11px] font-bold text-center">
+          <button type="button" onclick="document.getElementById('pfCondition')?.scrollIntoView({behavior:'smooth',block:'center'})" class="py-1.5 px-2 rounded-lg bg-[#990000] text-white cursor-pointer">1. ข้อมูลทรัพย์</button>
+          <button type="button" onclick="document.getElementById('pfContractRow')?.scrollIntoView({behavior:'smooth',block:'center'})" class="py-1.5 px-2 rounded-lg bg-white text-[#6E5A44] border border-[#D8C39A] cursor-pointer">2. สัญญา / คลัง</button>
+          <button type="button" onclick="document.getElementById('pfPdpaIdCardInput')?.scrollIntoView({behavior:'smooth',block:'center'})" class="py-1.5 px-2 rounded-lg bg-white text-[#6E5A44] border border-[#D8C39A] cursor-pointer">3. บัตร PDPA &amp; บันทึก</button>
+        </div>
         <div id="pfContractRow" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">ประเภทสัญญาฝากขาย *</label>
@@ -393,6 +445,19 @@
           <div>
             <label class="font-bold block mb-1">วันหมดสัญญา (ถ้ามี)</label>
             <input id="pfExpiry" type="date" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+          </div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-[#FDFBF7] border border-[#D8C39A]/80 space-y-2">
+          <div>
+            <label for="myContractVaultSelect" class="font-bold block mb-1 text-[#6E5A44]">📂 คลังสัญญาของฉัน (เลือกสัญญาเดิม ไม่ต้อง Browse ไฟล์)</label>
+            <select id="myContractVaultSelect" onchange="applySelectedVaultContract()" class="w-full p-2 rounded-xl bg-white border border-[#D8C39A] text-xs font-semibold text-[#2C2218]">
+              <option value="">-- เลือกจากคลังสัญญาของฉัน --</option>
+            </select>
+          </div>
+          <div>
+            <label for="pfPdpaIdCardInput" class="font-bold block mb-1 text-[#6E5A44]">🪪 แนบรูปบัตรประชาชน (คาดแถบดำปิดศาสนา + ลายน้ำ PDPA อัตโนมัติ)</label>
+            <input id="pfPdpaIdCardInput" type="file" accept="image/*" onchange="handlePdpaIdCardPreview(this)" class="w-full text-xs text-[#6E5A44]" />
+            <img id="pfPdpaIdCardPreview" class="hidden mt-2 max-h-40 rounded-lg border border-[#D8C39A] object-contain" alt="บัตรประชาชน PDPA" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1112,6 +1177,9 @@
 
     function renderCards() {
       document.getElementById('kpiAll').textContent = properties.length;
+      if (typeof renderMonthlyAnalytics === 'function') renderMonthlyAnalytics();
+      if (typeof populateMyContractVault === 'function') populateMyContractVault();
+      if (typeof enforceRoleContractTypeOptions === 'function') enforceRoleContractTypeOptions();
       const kpiHold = document.getElementById('kpiHoldDraft');
       if (kpiHold) kpiHold.textContent = properties.filter(p => p.status === 'hold_draft').length;
       document.getElementById('kpiPendingPhotos').textContent = properties.filter(p => p.status === 'pending_photos').length;
@@ -1881,6 +1949,150 @@
       saveLocal();
       renderCards();
       closeCsvModal();
+    }
+
+    function _escSandboxHtml(s) {
+      return String(s || '').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderMonthlyAnalytics() {
+      const monthSel = document.getElementById('analyticsMonthFilter');
+      const agentSel = document.getElementById('analyticsAgentFilter');
+      const tbody = document.getElementById('anaAgentTableBody');
+      if (!monthSel || !agentSel || !tbody || !Array.isArray(properties)) return;
+
+      const prevMonth = monthSel.value || 'all';
+      const prevAgent = agentSel.value || 'all';
+      const months = new Set();
+      const agents = new Map();
+      properties.forEach(p => {
+        const dt = String(p.created_at || p.updated_at || '').slice(0, 7);
+        if (/^\d{4}-\d{2}$/.test(dt)) months.add(dt);
+        const code = String(p.submitted_by_code || p.caretaker_code || 'ADMIN').trim().toUpperCase();
+        const name = p.submitted_by_name || p.caretaker_name || code;
+        if (!agents.has(code)) agents.set(code, name);
+      });
+
+      monthSel.innerHTML = '<option value="all">ทุกเดือน</option>' + Array.from(months).sort().reverse().map(m => `<option value="${m}">${m}</option>`).join('');
+      if (Array.from(months).includes(prevMonth)) monthSel.value = prevMonth;
+
+      agentSel.innerHTML = '<option value="all">ผู้นำเข้าทุกคน</option>' + Array.from(agents.entries()).map(([c, n]) => `<option value="${_escSandboxHtml(c)}">${_escSandboxHtml(n)} (${_escSandboxHtml(c)})</option>`).join('');
+      if (agents.has(prevAgent)) agentSel.value = prevAgent;
+
+      const selM = monthSel.value;
+      const selA = agentSel.value;
+      const filtered = properties.filter(p => {
+        const dt = String(p.created_at || p.updated_at || '').slice(0, 7);
+        const code = String(p.submitted_by_code || p.caretaker_code || 'ADMIN').trim().toUpperCase();
+        if (selM !== 'all' && dt !== selM) return false;
+        if (selA !== 'all' && code !== selA) return false;
+        return true;
+      });
+
+      const sold = filtered.filter(p => p.status === 'sold' || p.status === 'transferred').length;
+      document.getElementById('anaIntakeCount').textContent = filtered.length;
+      document.getElementById('anaSoldCount').textContent = sold;
+      document.getElementById('anaActiveCount').textContent = filtered.length - sold;
+
+      const byAgent = new Map();
+      filtered.forEach(p => {
+        const code = String(p.submitted_by_code || p.caretaker_code || 'ADMIN').trim().toUpperCase();
+        const name = p.submitted_by_name || p.caretaker_name || code;
+        if (!byAgent.has(code)) byAgent.set(code, { name, intake: 0, sold: 0 });
+        const row = byAgent.get(code);
+        row.intake++;
+        if (p.status === 'sold' || p.status === 'transferred') row.sold++;
+      });
+
+      tbody.innerHTML = byAgent.size === 0
+        ? '<tr><td colspan="3" class="py-3 text-center text-slate-400">ยังไม่มีข้อมูลในเดือนที่เลือก</td></tr>'
+        : Array.from(byAgent.entries()).sort((a, b) => b[1].intake - a[1].intake).map(([code, r]) => `
+          <tr>
+            <td class="py-1.5 pr-2 font-semibold text-[#2C2218]">${_escSandboxHtml(r.name)} <span class="font-mono text-[10px] text-[#8A6D2F]">(${_escSandboxHtml(code)})</span></td>
+            <td class="py-1.5 px-2 text-right font-bold">${r.intake}</td>
+            <td class="py-1.5 pl-2 text-right font-bold text-emerald-700">${r.sold}</td>
+          </tr>`).join('');
+    }
+
+    function enforceRoleContractTypeOptions() {
+      const sel = document.getElementById('pfContractType');
+      if (!sel) return;
+      const isAgentOnly = (typeof isSimAgent !== 'undefined' && isSimAgent);
+      const noOpt = sel.querySelector('option[value="no_contract"]');
+      if (noOpt) {
+        noOpt.hidden = isAgentOnly;
+        noOpt.disabled = isAgentOnly;
+      }
+      if (isAgentOnly && sel.value === 'no_contract') {
+        sel.value = 'open_contract';
+      }
+    }
+
+    function populateMyContractVault() {
+      const sel = document.getElementById('myContractVaultSelect');
+      if (!sel || !Array.isArray(properties)) return;
+      const seen = new Set();
+      const opts = ['<option value="">-- เลือกจากคลังสัญญาของฉัน --</option>'];
+      properties.forEach(p => {
+        const files = Array.isArray(p.contract_files) ? p.contract_files : [];
+        files.forEach(f => {
+          const url = typeof f === 'string' ? f : (f && f.url);
+          const name = (f && f.name) || p.title || p.swc_code || 'สัญญาฝากขาย';
+          if (url && !seen.has(url)) {
+            seen.add(url);
+            opts.push(`<option value="${_escSandboxHtml(url)}">${_escSandboxHtml(name)} (${_escSandboxHtml(p.swc_code || p.id || '')})</option>`);
+          }
+        });
+      });
+      sel.innerHTML = opts.join('');
+    }
+
+    function applySelectedVaultContract() {
+      const sel = document.getElementById('myContractVaultSelect');
+      if (!sel || !sel.value) return;
+      window._selectedVaultContractUrl = sel.value;
+    }
+
+    function redactIdCardWithPdpaWatermark(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth || img.width;
+          canvas.height = img.naturalHeight || img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          // คาดแถบดำปิดข้อมูลศาสนา / กรุ๊ปเลือดบนบัตรประชาชนไทย
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(canvas.width * 0.24, canvas.height * 0.63, canvas.width * 0.38, canvas.height * 0.07);
+          // ลายน้ำ PDPA
+          ctx.save();
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(-Math.PI / 6);
+          ctx.font = `bold ${Math.max(16, Math.round(canvas.width * 0.032))}px sans-serif`;
+          ctx.fillStyle = 'rgba(153, 0, 0, 0.38)';
+          ctx.textAlign = 'center';
+          ctx.fillText('ใช้สำหรับทำสัญญากับ บจก. ศิวาทรัพย์ แอสเซท เท่านั้น', 0, 0);
+          ctx.restore();
+          canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('toBlob failed')), 'image/jpeg', 0.9);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load failed')); };
+        img.src = url;
+      });
+    }
+
+    async function handlePdpaIdCardPreview(input) {
+      const file = input && input.files && input.files[0];
+      const prev = document.getElementById('pfPdpaIdCardPreview');
+      if (!file || !prev) return;
+      try {
+        const redactedBlob = await redactIdCardWithPdpaWatermark(file);
+        window._pdpaRedactedIdCardBlob = redactedBlob;
+        prev.src = URL.createObjectURL(redactedBlob);
+        prev.classList.remove('hidden');
+      } catch (e) {}
     }
 
     document.addEventListener('DOMContentLoaded', () => {

@@ -573,6 +573,9 @@
           </select>
         </label>
 
+        <button type="button" id="btnBackToEdit" onclick="goBackToEditContract()" style="padding:8px 14px;border-radius:8px;background:#fff;color:#990000;border:1px solid #990000;cursor:pointer;font-weight:700;font-size:0.9em;display:inline-flex;align-items:center;gap:6px;">
+          <span>✏️ ย้อนกลับไปแก้ไขข้อมูล</span>
+        </button>
         <button type="button" id="btnPrint" class="btn-print">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -1429,6 +1432,26 @@
           window.print();
         });
       }
+    }
+
+    function goBackToEditContract() {
+      const params = new URLSearchParams(window.location.search);
+      const returnUrl = params.get('return_url');
+      if (returnUrl) {
+        window.location.href = returnUrl;
+        return;
+      }
+      const id = params.get('id') || params.get('code') || '';
+      const from = params.get('from') || '';
+      if (from === 'consignment') {
+        window.location.href = id ? `admin_consignment.html?edit=${encodeURIComponent(id)}` : 'admin_consignment.html';
+        return;
+      }
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+        return;
+      }
+      window.location.href = id ? `exclusive_contracts.html?edit=${encodeURIComponent(id)}` : 'exclusive_contracts.html';
     }
 
     document.addEventListener('DOMContentLoaded', function () {
