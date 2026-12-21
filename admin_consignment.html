@@ -431,23 +431,35 @@
         <div id="pfContractRow" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="font-bold block mb-1">ประเภทสัญญาฝากขาย *</label>
-            <select id="pfContractType" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
+            <select id="pfContractType" onchange="syncPfContractFieldsUI()" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
               <option value="no_contract">ไม่ติดสัญญา (ลงได้เลย)</option>
               <option value="open_contract">สัญญาเปิด</option>
               <option value="exclusive_contract">สัญญาปิด (Exclusive)</option>
             </select>
           </div>
-          <div class="hidden">
-            <label class="font-bold block mb-1">วันหมดสัญญา (ถ้ามี)</label>
+          <div id="pfExpiryWrap" class="hidden">
+            <label class="font-bold block mb-1">วันหมดสัญญา</label>
             <input id="pfExpiry" type="date" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
           </div>
         </div>
         <div class="p-2.5 rounded-xl bg-[#FDFBF7] border border-[#D8C39A]/80 space-y-2">
-          <div>
-            <label for="myContractVaultSelect" class="font-bold block mb-1 text-[#6E5A44]">📂 คลังสัญญาของฉัน (เลือกสัญญาเดิม ไม่ต้อง Browse ไฟล์)</label>
-            <select id="myContractVaultSelect" onchange="applySelectedVaultContract()" class="w-full p-2 rounded-xl bg-white border border-[#D8C39A] text-xs font-semibold text-[#2C2218]">
-              <option value="">-- เลือกจากคลังสัญญาของฉัน --</option>
-            </select>
+          <div id="pfContractDocSection" class="hidden space-y-2 pb-2 border-b border-[#E5D5B5]/70">
+            <div>
+              <label for="myContractVaultSelect" class="font-bold block mb-1 text-[#6E5A44]">📂 คลังสัญญาของฉัน (เลือกสัญญาเดิม ไม่ต้อง Browse ไฟล์)</label>
+              <select id="myContractVaultSelect" onchange="applySelectedVaultContract()" class="w-full p-2 rounded-xl bg-white border border-[#D8C39A] text-xs font-semibold text-[#2C2218]">
+                <option value="">-- เลือกจากคลังสัญญาของฉัน --</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold text-[#6E5A44]">📎 แนบไฟล์สัญญา / แชทอนุญาตลงขาย (จบในหน้านี้ ไม่ต้องไปกดซ้ำ)</span>
+                <label class="px-2.5 py-1 rounded-lg bg-white border border-[#C2A460] text-[#7A5B22] hover:bg-[#FAF2E1] text-[11px] font-bold cursor-pointer shrink-0 transition">
+                  <span>+ เลือกไฟล์สัญญา</span>
+                  <input id="pfContractFilesInput" type="file" accept="image/*,.pdf" multiple onchange="handlePfContractFilesQueued(event)" class="hidden" />
+                </label>
+              </div>
+              <div id="pfContractFilesList" class="space-y-1"></div>
+            </div>
           </div>
           <div>
             <label for="pfPdpaIdCardInput" class="font-bold block mb-1 text-[#6E5A44]">🪪 แนบรูปบัตรประชาชน (คาดแถบดำปิดศาสนา + ลายน้ำ PDPA อัตโนมัติ)</label>
@@ -638,17 +650,24 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div>
-          <label class="font-bold block mb-1">ประเภทสัญญา</label>
-          <select id="editContractType" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-semibold">
+          <label class="font-bold block mb-1">ประเภทสัญญา (ซิงก์กับหน้าข้อมูลทรัพย์อัตโนมัติ)</label>
+          <select id="editContractType" onchange="syncEditContractModalUI()" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-semibold">
             <option value="no_contract">ไม่ติดสัญญา (ลงได้เลย)</option>
             <option value="open_contract">สัญญาเปิด</option>
             <option value="exclusive_contract">สัญญาปิด (Exclusive)</option>
           </select>
         </div>
-        <div>
+        <div id="editContractExpiryWrap">
           <label class="font-bold block mb-1">วันหมดสัญญา</label>
           <input id="editContractExpiry" type="date" class="w-full p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A]">
         </div>
+      </div>
+
+      <div id="contractModalVaultBox" class="space-y-1">
+        <label for="contractModalVaultSelect" class="font-bold block text-[#6E5A44]">📂 เลือกสัญญาเดิมจากคลัง (ไม่ต้องอัปโหลดซ้ำ)</label>
+        <select id="contractModalVaultSelect" onchange="applyVaultContractToModal()" class="w-full p-2 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] text-xs font-semibold text-[#2C2218]">
+          <option value="">-- เลือกจากคลังสัญญาของฉัน --</option>
+        </select>
       </div>
 
       <label class="block border-2 border-dashed border-[#C2A460] rounded-2xl p-5 text-center bg-[#FAF7F2] hover:bg-[#FAF2E1] cursor-pointer transition">
@@ -980,6 +999,7 @@
         if (data && data.property) {
           const idx = properties.findIndex(x => x.id === oldId || x.id === data.property.id);
           if (idx >= 0) properties[idx] = data.property;
+          Object.assign(prop, data.property);
         }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(properties)); } catch (e) {}
         setSyncBadge(`บันทึกแล้ว (${data.updated_at || 'ล่าสุด'})`, true);
@@ -1640,6 +1660,8 @@
         }
       }
       document.getElementById('editContractExpiry').value = p.contract_expiry || '';
+      if (typeof populateMyContractVault === 'function') populateMyContractVault();
+      syncEditContractModalUI();
       const linkEl = document.getElementById('openExclusiveBuilderLink');
       if (linkEl) linkEl.href = `exclusive_contracts.html?property_id=${encodeURIComponent(p.id)}&title=${encodeURIComponent(p.title || '')}&price=${encodeURIComponent(p.price || '')}`;
       renderContractFiles(p.contract_files || []);
@@ -1731,7 +1753,7 @@
       if (!p) return;
       if (!confirmAgentLiveEdit(p, 'บันทึกข้อมูลสัญญา')) return;
       p.consignment_type = document.getElementById('editContractType').value;
-      p.contract_expiry = document.getElementById('editContractExpiry').value || '';
+      p.contract_expiry = p.consignment_type === 'no_contract' ? '' : (document.getElementById('editContractExpiry').value || '');
       const hasContract = (p.contract_files && p.contract_files.length > 0) || Boolean(p.linked_contract_id);
       if (actualRole === 'founder') {
         p.contract_verified = (p.consignment_type === 'no_contract' || hasContract);
@@ -1940,6 +1962,11 @@
       document.getElementById('pfContractType').value = p ? (p.consignment_type || 'no_contract') : 'no_contract';
       if (typeof enforceRoleContractTypeOptions === 'function') enforceRoleContractTypeOptions();
       document.getElementById('pfExpiry').value = p ? (p.contract_expiry || '') : '';
+      window._pfWorkingContractFiles = p && Array.isArray(p.contract_files) ? p.contract_files.map(f => ({ ...f })) : [];
+      window._pfPendingUploadFiles = [];
+      if (typeof populateMyContractVault === 'function') populateMyContractVault();
+      syncPfContractFieldsUI();
+      renderPfContractFilesList();
       document.getElementById('pfZone').value = p ? (p.zone || '') : '';
       document.getElementById('pfOwnerPhone').value = p ? (p.owner_phone || '') : '';
       document.getElementById('pfProjectName').value = p ? (p.project_name || '') : '';
@@ -1976,7 +2003,7 @@
         condition: document.getElementById('pfCondition').value,
         commission_rate: Number(document.getElementById('pfCommission').value || 3),
         consignment_type: document.getElementById('pfContractType').value,
-        contract_expiry: document.getElementById('pfExpiry').value || '',
+        contract_expiry: document.getElementById('pfContractType').value === 'no_contract' ? '' : (document.getElementById('pfExpiry').value || ''),
         agent_affiliation: affiliation,
         co_agent_mode: affiliation === 'external_co_agent' ? coAgentMode : '',
         external_agency_name: affiliation === 'external_co_agent' ? externalAgency : '',
@@ -2017,9 +2044,9 @@
           p.listing_source = 'agent';
         }
         if (!p.office_post_commission) p.office_post_commission = 1;
-        await saveProperty(p);
+        await finalizePfContractFilesAndSave(p, false);
       } else {
-        const actorCode = String(currentMember.code || '').trim().toUpperCase();
+        const actorCode = resolveCurrentMemberCode() || String(currentMember.code || '').trim().toUpperCase();
         const actorName = String(currentMember.nickname || currentMember.name || 'ทีมงาน').trim();
         const tempId = localStorage.getItem(SESSION_KEY) ? `SWC-TMP-${Date.now()}` : getNextPropertyId();
         const newProp = {
@@ -2036,13 +2063,19 @@
           submitted_by_code: actorCode,
           submitted_by_name: actorName,
           images: [],
-          contract_files: []
+          contract_files: Array.isArray(window._pfWorkingContractFiles) ? [...window._pfWorkingContractFiles] : []
         };
+        if (actualRole === 'founder') {
+          newProp.contract_verified = (newProp.consignment_type === 'no_contract' || newProp.contract_files.length > 0);
+        }
         properties.unshift(newProp);
         const ok = await saveProperty(newProp, true);
         if (!ok) {
           properties = properties.filter(x => x.id !== tempId);
           return;
+        }
+        if (Array.isArray(window._pfPendingUploadFiles) && window._pfPendingUploadFiles.length > 0) {
+          await finalizePfContractFilesAndSave(newProp, false, true);
         }
         renderCards();
         closePropertyFormModal();
@@ -2229,29 +2262,163 @@
       if (lsWrap) lsWrap.classList.add('hidden');
     }
 
-    function populateMyContractVault() {
-      const sel = document.getElementById('myContractVaultSelect');
-      if (!sel || !Array.isArray(properties)) return;
+    function defaultOneYearExpiryIso() {
+      const d = new Date();
+      d.setFullYear(d.getFullYear() + 1);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function syncPfContractFieldsUI() {
+      const ctype = document.getElementById('pfContractType')?.value || 'no_contract';
+      const isNoContract = (ctype === 'no_contract');
+      const expWrap = document.getElementById('pfExpiryWrap');
+      const docSec = document.getElementById('pfContractDocSection');
+      const expInp = document.getElementById('pfExpiry');
+      if (expWrap) expWrap.classList.toggle('hidden', isNoContract);
+      if (docSec) docSec.classList.toggle('hidden', isNoContract);
+      if (!isNoContract && expInp && !expInp.value) {
+        expInp.value = defaultOneYearExpiryIso();
+      }
+    }
+
+    function syncEditContractModalUI() {
+      const ctype = document.getElementById('editContractType')?.value || 'no_contract';
+      const isNoContract = (ctype === 'no_contract');
+      const expWrap = document.getElementById('editContractExpiryWrap');
+      const vaultBox = document.getElementById('contractModalVaultBox');
+      const expInp = document.getElementById('editContractExpiry');
+      if (expWrap) expWrap.classList.toggle('hidden', isNoContract);
+      if (vaultBox) vaultBox.classList.toggle('hidden', isNoContract);
+      if (!isNoContract && expInp && !expInp.value) {
+        expInp.value = defaultOneYearExpiryIso();
+      }
+    }
+
+    function renderPfContractFilesList() {
+      const box = document.getElementById('pfContractFilesList');
+      if (!box) return;
+      const existing = Array.isArray(window._pfWorkingContractFiles) ? window._pfWorkingContractFiles : [];
+      const pending = Array.isArray(window._pfPendingUploadFiles) ? window._pfPendingUploadFiles : [];
+      if (!existing.length && !pending.length) {
+        box.innerHTML = '<div class="text-[11px] text-[#8A755E]">ยังไม่ได้แนบไฟล์สัญญา (เลือกจากคลังด้านบน หรือกด + เลือกไฟล์สัญญา)</div>';
+        return;
+      }
+      const rows = [];
+      existing.forEach((f, idx) => {
+        const name = (f && f.name) || 'ไฟล์สัญญาฝากขาย';
+        rows.push(`<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5D5B5] text-[11px]">
+          <span class="truncate font-semibold text-[#2C2218]">📄 ${escapeHtml(name)}</span>
+          <button type="button" onclick="removePfWorkingContractFile(${idx})" class="text-rose-600 font-bold shrink-0">ลบ</button>
+        </div>`);
+      });
+      pending.forEach((file, idx) => {
+        rows.push(`<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-amber-50/70 border border-amber-200 text-[11px]">
+          <span class="truncate font-semibold text-amber-950">📎 ${escapeHtml(file.name)} (รออัปโหลดตอนกดบันทึก)</span>
+          <button type="button" onclick="removePfPendingUploadFile(${idx})" class="text-rose-600 font-bold shrink-0">ลบ</button>
+        </div>`);
+      });
+      box.innerHTML = rows.join('');
+    }
+
+    function handlePfContractFilesQueued(e) {
+      const files = Array.from((e && e.target && e.target.files) || []);
+      if (e && e.target) e.target.value = '';
+      if (!files.length) return;
+      window._pfPendingUploadFiles = (window._pfPendingUploadFiles || []).concat(files);
+      renderPfContractFilesList();
+    }
+
+    function removePfWorkingContractFile(idx) {
+      if (!Array.isArray(window._pfWorkingContractFiles)) return;
+      window._pfWorkingContractFiles.splice(idx, 1);
+      renderPfContractFilesList();
+    }
+
+    function removePfPendingUploadFile(idx) {
+      if (!Array.isArray(window._pfPendingUploadFiles)) return;
+      window._pfPendingUploadFiles.splice(idx, 1);
+      renderPfContractFilesList();
+    }
+
+    async function finalizePfContractFilesAndSave(prop, isNew = false, uploadOnly = false) {
+      prop.contract_files = uploadOnly
+        ? (Array.isArray(prop.contract_files) ? prop.contract_files : [])
+        : (Array.isArray(window._pfWorkingContractFiles) ? [...window._pfWorkingContractFiles] : []);
+      const pending = Array.isArray(window._pfPendingUploadFiles) ? window._pfPendingUploadFiles : [];
+      if (pending.length > 0 && prop.consignment_type !== 'no_contract') {
+        setSyncBadge(`กำลังอัปโหลดไฟล์สัญญา (${pending.length})...`, true);
+        for (const file of pending) {
+          try {
+            const url = await uploadConsignmentFile(prop.id, 'contract', file);
+            prop.contract_files.push({ name: file.name, type: file.type || 'application/octet-stream', dataUrl: url });
+          } catch (err) {
+            alert(`อัปโหลดไฟล์สัญญา ${file.name} ไม่สำเร็จ: ${err.message}`);
+          }
+        }
+      }
+      window._pfPendingUploadFiles = [];
+      const hasContract = (prop.contract_files && prop.contract_files.length > 0) || Boolean(prop.linked_contract_id);
+      if (actualRole === 'founder') {
+        prop.contract_verified = (prop.consignment_type === 'no_contract' || hasContract);
+      }
+      await saveProperty(prop, isNew);
+    }
+
+    function collectReusableVaultContracts() {
       const seen = new Set();
-      const opts = ['<option value="">-- เลือกจากคลังสัญญาของฉัน --</option>'];
-      properties.forEach(p => {
+      const items = [];
+      (Array.isArray(properties) ? properties : []).forEach(p => {
         const files = Array.isArray(p.contract_files) ? p.contract_files : [];
         files.forEach(f => {
-          const url = typeof f === 'string' ? f : (f && f.url);
-          const name = (f && f.name) || p.title || p.swc_code || 'สัญญาฝากขาย';
+          const url = typeof f === 'string' ? f : (f && (f.dataUrl || f.url));
+          const name = (f && f.name) || p.title || p.swc_code || p.id || 'สัญญาฝากขาย';
           if (url && !seen.has(url)) {
             seen.add(url);
-            opts.push(`<option value="${_escSandboxHtml(url)}">${_escSandboxHtml(name)} (${_escSandboxHtml(p.swc_code || p.id || '')})</option>`);
+            items.push({ url, name, refCode: p.swc_code || p.id || '' });
           }
         });
       });
-      sel.innerHTML = opts.join('');
+      return items;
+    }
+
+    function populateMyContractVault() {
+      const items = collectReusableVaultContracts();
+      const optsHtml = ['<option value="">-- เลือกจากคลังสัญญาของฉัน --</option>'].concat(
+        items.map(it => `<option value="${_escSandboxHtml(it.url)}" data-name="${_escSandboxHtml(it.name)}">${_escSandboxHtml(it.name)}${it.refCode ? ` (${_escSandboxHtml(it.refCode)})` : ''}</option>`)
+      ).join('');
+      const sel1 = document.getElementById('myContractVaultSelect');
+      if (sel1) sel1.innerHTML = optsHtml;
+      const sel2 = document.getElementById('contractModalVaultSelect');
+      if (sel2) sel2.innerHTML = optsHtml;
     }
 
     function applySelectedVaultContract() {
       const sel = document.getElementById('myContractVaultSelect');
       if (!sel || !sel.value) return;
-      window._selectedVaultContractUrl = sel.value;
+      const url = sel.value;
+      const opt = sel.options[sel.selectedIndex];
+      const name = (opt && opt.getAttribute('data-name')) || 'สัญญาจากคลัง';
+      window._pfWorkingContractFiles = Array.isArray(window._pfWorkingContractFiles) ? window._pfWorkingContractFiles : [];
+      if (!window._pfWorkingContractFiles.some(f => (f && (f.dataUrl || f.url)) === url)) {
+        window._pfWorkingContractFiles.push({ name, type: 'vault_ref', dataUrl: url });
+      }
+      sel.value = '';
+      renderPfContractFilesList();
+    }
+
+    function applyVaultContractToModal() {
+      const sel = document.getElementById('contractModalVaultSelect');
+      const p = properties.find(x => x.id === activeContractTargetId);
+      if (!sel || !sel.value || !p) return;
+      const url = sel.value;
+      const opt = sel.options[sel.selectedIndex];
+      const name = (opt && opt.getAttribute('data-name')) || 'สัญญาจากคลัง';
+      p.contract_files = Array.isArray(p.contract_files) ? p.contract_files : [];
+      if (!p.contract_files.some(f => (f && (f.dataUrl || f.url)) === url)) {
+        p.contract_files.push({ name, type: 'vault_ref', dataUrl: url });
+        renderContractFiles(p.contract_files);
+      }
+      sel.value = '';
     }
 
     function redactIdCardWithPdpaWatermark(file) {
