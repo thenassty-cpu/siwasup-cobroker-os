@@ -673,18 +673,18 @@
               </div>
             </div>
 
-            <!-- ขวา: ปุ่มฝากขายฟรีสำหรับ Desktop (>= lg) ใช้ Lucide Tag Icon -->
-            <button onclick="openConsignModal()" class="hidden lg:flex px-4 py-2 rounded-full bg-[#C0A366] hover:bg-[#B09255] text-white text-xs font-bold items-center gap-1.5 shadow-sm transition shrink-0 cursor-pointer active:scale-95 w-auto whitespace-nowrap">
-              <i data-lucide="tag" class="w-4 h-4 stroke-[2] text-white shrink-0"></i>
-              <span>ฝากขายฟรี</span>
-            </button>
+            <!-- (ปุ่มฝากขายฟรีย้ายไปไว้ที่แถบสีทองด้านล่างแล้ว เพื่อให้ช่องค้นหากว้างเต็มที่) -->
 
           </div>
 
-          <!-- แถวที่ 2: แถบกรองด่วนธนาคาร (อยู่บนพื้นแดง ปุ่มขาว ตัวหนังสือเข้ม ปุ่มที่เลือกเป็นสีดำ) -->
-          <div id="quick-chips-bar" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-0.5 min-w-0">
-            <span class="text-xs font-bold text-[#DEC084] shrink-0 mr-1 hidden sm:inline">กรองด่วน:</span>
-            <div id="bank-quick-chips" class="flex items-center gap-1.5 shrink-0">
+          <!-- แถวที่ 2: แถบกรองด่วนธนาคาร (ซ่อนไว้ก่อน กดเปิดได้ชัดเจน) -->
+          <div id="quick-chips-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 min-w-0">
+            <button id="btn-toggle-quick-chips" type="button" onclick="toggleQuickChipsBar()" class="h-6 sm:h-7 px-3 rounded-full bg-black/25 hover:bg-black/40 border border-[#DEC084]/50 text-[#FFE8B3] text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer">
+              <span>⚡ กรองด่วน</span>
+              <span id="quick-chips-active-label" class="px-1.5 py-0.2 rounded-full bg-[#DEC084] text-[#4A0B08] text-[10px] font-extrabold">ทั้งหมด</span>
+              <svg id="quick-chips-chevron" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <div id="bank-quick-chips" class="hidden flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="selectBankChip('all', this)" class="bank-chip active h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-[#1D1D1D] text-white shadow-sm shrink-0 inline-flex items-center">ทั้งหมด</button>
               <button type="button" onclick="selectBankChip('PAMCO', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#ED1C24] hover:bg-red-50 border border-red-200 shadow-2xs shrink-0 inline-flex items-center">PAMCO</button>
               <button type="button" onclick="selectBankChip('Siwasup', this)" class="bank-chip h-6 sm:h-7 px-3 sm:px-3.5 rounded-full text-[11px] font-bold bg-white text-[#8C734B] hover:bg-[#FAF7F2] shadow-xs flex items-center gap-1 shrink-0 inline-flex items-center">
@@ -725,6 +725,11 @@
               <span class="text-[#C0A366]/70 font-light">|</span>
               <span id="client-banner-agent-id" class="text-neutral-500 font-semibold text-[10px] sm:text-[11px] whitespace-nowrap">(สำนักงานใหญ่)</span>
             </div>
+          </div>
+          <button onclick="openConsignModal()" class="px-3 py-1 rounded-full bg-white hover:bg-[#FAF7F2] text-[#8C1D18] text-[11px] font-bold inline-flex items-center gap-1.5 shadow-xs transition shrink-0 cursor-pointer active:scale-95 whitespace-nowrap">
+            <i data-lucide="tag" class="w-3.5 h-3.5 stroke-[2] text-current shrink-0"></i>
+            <span>ฝากขายฟรี</span>
+          </button>
 
             <span class="hidden sm:inline text-white/95 font-medium text-[11px] sm:text-xs whitespace-nowrap">• ที่ปรึกษาอสังหาริมทรัพย์รับรองโดย ศิวาทรัพย์</span>
           </div>
@@ -2500,9 +2505,20 @@
       });
     }
 
+    function toggleQuickChipsBar() {
+      const chips = document.getElementById('bank-quick-chips');
+      const chev = document.getElementById('quick-chips-chevron');
+      if (!chips) return;
+      const willShow = chips.classList.contains('hidden');
+      chips.classList.toggle('hidden', !willShow);
+      if (chev) chev.style.transform = willShow ? 'rotate(90deg)' : 'rotate(0deg)';
+    }
+
     function selectBankChip(bankVal, btnEl) {
       const selectEl = document.getElementById('filter-bank');
       if (selectEl) selectEl.value = bankVal;
+      const lbl = document.getElementById('quick-chips-active-label');
+      if (lbl) lbl.textContent = bankVal === 'all' ? 'ทั้งหมด' : bankVal;
       syncBankToChips(bankVal);
       applyAllFilters();
     }
