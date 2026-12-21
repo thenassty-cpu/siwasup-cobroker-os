@@ -9714,7 +9714,11 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             req_agent_ref = ""
                             prefiltered_url = ""
                             prof = get_line_profile(uid)
-                            print(f"[User Message from {prof.get('displayName')}]: {text}")
+                            group_id = event.get("source", {}).get("groupId") or event.get("source", {}).get("roomId") or ""
+                            print(f"[User Message from {prof.get('displayName')}{f' | groupId={group_id}' if group_id else ''}]: {text}")
+                            if text.strip().lower() in ("/groupid", "/gid", "groupid"):
+                                reply_line_message(reply_token, f"🆔 Group ID: {group_id or user_id}")
+                                continue
                             matched_member = None
                             try:
                                 matched_member = auto_heal_member_line_profile(uid, prof, text if mtype == 'text' else "")
