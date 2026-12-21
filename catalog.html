@@ -1231,8 +1231,8 @@
     }
 
     async function loadLiveConsignmentCatalog() {
-      if (currentMode === 'client') return;
-      const sess = localStorage.getItem('siwasup_line_session') || '';
+      if (currentMode === 'client' && !window._siwasupVerifiedMember) return;
+      const sess = localStorage.getItem('siwasup_session') || '';
       if (!sess) return;
       if (window._siwasupVerifiedMember && !window._siwasupVerifiedIsAdmin) {
         const scope = String((window._siwasupVerifiedMember.permissions || {}).salesScope || 'both').trim().toLowerCase();
@@ -1259,14 +1259,14 @@
             title: p.title || 'ทรัพย์ฝากขายศิวาทรัพย์',
             price: Number(p.price) || 0,
             bank_source: 'Siwasup',
-            category: p.category || 'บ้านเดี่ยว',
+            category: p.property_type || p.category || 'บ้านเดี่ยว',
             province: p.province || p.zone || '',
             province_th: p.province || p.zone || '',
             district: p.district || p.zone || '',
             location: [p.subdistrict, p.district, p.province].filter(Boolean).join(' • ') || p.zone || '',
             images: imgs,
             image: imgs[0] || '',
-            commission: p.commission_pct ? String(p.commission_pct) + '%' : '',
+            commission: (p.commission_rate ?? p.commission_pct) ? String(p.commission_rate ?? p.commission_pct) + '%' : '',
             is_consignment: true,
             consignment_type: p.consignment_type || 'no_contract',
             status: 'available'
@@ -1765,6 +1765,7 @@
             id === 'app_office_004' ||
             me.member.role === 'admin'
           );
+          if (!isCustomerOnly && typeof loadLiveConsignmentCatalog === 'function') loadLiveConsignmentCatalog();
           const mPerms = (me.member && me.member.permissions) ? me.member.permissions : {};
           window._siwasupCanEditBankRates = !isCustomerOnly && (
             Boolean(window._siwasupVerifiedIsAdmin) ||
