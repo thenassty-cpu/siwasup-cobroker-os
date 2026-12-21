@@ -1265,6 +1265,8 @@
             district: p.district || p.zone || '',
             location: [p.subdistrict, p.district, p.province].filter(Boolean).join(' • ') || p.zone || '',
             images: imgs,
+            gallery: imgs,
+            main_image: imgs[0] || '',
             image: imgs[0] || '',
             commission: (p.commission_rate ?? p.commission_pct) ? String(p.commission_rate ?? p.commission_pct) + '%' : '',
             is_consignment: true,
