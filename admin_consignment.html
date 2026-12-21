@@ -2152,7 +2152,7 @@
           canvas.width = Math.round(rawW * scale);
           canvas.height = Math.round(rawH * scale);
           const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           // คาดแถบดำปิดข้อมูลศาสนา / กรุ๊ปเลือดบนบัตรประชาชนไทย
           ctx.fillStyle = '#000000';
           ctx.fillRect(canvas.width * 0.24, canvas.height * 0.63, canvas.width * 0.38, canvas.height * 0.07);
@@ -2216,6 +2216,41 @@
         if (statusBox) statusBox.classList.add('hidden');
         prev.classList.add('hidden');
         prev.src = '';
+        const sess = localStorage.getItem(SESSION_KEY) || '';
+        if (sess) {
+          fetch(`${API_BASE}/api/agent/profile`, {
+            headers: { 'Authorization': 'Bearer ' + sess },
+            cache: 'no-store'
+          })
+          .then(r => r.ok ? r.json() : null)
+          .then(async data => {
+            const docs = (data && data.profile && Array.isArray(data.profile.vault_docs)) ? data.profile.vault_docs : [];
+            const idDoc = docs.find(d => d && d.doc_type === 'id_card' && d.url && !/\.pdf(\?|$)/i.test(String(d.url)));
+            if (!idDoc) return;
+            const docUrl = String(idDoc.url).startsWith('http') ? String(idDoc.url) : `${API_BASE}${idDoc.url}`;
+            const imgRes = await fetch(docUrl, { headers: { 'Authorization': 'Bearer ' + sess } });
+            if (!imgRes.ok) return;
+            const blob = await imgRes.blob();
+            const reader = new FileReader();
+            reader.onload = () => {
+              const dataUrl = String(reader.result || '');
+              if (!dataUrl) return;
+              prev.src = dataUrl;
+              prev.classList.remove('hidden');
+              window._pdpaRedactedIdCardDataUrl = dataUrl;
+              input.classList.add('hidden');
+              if (code) {
+                try { localStorage.setItem(`siwasup_profile_idcard_img_${code}`, dataUrl); } catch (_) {}
+              }
+              if (statusBox && statusText) {
+                statusText.textContent = '✅ ดึงบัตรประชาชน PDPA จากคลังโปรไฟล์ R2 อัตโนมัติแล้ว';
+                statusBox.classList.remove('hidden');
+              }
+            };
+            reader.readAsDataURL(blob);
+          })
+          .catch(() => {});
+        }
       }
     }
 
