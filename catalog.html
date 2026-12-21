@@ -7389,7 +7389,7 @@
         refreshMyProfileMissions(code);
         if (typeof showToast === 'function') showToast('🔍 กำลังอ่านเลขบัตรประชาชนจากรูป...');
         try {
-          const sessToken = localStorage.getItem('siwasup_line_session') || localStorage.getItem('siwasup_agent_session') || '';
+          const sessToken = localStorage.getItem('siwasup_session') || localStorage.getItem('siwasup_line_session') || localStorage.getItem('siwasup_agent_session') || '';
           const headers = { 'Content-Type': 'application/json' };
           if (sessToken) headers['Authorization'] = `Bearer ${sessToken}`;
           fetch('https://siwasup-cobroker-os.onrender.com/api/ocr/contract', {
