@@ -9147,10 +9147,12 @@
         window.sendSiwasupClientBeacon('catalog_open');
       }
 
-      // Apply Multi-Select Bundle URL (?ids=SW-...,SW-... or ?bundle=...)
+      // Apply Multi-Select Bundle URL (?ids=SW-...,SW-... or ?bundle=... or ?shortlist=...)
       const urlBundleIds = params.get('ids') || params.get('bundle');
       if (urlBundleIds) {
         activeBundleFilter = urlBundleIds.split(',').map(s => s.trim()).filter(Boolean);
+      } else if (params.get('shortlist')) {
+        activeBundleFilter = params.get('shortlist').split(',').map(s => s.split('.')[0].trim()).filter(Boolean);
       }
 
       // Apply Deep-Link Search/Filter URL Parameters (?q=, ?province=, ?cat=, ?budget=)

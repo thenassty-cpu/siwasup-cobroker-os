@@ -593,9 +593,15 @@
         });
         url.hash = '';
         url.searchParams.set('view', 'client');
-        const encoded = this.queryEnrichedItems({ excludeSold: true })
-          .map(item => `${item.id}.${item.rating}`)
-          .join(',');
+        if (!url.searchParams.get('ref')) {
+          const myRef = (typeof window.resolveVerifiedMemberRef === 'function' ? window.resolveVerifiedMemberRef(window._siwasupVerifiedMember) : '') || (typeof localStorage !== 'undefined' ? localStorage.getItem('siwasup_my_agent_ref') : '') || '';
+          if (myRef) url.searchParams.set('ref', myRef);
+        }
+        const maskId = (raw) => (typeof window.maskClientPropCode === 'function' ? window.maskClientPropCode(raw) : raw);
+        const enriched = this.queryEnrichedItems({ excludeSold: true });
+        const maskedIds = enriched.map(item => maskId(item.id)).filter(Boolean);
+        const encoded = enriched.map(item => `${maskId(item.id)}.${item.rating}`).join(',');
+        if (maskedIds.length > 0) url.searchParams.set('ids', maskedIds.join(','));
         if (encoded) url.searchParams.set('shortlist', encoded);
         else url.searchParams.delete('shortlist');
         return url.toString();
@@ -610,8 +616,13 @@
         const now = Date.now();
         raw.split(',').forEach((token, idx) => {
           const [rawId, rawRate] = token.split('.');
-          const id = normalizeId(rawId);
+          let id = normalizeId(rawId);
           if (!id) return;
+          if (!findPropertyById(id) && typeof window.maskClientPropCode === 'function') {
+            const upperId = id.toUpperCase();
+            const matched = getAllProperties().find(p => String(window.maskClientPropCode(p.id) || '').toUpperCase() === upperId);
+            if (matched) id = normalizeId(matched.id);
+          }
           const rating = clampRating(rawRate || 1);
           const existing = state.items[id];
 
@@ -1179,14 +1190,18 @@
         lines.push(`\n❤️ ตัวเต็งอยากนัดชม (${topPicks.length} หลัง):`);
         topPicks.forEach(i => {
           const { title, code } = extractDisplayFields(i);
-          lines.push(`- [${code}] ${title} (${formatPriceShort(i.currentPrice ?? i.savedPrice)})`);
+          const safeTitle = (typeof window.sanitizeForClientMode === 'function') ? window.sanitizeForClientMode(title, true) : title;
+          const safeCode = (typeof window.maskClientPropCode === 'function') ? window.maskClientPropCode(i.id) : code;
+          lines.push(`- [${safeCode}] ${safeTitle} (${formatPriceShort(i.currentPrice ?? i.savedPrice)})`);
         });
       }
       if (others.length > 0) {
         lines.push(`\n🤍 ตัวเลือกเปรียบเทียบ (${others.length} หลัง):`);
         others.forEach(i => {
           const { title, code } = extractDisplayFields(i);
-          lines.push(`- [${code}] ${title}`);
+          const safeTitle = (typeof window.sanitizeForClientMode === 'function') ? window.sanitizeForClientMode(title, true) : title;
+          const safeCode = (typeof window.maskClientPropCode === 'function') ? window.maskClientPropCode(i.id) : code;
+          lines.push(`- [${safeCode}] ${safeTitle}`);
         });
       }
       lines.push(`\nดูรายการที่คัดไว้ทั้งหมด:\n${shareUrl}`);
