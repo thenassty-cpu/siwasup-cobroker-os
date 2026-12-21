@@ -831,6 +831,7 @@ class PropertyEngine:
                     seen_norm.add(nk)
                 dedup_rows.append((pid, bk))
             bank_counts = dict(Counter(b for _, b in dedup_rows).most_common())
+            dedup_rows = self._boost_siwasup_rows(dedup_rows)
             return SearchResult(
                 ids=[pid for pid, _ in dedup_rows],
                 total=len(dedup_rows),
@@ -848,6 +849,7 @@ class PropertyEngine:
             )
             if fb_rows:
                 bank_counts = dict(Counter(b for _, b in fb_rows).most_common())
+                fb_rows = self._boost_siwasup_rows(fb_rows)
                 return SearchResult(
                     ids=[pid for pid, _ in fb_rows],
                     total=len(fb_rows),
@@ -937,6 +939,50 @@ class PropertyEngine:
         params.append(limit)
         with self._lock:
             return [(r[0], r[1], r[2]) for r in self.conn.execute(sql, params).fetchall()]
+
+    @staticmethod
+    def _boost_siwasup_rows(
+        rows: List[Tuple[Any, ...]],
+        ratio: float = 0.30,
+        first_page_size: int = 5,
+        next_page_size: int = 10,
+    ) -> List[Tuple[Any, ...]]:
+        """Promote Siwasup listings to the top ~30% of each page while preserving relative order."""
+        if not rows:
+            return rows
+        siwasup_rows = [r for r in rows if str(r[1]).strip().lower() == "siwasup"]
+        other_rows = [r for r in rows if str(r[1]).strip().lower() != "siwasup"]
+        if not siwasup_rows or not other_rows:
+            return rows
+
+        out: List[Tuple[Any, ...]] = []
+        s_idx, o_idx = 0, 0
+        s_len, o_len = len(siwasup_rows), len(other_rows)
+
+        # First page
+        first_quota = max(1, math.ceil(first_page_size * ratio))
+        take_s = min(first_quota, s_len - s_idx)
+        out.extend(siwasup_rows[s_idx : s_idx + take_s])
+        s_idx += take_s
+        take_o = min(first_page_size - take_s, o_len - o_idx)
+        out.extend(other_rows[o_idx : o_idx + take_o])
+        o_idx += take_o
+
+        # Subsequent pages
+        next_quota = max(1, math.ceil(next_page_size * ratio))
+        while s_idx < s_len and o_idx < o_len:
+            take_s = min(next_quota, s_len - s_idx)
+            out.extend(siwasup_rows[s_idx : s_idx + take_s])
+            s_idx += take_s
+            take_o = min(next_page_size - take_s, o_len - o_idx)
+            out.extend(other_rows[o_idx : o_idx + take_o])
+            o_idx += take_o
+
+        if s_idx < s_len:
+            out.extend(siwasup_rows[s_idx:])
+        if o_idx < o_len:
+            out.extend(other_rows[o_idx:])
+        return out
 
     @staticmethod
     def _dedup_v3_rows(rows: List[Tuple[str, str, int]]) -> List[Tuple[str, str, int]]:
@@ -1036,6 +1082,7 @@ class PropertyEngine:
 
         if dedup_rows:
             bank_counts = dict(Counter(b for _, b, _ in dedup_rows).most_common())
+            dedup_rows = self._boost_siwasup_rows(dedup_rows)
             return SearchResult(
                 ids=[pid for pid, _, _ in dedup_rows],
                 total=len(dedup_rows),
@@ -1058,6 +1105,7 @@ class PropertyEngine:
                     relaxed = _apply_dist_sort(relaxed)
                 relaxed.sort(key=lambda r: (r[2] & req_mask).bit_count(), reverse=True)
                 bank_counts = dict(Counter(b for _, b, _ in relaxed).most_common())
+                relaxed = self._boost_siwasup_rows(relaxed)
                 return SearchResult(
                     ids=[pid for pid, _, _ in relaxed],
                     total=len(relaxed),
@@ -1077,6 +1125,7 @@ class PropertyEngine:
             fb_rows = _apply_dist_sort(self._dedup_v3_rows(fb_rows))
             if fb_rows:
                 bank_counts = dict(Counter(b for _, b, _ in fb_rows).most_common())
+                fb_rows = self._boost_siwasup_rows(fb_rows)
                 return SearchResult(
                     ids=[pid for pid, _, _ in fb_rows],
                     total=len(fb_rows),
@@ -1104,6 +1153,7 @@ class PropertyEngine:
                 )
             if bkk_rows:
                 bank_counts = dict(Counter(b for _, b, _ in bkk_rows).most_common())
+                bkk_rows = self._boost_siwasup_rows(bkk_rows)
                 return SearchResult(
                     ids=[pid for pid, _, _ in bkk_rows],
                     total=len(bkk_rows),

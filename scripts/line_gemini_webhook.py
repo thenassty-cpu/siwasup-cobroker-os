@@ -3015,7 +3015,7 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                 )
             if _v2_ambig and _v2_sel_prov and _page_start == 0:
                 _lines.append(f"💡 แสดงโซน จ.{_v2_sel_prov} ก่อนนะครับ หากต้องการดูจังหวัดอื่นกดปุ่มด้านล่างได้เลย")
-            if is_agent and _bank_counts:
+            if is_agent and _bank_counts and not _is_next_batch_ctx and _page_start == 0:
                 _lines.append("\nแบ่งตามแหล่งทรัพย์ดังนี้ครับ:")
                 for _bk, _cnt in _bank_counts.items():
                     _lines.append(f"• {_bk}: {_cnt} หลัง")
@@ -3140,7 +3140,8 @@ def ask_gemini(user_id, user_text, is_continuous=False, retries=2, is_agent=Fals
                         if re.search(r'(?:ยังไม่สามารถส่งลิงก์|ไม่สามารถส่งลิงก์|ส่งลิงก์.*ไม่ได้)', reply):
                             fallback_url = prefiltered_url or "https://assets.siwasup.com/catalog.html?view=client&ref=SW001"
                             reply = f"🔗 สามารถกดเปิดดูแคตตาล็อกและรูปภาพทรัพย์เพิ่มเติมได้ที่ลิงก์นี้เลยครับ:\n{fallback_url}"
-                        reply = re.sub(r'(นะครับ|ครับ|ค่ะ|นะคะ)\s+(?:ครับ|ค่ะ)\s*$', r'\1', reply)
+                        reply = re.sub(r'(นะครับ|ครับ|ค่ะ|นะคะ)\s*(?:ครับ|ค่ะ)+(?=\s|$)', r'\1', reply)
+                        reply = re.sub(r'พี่น้องศิวา', 'น้องศิวา', reply)
                         reply = re.sub(r'ธนาคาร\s*(PAMCO|SAM|ALPHA|แพมโก้|แซม|อัลฟ่า)(?![A-Za-z0-9_])', r'\1', reply, flags=re.IGNORECASE)
                         if matched_props and (len(reply) < 40 or finish_reason == 'MAX_TOKENS'):
                             reply = _format_matched_props_fallback(matched_props, is_agent=is_agent)
@@ -9581,7 +9582,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             ]
                             if sess.ambiguous_provinces and sess.filters.get("province") and offset == 0:
                                 lines.append(f"💡 แสดงโซน จ.{sess.filters.get('province')} ก่อนนะครับ กดปุ่มจังหวัดด้านล่างเพื่อสลับดูได้เลย")
-                            if is_agent_user and sess.bank_counts:
+                            if is_agent_user and sess.bank_counts and offset == 0:
                                 lines.append("\nแบ่งตามแหล่งทรัพย์ดังนี้ครับ:")
                                 for _bk, _cnt in sess.bank_counts.items():
                                     lines.append(f"• {_bk}: {_cnt} หลัง")
