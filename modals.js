@@ -2114,7 +2114,7 @@
           </div>
 
           <!-- View Full Leaderboard Link -->
-          <button type="button" onclick="closeMyProfileModal(); openAgentLeaderboardModal();" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
+          <button type="button" onclick="closeMyProfileModal(); openAgentLeaderboardModal();" class="hidden w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-3 rounded-xl text-xs items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
             <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-600"></i>
             <span>ดูอันดับในทำเนียบตัวแทน (Leaderboard 125)</span>
           </button>
@@ -2639,6 +2639,9 @@
               <span>Copy รูป (Ctrl+V)</span>
             </button>
           </div>
+          <button type="button" onclick="closeMyCatalogQrCardModal(); if (typeof openMyProfileModal === 'function') openMyProfileModal();" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-neutral-100 text-neutral-700 border border-neutral-300 font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <span>← กลับหน้าโปรไฟล์</span>
+          </button>
           <p class="text-[10px] text-neutral-500 text-center leading-relaxed">
             📱 กด <strong>บันทึกรูป (PNG)</strong> แล้วแนบรูปในช่องคอมเมนต์ Facebook ได้เลย<span class="hidden sm:inline"><br>💻 บนคอมพ์: กด <strong>Copy รูป</strong> แล้วกด <kbd class="px-1 py-0.5 bg-neutral-200 rounded text-[9px] font-mono">Ctrl+V</kbd> ในช่องคอมเมนต์ได้ทันที</span>
           </p>
