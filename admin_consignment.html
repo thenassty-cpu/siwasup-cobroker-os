@@ -483,6 +483,23 @@
             <input id="pfLandNo" type="text" placeholder="เลขที่ดิน" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
             <input id="pfSurveyPage" type="text" placeholder="หน้าสำรวจ" class="w-full p-2 rounded-lg bg-white border border-[#D8C39A]">
           </div>
+          <div class="pt-1">
+            <label class="text-[11px] font-bold text-[#6E5A44] block mb-1">เลขระวาง (Map Sheet — เลือกเลขโรมันได้ทันที)</label>
+            <div class="flex items-center gap-1">
+              <input id="pfMapSheetPart1" type="text" maxlength="6" oninput="syncMapSheetFull()" placeholder="5136" class="w-16 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
+              <select id="pfMapSheetRoman" onchange="syncMapSheetFull()" class="p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-bold text-[#990000]">
+                <option value="I">I</option>
+                <option value="II">II</option>
+                <option value="III">III</option>
+                <option value="IV">IV</option>
+              </select>
+              <input id="pfMapSheetPart2" type="text" maxlength="6" oninput="syncMapSheetFull()" placeholder="1234" class="w-16 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
+              <span class="text-xs font-bold text-[#6E5A44]">-</span>
+              <input id="pfMapSheetPart3" type="text" maxlength="4" oninput="syncMapSheetFull()" placeholder="00" class="w-12 p-1.5 rounded-lg bg-white border border-[#D8C39A] text-xs font-mono text-center">
+              <input id="pfMapSheetFull" type="hidden" value="">
+            </div>
+            <p class="text-[10px] text-[#8A6D2F] mt-1">💡 ระบบดึงข้อมูลตำบล/อำเภอ/หมู่บ้านมาเติมให้ก่อนโดยไม่บล็อก สามารถตรวจและแก้ไขเองได้ตามจริงหน้างาน</p>
+          </div>
         </div>
         <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2">
           <div>
@@ -2093,6 +2110,116 @@
         prev.src = URL.createObjectURL(redactedBlob);
         prev.classList.remove('hidden');
       } catch (e) {}
+    }
+
+    function syncMapSheetFull() {
+      const p1 = (document.getElementById('pfMapSheetPart1')?.value || '').trim();
+      const rom = (document.getElementById('pfMapSheetRoman')?.value || 'I').trim();
+      const p2 = (document.getElementById('pfMapSheetPart2')?.value || '').trim();
+      const p3 = (document.getElementById('pfMapSheetPart3')?.value || '').trim();
+      const full = [p1, rom, p2].filter(Boolean).join(' ') + (p3 ? `-${p3}` : '');
+      const hidden = document.getElementById('pfMapSheetFull');
+      if (hidden) hidden.value = full.trim();
+    }
+
+    let _sandboxLightboxImages = [];
+    let _sandboxLightboxIndex = 0;
+    let _sandboxTouchStartX = 0;
+
+    function openSandboxLightbox(images, startIndex = 0) {
+      _sandboxLightboxImages = Array.isArray(images) ? images.filter(Boolean) : [];
+      if (!_sandboxLightboxImages.length) return;
+      _sandboxLightboxIndex = Math.max(0, Math.min(startIndex, _sandboxLightboxImages.length - 1));
+      let modal = document.getElementById('sandboxLightboxModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'sandboxLightboxModal';
+        modal.className = 'fixed inset-0 z-[10090] bg-black/90 flex items-center justify-center p-4';
+        modal.innerHTML = `
+          <button type="button" onclick="document.getElementById('sandboxLightboxModal').classList.add('hidden')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 text-white text-lg font-bold cursor-pointer">✕</button>
+          <button type="button" onclick="stepSandboxLightbox(-1)" class="absolute left-3 w-10 h-10 rounded-full bg-white/15 text-white text-lg font-bold cursor-pointer">‹</button>
+          <img id="sandboxLightboxImg" src="" class="max-w-full max-h-[85vh] rounded-xl object-contain select-none" alt="ภาพทรัพย์" />
+          <button type="button" onclick="stepSandboxLightbox(1)" class="absolute right-3 w-10 h-10 rounded-full bg-white/15 text-white text-lg font-bold cursor-pointer">›</button>
+          <div id="sandboxLightboxCounter" class="absolute bottom-4 text-white/80 text-xs font-mono"></div>`;
+        modal.addEventListener('touchstart', e => { _sandboxTouchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        modal.addEventListener('touchend', e => {
+          const dx = e.changedTouches[0].screenX - _sandboxTouchStartX;
+          if (dx > 45) stepSandboxLightbox(-1);
+          else if (dx < -45) stepSandboxLightbox(1);
+        }, { passive: true });
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      renderSandboxLightboxImage();
+    }
+
+    function stepSandboxLightbox(delta) {
+      if (!_sandboxLightboxImages.length) return;
+      _sandboxLightboxIndex = (_sandboxLightboxIndex + delta + _sandboxLightboxImages.length) % _sandboxLightboxImages.length;
+      renderSandboxLightboxImage();
+    }
+
+    function renderSandboxLightboxImage() {
+      const img = document.getElementById('sandboxLightboxImg');
+      const cnt = document.getElementById('sandboxLightboxCounter');
+      if (img) img.src = _sandboxLightboxImages[_sandboxLightboxIndex];
+      if (cnt) cnt.textContent = `${_sandboxLightboxIndex + 1} / ${_sandboxLightboxImages.length}`;
+    }
+
+    function openSandboxDetailTabs(propId) {
+      const p = (Array.isArray(properties) ? properties : []).find(x => String(x.id) === String(propId));
+      if (!p) return;
+      let modal = document.getElementById('sandboxDetailTabsModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'sandboxDetailTabsModal';
+        modal.className = 'fixed inset-0 z-[10080] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4';
+        modal.innerHTML = `
+          <div class="bg-white rounded-2xl w-full max-w-lg max-h-[88vh] overflow-hidden flex flex-col border border-[#D8C39A] shadow-2xl">
+            <div class="bg-[#990000] px-4 py-3 flex items-center justify-between text-white">
+              <h3 id="sandboxTabTitle" class="text-sm font-extrabold truncate">รายละเอียดทรัพย์</h3>
+              <button type="button" onclick="document.getElementById('sandboxDetailTabsModal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-white/15 font-bold cursor-pointer">✕</button>
+            </div>
+            <div class="grid grid-cols-3 border-b border-[#E5D5B5] bg-[#FAF7F2] text-xs font-bold">
+              <button type="button" data-stab="photos" onclick="switchSandboxDetailTab('photos')" class="py-2.5 text-[#990000] border-b-2 border-[#990000] cursor-pointer">🖼️ ภาพ</button>
+              <button type="button" data-stab="contracts" onclick="switchSandboxDetailTab('contracts')" class="py-2.5 text-[#6E5A44] cursor-pointer">📄 สัญญา</button>
+              <button type="button" data-stab="details" onclick="switchSandboxDetailTab('details')" class="py-2.5 text-[#6E5A44] cursor-pointer">📋 รายละเอียด</button>
+            </div>
+            <div class="p-4 overflow-y-auto space-y-3 text-xs">
+              <div id="stab-panel-photos" class="grid grid-cols-2 gap-2"></div>
+              <div id="stab-panel-contracts" class="hidden space-y-2"></div>
+              <div id="stab-panel-details" class="hidden space-y-1.5"></div>
+            </div>
+          </div>`;
+        document.body.appendChild(modal);
+      }
+      document.getElementById('sandboxTabTitle').textContent = p.title || p.swc_code || 'รายละเอียดทรัพย์';
+      const imgs = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
+      const photosEl = document.getElementById('stab-panel-photos');
+      photosEl.innerHTML = imgs.length ? imgs.map((u, idx) => `<img src="${_escSandboxHtml(u)}" onclick="openSandboxLightbox(${JSON.stringify(imgs).replace(/"/g, '&quot;')}, ${idx})" class="w-full h-32 object-cover rounded-xl border border-[#E5D5B5] cursor-pointer" alt="ภาพ ${idx + 1}" />`).join('') : '<div class="col-span-2 text-center text-slate-400 py-6">ยังไม่มีรูปภาพ</div>';
+      const files = Array.isArray(p.contract_files) ? p.contract_files : [];
+      document.getElementById('stab-panel-contracts').innerHTML = files.length ? files.map(f => `<a href="${_escSandboxHtml(typeof f === 'string' ? f : f.url)}" target="_blank" rel="noopener" class="block p-2.5 rounded-xl bg-[#FAF7F2] border border-[#D8C39A] font-bold text-[#990000] underline">📄 ${_escSandboxHtml((f && f.name) || 'เปิดดูไฟล์สัญญา')}</a>`).join('') : '<div class="text-center text-slate-400 py-6">ยังไม่มีไฟล์สัญญา</div>';
+      document.getElementById('stab-panel-details').innerHTML = `
+        <div><strong>รหัส:</strong> ${_escSandboxHtml(p.swc_code || p.id || '-')}</div>
+        <div><strong>ทำเล:</strong> ${_escSandboxHtml(p.zone || '-')}</div>
+        <div><strong>ราคา:</strong> ${_escSandboxHtml(p.price || '-')}</div>
+        <div><strong>สภาพ:</strong> ${_escSandboxHtml(p.condition || '-')}</div>
+        <div><strong>ผู้นำเข้า:</strong> ${_escSandboxHtml(p.submitted_by_name || p.caretaker_name || '-')}</div>`;
+      switchSandboxDetailTab('photos');
+      modal.classList.remove('hidden');
+    }
+
+    function switchSandboxDetailTab(tabName) {
+      ['photos', 'contracts', 'details'].forEach(t => {
+        const panel = document.getElementById(`stab-panel-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+        const btn = document.querySelector(`[data-stab="${t}"]`);
+        if (btn) {
+          btn.className = t === tabName
+            ? 'py-2.5 text-[#990000] border-b-2 border-[#990000] cursor-pointer'
+            : 'py-2.5 text-[#6E5A44] cursor-pointer';
+        }
+      });
     }
 
     document.addEventListener('DOMContentLoaded', () => {

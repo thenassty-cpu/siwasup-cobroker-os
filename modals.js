@@ -1933,6 +1933,31 @@
                 <button type="button" onclick="saveMyCardDisplayName()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-[#E5C985] text-[11px] font-bold shrink-0 cursor-pointer transition active:scale-95">บันทึก</button>
               </div>
             </div>
+
+            <!-- 🎯 Profile Mini-Missions (เก็บเอกสาร/ข้อมูลไว้ใช้ดึงทำสัญญาทันที) -->
+            <div id="my-profile-missions-box" class="pt-2 border-t border-amber-200/60 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-slate-900">🎯 ภารกิจย่อยโปรไฟล์ (ดึงใช้ทำสัญญาทันที)</span>
+                <span id="profile-mission-progress" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">0/4 ภารกิจ</span>
+              </div>
+              <div class="space-y-1.5 text-[11px] bg-white/80 rounded-xl p-2.5 border border-amber-200/60">
+                <div id="mission-item-1" class="flex items-center justify-between gap-2 text-slate-700"><span>⬜ 1. ยืนยันชื่อ-นามสกุลบนนามบัตร</span></div>
+                <div id="mission-item-2" class="flex items-center justify-between gap-2 text-slate-700"><span>⬜ 2. ตั้งค่าโซนทำเลหลัก (Farming Zone)</span></div>
+                <div id="mission-item-3" class="space-y-1.5 text-slate-700">
+                  <div class="flex items-center justify-between gap-2"><span id="mission-item-3-label">⬜ 3. เลขบัตร ปชช. 13 หลัก + รูปบัตร PDPA</span></div>
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" id="my-profile-idcard-input" maxlength="13" inputmode="numeric" placeholder="เลขบัตรประชาชน 13 หลัก" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] text-slate-900" />
+                    <button type="button" onclick="saveMyProfileIdCard()" class="px-2.5 py-1 rounded-lg bg-[#990000] text-white text-[10px] font-bold shrink-0 cursor-pointer">บันทึกเลข</button>
+                  </div>
+                  <input type="file" id="my-profile-idcard-file" accept="image/*" onchange="handleProfilePdpaIdCardUpload(this)" class="w-full text-[10px] text-slate-600" />
+                  <img id="my-profile-idcard-preview" class="hidden max-h-24 rounded-lg border border-slate-200 object-contain" alt="บัตรประชาชน PDPA" />
+                </div>
+                <div id="mission-item-4" class="flex items-center justify-between gap-2 text-slate-700">
+                  <span>⬜ 4. เตรียมคลังสัญญาของฉัน</span>
+                  <a href="admin_consignment.html" target="_blank" rel="noopener" class="text-[10px] font-bold text-[#990000] underline shrink-0">เปิดคลังสัญญา ↗</a>
+                </div>
+              </div>
+            </div>
             <div class="pt-1.5">
               <button type="button" onclick="openMyCatalogQrCardModal()" class="w-full bg-white hover:bg-amber-50/90 text-neutral-900 border border-amber-400/70 font-bold text-xs py-2 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-95" title="สร้างรูปการ์ด QR Code สำหรับวางในคอมเมนต์ Facebook แทนการแปะลิงก์">
                 <i data-lucide="qr-code" class="w-4 h-4 text-amber-700"></i>

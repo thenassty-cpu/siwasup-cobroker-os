@@ -7192,6 +7192,7 @@
       const verified = window._siwasupVerifiedMember;
       const verifiedRef = verified ? resolveVerifiedMemberRef(verified) : '';
       const cleanCode = String(code || verifiedRef || '').trim().toUpperCase();
+      if (typeof refreshMyProfileMissions === 'function') refreshMyProfileMissions(cleanCode);
 
       if (verified && (!code || cleanCode === verifiedRef)) {
         const displayCode = verifiedRef || cleanCode || 'SW';
@@ -7341,6 +7342,87 @@
       }
     }
 
+    function saveMyProfileIdCard() {
+      const input = document.getElementById('my-profile-idcard-input');
+      if (!input) return;
+      const digits = input.value.replace(/\D/g, '').slice(0, 13);
+      input.value = digits;
+      if (digits.length !== 13) {
+        if (typeof showToast === 'function') showToast('⚠️ กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลักครับ');
+        return;
+      }
+      const code = resolveMyProfileShareCode() || getActiveAgentRef() || 'SW000';
+      try { localStorage.setItem(`siwasup_profile_idcard_no_${code}`, digits); } catch (e) {}
+      refreshMyProfileMissions(code);
+      if (typeof showToast === 'function') showToast('✅ บันทึกเลขบัตรประชาชนในโปรไฟล์แล้ว');
+    }
+
+    function handleProfilePdpaIdCardUpload(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const code = resolveMyProfileShareCode() || getActiveAgentRef() || 'SW000';
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxW = 900;
+        const scale = img.naturalWidth > maxW ? (maxW / img.naturalWidth) : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(canvas.width * 0.24, canvas.height * 0.63, canvas.width * 0.38, canvas.height * 0.07);
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(-Math.PI / 6);
+        ctx.font = `bold ${Math.max(14, Math.round(canvas.width * 0.032))}px sans-serif`;
+        ctx.fillStyle = 'rgba(153, 0, 0, 0.38)';
+        ctx.textAlign = 'center';
+        ctx.fillText('ใช้สำหรับทำสัญญากับ บจก. ศิวาทรัพย์ แอสเซท เท่านั้น', 0, 0);
+        ctx.restore();
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        try { localStorage.setItem(`siwasup_profile_idcard_img_${code}`, dataUrl); } catch (e) {}
+        const prev = document.getElementById('my-profile-idcard-preview');
+        if (prev) { prev.src = dataUrl; prev.classList.remove('hidden'); }
+        refreshMyProfileMissions(code);
+        if (typeof showToast === 'function') showToast('🛡️ บันทึกรูปบัตร PDPA (คาดแถบดำ+ลายน้ำ) ลงโปรไฟล์แล้ว');
+      };
+      img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+    }
+
+    function refreshMyProfileMissions(code) {
+      const c = String(code || resolveMyProfileShareCode() || getActiveAgentRef() || 'SW000').trim().toUpperCase();
+      let hasCardName = false;
+      let hasZone = false;
+      let hasIdNo = false;
+      let hasIdImg = false;
+      try {
+        hasCardName = Boolean(localStorage.getItem(`siwasup_custom_card_name_${c}`));
+        hasZone = Boolean(localStorage.getItem(`siwasup_farming_zones_${c}`) || localStorage.getItem('siwasup_primary_farming_zone'));
+        const idNo = localStorage.getItem(`siwasup_profile_idcard_no_${c}`) || '';
+        const idImg = localStorage.getItem(`siwasup_profile_idcard_img_${c}`) || '';
+        hasIdNo = idNo.length === 13;
+        hasIdImg = Boolean(idImg);
+        const idInput = document.getElementById('my-profile-idcard-input');
+        if (idInput && idNo && !idInput.value) idInput.value = idNo;
+        const prev = document.getElementById('my-profile-idcard-preview');
+        if (prev && idImg) { prev.src = idImg; prev.classList.remove('hidden'); }
+      } catch (e) {}
+      const m1 = document.getElementById('mission-item-1');
+      const m2 = document.getElementById('mission-item-2');
+      const m3 = document.getElementById('mission-item-3-label');
+      const prog = document.getElementById('profile-mission-progress');
+      const done3 = hasIdNo && hasIdImg;
+      if (m1) m1.innerHTML = `<span>${hasCardName ? '✅' : '⬜'} 1. ยืนยันชื่อ-นามสกุลบนนามบัตร</span>`;
+      if (m2) m2.innerHTML = `<span>${hasZone ? '✅' : '⬜'} 2. ตั้งค่าโซนทำเลหลัก (Farming Zone)</span>`;
+      if (m3) m3.textContent = `${done3 ? '✅' : '⬜'} 3. เลขบัตร ปชช. 13 หลัก + รูปบัตร PDPA`;
+      const count = (hasCardName ? 1 : 0) + (hasZone ? 1 : 0) + (done3 ? 1 : 0);
+      if (prog) prog.textContent = `${count}/4 ภารกิจ`;
+    }
+
     function saveMyCardDisplayName() {
       const input = document.getElementById('my-profile-card-name-input');
       if (!input) return;
@@ -7363,6 +7445,7 @@
       const verified = window._siwasupVerifiedMember;
       const verifiedRef = verified ? resolveVerifiedMemberRef(verified) : '';
       const cleanCode = String(code || verifiedRef || '').trim().toUpperCase();
+      if (typeof refreshMyProfileMissions === 'function') refreshMyProfileMissions(cleanCode);
       let baseAgent = window.SiwasupAgents.find(cleanCode)
         || (cleanCode === 'SA000' ? (window.SiwasupAgents.find('TON') || window.SiwasupAgents.find('AG-09')) : null)
         || (cleanCode === 'SW001' ? (window.SiwasupAgents.find('JEAB') || window.SiwasupAgents.find('S01')) : null);
