@@ -495,8 +495,9 @@
       <div class="flex items-stretch bg-gradient-to-r from-[#900D11] via-[#740A0D] to-[#59080A] w-full overflow-hidden">
         
         <!-- ฝั่งซ้ายสุด: กล่องโลโก้พื้นสีขาว (#FFFFFF) เต็มความสูงแบนเนอร์ -->
-        <a href="welcome_landing.html" class="bg-white px-2.5 sm:px-4 lg:px-5 py-2 flex items-center justify-center shrink-0 group transition-all" title="กลับสู่หน้าต้อนรับ">
+        <a id="header-logo-box" href="welcome_landing.html" class="bg-white px-2.5 sm:px-4 lg:px-5 py-2 flex items-center justify-center shrink-0 group transition-all" title="กลับสู่หน้าต้อนรับ">
           <img 
+            id="header-logo-img"
             src="assets/siwasup_logo.svg" 
             alt="ศิวาทรัพย์ แอสเซท" 
             class="h-11 sm:h-14 lg:h-[76px] w-auto object-contain group-hover:scale-105 transition-transform duration-200"
@@ -2076,6 +2077,19 @@
       }
       currentMode = mode;
       window.currentMode = mode;
+      const headerLogoBox = document.getElementById('header-logo-box');
+      const headerLogoImg = document.getElementById('header-logo-img');
+      if (headerLogoBox && headerLogoImg) {
+        if (mode === 'owner') {
+          headerLogoBox.classList.remove('bg-white');
+          headerLogoBox.classList.add('bg-[#900D11]', 'border-r', 'border-[#C2A460]/30');
+          headerLogoImg.src = 'assets/siwasup_logo_gold.svg';
+        } else {
+          headerLogoBox.classList.remove('bg-[#900D11]', 'border-r', 'border-[#C2A460]/30');
+          headerLogoBox.classList.add('bg-white');
+          headerLogoImg.src = 'assets/siwasup_logo.svg';
+        }
+      }
       if (window.CartStore) window.CartStore.refreshUI();
 
       const topUtilityBar = document.getElementById('top-role-utility-bar');
@@ -10059,7 +10073,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261222-0145').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261223-0035').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
