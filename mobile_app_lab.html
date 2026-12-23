@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Siwasup App Lab — Mobile-First Prototype</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+      background-color: #E2E8F0;
+      color: #0F172A;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .sheet-backdrop { transition: opacity 0.2s ease; }
+    .sheet-panel { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- Mobile App Shell -->
+  <div id="app-shell" class="w-full max-w-[430px] min-h-screen bg-[#F8FAFC] relative shadow-2xl flex flex-col pb-24">
+
+    <!-- 1. Top Bar (Sticky, Crimson + Satin Gold) -->
+    <header class="sticky top-0 z-30 bg-[#990000] border-b-2 border-[#C2A460] text-white">
+      <div class="px-3.5 h-14 flex items-center justify-between">
+        <a href="welcome_landing.html" class="flex items-center gap-2.5 min-w-0">
+          <img src="assets/siwasup_logo_gold.svg" alt="Siwasup" class="h-9 w-auto object-contain shrink-0" onerror="this.onerror=null;this.src='assets/siwasup_logo.svg';">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-extrabold text-base tracking-tight text-[#DEC084]">Siwasup</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-white border border-[#C2A460]/50 uppercase tracking-wider">App Lab</span>
+          </div>
+        </a>
+        <button type="button" onclick="openDrawer()" class="p-2 rounded-xl hover:bg-white/10 active:scale-95 transition cursor-pointer" aria-label="เมนู">
+          <svg class="w-6 h-6 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 2. Category Strip (1 horizontal scrollable row) -->
+      <div class="bg-white text-slate-700 border-b border-slate-200 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="category-strip">
+        <!-- Rendered by JS -->
+      </div>
+    </header>
+
+    <!-- 3. Sub-bar (Count + Clear Filter + Sort) -->
+    <div class="px-3.5 py-2 bg-white border-b border-slate-200/80 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="result-count" class="font-semibold text-slate-700">กำลังโหลด...</span>
+        <button id="btn-clear-filters" type="button" onclick="clearAllFilters()" class="hidden px-2 py-0.5 rounded-full bg-rose-50 text-[#990000] border border-rose-200 font-semibold text-[11px] hover:bg-rose-100 transition cursor-pointer">
+          ล้างตัวกรอง
+        </button>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <span class="text-slate-400">เรียง:</span>
+        <select id="sort-select" onchange="onSortChange(this.value)" class="bg-transparent font-semibold text-slate-800 focus:outline-none cursor-pointer">
+          <option value="default">แนะนำ</option>
+          <option value="price_asc">ราคาต่ำ-สูง</option>
+          <option value="price_desc">ราคาสูง-ต่ำ</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 4. Main Content: Property Feed OR Map Preview -->
+    <main class="flex-1 px-3.5 pt-3">
+      <!-- Map Mode Placeholder -->
+      <div id="map-view-panel" class="hidden bg-white border border-slate-200 rounded-2xl p-6 text-center shadow-sm mb-4">
+        <div class="w-12 h-12 rounded-full bg-rose-50 text-[#990000] flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+            <line x1="9" y1="3" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="21"></line>
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-base mb-1">มุมมองแผนที่ (Map Preview)</h3>
+        <p class="text-xs text-slate-500 mb-4">แสดงพิกัดทรัพย์ตามตัวกรองปัจจุบันในโหมด App จริง (พร้อมเชื่อม Leaflet / Google Maps)</p>
+        <div class="h-56 rounded-xl bg-slate-100 border border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400 text-xs gap-1">
+          <span>พบพิกัดทรัพย์ในพื้นที่นี้: <strong id="map-count-label" class="text-slate-700">0</strong> รายการ</span>
+          <span>กดปุ่ม "รายการ" ด้านล่างเพื่อกลับดูการ์ด</span>
+        </div>
+      </div>
+
+      <!-- Bundle Welcome Banner -->
+      <div id="bundle-welcome-banner" class="hidden mb-3 bg-[#FDFBF7] border border-[#C2A460] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xs">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold text-[#990000]">รายการบ้านคัดพิเศษ</div>
+          <div id="bundle-welcome-name" class="text-xs font-semibold text-slate-800 truncate"></div>
+        </div>
+        <button type="button" onclick="clearBundleFilter()" class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-600 shrink-0 cursor-pointer">ดูทั้งหมด</button>
+      </div>
+
+      <!-- Property Cards Feed -->
+      <div id="property-feed" class="space-y-3"></div>
+
+      <!-- Load More -->
+      <div id="load-more-wrap" class="hidden pt-4 pb-6 text-center">
+        <button type="button" onclick="loadMore()" class="px-6 py-2.5 rounded-full bg-white border border-slate-300 text-slate-700 font-semibold text-xs shadow-sm hover:bg-slate-50 active:scale-95 transition cursor-pointer">
+          โหลดเพิ่ม
+        </button>
+      </div>
+    </main>
+
+    <!-- 5. Floating Controls (Map/List Toggle + Scroll Top ^) -->
+    <div class="fixed left-1/2 -translate-x-1/2 w-full max-w-[430px] px-4 pointer-events-none z-20" style="bottom: calc(76px + env(safe-area-inset-bottom));">
+      <div class="relative w-full flex items-center justify-center">
+        <button id="btn-map-toggle" type="button" onclick="toggleMapView()" class="pointer-events-auto px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg flex items-center gap-1.5 hover:bg-slate-800 active:scale-95 transition cursor-pointer">
+          <svg id="icon-map-toggle" class="w-4 h-4 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+            <line x1="9" y1="3" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="21"></line>
+          </svg>
+          <span id="label-map-toggle">แผนที่</span>
+        </button>
+
+        <button type="button" onclick="scrollToTop()" class="pointer-events-auto absolute right-0 w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-700 shadow-md flex items-center justify-center hover:bg-slate-50 active:scale-95 transition cursor-pointer" title="กลับด้านบน">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 6. Thumb-Zone Bottom Navigation Bar (5 Equal Columns) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-slate-200 z-30 px-1 py-1.5 grid grid-cols-5 items-end shadow-[0_-4px_20px_rgba(0,0,0,0.06)]" style="padding-bottom: calc(0.375rem + env(safe-area-inset-bottom));">
+      <!-- 1. Basket -->
+      <button type="button" onclick="openSheet('basket')" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] active:scale-95 transition cursor-pointer">
+        <span id="basket-badge" class="hidden absolute top-0 right-3 px-1.5 min-w-[18px] h-[18px] rounded-full bg-[#990000] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="text-[10px] font-semibold mt-0.5">Basket</span>
+      </button>
+
+      <!-- 2. Location -->
+      <button type="button" onclick="openSheet('location')" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] active:scale-95 transition cursor-pointer">
+        <span id="pill-location" class="hidden absolute -top-5 px-2 py-0.5 rounded-full bg-[#990000] text-white text-[9px] font-bold whitespace-nowrap shadow-sm max-w-[76px] truncate"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span class="text-[10px] font-semibold mt-0.5">Location</span>
+      </button>
+
+      <!-- 3. Price -->
+      <button type="button" onclick="openSheet('price')" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] active:scale-95 transition cursor-pointer">
+        <span id="pill-price" class="hidden absolute -top-5 px-2 py-0.5 rounded-full bg-[#990000] text-white text-[9px] font-bold whitespace-nowrap shadow-sm"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+          <circle cx="12" cy="12" r="2"></circle>
+          <path d="M6 12h.01M18 12h.01"></path>
+        </svg>
+        <span class="text-[10px] font-semibold mt-0.5">Price</span>
+      </button>
+
+      <!-- 4. Search -->
+      <button type="button" onclick="openSheet('search')" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] active:scale-95 transition cursor-pointer">
+        <span id="pill-search" class="hidden absolute -top-5 px-2 py-0.5 rounded-full bg-[#990000] text-white text-[9px] font-bold whitespace-nowrap shadow-sm max-w-[76px] truncate"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span class="text-[10px] font-semibold mt-0.5">Search</span>
+      </button>
+
+      <!-- 5. MY ID / ติดต่อ -->
+      <button id="btn-nav-myid" type="button" onclick="openMyIdOrContact()" class="relative flex flex-col items-center justify-center py-1 text-[#990000] active:scale-95 transition cursor-pointer">
+        <div class="w-7 h-7 rounded-full bg-[#FDFBF7] border border-[#C2A460] flex items-center justify-center shadow-xs">
+          <svg id="icon-myid" class="w-4 h-4 text-[#990000]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </div>
+        <span id="label-myid" class="text-[10px] font-bold mt-0.5">MY ID</span>
+      </button>
+    </nav>
+
+    <!-- Right Slide-Over Drawer (≡) -->
+    <div id="drawer-overlay" class="fixed inset-0 z-40 hidden">
+      <div onclick="closeDrawer()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-[1px]"></div>
+      <aside class="absolute top-0 right-0 h-full w-72 bg-white shadow-2xl flex flex-col">
+        <div class="bg-[#990000] border-b-2 border-[#C2A460] text-white px-4 py-3.5 flex items-center justify-between">
+          <span class="font-bold text-sm text-[#DEC084]">เมนูระบบ (App Lab)</span>
+          <button type="button" onclick="closeDrawer()" class="p-1 rounded-lg hover:bg-white/10 cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <div class="p-4 space-y-4 flex-1 overflow-y-auto text-sm">
+          <!-- Agent-only Mode Toggle & Internal Tools -->
+          <div id="drawer-agent-section" class="hidden space-y-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] font-bold text-slate-500 mb-2">สลับมุมมองปุ่มขวาล่าง</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="mode-btn-agent" type="button" onclick="setAppMode('agent')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-[#990000] text-white cursor-pointer">ตัวแทน (MY ID)</button>
+                <button id="mode-btn-client" type="button" onclick="setAppMode('client')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 cursor-pointer">ลูกค้า (ติดต่อ)</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-bold text-slate-400 px-1">เครื่องมือหน้างาน</div>
+              <a href="admin_consignment.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 font-medium border border-slate-100">
+                <svg class="w-4 h-4 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                ฝากขายทรัพย์
+              </a>
+              <a href="client_tracking.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 font-medium border border-slate-100">
+                <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                Client Tracking
+              </a>
+            </div>
+          </div>
+
+          <!-- Public Links -->
+          <div class="space-y-1.5">
+            <a href="catalog.html" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-50 text-slate-700 font-medium border border-slate-100">
+              <svg class="w-4 h-4 text-[#990000]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              กลับหน้า catalog.html เดิม
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Sheet Overlay -->
+    <div id="sheet-overlay" class="fixed inset-0 z-50 hidden flex items-end justify-center">
+      <div onclick="closeSheet()" class="sheet-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-[1px]"></div>
+      <div id="sheet-panel" class="sheet-panel relative w-full max-w-[430px] bg-white rounded-t-3xl shadow-2xl max-h-[82vh] flex flex-col overflow-hidden" style="padding-bottom: env(safe-area-inset-bottom);">
+        <div class="w-10 h-1 rounded-full bg-slate-300 mx-auto mt-2.5 mb-1 shrink-0"></div>
+        <div id="sheet-content" class="p-4 overflow-y-auto flex-1"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Load Real Property Data -->
+  <script src="siwasup_all_properties.js?v=20261224"></script>
+  <script>
+    const CATEGORIES = [
+      { id: 'all', label: 'ทั้งหมด' },
+      { id: 'townhome', label: 'ทาวน์โฮม', match: ['ทาวน์โฮม', 'ทาวน์เฮ้าส์', 'townhome', 'townhouse'] },
+      { id: 'condo', label: 'คอนโด', match: ['คอนโด', 'condo'] },
+      { id: 'home', label: 'บ้านเดี่ยว', match: ['บ้านเดี่ยว', 'บ้านแฝด', 'house', 'detached'] },
+      { id: 'land', label: 'ที่ดิน', match: ['ที่ดิน', 'land'] },
+      { id: 'factory', label: 'โรงงาน', match: ['โรงงาน', 'โกดัง', 'factory', 'warehouse'] },
+      { id: 'commercial', label: 'อาคารพาณิชย์', match: ['อาคารพาณิชย์', 'ตึกแถว', 'commercial'] }
+    ];
+
+    const PRICE_RANGES = [
+      { id: 'all', label: 'ทั้งหมด', min: 0, max: Infinity },
+      { id: 'lt2', label: '< 2M', min: 0, max: 2000000 },
+      { id: '2-3', label: '2-3M', min: 2000000, max: 3000000 },
+      { id: '3-5', label: '3-5M', min: 3000000, max: 5000000 },
+      { id: '5-10', label: '5-10M', min: 5000000, max: 10000000 },
+      { id: 'gt10', label: '> 10M', min: 10000000, max: Infinity }
+    ];
+
+    let rawProps = [];
+    let filteredProps = [];
+    let pageLimit = 20;
+    let basketIds = new Set();
+    let appMode = 'client'; // 'agent' | 'client' (Fail-Closed Default)
+    let agentRef = 'SW001';
+    let isMapView = false;
+    let locationIndex = new Map();
+    let pendingProvince = '';
+    let activeAgentTab = 'card';
+    let bundleFilterIds = null;
+    let bundleClientName = '';
+
+    const STORAGE_BUNDLES_KEY = 'siwasup_lab_client_bundles';
+    const STORAGE_PDPA_KEY = 'siwasup_lab_pdpa_id_preview';
+    const STORAGE_PROFILE_KEY = 'siwasup_lab_agent_profile';
+
+    function loadAgentProfile() {
+      const defaults = {
+        name: 'คุณวรินทร (ครูเจี๊ยบ)',
+        title: 'Senior Property Advisor',
+        zone: 'ลาดกระบัง • บางนา • สมุทรปราการ',
+        phone: '062-682-6552',
+        lineId: '@813nyyia'
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_PROFILE_KEY);
+        if (!raw) return defaults;
+        return { ...defaults, ...JSON.parse(raw) };
+      } catch {
+        return defaults;
+      }
+    }
+
+    function saveAgentProfile(profile) {
+      try {
+        localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(profile));
+      } catch (e) {
+        console.warn('Cannot save profile:', e);
+      }
+    }
+
+    function getPropKey(p, idx) {
+      if (p._labKey) return p._labKey;
+      const key = String(p.id || ('item-' + idx));
+      p._labKey = key;
+      return key;
+    }
+
+    function getPropImage(p) {
+      return p.main_image
+        || (Array.isArray(p.gallery) && p.gallery[0])
+        || (Array.isArray(p.images) && p.images[0])
+        || p.image
+        || 'assets/siwasup_og_logo.png';
+    }
+
+    function getPropGallery(p) {
+      const urls = [];
+      const seen = new Set();
+      const pushUrl = (u) => {
+        const s = String(u || '').trim();
+        if (s && !seen.has(s)) {
+          seen.add(s);
+          urls.push(s);
+        }
+      };
+      pushUrl(p.main_image);
+      if (Array.isArray(p.gallery)) p.gallery.forEach(pushUrl);
+      if (Array.isArray(p.images)) p.images.forEach(pushUrl);
+      pushUrl(p.image);
+      return urls.length ? urls : ['assets/siwasup_og_logo.png'];
+    }
+
+    function getPropProvince(p) {
+      const direct = String(p.province || p.province_th || '').trim();
+      if (direct) return direct;
+      const loc = String(p.location || '');
+      if (loc.includes('•')) {
+        const parts = loc.split('•').map(s => s.trim()).filter(Boolean);
+        return parts[parts.length - 1] || '';
+      }
+      return '';
+    }
+
+    function getPropDistrict(p) {
+      const direct = String(p.district || p.district_th || '').trim();
+      if (direct) return direct;
+      const loc = String(p.location || '');
+      if (loc.includes('•')) {
+        const parts = loc.split('•').map(s => s.trim()).filter(Boolean);
+        return parts[0] || '';
+      }
+      return '';
+    }
+
+    function buildLocationIndex() {
+      locationIndex = new Map();
+      rawProps.forEach(p => {
+        const prov = getPropProvince(p);
+        if (!prov) return;
+        if (!locationIndex.has(prov)) {
+          locationIndex.set(prov, { count: 0, districts: new Map() });
+        }
+        const entry = locationIndex.get(prov);
+        entry.count += 1;
+        const dist = getPropDistrict(p);
+        if (dist) {
+          entry.districts.set(dist, (entry.districts.get(dist) || 0) + 1);
+        }
+      });
+    }
+
+    function loadClientBundles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_BUNDLES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveClientBundles(list) {
+      try {
+        localStorage.setItem(STORAGE_BUNDLES_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Cannot save bundles:', e);
+      }
+    }
+
+    const state = {
+      category: 'all',
+      province: '',
+      district: '',
+      priceId: 'all',
+      search: '',
+      sort: 'default'
+    };
+
+    async function init() {
+      const urlParams = new URLSearchParams(window.location.search);
+      appMode = urlParams.get('mode') === 'agent' ? 'agent' : 'client';
+      agentRef = urlParams.get('ref') || 'SW001';
+      const bundleParam = urlParams.get('bundle');
+      if (bundleParam) {
+        bundleFilterIds = new Set(bundleParam.split(',').map(s => s.trim()).filter(Boolean));
+        bundleClientName = urlParams.get('client') || 'คุณ';
+        const banner = document.getElementById('bundle-welcome-banner');
+        const nameEl = document.getElementById('bundle-welcome-name');
+        if (banner && nameEl) {
+          nameEl.textContent = `สำหรับ ${bundleClientName} (${bundleFilterIds.size} รายการ)`;
+          banner.classList.remove('hidden');
+        }
+      }
+      syncAppModeUI();
+
+      let src = (typeof ALL_PROPERTIES_DATA !== 'undefined' && Array.isArray(ALL_PROPERTIES_DATA))
+        ? ALL_PROPERTIES_DATA
+        : (window.SIWASUP_ALL_PROPERTIES || []);
+
+      if (src.length === 0) {
+        try {
+          const resp = await fetch('siwasup_all_properties.json?v=20261224');
+          if (resp.ok) {
+            const data = await resp.json();
+            src = Array.isArray(data) ? data : (data.properties || data.items || []);
+          }
+        } catch (err) {
+          console.warn('JSON fallback load failed:', err);
+        }
+      }
+
+      rawProps = src;
+      rawProps.forEach((p, idx) => getPropKey(p, idx));
+      buildLocationIndex();
+      renderCategoryStrip();
+      applyFilters();
+
+      // Non-blocking merge of live consignment properties from Render API
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch('https://siwasup-cobroker-os.onrender.com/api/consignment/catalog', {
+          signal: controller.signal
+        });
+        if (res.ok) {
+          const cData = await res.json();
+          const cItems = Array.isArray(cData) ? cData : (cData.items || cData.properties || []);
+          if (cItems.length > 0) {
+            const seen = new Set(rawProps.map((p, idx) => getPropKey(p, idx)));
+            const fresh = cItems.filter((p, idx) => {
+              const key = getPropKey(p, rawProps.length + idx);
+              if (!key || seen.has(key)) return false;
+              seen.add(key);
+              return true;
+            });
+            if (fresh.length > 0) {
+              rawProps = [...fresh, ...rawProps];
+              buildLocationIndex();
+              applyFilters();
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Consignment API merge skipped:', err);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function parsePrice(p) {
+      if (typeof p.price === 'number') return p.price;
+      const n = Number(String(p.price || p.selling_price || 0).replace(/[^0-9.]/g, ''));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function formatPrice(n) {
+      if (!n) return 'สอบถามราคา';
+      if (n >= 1000000) return (n / 1000000).toFixed(2).replace(/\.00$/, '') + ' ล้านบาท';
+      return n.toLocaleString('th-TH') + ' บาท';
+    }
+
+    function renderCategoryStrip() {
+      const el = document.getElementById('category-strip');
+      el.innerHTML = CATEGORIES.map(c => {
+        const active = state.category === c.id;
+        return `<button type="button" onclick="selectCategory('${c.id}')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition cursor-pointer ${active ? 'bg-[#990000] text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c.label}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(id) {
+      state.category = id;
+      pageLimit = 20;
+      renderCategoryStrip();
+      applyFilters();
+    }
+
+    function onSortChange(val) {
+      state.sort = val;
+      applyFilters();
+    }
+
+    function clearBundleFilter() {
+      bundleFilterIds = null;
+      bundleClientName = '';
+      document.getElementById('bundle-welcome-banner').classList.add('hidden');
+      applyFilters();
+    }
+
+    function clearAllFilters() {
+      state.category = 'all';
+      state.province = '';
+      state.district = '';
+      state.priceId = 'all';
+      state.search = '';
+      pageLimit = 20;
+      renderCategoryStrip();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const catObj = CATEGORIES.find(c => c.id === state.category);
+      const priceObj = PRICE_RANGES.find(p => p.id === state.priceId) || PRICE_RANGES[0];
+      const provKw = state.province.trim().toLowerCase();
+      const distKw = state.district.trim().toLowerCase();
+      const searchKw = state.search.trim().toLowerCase();
+
+      filteredProps = rawProps.filter((p, idx) => {
+        if (bundleFilterIds && bundleFilterIds.size > 0) {
+          const key = getPropKey(p, idx);
+          const idStr = String(p.id || '');
+          const codeStr = String(p.code || '');
+          if (!bundleFilterIds.has(key) && !bundleFilterIds.has(idStr) && !bundleFilterIds.has(codeStr)) return false;
+        }
+        if (catObj && catObj.id !== 'all') {
+          const t = String(p.property_type || p.type || p.category || '').toLowerCase();
+          if (!catObj.match.some(m => t.includes(m))) return false;
+        }
+        if (provKw) {
+          const pProv = getPropProvince(p).toLowerCase();
+          const pLoc = String(p.location || '').toLowerCase();
+          if (pProv !== provKw && !pLoc.includes(provKw)) return false;
+        }
+        if (distKw) {
+          const pDist = getPropDistrict(p).toLowerCase();
+          const pLoc = String(p.location || '').toLowerCase();
+          if (pDist !== distKw && !pLoc.includes(distKw)) return false;
+        }
+        if (priceObj.id !== 'all') {
+          const price = parsePrice(p);
+          if (price < priceObj.min || price > priceObj.max) return false;
+        }
+        if (searchKw) {
+          const hay = appMode === 'agent'
+            ? `${p.code || p.id || ''} ${p.title || ''} ${p.project_name || ''} ${p.location || ''}`.toLowerCase()
+            : `${p.id || ''} ${p.title || ''} ${p.project_name || ''} ${p.location || ''}`.toLowerCase();
+          if (!hay.includes(searchKw)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'price_asc') {
+        filteredProps.sort((a, b) => parsePrice(a) - parsePrice(b));
+      } else if (state.sort === 'price_desc') {
+        filteredProps.sort((a, b) => parsePrice(b) - parsePrice(a));
+      }
+
+      updateActivePills();
+      renderFeed();
+    }
+
+    function updateActivePills() {
+      const activeLoc = state.district || state.province;
+      const hasFilter = state.category !== 'all' || activeLoc || state.priceId !== 'all' || state.search;
+      document.getElementById('btn-clear-filters').classList.toggle('hidden', !hasFilter);
+      document.getElementById('result-count').textContent = `พบ ${filteredProps.length.toLocaleString()} รายการ`;
+      document.getElementById('map-count-label').textContent = filteredProps.length.toLocaleString();
+
+      const pLoc = document.getElementById('pill-location');
+      pLoc.textContent = activeLoc;
+      pLoc.classList.toggle('hidden', !activeLoc);
+
+      const pPrice = document.getElementById('pill-price');
+      const priceObj = PRICE_RANGES.find(p => p.id === state.priceId);
+      pPrice.textContent = priceObj && priceObj.id !== 'all' ? priceObj.label : '';
+      pPrice.classList.toggle('hidden', !priceObj || priceObj.id === 'all');
+
+      const pSearch = document.getElementById('pill-search');
+      pSearch.textContent = state.search;
+      pSearch.classList.toggle('hidden', !state.search);
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('property-feed');
+      const slice = filteredProps.slice(0, pageLimit);
+
+      if (slice.length === 0) {
+        feed.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 text-sm">ไม่พบทรัพย์ที่ตรงกับเงื่อนไข</div>`;
+        document.getElementById('load-more-wrap').classList.add('hidden');
+        return;
+      }
+
+      feed.innerHTML = slice.map((p, idx) => {
+        const pid = getPropKey(p, idx);
+        const gallery = getPropGallery(p);
+        const img = gallery[0];
+        const price = formatPrice(parsePrice(p));
+        const inBasket = basketIds.has(pid);
+        const typeLabel = p.property_type || p.type || 'ทรัพย์พร้อมขาย';
+        const loc = p.location || [p.district_th, p.province_th].filter(Boolean).join(' • ') || 'ทำเลศักยภาพ';
+
+        return `
+          <article data-pid="${escapeHtml(pid)}" onclick="openPropertyDetail(this.dataset.pid)" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.99] transition">
+            <div class="relative h-44 bg-slate-100">
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/siwasup_og_logo.png';">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs">${escapeHtml(typeLabel)}</span>
+              ${(appMode === 'agent' && p.code) ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-white/90 text-slate-800 text-[10px] font-bold shadow-xs">${escapeHtml(p.code)}</span>` : ''}
+              ${gallery.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold">${gallery.length} รูป</span>` : ''}
+            </div>
+            <div class="p-3.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-lg font-extrabold text-[#990000] leading-tight">${escapeHtml(price)}</div>
+                <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); toggleBasket(this.dataset.pid)" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 transition cursor-pointer ${inBasket ? 'bg-emerald-600 text-white' : 'bg-[#FDFBF7] text-[#990000] border border-[#C2A460] hover:bg-amber-50'}">
+                  ${inBasket ? 'ในตะกร้าแล้ว' : '+ ตะกร้า'}
+                </button>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">${escapeHtml(p.title || 'ทรัพย์ศิวาทรัพย์')}</h3>
+              <p class="text-xs text-slate-500 mt-1 truncate">${escapeHtml(loc)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('load-more-wrap').classList.toggle('hidden', filteredProps.length <= pageLimit);
+    }
+
+    function loadMore() {
+      pageLimit += 20;
+      renderFeed();
+    }
+
+    function toggleBasket(pid) {
+      if (basketIds.has(pid)) basketIds.delete(pid);
+      else basketIds.add(pid);
+
+      const badge = document.getElementById('basket-badge');
+      badge.textContent = basketIds.size;
+      badge.classList.toggle('hidden', basketIds.size === 0);
+      renderFeed();
+    }
+
+    function toggleMapView() {
+      isMapView = !isMapView;
+      document.getElementById('map-view-panel').classList.toggle('hidden', !isMapView);
+      document.getElementById('property-feed').classList.toggle('hidden', isMapView);
+      document.getElementById('load-more-wrap').classList.toggle('hidden', isMapView || filteredProps.length <= pageLimit);
+      document.getElementById('label-map-toggle').textContent = isMapView ? 'รายการ' : 'แผนที่';
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDrawer() { document.getElementById('drawer-overlay').classList.remove('hidden'); }
+    function closeDrawer() { document.getElementById('drawer-overlay').classList.add('hidden'); }
+
+    function syncAppModeUI() {
+      const isAgent = appMode === 'agent';
+      document.getElementById('drawer-agent-section').classList.toggle('hidden', !isAgent);
+      document.getElementById('mode-btn-agent').className = `py-1.5 px-2 rounded-lg text-xs font-bold cursor-pointer ${isAgent ? 'bg-[#990000] text-white' : 'bg-white text-slate-600 border border-slate-200'}`;
+      document.getElementById('mode-btn-client').className = `py-1.5 px-2 rounded-lg text-xs font-bold cursor-pointer ${!isAgent ? 'bg-[#990000] text-white' : 'bg-white text-slate-600 border border-slate-200'}`;
+      document.getElementById('label-myid').textContent = isAgent ? 'MY ID' : 'ติดต่อ';
+    }
+
+    function setAppMode(mode) {
+      appMode = mode;
+      syncAppModeUI();
+      renderFeed();
+      closeDrawer();
+    }
+
+    function openMyIdOrContact() {
+      openSheet(appMode === 'agent' ? 'myid' : 'contact');
+    }
+
+    function openSheet(type) {
+      const box = document.getElementById('sheet-content');
+      if (type === 'location') {
+        box.innerHTML = `
+          <div class="overflow-hidden">
+            <div id="loc-slider" class="flex w-[200%] transition-transform duration-300 ease-out">
+              <!-- Pane 1: Provinces -->
+              <div class="w-1/2 pr-1">
+                <div class="flex items-center justify-between mb-2.5">
+                  <h3 class="font-bold text-base text-slate-900">เลือกจังหวัด</h3>
+                  <span class="text-[11px] text-slate-400">พิมพ์เพื่อกรอง</span>
+                </div>
+                <input id="loc-prov-search" type="text" oninput="renderProvinceList(this.value)" placeholder="พิมพ์ชื่อจังหวัด เช่น ก..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm mb-2.5 focus:outline-none focus:border-[#990000]">
+                <div id="loc-prov-list" class="max-h-[48vh] overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+              <!-- Pane 2: Districts -->
+              <div class="w-1/2 pl-1">
+                <div class="flex items-center gap-2 mb-2.5">
+                  <button type="button" onclick="slideLocationBack()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">← กลับ</button>
+                  <h3 id="loc-selected-prov-label" class="font-bold text-base text-slate-900 truncate">เลือกเขต/อำเภอ</h3>
+                </div>
+                <input id="loc-dist-search" type="text" oninput="renderDistrictList(this.value)" placeholder="พิมพ์ชื่อเขต / อำเภอ..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm mb-2.5 focus:outline-none focus:border-[#990000]">
+                <div id="loc-dist-list" class="max-h-[48vh] overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        renderProvinceList('');
+      } else if (type === 'price') {
+        box.innerHTML = `
+          <h3 class="font-bold text-base text-slate-900 mb-3">ช่วงราคา</h3>
+          <div class="grid grid-cols-2 gap-2">
+            ${PRICE_RANGES.map(pr => {
+              const active = state.priceId === pr.id;
+              return `<button type="button" onclick="setPrice('${pr.id}')" class="py-2.5 px-3 rounded-xl text-xs font-bold border cursor-pointer ${active ? 'bg-[#990000] text-white border-[#990000]' : 'bg-white text-slate-700 border-slate-200'}">${pr.label}</button>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (type === 'search') {
+        const searchPlaceholder = appMode === 'agent' ? 'รหัสทรัพย์, ชื่อโครงการ, ทำเล...' : 'ชื่อโครงการ, ทำเล, ประเภททรัพย์...';
+        box.innerHTML = `
+          <h3 class="font-bold text-base text-slate-900 mb-3">ค้นหาทรัพย์</h3>
+          <div class="flex gap-2">
+            <input id="search-input" type="text" value="${escapeHtml(state.search)}" placeholder="${searchPlaceholder}" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#990000]">
+            <button type="button" onclick="setSearch(document.getElementById('search-input').value)" class="px-4 py-2.5 rounded-xl bg-[#990000] text-white text-xs font-bold cursor-pointer">ค้นหา</button>
+          </div>
+        `;
+      } else if (type === 'basket') {
+        const items = rawProps.filter((p, idx) => basketIds.has(getPropKey(p, idx)));
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-base text-slate-900">ตะกร้าส่งลูกค้า (${items.length})</h3>
+          </div>
+          ${items.length ? `
+            <div class="bg-[#FDFBF7] border border-[#C2A460] rounded-2xl p-3 mb-3 space-y-2">
+              <label class="block text-[11px] font-bold text-[#990000]">ระบุชื่อลูกค้าเพื่อสร้างลิงก์มัดรวม</label>
+              <div class="flex gap-2">
+                <input id="basket-client-name" type="text" placeholder="ชื่อลูกค้า เช่น คุณสมชาย" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-[#990000]">
+                <button type="button" onclick="generateClientBundleLink()" class="px-3.5 py-2 rounded-xl bg-[#990000] text-white text-xs font-bold shrink-0 cursor-pointer">สร้างลิงก์ส่งลูกค้า</button>
+              </div>
+              <div id="basket-link-result" class="hidden"></div>
+            </div>
+            <div class="space-y-2">${items.map((p, idx) => {
+              const pid = getPropKey(p, idx);
+              return `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.title)}</div>
+                  <div class="text-[11px] font-semibold text-[#990000]">${escapeHtml(formatPrice(parsePrice(p)))}</div>
+                </div>
+                <button type="button" data-pid="${escapeHtml(pid)}" onclick="toggleBasket(this.dataset.pid); openSheet('basket');" class="text-xs text-rose-600 font-bold px-2 cursor-pointer">ลบ</button>
+              </div>
+            `;
+            }).join('')}</div>
+          ` : `<p class="text-sm text-slate-500 py-6 text-center">ยังไม่มีทรัพย์ในตะกร้า</p>`}
+        `;
+      } else if (type === 'myid') {
+        box.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-0.5 rounded-full bg-[#FDFBF7] border border-[#C2A460] text-[#990000] text-[11px] font-bold">Agent Hub • ${escapeHtml(agentRef)}</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl mb-3">
+              <button type="button" data-tab="card" onclick="switchAgentTab(this.dataset.tab)" class="agent-tab-btn py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">การ์ดฉัน</button>
+              <button type="button" data-tab="clients" onclick="switchAgentTab(this.dataset.tab)" class="agent-tab-btn py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">กล่องลูกค้า</button>
+              <button type="button" data-tab="vault" onclick="switchAgentTab(this.dataset.tab)" class="agent-tab-btn py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">คลังเอกสาร</button>
+              <button type="button" data-tab="inventory" onclick="switchAgentTab(this.dataset.tab)" class="agent-tab-btn py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">คลังบ้าน</button>
+            </div>
+            <div id="agent-hub-body"></div>
+          </div>
+        `;
+        renderAgentHubTab(activeAgentTab);
+      } else if (type === 'contact') {
+        const profile = loadAgentProfile();
+        const telHref = 'tel:' + String(profile.phone || '0626826552').replace(/[^0-9+]/g, '');
+        const lineHandle = String(profile.lineId || '@813nyyia').replace(/^@/, '');
+        box.innerHTML = `
+          <div class="text-center">
+            <div class="w-14 h-14 rounded-full bg-[#990000] text-[#DEC084] font-extrabold text-lg flex items-center justify-center mx-auto mb-2 border-2 border-[#C2A460]">${escapeHtml((profile.name || 'S').slice(0, 1))}</div>
+            <h3 class="font-bold text-base text-slate-900">${escapeHtml(profile.name)}</h3>
+            <p class="text-xs font-semibold text-[#990000] mb-0.5">${escapeHtml(profile.title)}</p>
+            <p class="text-[11px] text-slate-500 mb-4">โซนถนัด: ${escapeHtml(profile.zone)}</p>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="${escapeHtml(telHref)}" class="py-2.5 rounded-xl bg-[#990000] text-white text-xs font-bold flex items-center justify-center">โทร ${escapeHtml(profile.phone)}</a>
+              <a href="https://line.me/R/ti/p/@${encodeURIComponent(lineHandle)}" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">แอด LINE</a>
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById('sheet-overlay').classList.remove('hidden');
+    }
+
+    function closeSheet() {
+      document.getElementById('sheet-overlay').classList.add('hidden');
+    }
+
+    function renderProvinceList(query) {
+      const q = String(query || '').trim().toLowerCase();
+      const entries = Array.from(locationIndex.entries()).map(([prov, info]) => ({ prov, count: info.count }));
+      const filtered = q
+        ? entries.filter(e => e.prov.toLowerCase().includes(q)).sort((a, b) => {
+            const aStarts = a.prov.toLowerCase().startsWith(q) ? 0 : 1;
+            const bStarts = b.prov.toLowerCase().startsWith(q) ? 0 : 1;
+            return aStarts - bStarts || b.count - a.count;
+          })
+        : entries.sort((a, b) => b.count - a.count);
+
+      const listEl = document.getElementById('loc-prov-list');
+      if (!listEl) return;
+      listEl.innerHTML = `
+        <button type="button" onclick="applyLocationSelection('', '')" class="w-full py-2.5 px-2 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer">
+          <span class="text-sm font-bold text-[#990000]">ทุกจังหวัด (ทั้งหมด)</span>
+          <span class="text-xs text-slate-400">${rawProps.length.toLocaleString()}</span>
+        </button>
+        ${filtered.map(e => `
+          <button type="button" data-prov="${escapeHtml(e.prov)}" onclick="selectLocationProvince(this.dataset.prov)" class="w-full py-2.5 px-2 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer">
+            <span class="text-sm font-medium text-slate-800">${escapeHtml(e.prov)}</span>
+            <span class="flex items-center gap-1.5 text-xs text-slate-400">
+              <span>${e.count.toLocaleString()}</span>
+              <span class="text-slate-300">›</span>
+            </span>
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function selectLocationProvince(prov) {
+      pendingProvince = prov;
+      document.getElementById('loc-selected-prov-label').textContent = prov;
+      const distInput = document.getElementById('loc-dist-search');
+      if (distInput) distInput.value = '';
+      renderDistrictList('');
+      document.getElementById('loc-slider').style.transform = 'translateX(-50%)';
+    }
+
+    function slideLocationBack() {
+      document.getElementById('loc-slider').style.transform = 'translateX(0%)';
+    }
+
+    function renderDistrictList(query) {
+      const q = String(query || '').trim().toLowerCase();
+      const entry = locationIndex.get(pendingProvince);
+      const entries = entry ? Array.from(entry.districts.entries()).map(([dist, count]) => ({ dist, count })) : [];
+      const filtered = q
+        ? entries.filter(e => e.dist.toLowerCase().includes(q)).sort((a, b) => b.count - a.count)
+        : entries.sort((a, b) => b.count - a.count);
+
+      const listEl = document.getElementById('loc-dist-list');
+      if (!listEl) return;
+      listEl.innerHTML = `
+        <button type="button" data-prov="${escapeHtml(pendingProvince)}" onclick="applyLocationSelection(this.dataset.prov, '')" class="w-full py-2.5 px-2 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer">
+          <span class="text-sm font-bold text-[#990000]">ทุกเขต/อำเภอใน${escapeHtml(pendingProvince)}</span>
+          <span class="text-xs text-slate-400">${entry ? entry.count.toLocaleString() : 0}</span>
+        </button>
+        ${filtered.map(e => `
+          <button type="button" data-prov="${escapeHtml(pendingProvince)}" data-dist="${escapeHtml(e.dist)}" onclick="applyLocationSelection(this.dataset.prov, this.dataset.dist)" class="w-full py-2.5 px-2 flex items-center justify-between text-left hover:bg-slate-50 cursor-pointer">
+            <span class="text-sm font-medium text-slate-800">${escapeHtml(e.dist)}</span>
+            <span class="text-xs text-slate-400">${e.count.toLocaleString()}</span>
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function applyLocationSelection(prov, dist) {
+      state.province = prov;
+      state.district = dist;
+      pageLimit = 20;
+      closeSheet();
+      applyFilters();
+    }
+
+    function generateClientBundleLink() {
+      const input = document.getElementById('basket-client-name');
+      const clientName = (input && input.value.trim()) ? input.value.trim() : 'ลูกค้าคนสำคัญ';
+      const ids = Array.from(basketIds);
+      const url = `https://siwasup.com/c/${encodeURIComponent(agentRef)}?bundle=${encodeURIComponent(ids.join(','))}&client=${encodeURIComponent(clientName)}`;
+
+      const bundles = loadClientBundles();
+      bundles.unshift({
+        id: Date.now().toString(),
+        clientName,
+        ref: agentRef,
+        count: ids.length,
+        itemIds: ids,
+        url,
+        createdAt: new Date().toLocaleString('th-TH')
+      });
+      saveClientBundles(bundles);
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+
+      const resEl = document.getElementById('basket-link-result');
+      if (resEl) {
+        resEl.className = 'p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-1';
+        resEl.innerHTML = `
+          <div class="font-bold">คัดลอกลิงก์สำหรับ "${escapeHtml(clientName)}" แล้ว!</div>
+          <div class="text-[11px] break-all text-emerald-700">${escapeHtml(url)}</div>
+        `;
+      }
+    }
+
+    function switchAgentTab(tab) {
+      activeAgentTab = tab;
+      renderAgentHubTab(tab);
+    }
+
+    function renderAgentHubTab(tab) {
+      document.querySelectorAll('.agent-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `agent-tab-btn py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${active ? 'bg-[#990000] text-white shadow-xs' : 'text-slate-600'}`;
+      });
+
+      const body = document.getElementById('agent-hub-body');
+      if (!body) return;
+
+      if (tab === 'card') {
+        const profile = loadAgentProfile();
+        const myUrl = `https://siwasup.com/c/${encodeURIComponent(agentRef)}`;
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-2xl bg-[#FDFBF7] border border-[#C2A460] flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-[#990000] text-[#DEC084] font-extrabold text-base flex items-center justify-center shrink-0 border border-[#C2A460]">${escapeHtml((profile.name || 'S').slice(0, 1))}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(profile.name)}</div>
+                <div class="text-[11px] font-semibold text-[#990000] truncate">${escapeHtml(profile.title)}</div>
+                <div class="text-[11px] text-slate-500 truncate">โซนถนัด: ${escapeHtml(profile.zone)}</div>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(myUrl)}" alt="QR Code" class="w-36 h-36 mx-auto rounded-2xl border border-slate-200 p-2 bg-white shadow-sm mb-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-url="${escapeHtml(myUrl)}" onclick="copyText(this.dataset.url)" class="py-2.5 rounded-xl bg-[#990000] text-white text-xs font-bold cursor-pointer">Copy Link</button>
+                <a href="agent_profile.html?ref=${encodeURIComponent(agentRef)}" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-[#FDFBF7] border border-[#C2A460] text-[#990000] text-xs font-bold flex items-center justify-center">เปิดนามบัตรเต็มจอ</a>
+              </div>
+            </div>
+
+            <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <summary class="text-xs font-bold text-slate-700 cursor-pointer">แก้ไขข้อมูลผู้ใช้ / โซนถนัด</summary>
+              <div class="mt-2.5 space-y-2 text-xs">
+                <input id="prof-name" type="text" value="${escapeHtml(profile.name)}" placeholder="ชื่อ-นามสกุล / ชื่อเล่น" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <input id="prof-title" type="text" value="${escapeHtml(profile.title)}" placeholder="ตำแหน่ง" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <input id="prof-zone" type="text" value="${escapeHtml(profile.zone)}" placeholder="โซนถนัด เช่น ลาดกระบัง • บางนา" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="prof-phone" type="text" value="${escapeHtml(profile.phone)}" placeholder="เบอร์โทร" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                  <input id="prof-line" type="text" value="${escapeHtml(profile.lineId)}" placeholder="LINE ID" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                </div>
+                <button type="button" onclick="saveAgentProfileForm()" class="w-full py-2 rounded-lg bg-[#990000] text-white font-bold cursor-pointer">บันทึกข้อมูล</button>
+              </div>
+            </details>
+          </div>
+        `;
+      } else if (tab === 'clients') {
+        const bundles = loadClientBundles();
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-slate-700">ประวัติมัดรวมส่งลูกค้า (${bundles.length})</div>
+            ${bundles.length ? `<div class="space-y-2 max-h-48 overflow-y-auto">${bundles.map(b => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(b.clientName)} (${b.count} หลัง)</div>
+                  <div class="text-[10px] text-slate-400">${escapeHtml(b.createdAt)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-url="${escapeHtml(b.url)}" onclick="copyText(this.dataset.url)" class="px-2.5 py-1 rounded-lg bg-[#990000] text-white text-[10px] font-bold cursor-pointer">Copy ลิงก์</button>
+                  <button type="button" data-id="${escapeHtml(b.id)}" onclick="deleteClientBundle(this.dataset.id)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-rose-600 text-[10px] font-bold cursor-pointer">ลบ</button>
+                </div>
+              </div>
+            `).join('')}</div>` : `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">ยังไม่มีประวัติการมัดรวมส่งลูกค้า</div>`}
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-700 mb-1">ตารางนัดเข้าชมทรัพย์ (Viewing Schedule)</div>
+              <div class="text-[11px] text-slate-400">ยังไม่มีนัดหมายเข้าชมในขณะนี้</div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'vault') {
+        const rawSaved = localStorage.getItem(STORAGE_PDPA_KEY) || '';
+        const safeImg = rawSaved.startsWith('data:image/') ? escapeHtml(rawSaved) : '';
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-slate-700">คลังรูปเอกสาร PDPA (บัตร ปชช. Dummy / ลายน้ำ)</div>
+            ${safeImg
+              ? `<div class="space-y-2">
+                  <img src="${safeImg}" alt="PDPA ID Preview" class="w-full max-h-44 object-contain rounded-xl border border-slate-200 bg-slate-50">
+                  <button type="button" onclick="clearPdpaPreview()" class="w-full py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">ลบออก</button>
+                </div>`
+              : `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">ยังไม่ได้อัปโหลดบัตร ปชช. Dummy</div>`
+            }
+            <label class="block w-full py-2.5 rounded-xl bg-[#FDFBF7] border border-[#C2A460] text-[#990000] text-xs font-bold text-center cursor-pointer">
+              + อัปโหลดรูปบัตร ปชช. Dummy
+              <input type="file" accept="image/*" onchange="handlePdpaUpload(this)" class="hidden">
+            </label>
+          </div>
+        `;
+      } else if (tab === 'inventory') {
+        body.innerHTML = `
+          <div class="space-y-3 text-center">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-2xl font-extrabold text-[#990000]">${rawProps.length.toLocaleString()}</div>
+              <div class="text-xs text-slate-500 mt-0.5">รายการทรัพย์พร้อมขายในระบบ</div>
+            </div>
+            <a href="admin_consignment.html" target="_blank" rel="noopener" class="block w-full py-2.5 rounded-xl bg-[#990000] text-white text-xs font-bold">+ ลงฝากขายทรัพย์ใหม่</a>
+          </div>
+        `;
+      }
+    }
+
+    function deleteClientBundle(id) {
+      const next = loadClientBundles().filter(b => b.id !== id);
+      saveClientBundles(next);
+      renderAgentHubTab('clients');
+    }
+
+    function handlePdpaUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        alert('ไฟล์รูปใหญ่เกินไป (แนะนำไม่เกิน 1.5 MB) กรุณาย่อรูปก่อนอัปโหลดครับ');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(STORAGE_PDPA_KEY, String(reader.result || ''));
+        } catch (e) {
+          alert('ไม่สามารถบันทึกรูปได้ (พื้นที่เบราว์เซอร์เต็ม) กรุณาลองใช้ไฟล์ที่เล็กลงครับ');
+        }
+        renderAgentHubTab('vault');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPdpaPreview() {
+      localStorage.removeItem(STORAGE_PDPA_KEY);
+      renderAgentHubTab('vault');
+    }
+
+    function saveAgentProfileForm() {
+      const next = {
+        name: (document.getElementById('prof-name')?.value || '').trim() || 'ที่ปรึกษาศิวาทรัพย์',
+        title: (document.getElementById('prof-title')?.value || '').trim() || 'Senior Property Advisor',
+        zone: (document.getElementById('prof-zone')?.value || '').trim() || 'กรุงเทพฯ และปริมณฑล',
+        phone: (document.getElementById('prof-phone')?.value || '').trim() || '062-682-6552',
+        lineId: (document.getElementById('prof-line')?.value || '').trim() || '@813nyyia'
+      };
+      saveAgentProfile(next);
+      renderAgentHubTab('card');
+    }
+
+    function openPropertyDetail(pid) {
+      const p = rawProps.find((item, idx) => getPropKey(item, idx) === pid);
+      if (!p) return;
+      const gallery = getPropGallery(p);
+      const price = formatPrice(parsePrice(p));
+      const inBasket = basketIds.has(pid);
+      const typeLabel = p.property_type || p.type || p.category || 'ทรัพย์พร้อมขาย';
+      const loc = p.location || [p.district_th, p.province_th].filter(Boolean).join(' • ') || 'ทำเลศักยภาพ';
+      const profile = loadAgentProfile();
+      const telHref = 'tel:' + String(profile.phone || '0626826552').replace(/[^0-9+]/g, '');
+      const lineHandle = String(profile.lineId || '@813nyyia').replace(/^@/, '');
+
+      const box = document.getElementById('sheet-content');
+      box.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-semibold">${escapeHtml(typeLabel)}</span>
+              ${(appMode === 'agent' && p.code) ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">${escapeHtml(p.code)}</span>` : ''}
+            </div>
+            <button type="button" onclick="closeSheet()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer" aria-label="ปิด">✕</button>
+          </div>
+
+          <div class="relative">
+            <div id="detail-gallery" onscroll="onDetailGalleryScroll(this)" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar rounded-2xl bg-slate-100">
+              ${gallery.map((url, i) => `
+                <img src="${escapeHtml(url)}" alt="ภาพที่ ${i + 1}" class="w-full h-56 object-cover snap-center shrink-0" onerror="this.onerror=null;this.src='assets/siwasup_og_logo.png';">
+              `).join('')}
+            </div>
+            <span id="detail-photo-counter" class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] font-bold">1 / ${gallery.length}</span>
+          </div>
+
+          ${gallery.length > 1 ? `
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${gallery.map((url, i) => `
+                <button type="button" onclick="scrollDetailToPhoto(${i})" class="w-14 h-11 rounded-lg overflow-hidden border border-slate-200 shrink-0 cursor-pointer">
+                  <img src="${escapeHtml(url)}" alt="รูปย่อ ${i + 1}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/siwasup_og_logo.png';">
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-2xl font-extrabold text-[#990000]">${escapeHtml(price)}</div>
+            <button type="button" data-pid="${escapeHtml(pid)}" onclick="toggleBasket(this.dataset.pid); openPropertyDetail(this.dataset.pid);" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 cursor-pointer ${inBasket ? 'bg-emerald-600 text-white' : 'bg-[#FDFBF7] text-[#990000] border border-[#C2A460]'}">
+              ${inBasket ? 'ในตะกร้าแล้ว' : '+ ตะกร้า'}
+            </button>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(p.title || 'ทรัพย์ศิวาทรัพย์')}</h3>
+            <p class="text-xs text-slate-500 mt-1">${escapeHtml(loc)}</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] text-slate-400">เนื้อที่</div>
+              <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(p.size || '-')}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] text-slate-400">พื้นที่ใช้สอย</div>
+              <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(p.usable_area || '-')}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] text-slate-400">ห้องนอน</div>
+              <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(p.bedrooms || '-')}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] text-slate-400">ห้องน้ำ</div>
+              <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(p.bathrooms || '-')}</div>
+            </div>
+          </div>
+
+          ${p.description ? `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed whitespace-pre-line">${escapeHtml(p.description)}</div>
+          ` : ''}
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <a href="${escapeHtml(telHref)}" class="py-2.5 rounded-xl bg-[#990000] text-white text-xs font-bold flex items-center justify-center">โทรติดต่อ</a>
+            <a href="https://line.me/R/ti/p/@${encodeURIComponent(lineHandle)}" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">แอด LINE</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('sheet-overlay').classList.remove('hidden');
+    }
+
+    function onDetailGalleryScroll(el) {
+      const counter = document.getElementById('detail-photo-counter');
+      if (!counter || !el.clientWidth) return;
+      const total = el.querySelectorAll('img').length;
+      const idx = Math.min(total, Math.max(1, Math.round(el.scrollLeft / el.clientWidth) + 1));
+      counter.textContent = `${idx} / ${total}`;
+    }
+
+    function scrollDetailToPhoto(index) {
+      const el = document.getElementById('detail-gallery');
+      if (!el) return;
+      el.scrollTo({ left: index * el.clientWidth, behavior: 'smooth' });
+    }
+
+    function setPrice(id) { state.priceId = id; pageLimit = 20; closeSheet(); applyFilters(); }
+    function setSearch(val) { state.search = val; pageLimit = 20; closeSheet(); applyFilters(); }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => alert('คัดลอกลิงก์แล้ว: ' + txt));
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
