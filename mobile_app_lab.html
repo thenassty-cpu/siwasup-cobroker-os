@@ -621,26 +621,58 @@
         const img = gallery[0];
         const price = formatPrice(parsePrice(p));
         const inBasket = basketIds.has(pid);
-        const typeLabel = p.property_type || p.type || 'ทรัพย์พร้อมขาย';
+        const typeLabel = p.property_type || p.type || p.category || 'ทรัพย์พร้อมขาย';
         const loc = p.location || [p.district_th, p.province_th].filter(Boolean).join(' • ') || 'ทำเลศักยภาพ';
+        const bankSource = p.bank_source || p.sub_source || '';
+        const sizeLabel = p.size || '-';
+        const areaLabel = p.usable_area || '-';
+        const depositLabel = p.deposit ? formatPrice(Number(String(p.deposit).replace(/[^0-9.]/g, ''))) : '';
 
         return `
           <article data-pid="${escapeHtml(pid)}" onclick="openPropertyDetail(this.dataset.pid)" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.99] transition">
-            <div class="relative h-44 bg-slate-100">
+            <div class="relative h-48 bg-slate-100">
               <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/siwasup_og_logo.png';">
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold backdrop-blur-xs">${escapeHtml(typeLabel)}</span>
-              ${(appMode === 'agent' && p.code) ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-white/90 text-slate-800 text-[10px] font-bold shadow-xs">${escapeHtml(p.code)}</span>` : ''}
-              ${gallery.length > 1 ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold">${gallery.length} รูป</span>` : ''}
-            </div>
-            <div class="p-3.5">
-              <div class="flex items-start justify-between gap-2">
-                <div class="text-lg font-extrabold text-[#990000] leading-tight">${escapeHtml(price)}</div>
-                <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); toggleBasket(this.dataset.pid)" class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 transition cursor-pointer ${inBasket ? 'bg-emerald-600 text-white' : 'bg-[#FDFBF7] text-[#990000] border border-[#C2A460] hover:bg-amber-50'}">
-                  ${inBasket ? 'ในตะกร้าแล้ว' : '+ ตะกร้า'}
-                </button>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/65 text-white text-[11px] font-semibold backdrop-blur-xs">${escapeHtml(typeLabel)}</span>
+              <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); shareSingleProperty(this.dataset.pid)" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900/55 text-white flex items-center justify-center backdrop-blur-xs hover:bg-slate-900/75 cursor-pointer" aria-label="แชร์">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </button>
+
+              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
+                ${(appMode === 'agent' && bankSource) ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-900/75 text-sky-300 text-[10px] font-bold">• ${escapeHtml(bankSource)}</span>` : ''}
+                ${gallery.length > 1 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-semibold">${gallery.length} ภาพ</span>` : ''}
               </div>
-              <h3 class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">${escapeHtml(p.title || 'ทรัพย์ศิวาทรัพย์')}</h3>
-              <p class="text-xs text-slate-500 mt-1 truncate">${escapeHtml(loc)}</p>
+
+              <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); toggleBasket(this.dataset.pid)" class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer shadow-xs ${inBasket ? 'bg-emerald-600 text-white' : 'bg-slate-900/75 text-white hover:bg-[#990000]'}">
+                ${inBasket ? '✓ มัดรวมแล้ว' : '+ มัดรวม'}
+              </button>
+            </div>
+
+            <div class="p-3.5 space-y-2.5">
+              ${(appMode === 'agent' && p.code) ? `<div class="text-[11px] text-slate-400 font-medium text-right">รหัสทรัพย์: <span class="text-slate-600 font-bold">${escapeHtml(p.code)}</span></div>` : ''}
+              <h3 class="font-bold text-slate-900 text-[15px] leading-snug line-clamp-2">${escapeHtml(p.title || 'ทรัพย์ศิวาทรัพย์')}</h3>
+              <div class="text-xs text-slate-500 truncate">${escapeHtml(loc)}</div>
+              <div class="flex items-center gap-3 text-xs text-slate-600">
+                <span>เนื้อที่: <strong class="text-slate-800">${escapeHtml(sizeLabel)}</strong></span>
+                <span>พื้นที่: <strong class="text-slate-800">${escapeHtml(areaLabel)}</strong></span>
+              </div>
+
+              <div class="pt-1 border-t border-slate-100 space-y-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-xs text-slate-500">ราคาก่อนต่อรอง</span>
+                  <span class="text-lg font-extrabold text-[#990000]">${escapeHtml(price)}</span>
+                </div>
+                ${depositLabel ? `
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="text-xs text-slate-500">หลักประกันต่อรอง</span>
+                    <span class="text-xs font-bold text-slate-700">${escapeHtml(depositLabel)}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); openPropertyDetail(this.dataset.pid)" class="py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200 cursor-pointer">ดูรายละเอียด</button>
+                <button type="button" onclick="event.stopPropagation(); openSheet('contact')" class="py-2 rounded-xl bg-[#C2A460] text-white text-xs font-bold hover:opacity-95 cursor-pointer">เสนอราคา / นัดชม</button>
+              </div>
             </div>
           </article>
         `;
@@ -1172,6 +1204,15 @@
 
     function setPrice(id) { state.priceId = id; pageLimit = 20; closeSheet(); applyFilters(); }
     function setSearch(val) { state.search = val; pageLimit = 20; closeSheet(); applyFilters(); }
+
+    function shareSingleProperty(pid) {
+      const shareUrl = `https://siwasup.com/c/${encodeURIComponent(agentRef)}?bundle=${encodeURIComponent(pid)}`;
+      if (navigator.share) {
+        navigator.share({ title: 'ทรัพย์แนะนำจากศิวาทรัพย์', url: shareUrl }).catch(() => copyText(shareUrl));
+      } else {
+        copyText(shareUrl);
+      }
+    }
 
     function copyText(txt) {
       navigator.clipboard.writeText(txt).then(() => alert('คัดลอกลิงก์แล้ว: ' + txt));
