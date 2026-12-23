@@ -633,7 +633,7 @@
 
         return `
           <article data-pid="${escapeHtml(pid)}" onclick="openPropertyDetail(this.dataset.pid)" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.99] transition">
-            <div class="relative h-48 bg-slate-100">
+            <div data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); handleCardImageTap(event, this, this.dataset.pid)" class="relative h-48 bg-slate-100 select-none">
               <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/siwasup_og_logo.png';">
               <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/65 text-white text-[11px] font-semibold backdrop-blur-xs">${escapeHtml(typeLabel)}</span>
               <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); shareSingleProperty(this.dataset.pid)" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900/55 text-white flex items-center justify-center backdrop-blur-xs hover:bg-slate-900/75 cursor-pointer" aria-label="แชร์">
@@ -1245,6 +1245,40 @@
 
     function setPrice(id) { state.priceId = id; pageLimit = 20; closeSheet(); applyFilters(); }
     function setSearch(val) { state.search = val; pageLimit = 20; closeSheet(); applyFilters(); }
+
+    let tapTimer = null;
+    let lastTapPid = '';
+    let lastTapTime = 0;
+
+    function handleCardImageTap(e, containerEl, pid) {
+      const now = Date.now();
+      if (lastTapPid === pid && (now - lastTapTime) < 280) {
+        clearTimeout(tapTimer);
+        tapTimer = null;
+        lastTapPid = '';
+        lastTapTime = 0;
+        const wasIn = basketIds.has(pid);
+        toggleBasket(pid);
+        showDoubleTapFeedback(containerEl, !wasIn);
+        return;
+      }
+      lastTapPid = pid;
+      lastTapTime = now;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => {
+        tapTimer = null;
+        openPropertyDetail(pid);
+      }, 280);
+    }
+
+    function showDoubleTapFeedback(containerEl, added) {
+      if (!containerEl) return;
+      const badge = document.createElement('div');
+      badge.className = `pointer-events-none absolute inset-0 flex items-center justify-center z-10`;
+      badge.innerHTML = `<span class="px-4 py-2 rounded-full ${added ? 'bg-emerald-600' : 'bg-slate-900/85'} text-white text-xs font-extrabold shadow-lg scale-105 transition">${added ? '✓ มัดรวมแล้ว' : 'นำออกจากตะกร้า'}</span>`;
+      containerEl.appendChild(badge);
+      setTimeout(() => badge.remove(), 650);
+    }
 
     function shareSingleProperty(pid) {
       const shareUrl = `https://siwasup.com/c/${encodeURIComponent(agentRef)}?bundle=${encodeURIComponent(pid)}`;
