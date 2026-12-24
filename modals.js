@@ -1884,7 +1884,7 @@
           <div class="bg-gradient-to-br from-amber-50/80 via-white to-red-50/40 p-3.5 rounded-2xl border border-amber-200/80 relative shadow-2xs space-y-3">
             <div class="flex items-center gap-3">
               <div class="relative shrink-0">
-                <img id="profile-3d-badge-img" src="assets/characters/badge_bear.png" alt="Badge" class="w-16 h-16 object-contain drop-shadow-md">
+                <img id="profile-3d-badge-img" src="assets/siwasup_logo.png" alt="Agent Photo" class="w-14 h-14 rounded-2xl object-cover border-2 border-[#C2A460] shadow-xs bg-slate-100">
                 <div id="profile-avatar-circle" class=" -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-slate-900 text-amber-300 font-mono font-black text-[10px] border border-amber-400 shadow-xs">
                   S90
                 </div>
@@ -1935,29 +1935,43 @@
             </div>
 
             <!-- 🎯 Profile Mini-Missions (เก็บเอกสาร/ข้อมูลไว้ใช้ดึงทำสัญญาทันที) -->
-            <div id="my-profile-missions-box" class="pt-2 border-t border-amber-200/60 space-y-2">
-              <div class="flex items-center justify-between gap-2">
+            <details id="my-profile-missions-details" open class="pt-2 border-t border-amber-200/60 space-y-2">
+              <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
                 <span class="text-[11px] font-extrabold text-slate-900">🎯 ภารกิจย่อยโปรไฟล์ (ดึงใช้ทำสัญญาทันที)</span>
                 <span id="profile-mission-progress" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">0/3 ภารกิจ</span>
-              </div>
+              </summary>
+              <div id="my-profile-missions-box" class="space-y-2 pt-1.5">
               <div class="space-y-1.5 text-[11px] bg-white/80 rounded-xl p-2.5 border border-amber-200/60">
                 <div id="mission-item-1" class="flex items-center justify-between gap-2 text-slate-700"><span>⬜ 1. ยืนยันชื่อ-นามสกุลบนนามบัตร</span></div>
                 <div id="mission-item-2" class="flex items-center justify-between gap-2 text-slate-700"><span>⬜ 2. ตั้งค่าโซนทำเลหลัก (Farming Zone)</span></div>
                 <div id="mission-item-3" class="space-y-1.5 text-slate-700">
                   <div class="flex items-center justify-between gap-2"><span id="mission-item-3-label">⬜ 3. บัตรประชาชนของฉัน (ตัวแทน/เซลล์) — เลข 13 หลัก + รูป PDPA</span></div>
-                  <div class="flex items-center gap-1.5">
-                    <input type="text" id="my-profile-idcard-input" maxlength="13" inputmode="numeric" placeholder="เลขบัตรประชาชนของตัวแทน 13 หลัก" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] text-slate-900" />
-                    <button type="button" onclick="saveMyProfileIdCard()" class="px-2.5 py-1 rounded-lg bg-[#990000] text-white text-[10px] font-bold shrink-0 cursor-pointer">บันทึกเลข</button>
+                  <div id="my-profile-idcard-editor" class="space-y-1.5">
+                    <div class="flex items-center gap-1.5">
+                      <input type="text" id="my-profile-idcard-input" maxlength="13" inputmode="numeric" placeholder="เลขบัตรประชาชนของตัวแทน 13 หลัก" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px] text-slate-900" />
+                      <button type="button" onclick="saveMyProfileIdCard()" class="px-2.5 py-1 rounded-lg bg-[#990000] text-white text-[10px] font-bold shrink-0 cursor-pointer">บันทึกเลข</button>
+                    </div>
+                    <input type="file" id="my-profile-idcard-file" accept="image/*" onchange="handleProfilePdpaIdCardUpload(this)" class="w-full text-[10px] text-slate-600" />
                   </div>
-                  <input type="file" id="my-profile-idcard-file" accept="image/*" onchange="handleProfilePdpaIdCardUpload(this)" class="w-full text-[10px] text-slate-600" />
-                  <img id="my-profile-idcard-preview" class="hidden max-h-24 rounded-lg border border-slate-200 object-contain" alt="บัตรประชาชน PDPA" />
+                  <div id="my-profile-idcard-dummy" class="hidden rounded-xl bg-emerald-50/80 border border-emerald-200 p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-bold text-emerald-900">ยืนยันบัตรประชาชนแล้ว (PDPA)</span>
+                        <button type="button" onclick="document.getElementById('idcard-pdpa-help')?.classList.toggle('hidden')" class="w-4 h-4 rounded-full bg-emerald-200 text-emerald-900 text-[10px] font-bold inline-flex items-center justify-center cursor-pointer" title="คำอธิบาย">?</button>
+                      </div>
+                      <div id="my-profile-idcard-masked" class="font-mono text-[11px] font-bold text-emerald-800">X-XXXX-XXXXX-XX-X</div>
+                      <div id="idcard-pdpa-help" class="hidden text-[10px] text-emerald-700 pt-0.5">เก็บไฟล์จริงปลอดภัยสำหรับดึงทำสัญญาอัตโนมัติ</div>
+                    </div>
+                    <button type="button" onclick="document.getElementById('my-profile-idcard-editor')?.classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-[10px] font-bold shrink-0 cursor-pointer hover:bg-emerald-100/60">แก้ไข</button>
+                  </div>
                 </div>
               </div>
               <a href="admin_consignment.html" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold text-xs flex items-center justify-between transition">
                 <span>📂 เปิดคลังสัญญาของฉัน (Consignment Sandbox)</span>
                 <span class="text-[#990000]">↗</span>
               </a>
-            </div>
+              </div>
+            </details>
             <div class="pt-1.5">
               <button type="button" onclick="openMyCatalogQrCardModal()" class="w-full bg-white hover:bg-amber-50/90 text-neutral-900 border border-amber-400/70 font-bold text-xs py-2 px-3 rounded-xl shadow-2xs flex items-center justify-center gap-2 cursor-pointer transition active:scale-95" title="สร้างรูปการ์ด QR Code สำหรับวางในคอมเมนต์ Facebook แทนการแปะลิงก์">
                 <i data-lucide="qr-code" class="w-4 h-4 text-amber-700"></i>
@@ -2031,7 +2045,10 @@
           <!-- Dual-Track Milestone Checkpoints (Minimal Modern Pro Light Card) -->
           <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-2.5">
             <div class="text-xs font-extrabold text-slate-900 flex items-center justify-between">
-              <span>📊 คะแนน &amp; เกจพลังตัวแทน</span>
+              <span class="flex items-center gap-1.5">
+                <span>📊 คะแนน &amp; เกจพลังตัวแทน</span>
+                <button type="button" onclick="document.getElementById('profile-scoring-help-box')?.classList.toggle('hidden')" class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold inline-flex items-center justify-center cursor-pointer hover:bg-slate-300" title="กติกาการนับคะแนน">?</button>
+              </span>
               <span class="text-[10px] text-slate-500 font-normal">อัปเดตตามกิจกรรมจริง</span>
             </div>
 
@@ -2059,8 +2076,8 @@
               <div id="profile-perf-quest-Breakdown" class="hidden"></div>
             </div>
 
-            <!-- 🛡️ Automated Real-Action Scoring Notice -->
-            <div class="pt-2 border-t border-slate-800">
+            <!-- 🛡️ Automated Real-Action Scoring Notice (Hidden behind ? button) -->
+            <div id="profile-scoring-help-box" class="hidden pt-2 border-t border-slate-100">
               <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[9.5px] text-slate-300 leading-relaxed flex items-start gap-2">
                 <span class="text-amber-400 shrink-0 mt-0.5">🛡️</span>
                 <div>

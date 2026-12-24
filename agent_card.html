@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Siwasup Asset — นามบัตรดิจิทัล (Portrait Digital Card)</title>
+  <link rel="icon" type="image/png" href="assets/siwasup_logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Prompt', 'Tahoma', sans-serif;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-900 flex flex-col items-center justify-center p-0 sm:p-4 md:p-6">
+
+  <!-- Meeting Demo Switcher (Visible when ?demo=1) -->
+  <div id="demoBar" class="hidden w-full max-w-[420px] mb-3 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-3 shadow-lg text-xs space-y-2">
+    <div class="flex items-center justify-between">
+      <span class="font-bold text-slate-800 flex items-center gap-1.5">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#990000]"></i>
+        <span>โหมดพรีวิวประชุม (Demo)</span>
+      </span>
+      <select id="demoAgentSelect" onchange="selectDemoAgent(this.value)" class="bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 font-semibold text-slate-800 text-xs">
+        <option value="SW001">SW001 • ครูเจี๊ยบ (Supreme EXE)</option>
+        <option value="SW002">SW002 • พี่ลิลลี่ (Key Master)</option>
+        <option value="SA001">SA001 • คุณบัว (Administrator)</option>
+        <option value="S98">S98 • คุณแป้ง (Contract Agent)</option>
+        <option value="FA001">FA001 • ตัวแทนอิสระ (Free Agent)</option>
+      </select>
+    </div>
+    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">ระดับตำแหน่ง (Role)</label>
+        <select id="demoRoleSelect" onchange="applyDemoOverrides()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-medium">
+          <option value="supreme_exe">Supreme EXE (Ruby)</option>
+          <option value="key_master">Key Master (Sapphire)</option>
+          <option value="admin">Administrator (Emerald)</option>
+          <option value="contract_agent">Contract Agent (Gold)</option>
+          <option value="free_agent">Free Agent (Topaz)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">ขอบเขตสัญญา (Scope)</label>
+        <select id="demoScopeSelect" onchange="applyDemoOverrides()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-medium">
+          <option value="both">NPA + ฝากขาย</option>
+          <option value="npa">เฉพาะ NPA</option>
+          <option value="consignment">เฉพาะฝากขาย</option>
+        </select>
+      </div>
+    </div>
+    <label class="flex items-center justify-between pt-1 border-t border-slate-100 cursor-pointer">
+      <span class="text-[11px] font-medium text-slate-700">แสดงโซนถนัด (Farming Zone)</span>
+      <input id="demoZoneToggle" type="checkbox" onchange="applyDemoOverrides()" class="w-4 h-4 accent-[#990000] rounded" />
+    </label>
+  </div>
+
+  <!-- FULL-PORTRAIT DIGITAL CARD (9:16 Mobile-First) -->
+  <main id="portraitCard" class="w-full max-w-[420px] min-h-screen sm:min-h-0 bg-white sm:rounded-[28px] shadow-2xl overflow-hidden flex flex-col border-t-4 border-[#990000]">
+
+    <!-- 1. HERO PORTRAIT SECTION -->
+    <div class="relative w-full aspect-[4/4.4] bg-slate-900 overflow-hidden shrink-0">
+      <img id="heroPortrait"
+           src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=85"
+           alt="Agent Portrait"
+           class="w-full h-full object-cover object-top" />
+      <!-- Bottom Gradient Scrim -->
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/40"></div>
+
+      <!-- Top Bar Overlay: Brand Crest + Role Badge -->
+      <div class="absolute top-0 left-0 right-0 p-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 bg-slate-950/55 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+          <img src="assets/daimond.svg" alt="Siwasup" class="h-5 w-auto object-contain" onerror="this.style.display='none'" />
+          <span class="text-[11px] font-extrabold tracking-wider text-white">SIWASUP <span class="text-[#C2A460]">ASSET</span></span>
+        </div>
+        <span id="roleBadge" class="px-3 py-1 rounded-full text-[11px] font-bold text-white shadow-sm bg-[#990000]">
+          Supreme EXE
+        </span>
+      </div>
+
+      <!-- Bottom-Left Name & Code Overlay on Portrait -->
+      <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+        <div class="flex items-center gap-2 mb-1">
+          <span id="agentCodeBadge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-[#C2A460] text-slate-950">
+            SW001
+          </span>
+          <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300">
+            <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+            <span>Verified Partner</span>
+          </span>
+        </div>
+        <h1 id="agentDisplayName" class="text-xl font-bold leading-snug tracking-tight text-white">
+          ครูเจี๊ยบ • คุณวรินทร
+        </h1>
+        <p id="roleTitleText" class="text-sm font-medium text-[#E5C882] mt-0.5">
+          Executive Director
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. CONTRACT SCOPE, BROAD COVERAGE & CONTACT DETAILS -->
+    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between bg-white">
+      <div class="space-y-3.5">
+        <!-- Contract Scope Pills (Layer 2) -->
+        <div id="scopePills" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Nationwide Coverage + Optional Farming Zone -->
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 space-y-1.5">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+            <i data-lucide="globe" class="w-4 h-4 text-[#990000] shrink-0"></i>
+            <span>ทรัพย์ NPA &amp; บ้านมือสอง ทั่วประเทศไทย</span>
+          </div>
+          <div id="farmingZoneRow" class="hidden flex items-center gap-2 text-xs font-medium text-slate-600 pt-1 border-t border-slate-200/70">
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#C2A460] shrink-0"></i>
+            <span id="farmingZoneText">เชี่ยวชาญพิเศษ: ลาดกระบัง • บางนา • สมุทรปราการ</span>
+          </div>
+        </div>
+
+        <!-- Contact Rows -->
+        <div class="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden text-xs">
+          <a id="rowPhoneLink" href="tel:0626826552" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-slate-50 transition">
+            <span class="flex items-center gap-2.5 text-slate-700 font-medium">
+              <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i>
+              <span id="contactPhoneText">062-682-6552</span>
+            </span>
+            <span class="text-[11px] font-semibold text-[#990000]">โทรเลย</span>
+          </a>
+          <a id="rowLineLink" href="https://line.me/R/ti/p/@813nyyia" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-slate-50 transition">
+            <span class="flex items-center gap-2.5 text-slate-700 font-medium">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+              <span id="contactLineText">@813nyyia</span>
+            </span>
+            <span class="text-[11px] font-semibold text-emerald-700">แชท LINE</span>
+          </a>
+          <a id="rowCatalogLink" href="catalog.html?ref=SW001&view=client" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-slate-50 transition">
+            <span class="flex items-center gap-2.5 text-slate-700 font-medium truncate">
+              <i data-lucide="building-2" class="w-4 h-4 text-[#C2A460] shrink-0"></i>
+              <span id="contactCatalogText" class="truncate">siwasup.com/catalog?ref=SW001</span>
+            </span>
+            <span class="text-[11px] font-semibold text-slate-600 shrink-0 ml-2">เปิดดู</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. PRIMARY CTA + 4-BUTTON BOTTOM DOCK -->
+      <div class="space-y-2.5 pt-2">
+        <a id="primaryCallBtn" href="tel:0626826552" class="w-full py-3 px-4 rounded-xl bg-[#990000] hover:bg-[#7f0000] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <i data-lucide="phone-call" class="w-4 h-4 text-[#C2A460]"></i>
+          <span>โทรปรึกษา / นัดชมทรัพย์</span>
+        </a>
+
+        <div class="grid grid-cols-4 gap-2 text-[11px] font-semibold">
+          <a id="dockCatalogBtn" href="catalog.html?ref=SW001&view=client" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-[#990000]"></i>
+            <span>ดูทรัพย์</span>
+          </a>
+          <a id="dockLineBtn" href="https://line.me/R/ti/p/@813nyyia" target="_blank" rel="noopener" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-800 hover:bg-emerald-100/70 transition">
+            <i data-lucide="message-square" class="w-4 h-4 text-emerald-600"></i>
+            <span>แอด LINE</span>
+          </a>
+          <button type="button" onclick="downloadVCard()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            <i data-lucide="user-plus" class="w-4 h-4 text-[#C2A460]"></i>
+            <span>บันทึกเบอร์</span>
+          </button>
+          <button type="button" onclick="openQrModal()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            <i data-lucide="qr-code" class="w-4 h-4 text-slate-700"></i>
+            <span>QR Code</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- QR CODE MODAL -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeQrModal()">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 text-center space-y-4 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-900">สแกนเพื่อเปิดนามบัตร</span>
+        <button type="button" onclick="closeQrModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 inline-block">
+        <img id="qrImage" src="" alt="QR Code" class="w-48 h-48 mx-auto rounded-lg" />
+      </div>
+      <p id="qrCaption" class="text-xs text-slate-600 font-medium"></p>
+      <button type="button" onclick="copyCardLink()" id="copyLinkBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+        <span>คัดลอกลิงก์นามบัตร</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="siwasup_agents.js"></script>
+  <script>
+    const ROLE_CONFIG = {
+      tech_architect: { label: 'Tech Architect', title: 'Chief Technology Architect', border: '#0F172A', badgeBg: '#0F172A', tintBg: '#F1F5F9', tintText: '#0F172A' },
+      supreme_exe:    { label: 'Supreme EXE',    title: 'Executive Director',         border: '#990000', badgeBg: '#990000', tintBg: '#FEF2F2', tintText: '#990000' },
+      key_master:     { label: 'Key Master',     title: 'Senior Operations & Key Manager', border: '#1E40AF', badgeBg: '#1E40AF', tintBg: '#EFF6FF', tintText: '#1E40AF' },
+      admin:          { label: 'Administrator',  title: 'Property Operations Specialist',  border: '#047857', badgeBg: '#047857', tintBg: '#ECFDF5', tintText: '#047857' },
+      contract_agent: { label: 'Contract Agent', title: 'Certified Property Advisor', border: '#C2A460', badgeBg: '#B45309', tintBg: '#FDFBF7', tintText: '#92400E' },
+      free_agent:     { label: 'Free Agent',     title: 'Associate Property Consultant', border: '#0369A1', badgeBg: '#0369A1', tintBg: '#F0F9FF', tintText: '#0369A1' }
+    };
+
+    const SCOPE_CONFIG = {
+      npa:         [{ text: 'NPA Specialist', sub: 'ทรัพย์ธนาคารรอการขาย' }],
+      consignment: [{ text: 'Consignment & Resale', sub: 'รับฝากขาย-บ้านมือสอง' }],
+      both:        [{ text: 'NPA Specialist', sub: 'ทรัพย์ธนาคาร' }, { text: 'Consignment Partner', sub: 'รับฝากขาย' }]
+    };
+
+    const FALLBACK_PROFILES = {
+      SW001: { code: 'SW001', nickname: 'ครูเจี๊ยบ', fullName: 'คุณวรินทร', role: 'supreme_exe', scope: 'both', phone: '062-682-6552', line: '@813nyyia', zone: 'ลาดกระบัง • บางนา • สมุทรปราการ', showZone: false, photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=85' },
+      SW002: { code: 'SW002', nickname: 'พี่ลิลลี่', fullName: 'Keybox Admin', role: 'key_master', scope: 'npa', phone: '081-000-0002', line: '@813nyyia', zone: 'ท่าข้าม 12 • พระราม 2', showZone: false, photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=800&auto=format&fit=crop&q=85' },
+      SA001: { code: 'SA001', nickname: 'คุณบัว', fullName: 'ภมรมาศ ตันฑุลทุกุล', role: 'admin', scope: 'both', phone: '081-000-0003', line: '@813nyyia', zone: 'กรุงเทพฯ & ปริมณฑล', showZone: false, photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&auto=format&fit=crop&q=85' },
+      S98:   { code: 'S98',   nickname: 'คุณแป้ง', fullName: 'นภชกร วรพัทธ์ภูดิท', role: 'contract_agent', scope: 'both', phone: '081-000-0098', line: '@813nyyia', zone: 'วัชรพล • สายไหม', showZone: true, photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=85' },
+      FA001: { code: 'FA001', nickname: 'ตัวแทนอิสระ', fullName: 'Co-Broker Partner', role: 'free_agent', scope: 'npa', phone: '081-000-0100', line: '@813nyyia', zone: 'ทั่วประเทศไทย', showZone: false, photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&auto=format&fit=crop&q=85' }
+    };
+
+    let currentProfile = { ...FALLBACK_PROFILES.SW001 };
+
+    function resolveProfile(ref) {
+      const key = String(ref || 'SW001').trim().toUpperCase();
+      if (FALLBACK_PROFILES[key]) return { ...FALLBACK_PROFILES[key] };
+      if (Array.isArray(window.SIWASUP_AGENTS_SEED)) {
+        const found = window.SIWASUP_AGENTS_SEED.find(a => String(a.code || '').toUpperCase() === key);
+        if (found) {
+          return {
+            code: found.code,
+            nickname: found.nickname || found.name || found.code,
+            fullName: found.fullName || found.name || '',
+            role: 'contract_agent',
+            scope: 'both',
+            phone: found.phone || '062-682-6552',
+            line: found.line || '@813nyyia',
+            zone: found.zone || 'ทั่วประเทศไทย',
+            showZone: false,
+            photo: found.photo || FALLBACK_PROFILES.SW001.photo
+          };
+        }
+      }
+      return { ...FALLBACK_PROFILES.SW001 };
+    }
+
+    function renderCard(p) {
+      currentProfile = p;
+      const rc = ROLE_CONFIG[p.role] || ROLE_CONFIG.contract_agent;
+      const scopes = SCOPE_CONFIG[p.scope] || SCOPE_CONFIG.both;
+
+      const card = document.getElementById('portraitCard');
+      card.style.borderTopColor = rc.border;
+
+      const roleBadge = document.getElementById('roleBadge');
+      roleBadge.textContent = rc.label;
+      roleBadge.style.backgroundColor = rc.badgeBg;
+
+      document.getElementById('heroPortrait').src = p.photo;
+      document.getElementById('agentCodeBadge').textContent = p.code;
+      document.getElementById('agentDisplayName').textContent = p.fullName && p.fullName !== p.nickname
+        ? `${p.nickname} • ${p.fullName}`
+        : p.nickname;
+      document.getElementById('roleTitleText').textContent = rc.title;
+
+      const pillsEl = document.getElementById('scopePills');
+      pillsEl.innerHTML = scopes.map(s =>
+        `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-200/80" style="background:${rc.tintBg};color:${rc.tintText};">${s.text}</span>`
+      ).join('');
+
+      const zoneRow = document.getElementById('farmingZoneRow');
+      if (p.showZone && p.zone) {
+        document.getElementById('farmingZoneText').textContent = `เชี่ยวชาญพิเศษ: ${p.zone}`;
+        zoneRow.classList.remove('hidden');
+      } else {
+        zoneRow.classList.add('hidden');
+      }
+
+      const cleanPhone = String(p.phone || '').replace(/[^0-9+]/g, '');
+      const lineId = String(p.line || '@813nyyia').trim();
+      const lineUrl = lineId.startsWith('@')
+        ? `https://line.me/R/ti/p/${encodeURIComponent(lineId)}`
+        : `https://line.me/ti/p/~${encodeURIComponent(lineId)}`;
+      const catalogUrl = `catalog.html?ref=${encodeURIComponent(p.code)}&view=client`;
+
+      document.getElementById('contactPhoneText').textContent = p.phone;
+      document.getElementById('rowPhoneLink').href = `tel:${cleanPhone}`;
+      document.getElementById('primaryCallBtn').href = `tel:${cleanPhone}`;
+
+      document.getElementById('contactLineText').textContent = lineId;
+      document.getElementById('rowLineLink').href = lineUrl;
+      document.getElementById('dockLineBtn').href = lineUrl;
+
+      document.getElementById('contactCatalogText').textContent = `siwasup.com/catalog?ref=${p.code}`;
+      document.getElementById('rowCatalogLink').href = catalogUrl;
+      document.getElementById('dockCatalogBtn').href = catalogUrl;
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function downloadVCard() {
+      const p = currentProfile;
+      const cleanPhone = String(p.phone || '').replace(/[^0-9+]/g, '');
+      const fullName = p.fullName && p.fullName !== p.nickname ? `${p.nickname} ${p.fullName}` : p.nickname;
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${fullName} (Siwasup ${p.code})`,
+        `ORG:Siwasup Asset Co., Ltd.`,
+        `TITLE:${(ROLE_CONFIG[p.role] || ROLE_CONFIG.contract_agent).title}`,
+        `TEL;TYPE=CELL:${cleanPhone}`,
+        `URL:${window.location.href}`,
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Siwasup_${p.code}.vcf`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function openQrModal() {
+      const url = window.location.href;
+      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
+      document.getElementById('qrCaption').textContent = `${currentProfile.nickname} (${currentProfile.code})`;
+      document.getElementById('qrModal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.add('hidden');
+    }
+
+    function copyCardLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = document.getElementById('copyLinkBtn');
+        btn.innerHTML = '<span>คัดลอกลิงก์เรียบร้อย</span>';
+        setTimeout(() => {
+          btn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span>คัดลอกลิงก์นามบัตร</span>';
+          if (window.lucide) window.lucide.createIcons();
+        }, 1800);
+      });
+    }
+
+    function selectDemoAgent(code) {
+      const p = resolveProfile(code);
+      document.getElementById('demoRoleSelect').value = p.role;
+      document.getElementById('demoScopeSelect').value = p.scope;
+      document.getElementById('demoZoneToggle').checked = !!p.showZone;
+      renderCard(p);
+    }
+
+    function applyDemoOverrides() {
+      const updated = {
+        ...currentProfile,
+        role: document.getElementById('demoRoleSelect').value,
+        scope: document.getElementById('demoScopeSelect').value,
+        showZone: document.getElementById('demoZoneToggle').checked
+      };
+      renderCard(updated);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref') || 'SW001';
+      const isDemo = params.get('demo') === '1';
+      const profile = resolveProfile(ref);
+      renderCard(profile);
+
+      if (isDemo) {
+        document.getElementById('demoBar').classList.remove('hidden');
+        document.getElementById('demoAgentSelect').value = FALLBACK_PROFILES[profile.code] ? profile.code : 'SW001';
+        document.getElementById('demoRoleSelect').value = profile.role;
+        document.getElementById('demoScopeSelect').value = profile.scope;
+        document.getElementById('demoZoneToggle').checked = !!profile.showZone;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

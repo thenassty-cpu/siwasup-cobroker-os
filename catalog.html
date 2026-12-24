@@ -7257,7 +7257,7 @@
       const turnaroundTitle = document.getElementById('profile-turnaround-title');
       const upgradeHintEl = document.getElementById('profile-upgrade-hint');
 
-      if (badge3dImg && arch.badgeImg) badge3dImg.src = arch.badgeImg;
+      if (badge3dImg && arch.badgeImg) badge3dImg.dataset.tierBadgeSrc = arch.badgeImg;
       if (badgeEl) {
         badgeEl.innerHTML = `<span class="mr-1">${arch.icon}</span><span>ตัวอย่างสาย: ${arch.name} • ${arch.roleTag || ''}</span>`;
         badgeEl.className = `inline-flex items-center px-2.5 py-0.5 rounded-full font-bold text-[10px] border shadow-2xs ${arch.badgeClass}`;
@@ -7393,8 +7393,6 @@
         ctx.restore();
         const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
         try { localStorage.setItem(`siwasup_profile_idcard_img_${code}`, dataUrl); } catch (e) {}
-        const prev = document.getElementById('my-profile-idcard-preview');
-        if (prev) { prev.src = dataUrl; prev.classList.remove('hidden'); }
         refreshMyProfileMissions(code);
         if (typeof showToast === 'function') showToast('🔍 กำลังอ่านเลขบัตรประชาชนจากรูป...');
         try {
@@ -7463,8 +7461,17 @@
         hasIdImg = Boolean(idImg);
         const idInput = document.getElementById('my-profile-idcard-input');
         if (idInput && idNo && !idInput.value) idInput.value = idNo;
-        const prev = document.getElementById('my-profile-idcard-preview');
-        if (prev && idImg) { prev.src = idImg; prev.classList.remove('hidden'); }
+        const dummyBox = document.getElementById('my-profile-idcard-dummy');
+        const editorBox = document.getElementById('my-profile-idcard-editor');
+        const maskedEl = document.getElementById('my-profile-idcard-masked');
+        if (idNo.length === 13 && idImg) {
+          if (maskedEl) maskedEl.textContent = `${idNo[0]}-XXXX-XXXXX-${idNo.slice(10, 12)}-${idNo[12]}`;
+          if (dummyBox) dummyBox.classList.remove('hidden');
+          if (editorBox) editorBox.classList.add('hidden');
+        } else {
+          if (dummyBox) dummyBox.classList.add('hidden');
+          if (editorBox) editorBox.classList.remove('hidden');
+        }
       } catch (e) {}
       const m1 = document.getElementById('mission-item-1');
       const m2 = document.getElementById('mission-item-2');
@@ -7476,6 +7483,8 @@
       if (m3) m3.textContent = `${done3 ? '✅' : '⬜'} 3. บัตรประชาชนของฉัน (ตัวแทน/เซลล์) — เลข 13 หลัก + รูป PDPA`;
       const count = (hasCardName ? 1 : 0) + (hasZone ? 1 : 0) + (done3 ? 1 : 0);
       if (prog) prog.textContent = count === 3 ? '✅ ครบ 3/3 ภารกิจ' : `${count}/3 ภารกิจ`;
+      const det = document.getElementById('my-profile-missions-details');
+      if (det && count === 3) det.open = false;
     }
 
     function saveMyCardDisplayName() {
@@ -7631,7 +7640,16 @@
       if (ownerBox && window.SiwasupAgents && typeof window.SiwasupAgents.getArchetype === 'function') {
         const arch = window.SiwasupAgents.getArchetype(agent);
         const badge3dImg = document.getElementById('profile-3d-badge-img');
-        if (badge3dImg && arch.badgeImg) badge3dImg.src = arch.badgeImg;
+        if (badge3dImg) {
+          if (arch.badgeImg) badge3dImg.dataset.tierBadgeSrc = arch.badgeImg;
+          const realPhoto = (verified && (verified.pictureUrl || verified.avatar)) || agent.pictureUrl || agent.photo || agent.linePictureUrl || '';
+          if (realPhoto) {
+            badge3dImg.src = realPhoto;
+          } else {
+            const initials = String(agent.nickname || agent.code || 'SW').slice(0, 2).toUpperCase();
+            badge3dImg.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="100%" height="100%" fill="%230F172A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%23C2A460" font-family="Prompt,sans-serif" font-size="32" font-weight="700">${encodeURIComponent(initials)}</text></svg>`;
+          }
+        }
 
         const badgeEl = document.getElementById('profile-animal-badge'); const activeTierNameEl = document.getElementById('profile-active-tier-name'); if (activeTierNameEl) activeTierNameEl.textContent = `${arch.icon} ${arch.shortName || arch.name}`;
         const quoteEl = document.getElementById('profile-animal-quote');
