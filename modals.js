@@ -1880,6 +1880,14 @@
             </select>
           </div>
 
+          <!-- 3-Tab Segmented Switcher -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
+            <button type="button" data-ptab="profile" onclick="window.switchProfileModalTab('profile')" class="ptab-btn py-1.5 rounded-lg bg-[#990000] text-white shadow-xs transition cursor-pointer">โปรไฟล์</button>
+            <button type="button" data-ptab="docs" onclick="window.switchProfileModalTab('docs')" class="ptab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">เอกสาร</button>
+            <button type="button" data-ptab="score" onclick="window.switchProfileModalTab('score')" class="ptab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">คะแนน</button>
+          </div>
+
+          <div id="profile-tab-profile" class="space-y-3">
           <!-- Profile Hero Card -->
           <div class="bg-gradient-to-br from-amber-50/80 via-white to-red-50/40 p-3.5 rounded-2xl border border-amber-200/80 relative shadow-2xs space-y-3">
             <div class="flex items-center gap-3">
@@ -1904,15 +1912,15 @@
               </div>
             </div>
 
-            <!-- 🌟 Golden Action Button: Share Full Catalog with Agent Referral -->
-            <div class="pt-2 border-t border-amber-200/60 flex flex-col sm:flex-row gap-2">
-              <button type="button" onclick="copyMyCatalogLink()" class="flex-1 bg-gradient-to-r from-[#C2A460] via-[#E5CF94] to-[#A98B45] text-neutral-950 hover:opacity-95 font-bold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-2 cursor-pointer transition active:scale-95">
-                <i data-lucide="share-2" class="w-4 h-4 text-neutral-950"></i>
-                <span id="btn-copy-catalog-text">คัดลอกลิงก์แคตตาล็อกของฉัน (ส่งลูกค้า)</span>
+            <!-- 🌟 Golden Action Button: Share Full Catalog with Agent Referral (1-Row) -->
+            <div class="pt-2 border-t border-amber-200/60 flex gap-2">
+              <button type="button" onclick="copyMyCatalogLink()" class="flex-1 bg-gradient-to-r from-[#C2A460] via-[#E5CF94] to-[#A98B45] text-neutral-950 hover:opacity-95 font-bold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 min-w-0">
+                <i data-lucide="share-2" class="w-4 h-4 text-neutral-950 shrink-0"></i>
+                <span id="btn-copy-catalog-text" class="truncate">คัดลอกลิงก์</span>
               </button>
-              <button type="button" onclick="previewMyCatalogClientMode()" class="px-3 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-[#E5C985] text-xs font-bold flex items-center justify-center gap-1.5 border border-neutral-700 shadow-2xs transition active:scale-95 cursor-pointer" title="เปิดดูหน้าเว็บในมุมมองของลูกค้าที่ได้รับลิงก์นี้">
+              <button type="button" onclick="previewMyCatalogClientMode()" class="px-3 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-[#E5C985] text-xs font-bold flex items-center justify-center gap-1.5 border border-neutral-700 shadow-2xs transition active:scale-95 cursor-pointer shrink-0" title="เปิดดูหน้าเว็บในมุมมองของลูกค้าที่ได้รับลิงก์นี้">
                 <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#E5C985]"></i>
-                <span>ทดลองเปิดดู</span>
+                <span>ดูตัวอย่าง</span>
               </button>
             </div>
 
@@ -1927,13 +1935,19 @@
               </button>
             </div>
             <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
-              <label for="my-profile-card-name-input" class="block text-[11px] font-bold text-slate-800">✏️ แก้ไขชื่อที่แสดงบนนามบัตร / การ์ด:</label>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-slate-800">✏️ ชื่อที่แสดงบนนามบัตร / การ์ด</span>
+                <button type="button" onclick="document.getElementById('my-profile-card-name-editor')?.classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer hover:bg-slate-50">แก้ไข</button>
+              </div>
+              <div id="my-profile-card-name-editor" class="hidden flex items-center gap-1.5">
                 <input type="text" id="my-profile-card-name-input" placeholder="ระบุชื่อ-นามสกุลที่ต้องการแสดงบนการ์ด" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500" />
                 <button type="button" onclick="saveMyCardDisplayName()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-[#E5C985] text-[11px] font-bold shrink-0 cursor-pointer transition active:scale-95">บันทึก</button>
               </div>
             </div>
+          </div>
+          </div>
 
+          <div id="profile-tab-docs" class="hidden space-y-3 bg-white rounded-2xl p-3.5 border border-amber-200/80 shadow-2xs">
             <!-- 🎯 Profile Mini-Missions (เก็บเอกสาร/ข้อมูลไว้ใช้ดึงทำสัญญาทันที) -->
             <details id="my-profile-missions-details" open class="pt-2 border-t border-amber-200/60 space-y-2">
               <summary class="flex items-center justify-between gap-2 cursor-pointer list-none select-none">
@@ -1994,6 +2008,8 @@
               </button>
             </div>
           </div>
+
+          <div id="profile-tab-score" class="hidden space-y-3">
 
           <!-- 4 Archetype Stage Visual Selector (Hidden until Keybox/Leaderboard launch) -->
           <div class="hidden bg-slate-950/95 p-3 rounded-2xl border border-amber-500/30 text-white space-y-2 shadow-sm">
@@ -2129,6 +2145,22 @@
               <span>ส่งภาพติดป้าย GPS (+15)</span>
             </button>
           </div>
+          </div>
+          <script>
+            window.switchProfileModalTab = function(tab) {
+              ['profile', 'docs', 'score'].forEach(t => {
+                const el = document.getElementById('profile-tab-' + t);
+                if (el) el.classList.toggle('hidden', t !== tab);
+              });
+              document.querySelectorAll('.ptab-btn').forEach(btn => {
+                const active = btn.dataset.ptab === tab;
+                btn.classList.toggle('bg-[#990000]', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('shadow-xs', active);
+                btn.classList.toggle('text-slate-600', !active);
+              });
+            };
+          </script>
 
           <!-- View Full Leaderboard Link -->
           <button type="button" onclick="closeMyProfileModal(); openAgentLeaderboardModal();" class="hidden w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-3 rounded-xl text-xs items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
