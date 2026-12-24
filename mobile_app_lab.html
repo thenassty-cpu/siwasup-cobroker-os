@@ -644,6 +644,9 @@
       document.getElementById('btn-clear-filters').classList.toggle('hidden', !hasFilter);
       document.getElementById('result-count').textContent = `พบ ${filteredProps.length.toLocaleString()} รายการ`;
       document.getElementById('map-count-label').textContent = filteredProps.length.toLocaleString();
+      if (!isMapView) {
+        document.getElementById('label-map-toggle').textContent = `แผนที่ (${filteredProps.length.toLocaleString()})`;
+      }
 
       const pLoc = document.getElementById('pill-location');
       pLoc.textContent = activeLoc;
@@ -829,7 +832,7 @@
       document.getElementById('map-view-panel').classList.toggle('hidden', !isMapView);
       document.getElementById('property-feed').classList.toggle('hidden', isMapView);
       document.getElementById('load-more-wrap').classList.toggle('hidden', isMapView || filteredProps.length <= pageLimit);
-      document.getElementById('label-map-toggle').textContent = isMapView ? 'รายการ' : 'แผนที่';
+      document.getElementById('label-map-toggle').textContent = isMapView ? 'รายการ' : `แผนที่ (${filteredProps.length.toLocaleString()})`;
       if (isMapView) {
         initMobileMap();
         setTimeout(() => {
