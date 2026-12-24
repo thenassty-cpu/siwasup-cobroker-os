@@ -10941,7 +10941,7 @@
   </script>
 
   <!-- Mobile-Only Bottom Sheet Overlay (<768px) -->
-  <div id="mobile-sheet-backdrop" class="md:hidden fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 backdrop-blur-[2px]" onclick="if(event.target===this) closeMobileSheet()">
+  <div id="mobile-sheet-backdrop" class="md:hidden fixed inset-0 z-[95] hidden items-end justify-center bg-slate-900/50 backdrop-blur-[2px]" onclick="if(event.target===this) closeMobileSheet()">
     <div id="mobile-sheet-panel" class="w-full max-w-[480px] bg-white rounded-t-3xl shadow-2xl max-h-[82vh] flex flex-col overflow-hidden" style="padding-bottom: env(safe-area-inset-bottom);">
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
         <h3 id="mobile-sheet-title" class="text-sm font-extrabold text-slate-900">ตัวกรอง</h3>
@@ -11043,53 +11043,32 @@
       if (!backdrop || !titleEl || !bodyEl) return;
 
       if (tab === 'location') {
-        titleEl.textContent = 'เลือกทำเล (จังหวัด / อำเภอ)';
-        const base = getMobileBaseProps();
-        const provMap = new Map();
-        base.forEach(p => {
-          const pv = String(p.province_th || '').trim();
-          if (pv) provMap.set(pv, (provMap.get(pv) || 0) + 1);
-        });
-        const sortedProvs = Array.from(provMap.entries()).sort((a, b) => b[1] - a[1]);
-        const curLoc = document.getElementById('filter-location')?.value || 'all';
-        const curUp = document.getElementById('filter-upcountry-province')?.value || 'all';
-        const curDist = document.getElementById('filter-district')?.value || 'all';
-
-        const activeProv = curLoc === 'upcountry' && curUp !== 'all' ? curUp : (curLoc !== 'all' && curLoc !== 'upcountry' ? curLoc : '');
-        let distHtml = '';
-        if (activeProv) {
-          const dMap = new Map();
-          base.filter(p => String(p.province_th || '').trim() === activeProv).forEach(p => {
-            const dn = normalizeMobileDistrict(p.district_th || '');
-            if (dn) dMap.set(dn, (dMap.get(dn) || 0) + 1);
-          });
-          const sortedDists = Array.from(dMap.entries()).sort((a, b) => b[1] - a[1]);
-          if (sortedDists.length > 0) {
-            distHtml = `
-              <div class="pt-2 border-t border-slate-100">
-                <div class="text-[11px] font-bold text-slate-500 mb-2">อำเภอ / เขต ใน${activeProv}</div>
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="applyMobileLocation('${activeProv.replace(/'/g, "\\'")}', 'all')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${curDist === 'all' ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">ทุกเขต/อำเภอ</button>
-                  ${sortedDists.map(([dn, cnt]) => {
-                    const active = normalizeMobileDistrict(curDist) === dn;
-                    return `<button type="button" onclick="applyMobileLocation('${activeProv.replace(/'/g, "\\'")}', '${dn.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${active ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">${dn} (${cnt})</button>`;
-                  }).join('')}
-                </div>
-              </div>
-            `;
-          }
-        }
-
+        titleEl.textContent = 'เลือกทำเล';
+        window._mobileLocBaseProps = getMobileBaseProps();
+        window._mobilePendingProv = '';
         bodyEl.innerHTML = `
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="applyMobileLocation('all', 'all')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${!activeProv ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">ทุกจังหวัด (${base.length})</button>
-            ${sortedProvs.map(([pv, cnt]) => {
-              const active = activeProv === pv;
-              return `<button type="button" onclick="applyMobileLocation('${pv.replace(/'/g, "\\'")}', 'all')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${active ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">${pv} (${cnt})</button>`;
-            }).join('')}
+          <div class="overflow-hidden">
+            <div id="mloc-slider" class="flex w-[200%] transition-transform duration-300 ease-out">
+              <div class="w-1/2 pr-1">
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-sm text-slate-900">เลือกจังหวัด</h4>
+                  <span class="text-[11px] text-slate-400">พิมพ์เพื่อกรอง</span>
+                </div>
+                <input id="mloc-prov-search" type="text" oninput="renderMobileProvinceList(this.value)" placeholder="พิมพ์ชื่อจังหวัด เช่น ก..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-[#990000]">
+                <div id="mloc-prov-list" class="max-h-[48vh] overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+              <div class="w-1/2 pl-1">
+                <div class="flex items-center gap-2 mb-2">
+                  <button type="button" onclick="slideMobileLocationBack()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">← กลับ</button>
+                  <h4 id="mloc-selected-prov-label" class="font-bold text-sm text-slate-900 truncate">เลือกเขต/อำเภอ</h4>
+                </div>
+                <input id="mloc-dist-search" type="text" oninput="renderMobileDistrictList(this.value)" placeholder="พิมพ์ชื่อเขต / อำเภอ..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-[#990000]">
+                <div id="mloc-dist-list" class="max-h-[48vh] overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+            </div>
           </div>
-          ${distHtml}
         `;
+        renderMobileProvinceList('');
       } else if (tab === 'price') {
         titleEl.textContent = 'เลือกช่วงราคา';
         const base = getMobileBaseProps({ ignoreBudget: true });
@@ -11152,6 +11131,77 @@
 
       backdrop.classList.remove('hidden');
       backdrop.classList.add('flex');
+    }
+
+    function renderMobileProvinceList(kw) {
+      const listEl = document.getElementById('mloc-prov-list');
+      if (!listEl) return;
+      const base = window._mobileLocBaseProps || [];
+      const q = String(kw || '').trim().toLowerCase();
+      const provMap = new Map();
+      base.forEach(p => {
+        const pv = String(p.province_th || '').trim();
+        if (pv) provMap.set(pv, (provMap.get(pv) || 0) + 1);
+      });
+      const sorted = Array.from(provMap.entries())
+        .filter(([pv]) => !q || pv.toLowerCase().includes(q))
+        .sort((a, b) => b[1] - a[1]);
+      listEl.innerHTML = `
+        <button type="button" onclick="applyMobileLocation('all', 'all'); closeMobileSheet();" class="w-full py-2.5 px-2 flex items-center justify-between text-sm font-bold text-[#990000] hover:bg-slate-50 cursor-pointer">
+          <span>ทุกจังหวัด</span>
+          <span class="text-xs font-semibold text-slate-400">${base.length.toLocaleString()} หลัง</span>
+        </button>
+        ${sorted.map(([pv, cnt]) => `
+          <button type="button" onclick="selectMobileProvince('${pv.replace(/'/g, "\\'")}')" class="w-full py-2.5 px-2 flex items-center justify-between text-sm font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer">
+            <span>${pv}</span>
+            <span class="text-xs text-slate-400">${cnt.toLocaleString()} ›</span>
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function selectMobileProvince(pv) {
+      window._mobilePendingProv = pv;
+      const lbl = document.getElementById('mloc-selected-prov-label');
+      if (lbl) lbl.textContent = pv;
+      const searchEl = document.getElementById('mloc-dist-search');
+      if (searchEl) searchEl.value = '';
+      renderMobileDistrictList('');
+      const slider = document.getElementById('mloc-slider');
+      if (slider) slider.style.transform = 'translateX(-50%)';
+    }
+
+    function slideMobileLocationBack() {
+      const slider = document.getElementById('mloc-slider');
+      if (slider) slider.style.transform = 'translateX(0)';
+    }
+
+    function renderMobileDistrictList(kw) {
+      const listEl = document.getElementById('mloc-dist-list');
+      const pv = window._mobilePendingProv || '';
+      if (!listEl || !pv) return;
+      const base = (window._mobileLocBaseProps || []).filter(p => String(p.province_th || '').trim() === pv);
+      const q = String(kw || '').trim().toLowerCase();
+      const dMap = new Map();
+      base.forEach(p => {
+        const dn = normalizeMobileDistrict(p.district_th || '');
+        if (dn) dMap.set(dn, (dMap.get(dn) || 0) + 1);
+      });
+      const sorted = Array.from(dMap.entries())
+        .filter(([dn]) => !q || dn.toLowerCase().includes(q))
+        .sort((a, b) => b[1] - a[1]);
+      listEl.innerHTML = `
+        <button type="button" onclick="applyMobileLocation('${pv.replace(/'/g, "\\'")}', 'all'); closeMobileSheet();" class="w-full py-2.5 px-2 flex items-center justify-between text-sm font-bold text-[#990000] hover:bg-slate-50 cursor-pointer">
+          <span>ทุกเขต / อำเภอ ใน${pv}</span>
+          <span class="text-xs font-semibold text-slate-400">${base.length.toLocaleString()} หลัง</span>
+        </button>
+        ${sorted.map(([dn, cnt]) => `
+          <button type="button" onclick="applyMobileLocation('${pv.replace(/'/g, "\\'")}', '${dn.replace(/'/g, "\\'")}'); closeMobileSheet();" class="w-full py-2.5 px-2 flex items-center justify-between text-sm font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer">
+            <span>${dn}</span>
+            <span class="text-xs text-slate-400">${cnt.toLocaleString()} หลัง</span>
+          </button>
+        `).join('')}
+      `;
     }
 
     function applyMobileLocation(prov, dist) {
