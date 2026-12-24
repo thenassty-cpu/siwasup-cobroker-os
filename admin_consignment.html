@@ -93,15 +93,8 @@
       <div class="flex items-center gap-3">
         <img src="https://assets.siwasup.com/siwasup_logo.svg" alt="ศิวาทรัพย์" class="h-9 w-auto object-contain" onerror="this.style.display='none'">
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold text-[#2C2218]">ศูนย์จัดการบ้านฝากขาย (Consignment Hub)</h1>
-            <button type="button" onclick="document.getElementById('approvalHintBox').classList.toggle('hidden')" class="w-5 h-5 rounded-full bg-[#FAF5EB] hover:bg-[#F3E9D4] border border-[#C2A460] text-[#7A5B22] text-[11px] font-bold flex items-center justify-center shrink-0 cursor-pointer" title="ดูคำอธิบายสิทธิ์อนุมัติ">?</button>
-          </div>
-          <div id="approvalHintBox" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5D5B5]">
-            <p id="headerSubtitle" class="text-[11px] text-[#6E5A44]">
-              ระบบเตรียมข้อมูลร่วมกันทั้งทีม • ทรัพย์ศิวาทรัพย์: <strong>คุณบัว</strong> อนุมัติ | ทรัพย์เซลล์: <strong>คุณกูล</strong> อนุมัติ
-            </p>
-          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-[#2C2218]">ศูนย์จัดการบ้านฝากขาย (Consignment Hub)</h1>
+          <p id="headerSubtitle" class="hidden"></p>
         </div>
       </div>
 
@@ -936,7 +929,7 @@
         subtitleEl.innerHTML = 'บ้านฝากขายของฉัน (Sandbox ส่วนตัว) • เพิ่มบ้าน แนบสัญญา และอัปโหลดรูปหน้างานได้ทันที (รอ <strong>คุณกูล</strong> อนุมัติขึ้นเว็บจริง)';
       }
       if (btnAdd) btnAdd.classList.remove('hidden');
-      if (btnCsv) btnCsv.classList.toggle('hidden', !isFounderView);
+      if (btnCsv) btnCsv.classList.add('hidden');
       if (kpiBar) kpiBar.classList.toggle('hidden', isSimAgent);
       if (filterPills) filterPills.classList.toggle('hidden', isSimAgent);
       if (isSimAgent) {
