@@ -118,7 +118,46 @@
           </div>
 
           <!-- Enlarged Name with Lighter/Balanced Weight (font-medium text-lg sm:text-xl) -->
-          <h2 id="agentName" class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 truncate">คุณนภชกร วรพัทธ์ภูดิท</h2>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h2 id="agentName" class="text-lg sm:text-xl font-medium tracking-tight text-slate-900 truncate">คุณนภชกร วรพัทธ์ภูดิท</h2>
+            <button id="btnEditCardName" type="button" onclick="editCustomCardName()" class="hidden p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0 cursor-pointer" title="แก้ไขชื่อบนนามบัตร">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </button>
+          </div>
+          <script>
+            function _cardNameStorageKey() {
+              const codeEl = document.getElementById('agentCode');
+              return 'siwasup_custom_card_name_' + (codeEl ? codeEl.textContent.trim() : 'default');
+            }
+            function editCustomCardName() {
+              const nameEl = document.getElementById('agentName');
+              if (!nameEl) return;
+              const next = prompt('แก้ไขชื่อที่แสดงบนนามบัตร:', nameEl.textContent.trim());
+              if (next && next.trim()) {
+                const clean = next.trim().slice(0, 60);
+                nameEl.textContent = clean;
+                const modalEl = document.getElementById('modalAgentName');
+                if (modalEl) modalEl.textContent = clean;
+                try { localStorage.setItem(_cardNameStorageKey(), clean); } catch (_) {}
+              }
+            }
+            document.addEventListener('DOMContentLoaded', () => {
+              const isClient = new URLSearchParams(location.search).get('mode') === 'client';
+              const btn = document.getElementById('btnEditCardName');
+              if (btn && !isClient) btn.classList.remove('hidden');
+              setTimeout(() => {
+                try {
+                  const saved = localStorage.getItem(_cardNameStorageKey());
+                  if (saved) {
+                    const nameEl = document.getElementById('agentName');
+                    const modalEl = document.getElementById('modalAgentName');
+                    if (nameEl) nameEl.textContent = saved;
+                    if (modalEl) modalEl.textContent = saved;
+                  }
+                } catch (_) {}
+              }, 250);
+            });
+          </script>
 
           <!-- Position directly under name without capsule -->
           <p id="agentTitle" class="text-[11.5px] sm:text-xs text-slate-500 font-normal leading-relaxed truncate">ที่ปรึกษาด้านการซื้อ-ขายอสังหาริมทรัพย์มืออาชีพ</p>

@@ -2234,6 +2234,7 @@
             if (sName) sName.textContent = `${agentProfile.shortName} (${agentProfile.agentId})`;
             if (sTitle) sTitle.textContent = agentProfile.publicTitle;
             if (sCallText) sCallText.textContent = `โทรหา${agentProfile.shortName}`;
+            if (typeof showClientAgentGreeting === 'function') showClientAgentGreeting(agentProfile.shortName || 'ทีมศิวาทรัพย์');
           }
         }
 
@@ -6635,7 +6636,7 @@
       const usable = p.usable_area ? `พื้นที่ใช้สอย: ${p.usable_area}` : '';
 
       const postText = `🔥 [เปิดจองทรัพย์คัดพิเศษ] ${title}\n` +
-        `💵 ราคาพิเศษ: ${price}\n` +
+        `💵 โปรดสอบถาม: ${price}\n` +
         `📍 ทำเลที่ตั้ง: ${loc}\n` +
         `📐 ${size} ${usable ? `| ${usable}` : ''}\n\n` +
         `✅ โครงสร้างแข็งแรง คัดสภาพดี\n` +
@@ -10288,6 +10289,26 @@
           title="กลับสู่ด้านบน">
     <i data-lucide="chevron-up" class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform stroke-[2.2]"></i>
   </button>
+  <script>
+    function showClientAgentGreeting(agentShortName) {
+      try {
+        if (sessionStorage.getItem('siwasup_client_greeted')) return;
+        sessionStorage.setItem('siwasup_client_greeted', '1');
+      } catch (_) {}
+      const cleanName = String(agentShortName || 'ทีมศิวาทรัพย์').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+      const toast = document.createElement('div');
+      toast.id = 'client-agent-greeting-toast';
+      toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] bg-neutral-950/95 text-white border border-[#C2A460] rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3 backdrop-blur-md';
+      toast.innerHTML = `
+        <div class="text-xs leading-relaxed">
+          <span class="text-[#E5CF94] font-bold">สวัสดีค่ะ ${cleanName}</span> จากศิวาทรัพย์ ยินดีให้บริการค่ะ ✨
+        </div>
+        <button type="button" onclick="this.parentElement.remove()" class="text-neutral-400 hover:text-white text-sm font-bold shrink-0 cursor-pointer" aria-label="ปิด">✕</button>
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => { if (toast && toast.parentNode) toast.remove(); }, 6500);
+    }
+  </script>
   <!-- 📞 POINT 1: Sticky Bottom Contact Bar (Visible in Client Mode) -->
   <div id="client-sticky-bottom-bar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-neutral-950/95 backdrop-blur-md border-t-2 border-[#C2A460] px-4 py-2.5 shadow-[0_-10px_25px_rgba(0,0,0,0.5)]">
     <div class="max-w-md mx-auto flex items-center justify-between gap-2">
