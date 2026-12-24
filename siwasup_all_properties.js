@@ -8319,7 +8319,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/342a9bd0-9e42-4309-a15d-a63c30406fd8/gallery_1.jpg"
     ],
     "description": "ทาวน์เฮ้าส์ คาซ่า ยูเรก้า เพชรเกษม 63/4\n\nรหัสทรัพย์สิน: P00535\n\nเลขที่กรรมสิทธิ์: ฉ.6560\nบ้านเลขที่: 188 (เดิม 104/129)\n\nเนื้อที่: 32.60 ตารางวา\nพื้นที่ใช้สอย: 347.50 ตารางเมตร\n\nรายละเอียดที่ตั้งทรัพย์สิน\n188 (เดิม 104/129) หมู่ 10 หมู่บ้าน คาซ่า ยูเรก้า ซอย 5 ซอย เพชรเกษม 63/4 ถนน เพชรเกษม ตำบล บางแค อำเภอ บางแค จังหวัด กรุงเทพมหานคร",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "342a9bd0-9e42-4309-a15d-a63c30406fd8",
     "bedrooms": 4,
@@ -8337,7 +8337,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,140,000 บาท",
     "special_price": "3,450,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "42000S20G2B12112",
@@ -8449,7 +8450,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/8145c150-855f-4f2f-8841-14e4a0e07e1f/gallery_1.jpg"
     ],
     "description": "บ้านเดี่ยว กัลปพฤกษ์ แกรนด์ การ์เด้นท์  \n\nรหัสทรัพย์สิน: P01004\n\nเลขที่กรรมสิทธิ์: ฉ.36120\nบ้านเลขที่: 399/280\n\nเนื้อที่: 74.10 ตารางวา\nพื้นที่ใช้สอย: 198.00 ตารางเมตร\n\nรายละเอียดที่ตั้งทรัพย์สิน\n399/280 หมู่ 2 หมู่บ้าน กัลปพฤกษ์ แกรนด์ การ์เด้นท์  ซอย จัดสรร ถนน ปานวิถี ตำบล บางบ่อ อำเภอ บางบ่อ จังหวัด สมุทรปราการ",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "8145c150-855f-4f2f-8841-14e4a0e07e1f",
     "ppsqw": 67476,
@@ -8461,7 +8462,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว กัลปพฤกษ์ แกรนด์ การ์เด้นท์",
     "subdistrict_th": "บางบ่อ",
     "district_th": "บางบ่อ",
-    "province_th": "สมุทรปราการ"
+    "province_th": "สมุทรปราการ",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00483",
@@ -8480,7 +8482,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/94cf45c9-39a7-4ea5-b9bf-e3cac86f3207/gallery_1.jpg"
     ],
     "description": "ทาวน์เฮ้าส์ มั่งมีซิตี้ 2 บางแค\n\nรหัสทรัพย์สิน: P00483\n\nเลขที่กรรมสิทธิ์: ฉ.5822\nบ้านเลขที่: 2119 (เลขที่เดิม 167/117)\n\nเนื้อที่: 49.10 ตารางวา\nพื้นที่ใช้สอย: 498.20 ตารางเมตร\n\nรายละเอียดที่ตั้งทรัพย์สิน\n2119 (เลขที่เดิม 167/117) หมู่ 9 หมู่บ้าน มั่งมีซิตี้ 2 ซอย กาญจนาภิเษก 8 ถนน กาญจนาภิเษก  ตำบล บางแค อำเภอ บางแค จังหวัด กรุงเทพมหานคร",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "94cf45c9-39a7-4ea5-b9bf-e3cac86f3207",
     "ppsqw": 101833,
@@ -8496,7 +8498,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "5,000,000 บาท",
     "special_price": "4,450,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13641",
@@ -8515,7 +8518,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6bfa20c6-6483-4497-9df9-a629a27a08c0/gallery_1.jpg"
     ],
     "description": "บ้านเดี่ยว เพอร์เฟค พาร์ค บางบัวทอง\n\nรหัสทรัพย์สิน: B13641\n\nเลขที่กรรมสิทธิ์: ฉ.168882\nบ้านเลขที่: 123/93\n\nเนื้อที่: 55.50 ตารางวา\nพื้นที่ใช้สอย: 240.00 ตารางเมตร\n\nรายละเอียดที่ตั้งทรัพย์สิน\n123/93 หมู่บ้าน เพอร์เฟค พาร์ค บางบัวทอง ถนน กาญจนาภิเษก (ทล.9) ตำบล บางบัวทอง อำเภอ บางบัวทอง จังหวัด นนทบุรี",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "6bfa20c6-6483-4497-9df9-a629a27a08c0",
     "ppsqw": 90090,
@@ -8531,7 +8534,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "5,000,000 บาท",
     "special_price": "4,500,000 บาท",
     "promo_start_date": "2026-08-31",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00641",
@@ -30258,7 +30262,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a2f850f2-9608-4b2c-9c8d-ebfba549ec5f/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00956 | ประเภท: ทาวน์โฮม | ทำเล: Bang Yai • นนทบุรี | ขนาด: 16.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางใหญ่ กาญจนาภิเษก เวสต์เกต บางบัวทอง รัตนาธิเบศร์ นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 92593,
     "ppsqm": 15000,
@@ -30273,7 +30277,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,500,000 บาท",
     "special_price": "1,350,000 บาท",
     "promo_start_date": "2026-08-28",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00791",
@@ -30293,7 +30298,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/fce14c80-e2a0-433a-8771-18ec549aa8db/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00791 | ประเภท: ทาวน์โฮม | ทำเล: Bang Phli • สมุทรปราการ | ขนาด: 17.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางพลี บางนา บางนา-ตราด เทพารักษ์ กิ่งแก้ว สุวรรณภูมิ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 116949,
     "ppsqm": 16891,
@@ -30308,7 +30313,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,070,000 บาท",
     "special_price": "1,474,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00613",
@@ -30328,7 +30334,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b1de2d6f-fcce-4616-b4b0-fa58ba85d3de/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00613 | ประเภท: คอนโด | ทำเล: Prawet • กรุงเทพมหานคร | ขนาด: 43.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ประเวศ อ่อนนุช ศรีนครินทร์ บางนา พัฒนาการ สวนหลวง รามคำแหง 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 63991,
     "latitude": 13.672171,
@@ -30342,7 +30348,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,790,000 บาท",
     "special_price": "1,954,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00573",
@@ -30393,7 +30400,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3ee05a6e-2613-41cb-8e04-3ec3bbd9ac23/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00549 | ประเภท: ทาวน์โฮม | ทำเล: Bang Phli • สมุทรปราการ | ขนาด: 29.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางพลี บางนา บางนา-ตราด เทพารักษ์ กิ่งแก้ว สุวรรณภูมิ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 77320,
     "ppsqm": 21327,
@@ -30408,7 +30415,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,250,000 บาท",
     "special_price": "1,942,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00498",
@@ -30428,7 +30436,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b3f9af94-4dcc-4fcc-8310-534ee8407e74/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00498 | ประเภท: ที่ดิน | ทำเล: Bang Bua Thong • นนทบุรี | ขนาด: 127.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 26565,
     "ppsqm": 6958,
@@ -30439,7 +30447,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "โกดัง บางบัวทอง นนทบุรี",
     "subdistrict_th": "บางบัวทอง",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00151",
@@ -30459,7 +30468,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/e730b68f-0efa-4ca5-bcf3-9ab49fdd18df/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00151 | ประเภท: ทาวน์โฮม | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 19.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 150254,
     "ppsqm": 18746,
@@ -30474,7 +30483,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,960,000 บาท",
     "special_price": "2,266,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00224",
@@ -30494,7 +30504,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/acbc1984-08ec-438a-80e0-27b107d48df1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00224 | ประเภท: ทาวน์โฮม | ทำเล: Bang Kruai • นนทบุรี | ขนาด: 18.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางกรวย พระราม 5 ราชพฤกษ์ ปิ่นเกล้า นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 3,
     "bathrooms": 2,
@@ -30511,7 +30521,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,760,000 บาท",
     "special_price": "1,329,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00802",
@@ -30531,7 +30542,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ba0b2a29-e26c-4573-a87d-9ca70c55f385/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00802 | ประเภท: ทาวน์โฮม | ทำเล: Lam Luk Ka • ปทุมธานี | ขนาด: 17.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ลำลูกกา สายไหม รังสิต คูคต พหลโยธิน ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 106857,
     "ppsqm": 16994,
@@ -30546,7 +30557,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,870,000 บาท",
     "special_price": "1,544,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00965",
@@ -30566,7 +30578,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/05d6a0eb-37ff-4914-a1bb-989643dc5223/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00965 | ประเภท: บ้านเดี่ยว | ทำเล: Thanyaburi • ปทุมธานี | ขนาด: 44.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ธัญบุรี รังสิต รังสิต-นครนายก คลองหลวง ลำลูกกา ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 66443,
     "ppsqm": 23203,
@@ -30581,7 +30593,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,970,000 บาท",
     "special_price": "2,700,000 บาท",
     "promo_start_date": "2026-03-23",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13576",
@@ -30601,7 +30614,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/8882a0f0-0fb3-4ebf-800a-19cfbd63ac9a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13576 | ประเภท: ทาวน์โฮม | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 19 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 126316,
     "ppsqm": 20339,
@@ -30616,7 +30629,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,400,000 บาท",
     "special_price": "2,160,000 บาท",
     "promo_start_date": "2026-08-31",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00821",
@@ -30670,7 +30684,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/889a0d5f-1ed5-4a89-b229-cbd68875053d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00795 | ประเภท: ทาวน์โฮม | ทำเล: Bang Sao Thong • สมุทรปราการ | ขนาด: 18.3 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางเสาธง บางนา บางนา-ตราด เทพารักษ์ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 109290,
     "ppsqm": 22761,
@@ -30685,7 +30699,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,000,000 บาท",
     "special_price": "1,676,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00249",
@@ -30737,7 +30752,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/14347b44-d059-473b-957e-ade861084573/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b12641 | ประเภท: บ้านเดี่ยว | ทำเล: Sai Noi • นนทบุรี | ขนาด: 1553 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ไทรน้อย บางบัวทอง บางใหญ่ กาญจนาภิเษก นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 7739,
     "ppsqm": 12043,
@@ -30752,7 +30767,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "12,019,000 บาท",
     "special_price": "10,586,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12671",
@@ -30772,7 +30788,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/93c29b87-6a1b-4e6e-a613-c593f786f41c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12671 | ประเภท: บ้านเดี่ยว | ทำเล: Thanyaburi • ปทุมธานี | ขนาด: 55.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ธัญบุรี รังสิต รังสิต-นครนายก คลองหลวง ลำลูกกา ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 55135,
     "ppsqm": 14854,
@@ -30787,7 +30803,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,060,000 บาท",
     "special_price": "2,574,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12741",
@@ -30807,7 +30824,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/aabf916b-3395-408f-9218-77e45c3d8935/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12741 | ประเภท: อาคารพาณิชย์ | ทำเล: Bang Sao Thong • สมุทรปราการ | ขนาด: 20 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางเสาธง บางนา บางนา-ตราด เทพารักษ์ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 65250,
     "ppsqm": 6727,
@@ -30818,7 +30835,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์  บางพลี",
     "subdistrict_th": "บางเสาธง",
     "district_th": "บางเสาธง",
-    "province_th": "สมุทรปราการ"
+    "province_th": "สมุทรปราการ",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12752",
@@ -30838,7 +30856,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/4b286e00-0c0c-4aef-b429-f0fcb99ae3e3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12752 | ประเภท: บ้านเดี่ยว | ทำเล: Krathum Baen • สมุทรสาคร | ขนาด: 30 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: กระทุ่มแบน เพชรเกษม อ้อมน้อย พุทธสาคร สมุทรสาคร]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 410000,
     "ppsqm": 32031,
@@ -30849,7 +30867,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน อ้อมน้อย กระทุ่มแบน",
     "subdistrict_th": "อ้อมน้อย",
     "district_th": "กระทุ่มแบน",
-    "province_th": "สมุทรสาคร"
+    "province_th": "สมุทรสาคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12790",
@@ -30869,7 +30888,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6fdba924-df29-45c1-b7ca-20f012cba60e/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12790 | ประเภท: อาคารพาณิชย์ | ทำเล: Mueang Samut Sakhon • สมุทรสาคร | ขนาด: 30.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรสาคร พระราม 2 มหาชัย เอกชัย สมุทรสาคร]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 101325,
     "ppsqm": 19125,
@@ -30880,7 +30899,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ มหาชัย",
     "subdistrict_th": "ท่าจีน",
     "district_th": "เมืองสมุทรสาคร",
-    "province_th": "สมุทรสาคร"
+    "province_th": "สมุทรสาคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12866",
@@ -30900,7 +30920,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/e79faa36-d601-41db-b870-f32a80e984c1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12866 | ประเภท: คอนโด | ทำเล: Bang Kapi • กรุงเทพมหานคร | ขนาด: 25.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 74443,
     "latitude": 13.763841,
@@ -30914,7 +30934,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,870,000 บาท",
     "special_price": "1,204,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12888",
@@ -30934,7 +30955,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a646445d-f944-4026-bd3e-f78ddd26bc9e/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12888 | ประเภท: บ้านเดี่ยว | ทำเล: Krathum Baen • สมุทรสาคร | ขนาด: 67.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: กระทุ่มแบน เพชรเกษม อ้อมน้อย พุทธสาคร สมุทรสาคร]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 166667,
     "ppsqm": 16000,
@@ -30945,7 +30966,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน กระทุ่มแบน",
     "subdistrict_th": "ตลาดกระทุ่มแบน",
     "district_th": "กระทุ่มแบน",
-    "province_th": "สมุทรสาคร"
+    "province_th": "สมุทรสาคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13003",
@@ -30965,7 +30987,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/858b9142-9f70-4d12-833a-8da0b4fef81d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13003 | ประเภท: ทาวน์โฮม | ทำเล: Lat Krabang • กรุงเทพมหานคร | ขนาด: 21 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ลาดกระบัง สุวรรณภูมิ ร่มเกล้า อ่อนนุช กิ่งแก้ว สุวินทวงศ์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 76190,
     "ppsqm": 17021,
@@ -30980,7 +31002,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,600,000 บาท",
     "special_price": "1,334,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13005",
@@ -31000,7 +31023,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0bd0e39d-b1be-4d2e-9536-60acfd4335f5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13005 | ประเภท: ทาวน์โฮม | ทำเล: Bang Bua Thong • นนทบุรี | ขนาด: 18.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 87766,
     "ppsqm": 18750,
@@ -31015,7 +31038,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,650,000 บาท",
     "special_price": "1,291,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13008",
@@ -31035,7 +31059,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/8696fd31-9320-465b-86bb-cc017208b07c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13008 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 30.7 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 84723,
     "latitude": 13.657478,
@@ -31049,7 +31073,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,601,000 บาท",
     "special_price": "2,042,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13016",
@@ -31069,7 +31094,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b9d67ca4-c569-4d76-9ca3-44cf9f9a932a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13016 | ประเภท: บ้านเดี่ยว | ทำเล: Mueang Samut Sakhon • สมุทรสาคร | ขนาด: 50.3 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรสาคร พระราม 2 มหาชัย เอกชัย สมุทรสาคร]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 64612,
     "ppsqm": 17981,
@@ -31084,7 +31109,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,250,000 บาท",
     "special_price": "2,765,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13017",
@@ -31104,7 +31130,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/cbc0391d-9fa3-4e6e-adea-9eccdc18edfb/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13017 | ประเภท: คอนโด | ทำเล: Khlong San • กรุงเทพมหานคร | ขนาด: 30 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คลองสาน เจริญนคร วงเวียนใหญ่ ท่าพระ ไอคอนสยาม กรุงธนบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 1,
     "bathrooms": 1,
@@ -31120,7 +31146,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,366,000 บาท",
     "special_price": "1,917,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13035",
@@ -31140,7 +31167,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/e7cc28dd-5951-4768-ae47-747d21ecdc71/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13035 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Bua Thong • นนทบุรี | ขนาด: 57.9 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 3,
     "bathrooms": 2,
@@ -31153,7 +31180,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว สัมมากร ชัยพฤกษ์-วงแหวน",
     "subdistrict_th": "ลำโพ",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13062",
@@ -31173,7 +31201,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6b9b73da-8161-48f5-8f16-5017d024475f/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13062 | ประเภท: บ้านเดี่ยว | ทำเล: Khlong Luang • ปทุมธานี | ขนาด: 162.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คลองหลวง รังสิต ปทุมธานี นวนคร มธ. พหลโยธิน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 22426,
     "ppsqm": 7379,
@@ -31188,7 +31216,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,651,000 บาท",
     "special_price": "3,453,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13063",
@@ -31208,7 +31237,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7f742630-3c3b-47b1-b864-44e3bb894fc4/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13063 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 19 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 68421,
     "ppsqm": 10156,
@@ -31223,7 +31252,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,300,000 บาท",
     "special_price": "1,155,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13064",
@@ -31243,7 +31273,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/2b5b2fb0-8e9b-4375-ab51-e55ac3ad8a7a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13064 | ประเภท: คอนโด | ทำเล: Yannawa • กรุงเทพมหานคร | ขนาด: 65.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ยานนาวา สาทร พระราม 3 นราธิวาส เจริญราษฎร์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 62020,
     "latitude": 13.690754,
@@ -31257,7 +31287,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,040,000 บาท",
     "special_price": "2,817,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13068",
@@ -31277,7 +31308,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/698236c6-dbec-4a99-b136-bb3b0e336e06/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13068 | ประเภท: ทาวน์โฮม | ทำเล: Bang Phli • สมุทรปราการ | ขนาด: 22.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางพลี บางนา บางนา-ตราด เทพารักษ์ กิ่งแก้ว สุวรรณภูมิ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 133333,
     "ppsqm": 21429,
@@ -31292,7 +31323,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,000,000 บาท",
     "special_price": "2,530,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13072",
@@ -31312,7 +31344,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9762f086-b750-480a-9bce-9da7f77bc5c5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13072 | ประเภท: ทาวน์โฮม | ทำเล: Sai Noi • นนทบุรี | ขนาด: 19.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ไทรน้อย บางบัวทอง บางใหญ่ กาญจนาภิเษก นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 104167,
     "ppsqm": 20640,
@@ -31327,7 +31359,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,000,000 บาท",
     "special_price": "1,685,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13074",
@@ -31347,7 +31380,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/86ab6528-2d2c-419b-8626-5550b804e80e/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13074 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 26.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 56129,
     "latitude": 13.836896,
@@ -31361,7 +31394,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,479,000 บาท",
     "special_price": "1,093,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13097",
@@ -31381,7 +31415,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3bc5d91a-cb05-484f-bce1-524d703b83b8/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13097 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 25.9 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 65125,
     "latitude": 13.85674,
@@ -31395,7 +31429,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,690,000 บาท",
     "special_price": "1,372,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13104",
@@ -31415,7 +31450,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/490d704e-405c-460c-96d9-69d52ed567d1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13104 | ประเภท: อาคารพาณิชย์ | ทำเล: Thawi Watthana • กรุงเทพมหานคร | ขนาด: 21 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ทวีวัฒนา บรมราชชนนี พุทธมณฑลสาย 2 พุทธมณฑลสาย 3 ศาลายา ปิ่นเกล้า]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 138095,
     "ppsqm": 10985,
@@ -31430,7 +31465,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,900,000 บาท",
     "special_price": "2,700,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13105",
@@ -31450,7 +31486,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/13faf5f0-c022-48df-8a51-0b9dd645f1ea/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13105 | ประเภท: อาคารพาณิชย์ | ทำเล: Thawi Watthana • กรุงเทพมหานคร | ขนาด: 21 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ทวีวัฒนา บรมราชชนนี พุทธมณฑลสาย 2 พุทธมณฑลสาย 3 ศาลายา ปิ่นเกล้า]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 138095,
     "ppsqm": 10985,
@@ -31465,7 +31501,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,900,000 บาท",
     "special_price": "2,700,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13107",
@@ -31485,7 +31522,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/eba01ce0-ff35-4d59-9e6e-6fdded06100c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13107 | ประเภท: ทาวน์โฮม | ทำเล: Khlong Sam Wa • กรุงเทพมหานคร | ขนาด: 28 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คลองสามวา รามอินทรา หทัยราษฎร์ คู้บอน เลียบคลองสอง มีนบุรี สายไหม]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 103571,
     "ppsqm": 19333,
@@ -31500,7 +31537,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,900,000 บาท",
     "special_price": "2,636,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10011",
@@ -31520,7 +31558,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ecb13d69-9341-4220-8f8b-ccc3319123b5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10011 | ประเภท: บ้านเดี่ยว | ทำเล: Khanna Yao • กรุงเทพมหานคร | ขนาด: 42 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คันนายาว รามอินทรา แฟชั่นไอส์แลนด์ คู้บอน เสรีไทย นวมินทร์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 342857,
     "ppsqm": 25714,
@@ -31531,7 +31569,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน รามอินทรา (กม.7)",
     "subdistrict_th": "รามอินทรา",
     "district_th": "คันนายาว",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10053",
@@ -31551,7 +31590,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a0bc18a8-7e7d-424a-a7ed-380f70bffcd8/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10053 | ประเภท: บ้านเดี่ยว | ทำเล: Bung Kum • กรุงเทพมหานคร | ขนาด: 79.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บึงกุ่ม นวมินทร์ เกษตร-นวมินทร์ รามอินทรา เสรีไทย ลาดพร้าว]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 17501,
     "latitude": 13.81095,
@@ -31561,7 +31600,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน(สิทธิการเช่า) นวมินทร์ มาร์เก็ตเพลส",
     "subdistrict_th": "นวลจันทร์",
     "district_th": "บึงกุ่ม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10054",
@@ -31643,7 +31683,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/35a826db-a2b3-47c9-bb5b-e9892fd7bff5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10239 | ประเภท: บ้านเดี่ยว | ทำเล: Mueang Pathum Thani • ปทุมธานี | ขนาด: 92.9 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองปทุมธานี รังสิต ติวานนท์ ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 57018,
     "ppsqm": 20773,
@@ -31654,7 +31694,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว มณีรินทร์ เลคแอนด์พาร์ค ราชพฤกษ์-ติวานนท์",
     "subdistrict_th": "บางคูวัด",
     "district_th": "เมืองปทุมธานี",
-    "province_th": "ปทุมธานี"
+    "province_th": "ปทุมธานี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10241",
@@ -31674,7 +31715,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0d0a015d-78e6-43cf-8ef6-9786f89fca3a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10241 | ประเภท: บ้านเดี่ยว | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 145 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 72621,
     "ppsqm": 35877,
@@ -31685,7 +31726,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว วรารมย์ สวนธนบุรีรมย์ ประชาอุทิศ 98",
     "subdistrict_th": "ในคลองบางปลากด",
     "district_th": "พระสมุทรเจดีย์",
-    "province_th": "สมุทรปราการ"
+    "province_th": "สมุทรปราการ",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10254",
@@ -31705,7 +31747,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/23c0de97-3434-4482-81ca-2c6edb2bf08b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10254 | ประเภท: บ้านเดี่ยว | ทำเล: Thanyaburi • ปทุมธานี | ขนาด: 66.4 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ธัญบุรี รังสิต รังสิต-นครนายก คลองหลวง ลำลูกกา ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 78614,
     "ppsqm": 21134,
@@ -31716,7 +31758,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว สิริวลัย ธัญบุรี",
     "subdistrict_th": "ประชาธิปัตย์",
     "district_th": "ธัญบุรี",
-    "province_th": "ปทุมธานี"
+    "province_th": "ปทุมธานี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10294",
@@ -31770,7 +31813,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9081e4f5-ce8c-4dae-8637-c24a04bc7e49/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10304 | ประเภท: บ้านเดี่ยว | ทำเล: Thawi Watthana • กรุงเทพมหานคร | ขนาด: 96 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ทวีวัฒนา บรมราชชนนี พุทธมณฑลสาย 2 พุทธมณฑลสาย 3 ศาลายา ปิ่นเกล้า]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 71458,
     "ppsqm": 14032,
@@ -31785,7 +31828,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "6,860,000 บาท",
     "special_price": "5,293,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10342",
@@ -31805,7 +31849,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/cf2c9581-8a1d-4190-8822-09f7523f91e9/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10342 | ประเภท: ทาวน์โฮม | ทำเล: Nong Khaem • กรุงเทพมหานคร | ขนาด: 20.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: หนองแขม เพชรเกษม บางแค พุทธมณฑลสาย 3 พุทธมณฑลสาย 4 เอกชัย]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 74634,
     "ppsqm": 12439,
@@ -31816,7 +31860,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ ชนันธร วินมิลล์ หนองแขม",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10359",
@@ -31836,7 +31881,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9b4f0592-16b3-4134-8f6f-7ba77072371b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10359 | ประเภท: ทาวน์โฮม | ทำเล: Bung Kum • กรุงเทพมหานคร | ขนาด: 26.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บึงกุ่ม นวมินทร์ เกษตร-นวมินทร์ รามอินทรา เสรีไทย ลาดพร้าว]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 190038,
     "ppsqm": 23961,
@@ -31851,7 +31896,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,960,000 บาท",
     "special_price": "3,943,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13818",
@@ -31871,7 +31917,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0b9652b8-51f6-403e-a855-2e76e571f5fd/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13818 | ประเภท: บ้านเดี่ยว | ทำเล: Khlong Sam Wa • กรุงเทพมหานคร | ขนาด: 150.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คลองสามวา รามอินทรา หทัยราษฎร์ คู้บอน เลียบคลองสอง มีนบุรี สายไหม]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 83278,
     "ppsqm": 45161,
@@ -31882,7 +31928,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว ปัญญาอินทรา P. 7",
     "subdistrict_th": "บางชัน",
     "district_th": "คลองสามวา",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12026",
@@ -31902,7 +31949,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9943c74f-f6ee-4920-93d6-d28c15421e2b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12026 | ประเภท: อาคารพาณิชย์ | ทำเล: Bang Khun Thian • กรุงเทพมหานคร | ขนาด: 20 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 96000,
     "ppsqm": 9600,
@@ -31913,7 +31960,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ อมรชัย 4 บางขุนเทียน",
     "subdistrict_th": "แสมดำ",
     "district_th": "บางขุนเทียน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12103",
@@ -31933,7 +31981,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/370b5f9f-22b3-4a00-bbc7-9c890793cdaa/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12103 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 68.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 2,
     "bathrooms": 1,
@@ -31949,7 +31997,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,743,000 บาท",
     "special_price": "1,055,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B12487",
@@ -31969,7 +32018,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0dde57ce-24f0-4fdb-8a56-42020960d5bd/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12487 | ประเภท: อาคารพาณิชย์ | ทำเล: Thung Khu • กรุงเทพมหานคร | ขนาด: 17.9 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ทุ่งครุ พระราม 2 ประชาอุทิศ สุขสวัสดิ์ ท่าข้าม พุทธบูชา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 110615,
     "ppsqm": 11124,
@@ -31980,7 +32029,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ ทัศนีย์นิเวศน์ 2 ราษฎร์บูรณะ",
     "subdistrict_th": "ทุ่งครุ",
     "district_th": "ทุ่งครุ",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13132",
@@ -32000,7 +32050,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/d5334479-c886-423e-b58b-271e5ec2e9af/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13132 | ประเภท: ทาวน์โฮม | ทำเล: Bang Phli • สมุทรปราการ | ขนาด: 21 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางพลี บางนา บางนา-ตราด เทพารักษ์ กิ่งแก้ว สุวรรณภูมิ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 114286,
     "ppsqm": 16733,
@@ -32015,7 +32065,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,400,000 บาท",
     "special_price": "2,175,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13136",
@@ -32035,7 +32086,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5c60fdc0-851b-4d4c-b84f-71c84c57b6bb/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13136 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Bua Thong • นนทบุรี | ขนาด: 61.6 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 59740,
     "ppsqm": 23590,
@@ -32050,7 +32101,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,680,000 บาท",
     "special_price": "3,630,000 บาท",
     "promo_start_date": "2026-08-31",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13147",
@@ -32070,7 +32122,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6453897d-f2ea-4a74-b75a-404cda407cad/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13147 | ประเภท: บ้านเดี่ยว | ทำเล: Rat Burana • กรุงเทพมหานคร | ขนาด: 44 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ราษฎร์บูรณะ พระราม 2 สุขสวัสดิ์ ประชาอุทิศ ท่าข้าม ดาวคะนอง]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 306818,
     "ppsqm": 27054,
@@ -32085,7 +32137,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "13,500,000 บาท",
     "special_price": "12,150,000 บาท",
     "promo_start_date": "2026-11-26",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13149",
@@ -32105,7 +32158,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6d41c75e-a890-41b3-9e81-e77cc2da7d50/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13149 | ประเภท: คอนโด | ทำเล: Rat Burana • กรุงเทพมหานคร | ขนาด: 29.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ราษฎร์บูรณะ พระราม 2 สุขสวัสดิ์ ประชาอุทิศ ท่าข้าม ดาวคะนอง]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 60014,
     "latitude": 13.676796,
@@ -32119,7 +32172,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,762,000 บาท",
     "special_price": "1,392,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13151",
@@ -32172,7 +32226,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b260ce5d-2e38-46ce-8283-82d6bc44d459/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13159 | ประเภท: คอนโด | ทำเล: Phaya Thai • กรุงเทพมหานคร | ขนาด: 27.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พญาไท อารีย์ พหลโยธิน สะพานควาย อนุสาวรีย์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 81010,
     "latitude": 13.787545,
@@ -32186,7 +32240,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,214,000 บาท",
     "special_price": "1,765,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13168",
@@ -32206,7 +32261,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9c488e96-63c9-49b1-9788-bb4fd5a03dc9/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13168 | ประเภท: คอนโด | ทำเล: Bang Kapi • กรุงเทพมหานคร | ขนาด: 28.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 58448,
     "latitude": 13.763723,
@@ -32220,7 +32275,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,650,000 บาท",
     "special_price": "1,146,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13172",
@@ -32240,7 +32296,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0b840e90-c16b-411c-821e-fbb6872a41f4/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13172 | ประเภท: อาคารพาณิชย์ | ทำเล: Thanyaburi • ปทุมธานี | ขนาด: 18.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ธัญบุรี รังสิต รังสิต-นครนายก คลองหลวง ลำลูกกา ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 96154,
     "ppsqm": 7384,
@@ -32251,7 +32307,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์  ธัญบุรี",
     "subdistrict_th": "ประชาธิปัตย์",
     "district_th": "ธัญบุรี",
-    "province_th": "ปทุมธานี"
+    "province_th": "ปทุมธานี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13185",
@@ -32271,7 +32328,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ee7ef189-6b85-4b34-a719-37e24559d612/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13185 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 31.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 60006,
     "latitude": 13.837841,
@@ -32285,7 +32342,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,874,000 บาท",
     "special_price": "1,624,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13186",
@@ -32305,7 +32363,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/60f2cabf-f622-4af3-9612-694aa8093d51/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13186 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 22.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 93333,
     "ppsqm": 16908,
@@ -32320,7 +32378,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,100,000 บาท",
     "special_price": "1,865,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13189",
@@ -32340,7 +32399,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0df2bb43-42c4-44ca-9b6b-a26ac3667ec3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13189 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 26.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 56006,
     "latitude": 13.83702673,
@@ -32354,7 +32413,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,478,000 บาท",
     "special_price": "1,119,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13191",
@@ -32374,7 +32434,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9fecedde-ec96-4c55-be63-aca107f45857/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13191 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 26.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 77030,
     "latitude": 13.88191,
@@ -32388,7 +32448,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,049,000 บาท",
     "special_price": "1,612,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13194",
@@ -32408,7 +32469,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/2b956917-8620-4436-aa29-5cbeb50539ed/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13194 | ประเภท: ทาวน์โฮม | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 27.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 72202,
     "ppsqm": 20725,
@@ -32423,7 +32484,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,000,000 บาท",
     "special_price": "1,847,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13205",
@@ -32443,7 +32505,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f0426147-5334-4b54-86ca-3234e42a7d2b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13205 | ประเภท: อาคารพาณิชย์ | ทำเล: Kamphaeng Saen • นครปฐม | ขนาด: 37.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: กำแพงแสน นครปฐม]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 215926,
     "ppsqm": 28340,
@@ -32454,7 +32516,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ กำแพงแสน",
     "subdistrict_th": "ทุ่งกระพังโหม",
     "district_th": "กำแพงแสน",
-    "province_th": "นครปฐม"
+    "province_th": "นครปฐม",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13215",
@@ -32474,7 +32537,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7d530f6d-ab39-4124-9533-75d9c518a938/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13215 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 29 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 94697,
     "latitude": 13.870436,
@@ -32488,7 +32551,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,750,000 บาท",
     "special_price": "1,928,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13218",
@@ -32508,7 +32572,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/09b6acbb-156f-4a1e-bac7-f42e59a89e5a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13218 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 28.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 64887,
     "latitude": 13.650706,
@@ -32522,7 +32586,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,859,000 บาท",
     "special_price": "1,346,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13219",
@@ -32542,7 +32607,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5e9b7fad-d5f4-4668-899e-302bc701e8f0/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13219 | ประเภท: บ้านเดี่ยว | ทำเล: Pak Kret • นนทบุรี | ขนาด: 53.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ปากเกร็ด แจ้งวัฒนะ เมืองทอง ชัยพฤกษ์ ติวานนท์ ราชพฤกษ์ นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 4,
     "bathrooms": 3,
@@ -32559,7 +32624,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "5,200,000 บาท",
     "special_price": "4,599,000 บาท",
     "promo_start_date": "2026-08-31",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13221",
@@ -32579,7 +32645,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/90ad3b99-a11f-4f41-a628-f43b730a7503/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13221 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 31.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 89852,
     "latitude": 13.881846,
@@ -32593,7 +32659,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,860,000 บาท",
     "special_price": "2,170,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13222",
@@ -32613,7 +32680,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/90d2572d-aaf7-4c86-83bc-1b017cdb30fc/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13222 | ประเภท: คอนโด | ทำเล: Bang Na • กรุงเทพมหานคร | ขนาด: 33 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางนา สุขุมวิท ศรีนครินทร์ แบริ่ง ลาซาล บางนา-ตราด]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 59964,
     "latitude": 13.659759,
@@ -32625,7 +32692,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,980,000 บาท",
     "special_price": "1,432,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13228",
@@ -32645,7 +32713,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/33c1a36e-dffa-466b-b8f5-dd933cee3879/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13228 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Sao Thong • สมุทรปราการ | ขนาด: 55.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางเสาธง บางนา บางนา-ตราด เทพารักษ์ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 57271,
     "ppsqm": 20987,
@@ -32661,7 +32729,8 @@ var ALL_PROPERTIES_DATA = [
     "special_price": "2,723,000 บาท",
     "promo_start_date": "2026-11-02",
     "promo_end_date": "2027-01-31",
-    "province": "สมุทรปราการ"
+    "province": "สมุทรปราการ",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13234",
@@ -32681,7 +32750,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/d1983121-c574-4757-9bae-1f2d8c34fad5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13234 | ประเภท: คอนโด | ทำเล: Bang Bua Thong • นนทบุรี | ขนาด: 26.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบัวทอง บางใหญ่ กาญจนาภิเษก เวสต์เกต นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 59411,
     "latitude": 13.878335,
@@ -32695,7 +32764,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,594,000 บาท",
     "special_price": "1,142,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13235",
@@ -32715,7 +32785,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/881f9f66-6be9-4121-bb98-59050e3b5d09/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13235 | ประเภท: คอนโด | ทำเล: Bang Na • กรุงเทพมหานคร | ขนาด: 22.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางนา สุขุมวิท ศรีนครินทร์ แบริ่ง ลาซาล บางนา-ตราด]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 96491,
     "latitude": 13.658735,
@@ -32727,7 +32797,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,200,000 บาท",
     "special_price": "1,676,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13238",
@@ -32747,7 +32818,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/8cc9ca63-0c6b-4775-88c1-f87fad1af362/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13238 | ประเภท: ทาวน์โฮม | ทำเล: Phasi Charoen • กรุงเทพมหานคร | ขนาด: 22 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ภาษีเจริญ เพชรเกษม ท่าพระ บางแค จรัญสนิทวงศ์ กัลปพฤกษ์ บางหว้า]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 159091,
     "ppsqm": 25926,
@@ -32762,7 +32833,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,500,000 บาท",
     "special_price": "3,138,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13240",
@@ -32782,7 +32854,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/341fe6c1-144f-478b-a00a-b841cd9aa461/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13240 | ประเภท: ทาวน์โฮม | ทำเล: Bang Kruai • นนทบุรี | ขนาด: 18.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางกรวย พระราม 5 ราชพฤกษ์ ปิ่นเกล้า นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 122340,
     "ppsqm": 19008,
@@ -32797,7 +32869,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,300,000 บาท",
     "special_price": "2,002,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13245",
@@ -32817,7 +32890,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/122f3f37-3375-4849-9383-c23bbb22d7bd/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13245 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 28.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 62705,
     "latitude": 13.648349,
@@ -32831,7 +32904,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,762,000 บาท",
     "special_price": "1,273,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13259",
@@ -32851,7 +32925,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/530b4d5b-056b-4c88-a51b-93ae63d7f6ad/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13259 | ประเภท: ทาวน์โฮม | ทำเล: Sai Noi • นนทบุรี | ขนาด: 21.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ไทรน้อย บางบัวทอง บางใหญ่ กาญจนาภิเษก นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 111557,
     "ppsqm": 19228,
@@ -32866,7 +32940,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,365,000 บาท",
     "special_price": "2,042,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13263",
@@ -32886,7 +32961,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f4f81647-1349-4ea1-95a5-86514cd823c3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13263 | ประเภท: ทาวน์โฮม | ทำเล: Khlong Luang • ปทุมธานี | ขนาด: 18 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คลองหลวง รังสิต ปทุมธานี นวนคร มธ. พหลโยธิน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 77778,
     "ppsqm": 12248,
@@ -32901,7 +32976,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,400,000 บาท",
     "special_price": "1,244,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13266",
@@ -32921,7 +32997,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0c0dd23d-cacc-4154-bbe1-7820a77686af/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13266 | ประเภท: คอนโด | ทำเล: Pak Kret • นนทบุรี | ขนาด: 27.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ปากเกร็ด แจ้งวัฒนะ เมืองทอง ชัยพฤกษ์ ติวานนท์ ราชพฤกษ์ นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 34842,
     "latitude": 13.913906,
@@ -32935,7 +33011,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "970,000 บาท",
     "special_price": "828,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13267",
@@ -32955,7 +33032,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5ce76fb9-f8c5-4272-9fe1-cd2397e0d802/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13267 | ประเภท: ทาวน์โฮม | ทำเล: Nong Khaem • กรุงเทพมหานคร | ขนาด: 19.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: หนองแขม เพชรเกษม บางแค พุทธมณฑลสาย 3 พุทธมณฑลสาย 4 เอกชัย]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 117949,
     "ppsqm": 18565,
@@ -32970,7 +33047,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,300,000 บาท",
     "special_price": "2,063,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13268",
@@ -32990,7 +33068,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/e9a39872-5752-474d-8963-a07c28c8b2df/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13268 | ประเภท: ทาวน์โฮม | ทำเล: Lam Luk Ka • ปทุมธานี | ขนาด: 21.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ลำลูกกา สายไหม รังสิต คูคต พหลโยธิน ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 94340,
     "ppsqm": 21505,
@@ -33005,7 +33083,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,000,000 บาท",
     "special_price": "1,782,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13271",
@@ -33025,7 +33104,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5faae4da-07aa-436c-9309-42b4f539ce46/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13271 | ประเภท: บ้านเดี่ยว | ทำเล: Sai Noi • นนทบุรี | ขนาด: 37.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ไทรน้อย บางบัวทอง บางใหญ่ กาญจนาภิเษก นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 48000,
     "ppsqm": 30000,
@@ -33040,7 +33119,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,800,000 บาท",
     "special_price": "1,577,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13276",
@@ -33060,7 +33140,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/24b75e19-5d42-4547-a08f-b5b7c9f38259/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13276 | ประเภท: คอนโด | ทำเล: Saphan Sung • กรุงเทพมหานคร | ขนาด: 28.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: สะพานสูง รามคำแหง กรุงเทพกรีฑา มีนบุรี เสรีไทย]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 59986,
     "latitude": 13.747477,
@@ -33074,7 +33154,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,694,000 บาท",
     "special_price": "1,234,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13280",
@@ -33094,7 +33175,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/db0a8bef-1e93-4fa4-876e-8963f7a81d81/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13280 | ประเภท: อาคารพาณิชย์ | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 17.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 376404,
     "ppsqm": 31567,
@@ -33109,7 +33190,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "6,700,000 บาท",
     "special_price": "5,360,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13297",
@@ -33129,7 +33211,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/cff88a44-3983-44cb-aab5-ddb9137bf66a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13297 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 30.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 55018,
     "latitude": 13.85959,
@@ -33143,7 +33225,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,672,000 บาท",
     "special_price": "1,183,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13298",
@@ -33163,7 +33246,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/088a3a55-a16d-4c10-b8de-8c08eeca7bf9/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13298 | ประเภท: คอนโด | ทำเล: Lak Si • กรุงเทพมหานคร | ขนาด: 28.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: หลักสี่ แจ้งวัฒนะ วิภาวดี ดอนเมือง งามวงศ์วาน พหลโยธิน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 69996,
     "latitude": 13.856765,
@@ -33177,7 +33260,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,997,000 บาท",
     "special_price": "1,578,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13300",
@@ -33197,7 +33281,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/35d32c9f-ff87-4c9a-8d5c-f3a2807fdd96/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13300 | ประเภท: บ้านเดี่ยว | ทำเล: Min Buri • กรุงเทพมหานคร | ขนาด: 86.9 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: มีนบุรี รามอินทรา สุวินทวงศ์ รามคำแหง หทัยราษฎร์ ร่มเกล้า]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 97814,
     "ppsqm": 28404,
@@ -33208,7 +33292,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว  ศุภาลัย พาร์ควิลล์ ร่มเกล้า-สุวรรณภูมิ",
     "subdistrict_th": "มีนบุรี",
     "district_th": "มีนบุรี",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13301",
@@ -33228,7 +33313,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0a8b74cf-66c5-4a95-94cb-01202d4277b5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13301 | ประเภท: ทาวน์โฮม | ทำเล: Sai Noi • นนทบุรี | ขนาด: 45.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ไทรน้อย บางบัวทอง บางใหญ่ กาญจนาภิเษก นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 67686,
     "ppsqm": 16012,
@@ -33243,7 +33328,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,100,000 บาท",
     "special_price": "2,889,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13305",
@@ -33263,7 +33349,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/04e3e074-2caa-4979-a6cb-f6bca20465aa/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13305 | ประเภท: คอนโด | ทำเล: Lam Luk Ka • ปทุมธานี | ขนาด: 25 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ลำลูกกา สายไหม รังสิต คูคต พหลโยธิน ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 57771,
     "latitude": 13.947448,
@@ -33277,7 +33363,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,446,000 บาท",
     "special_price": "1,011,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13306",
@@ -33297,7 +33384,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7c024d51-1182-4228-b623-120a2de591dd/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13306 | ประเภท: คอนโด | ทำเล: Mueang Nonthaburi • นนทบุรี | ขนาด: 30 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองนนทบุรี งามวงศ์วาน รัตนาธิเบศร์ ติวานนท์ แคราย พระราม 5]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 35200,
     "latitude": 13.846093,
@@ -33311,7 +33398,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,056,000 บาท",
     "special_price": "720,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13309",
@@ -33331,7 +33419,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/bc07428e-80f3-42fb-b661-a2bff2d86ef8/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13309 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 18.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 54945,
     "ppsqm": 10417,
@@ -33346,7 +33434,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,000,000 บาท",
     "special_price": "909,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13317",
@@ -33366,7 +33455,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6daa76a1-2178-49a8-8fc2-40f84b8c0ace/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13317 | ประเภท: ทาวน์โฮม | ทำเล: Thanyaburi • ปทุมธานี | ขนาด: 20 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ธัญบุรี รังสิต รังสิต-นครนายก คลองหลวง ลำลูกกา ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 3,
     "bathrooms": 2,
@@ -33383,7 +33472,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,430,000 บาท",
     "special_price": "1,211,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13318",
@@ -33403,7 +33493,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ea178855-355f-450a-8f20-510e7b035585/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13318 | ประเภท: อาคารพาณิชย์ | ทำเล: Thanyaburi • ปทุมธานี | ขนาด: 17.6 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ธัญบุรี รังสิต รังสิต-นครนายก คลองหลวง ลำลูกกา ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 164773,
     "ppsqm": 14216,
@@ -33414,7 +33504,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ หมู่บ้านสถาพร ปทุมธานี",
     "subdistrict_th": "บึงยี่โถ",
     "district_th": "ธัญบุรี",
-    "province_th": "ปทุมธานี"
+    "province_th": "ปทุมธานี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13321",
@@ -33434,7 +33525,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f0eb6f90-a2a7-40ec-af64-e1f1af45f123/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13321 | ประเภท: คอนโด | ทำเล: Bang Na • กรุงเทพมหานคร | ขนาด: 33.7 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางนา สุขุมวิท ศรีนครินทร์ แบริ่ง ลาซาล บางนา-ตราด]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 83991,
     "latitude": 13.662023,
@@ -33446,7 +33537,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,833,000 บาท",
     "special_price": "2,444,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13322",
@@ -33466,7 +33558,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/fd350437-62aa-461c-89ae-a54885764976/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13322 | ประเภท: ทาวน์โฮม | ทำเล: Bung Kum • กรุงเทพมหานคร | ขนาด: 22.2 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บึงกุ่ม นวมินทร์ เกษตร-นวมินทร์ รามอินทรา เสรีไทย ลาดพร้าว]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 3,
     "bathrooms": 3,
@@ -33483,7 +33575,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "6,000,000 บาท",
     "special_price": "5,400,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13324",
@@ -33503,7 +33596,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a6ba61c5-c039-4016-a3f7-b9e5bcdfe9c7/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13324 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 25.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 80392,
     "ppsqm": 16206,
@@ -33518,7 +33611,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,050,000 บาท",
     "special_price": "1,944,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13325",
@@ -33538,7 +33632,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/61d9a746-bb5f-4cfb-a5f5-d7c15f2b099c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13325 | ประเภท: คอนโด | ทำเล: Bang Na • กรุงเทพมหานคร | ขนาด: 25.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางนา สุขุมวิท ศรีนครินทร์ แบริ่ง ลาซาล บางนา-ตราด]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 87010,
     "latitude": 13.66203,
@@ -33550,7 +33644,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,244,000 บาท",
     "special_price": "1,950,000 บาท",
     "promo_start_date": "2026-11-26",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13327",
@@ -33570,7 +33665,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a0ba4870-c1de-40f3-be31-b7bc1a2e1eb9/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13327 | ประเภท: ทาวน์โฮม | ทำเล: Bang Bo • สมุทรปราการ | ขนาด: 18 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบ่อ บางนา-ตราด สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 72222,
     "ppsqm": 11818,
@@ -33585,7 +33680,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,300,000 บาท",
     "special_price": "1,200,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13330",
@@ -33605,7 +33701,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/dcd8b7b7-6f80-420f-a574-2d22b70a152b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13330 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 26.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 93284,
     "ppsqm": 29070,
@@ -33620,7 +33716,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,500,000 บาท",
     "special_price": "2,297,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13340",
@@ -33640,7 +33737,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/dd43e36d-68c7-4b3f-9ac2-33935ae4fe0d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13340 | ประเภท: บ้านเดี่ยว | ทำเล: Lam Luk Ka • ปทุมธานี | ขนาด: 65 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ลำลูกกา สายไหม รังสิต คูคต พหลโยธิน ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 58462,
     "ppsqm": 16170,
@@ -33655,7 +33752,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,800,000 บาท",
     "special_price": "3,145,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13346",
@@ -33675,7 +33773,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/41db7692-d08c-41f1-97cb-5044709c6222/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13346 | ประเภท: ทาวน์โฮม | ทำเล: Sai Noi • นนทบุรี | ขนาด: 20 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ไทรน้อย บางบัวทอง บางใหญ่ กาญจนาภิเษก นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 3,
     "bathrooms": 2,
@@ -33692,7 +33790,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,000,000 บาท",
     "special_price": "1,654,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13347",
@@ -33712,7 +33811,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/62f00eb5-56c3-474d-8f77-38e53526d275/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13347 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 23.9 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 79498,
     "ppsqm": 13813,
@@ -33727,7 +33826,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,900,000 บาท",
     "special_price": "1,621,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13356",
@@ -33747,7 +33847,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f0f3ad82-f5dc-4602-9807-c592ce31cdc3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13356 | ประเภท: ทาวน์โฮม | ทำเล: Bang Khae • กรุงเทพมหานคร | ขนาด: 28.8 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางแค เพชรเกษม ท่าพระ กาญจนาภิเษก ภาษีเจริญ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 129861,
     "ppsqm": 17759,
@@ -33762,7 +33862,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,740,000 บาท",
     "special_price": "3,233,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13357",
@@ -33782,7 +33883,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0ff38184-037b-460e-87b4-8d111dfb0815/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13357 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Bo • สมุทรปราการ | ขนาด: 88.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบ่อ บางนา-ตราด สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 95829,
     "ppsqm": 39720,
@@ -33793,7 +33894,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว เพฟ บางนา",
     "subdistrict_th": "บางเพรียง",
     "district_th": "บางบ่อ",
-    "province_th": "สมุทรปราการ"
+    "province_th": "สมุทรปราการ",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13371",
@@ -33813,7 +33915,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/c2479afd-87c7-4dbe-a1a0-5543f2e84e49/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13371 | ประเภท: บ้านเดี่ยว | ทำเล: Mueang Pathum Thani • ปทุมธานี | ขนาด: 50.4 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองปทุมธานี รังสิต ติวานนท์ ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 95238,
     "ppsqm": 43836,
@@ -33828,7 +33930,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,800,000 บาท",
     "special_price": "4,394,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13374",
@@ -33848,7 +33951,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/d3121514-34df-471c-a984-9895221aab64/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13374 | ประเภท: ทาวน์โฮม | ทำเล: Prawet • กรุงเทพมหานคร | ขนาด: 30 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ประเวศ อ่อนนุช ศรีนครินทร์ บางนา พัฒนาการ สวนหลวง รามคำแหง 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 88333,
     "ppsqm": 12604,
@@ -33863,7 +33966,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,650,000 บาท",
     "special_price": "2,283,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13377",
@@ -33883,7 +33987,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9fdf994e-78db-4609-b10b-447b590d8921/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13377 | ประเภท: คอนโด | ทำเล: Bang Na • กรุงเทพมหานคร | ขนาด: 26.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางนา สุขุมวิท ศรีนครินทร์ แบริ่ง ลาซาล บางนา-ตราด]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 75997,
     "latitude": 13.658256,
@@ -33895,7 +33999,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,001,000 บาท",
     "special_price": "1,615,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13383",
@@ -33915,7 +34020,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a480bc65-5307-4ec7-9e75-5fcf460ec01b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13383 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 22.7 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 57244,
     "latitude": 13.658444,
@@ -33929,7 +34034,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,300,000 บาท",
     "special_price": "964,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13388",
@@ -33949,7 +34055,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/4f7101a1-fb9e-4e0d-b6f3-4e6aac5a9e16/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13388 | ประเภท: ทาวน์โฮม | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 21 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bathrooms": 3,
     "ppsqw": 161905,
@@ -33965,7 +34071,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,400,000 บาท",
     "special_price": "2,808,000 บาท",
     "promo_start_date": "2026-11-26",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13417",
@@ -34017,7 +34124,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f0b9fdb0-b2ca-4b5b-83d6-b01b4cc3657f/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13418 | ประเภท: คอนโด | ทำเล: Rat Burana • กรุงเทพมหานคร | ขนาด: 29.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ราษฎร์บูรณะ พระราม 2 สุขสวัสดิ์ ประชาอุทิศ ท่าข้าม ดาวคะนอง]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 77982,
     "latitude": 13.67693552,
@@ -34031,7 +34138,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,288,000 บาท",
     "special_price": "2,012,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13432",
@@ -34051,7 +34159,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/c7353696-1194-489e-a692-cf48506da005/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13432 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Phli • สมุทรปราการ | ขนาด: 64 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางพลี บางนา บางนา-ตราด เทพารักษ์ กิ่งแก้ว สุวรรณภูมิ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 59375,
     "ppsqm": 28567,
@@ -34067,7 +34175,8 @@ var ALL_PROPERTIES_DATA = [
     "special_price": "3,330,000 บาท",
     "promo_start_date": "2026-09-21",
     "promo_end_date": "2026-12-25",
-    "province": "สมุทรปราการ"
+    "province": "สมุทรปราการ",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13431",
@@ -34087,7 +34196,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/38cf8395-8b08-47a9-bf36-8bec310aeb39/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13431 | ประเภท: ทาวน์โฮม | ทำเล: Bang Phli • สมุทรปราการ | ขนาด: 17.4 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางพลี บางนา บางนา-ตราด เทพารักษ์ กิ่งแก้ว สุวรรณภูมิ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 123276,
     "ppsqm": 21627,
@@ -34102,7 +34211,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,145,000 บาท",
     "special_price": "1,913,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13433",
@@ -34122,7 +34232,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0af9953f-43a0-49a7-8a19-6ab07a22c358/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13433 | ประเภท: ทาวน์โฮม | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 20.6 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 120146,
     "ppsqm": 19468,
@@ -34137,7 +34247,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,475,000 บาท",
     "special_price": "2,179,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13440",
@@ -34157,7 +34268,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9fe99ab1-fa7f-4a91-a27c-45eb01ef6f7b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13440 | ประเภท: คอนโด | ทำเล: Bang Na • กรุงเทพมหานคร | ขนาด: 26.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางนา สุขุมวิท ศรีนครินทร์ แบริ่ง ลาซาล บางนา-ตราด]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 79832,
     "latitude": 13.660056,
@@ -34169,7 +34280,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,090,000 บาท",
     "special_price": "1,583,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13444",
@@ -34189,7 +34301,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/4a2ec0db-4c44-421a-beea-bdcd9cc21a07/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13444 | ประเภท: คอนโด | ทำเล: Bang Na • กรุงเทพมหานคร | ขนาด: 34.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางนา สุขุมวิท ศรีนครินทร์ แบริ่ง ลาซาล บางนา-ตราด]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 71528,
     "latitude": 13.658787,
@@ -34201,7 +34313,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,477,000 บาท",
     "special_price": "2,182,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13445",
@@ -34221,7 +34334,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3eb54ecc-ac4f-4e7a-b600-8405baf910fb/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13445 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 23.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "bedrooms": 1,
     "bathrooms": 1,
@@ -34237,7 +34350,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,556,000 บาท",
     "special_price": "1,401,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13446",
@@ -34257,7 +34371,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/55042f08-c5ec-4cce-8125-956bd85c4596/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13446 | ประเภท: คอนโด | ทำเล: Huai Khwang • กรุงเทพมหานคร | ขนาด: 53.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ห้วยขวาง รัชดา พระราม 9 ลาดพร้าว เหม่งจ๋าย เลียบด่วน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 50621,
     "latitude": 13.794963,
@@ -34271,7 +34385,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,688,000 บาท",
     "special_price": "2,299,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13447",
@@ -34291,7 +34406,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6c8075d6-38f5-4f68-87d6-17aaad892de9/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13447 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 28.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 72617,
     "latitude": 13.647834,
@@ -34305,7 +34420,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,042,000 บาท",
     "special_price": "1,773,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13448",
@@ -34325,7 +34441,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/41431a42-a370-4a78-8ce6-c61b629256ac/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13448 | ประเภท: คอนโด | ทำเล: Pak Kret • นนทบุรี | ขนาด: 33.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ปากเกร็ด แจ้งวัฒนะ เมืองทอง ชัยพฤกษ์ ติวานนท์ ราชพฤกษ์ นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 69309,
     "latitude": 13.895246,
@@ -34339,7 +34455,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,308,000 บาท",
     "special_price": "2,006,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13449",
@@ -34359,7 +34476,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7573a300-ac43-4817-a819-46dcb42531ba/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13449 | ประเภท: อาคารพาณิชย์ | ทำเล: Bang Khun Thian • กรุงเทพมหานคร | ขนาด: 48.6 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางขุนเทียน พระราม 2 ท่าข้าม เทียนทะเล เอกชัย]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 131687,
     "ppsqm": 12500,
@@ -34374,7 +34491,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "6,400,000 บาท",
     "special_price": "5,760,000 บาท",
     "promo_start_date": "2026-08-31",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13456",
@@ -34394,7 +34512,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7920914c-8c6f-4ea2-9e2b-c65e1a8d3329/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13456 | ประเภท: คอนโด | ทำเล: Chom Thong • กรุงเทพมหานคร | ขนาด: 22.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: จอมทอง พระราม 2 ท่าข้าม ดาวคะนอง สุขสวัสดิ์ วุฒากาศ ท่าพระ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 80879,
     "latitude": 13.712769,
@@ -34408,7 +34526,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,840,000 บาท",
     "special_price": "1,628,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13457",
@@ -34428,7 +34547,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ecfea975-f635-4640-b26f-ce5c485cd604/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13457 | ประเภท: ทาวน์โฮม | ทำเล: Prawet • กรุงเทพมหานคร | ขนาด: 22.3 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ประเวศ อ่อนนุช ศรีนครินทร์ บางนา พัฒนาการ สวนหลวง รามคำแหง 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 177578,
     "ppsqm": 33846,
@@ -34443,7 +34562,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,960,000 บาท",
     "special_price": "3,466,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13458",
@@ -34463,7 +34583,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/10ce1d2f-db4d-4615-8b69-f23d62bf6a26/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13458 | ประเภท: ทาวน์โฮม | ทำเล: Bang Bo • สมุทรปราการ | ขนาด: 18.3 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบ่อ บางนา-ตราด สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 130437,
     "ppsqm": 18277,
@@ -34478,7 +34598,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,387,000 บาท",
     "special_price": "2,125,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13460",
@@ -34498,7 +34619,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b41bbca1-acab-46b7-af65-6ea2a88983d2/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13460 | ประเภท: ทาวน์โฮม | ทำเล: Bang Bo • สมุทรปราการ | ขนาด: 31.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบ่อ บางนา-ตราด สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 76825,
     "ppsqm": 30387,
@@ -34513,7 +34634,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,420,000 บาท",
     "special_price": "2,175,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13465",
@@ -34533,7 +34655,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/73573bdc-ce81-48b8-a320-f3744625e84f/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13465 | ประเภท: ทาวน์โฮม | ทำเล: Lat Krabang • กรุงเทพมหานคร | ขนาด: 22.6 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ลาดกระบัง สุวรรณภูมิ ร่มเกล้า อ่อนนุช กิ่งแก้ว สุวินทวงศ์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 85664,
     "ppsqm": 19360,
@@ -34548,7 +34670,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,936,000 บาท",
     "special_price": "1,680,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13467",
@@ -34568,7 +34691,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/e9f2ce49-9275-4942-ab82-fd62603ef368/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13467 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Phli • สมุทรปราการ | ขนาด: 74 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางพลี บางนา บางนา-ตราด เทพารักษ์ กิ่งแก้ว สุวรรณภูมิ สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 60811,
     "ppsqm": 20362,
@@ -34583,7 +34706,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,500,000 บาท",
     "special_price": "4,050,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13472",
@@ -34603,7 +34727,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/02c17638-2e12-40fe-af9d-cdc972d1cc20/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13472 | ประเภท: คอนโด | ทำเล: Chatuchak • กรุงเทพมหานคร | ขนาด: 28.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: จตุจักร วิภาวดี รัชโยธิน ลาดพร้าว พหลโยธิน เกษตร]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 92411,
     "latitude": 13.814635,
@@ -34617,7 +34741,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,618,000 บาท",
     "special_price": "2,287,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13473",
@@ -34637,7 +34762,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/924c82fc-9709-41fa-934a-47d1d226369c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13473 | ประเภท: คอนโด | ทำเล: Lak Si • กรุงเทพมหานคร | ขนาด: 29.9 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: หลักสี่ แจ้งวัฒนะ วิภาวดี ดอนเมือง งามวงศ์วาน พหลโยธิน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 66008,
     "latitude": 13.856528,
@@ -34651,7 +34776,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,971,000 บาท",
     "special_price": "1,774,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13483",
@@ -34671,7 +34797,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/c0411cc6-1c83-4a27-8bc9-04777c8ca6bc/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13483 | ประเภท: คอนโด | ทำเล: Lak Si • กรุงเทพมหานคร | ขนาด: 28.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: หลักสี่ แจ้งวัฒนะ วิภาวดี ดอนเมือง งามวงศ์วาน พหลโยธิน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 74840,
     "latitude": 13.855938,
@@ -34685,7 +34811,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,106,000 บาท",
     "special_price": "1,842,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13488",
@@ -34705,7 +34832,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b7bf71d7-909c-44fc-81df-212f344560e1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13488 | ประเภท: คอนโด | ทำเล: Bang Su • กรุงเทพมหานคร | ขนาด: 28.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางซื่อ เตาปูน ประชาชื่น วงศ์สว่าง จตุจักร]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 71523,
     "latitude": 13.812624,
@@ -34719,7 +34846,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,062,000 บาท",
     "special_price": "1,728,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13495",
@@ -34739,7 +34867,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9212008b-20e8-4149-983d-771401081ad3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13495 | ประเภท: บ้านเดี่ยว | ทำเล: Mueang Pathum Thani • ปทุมธานี | ขนาด: 57.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองปทุมธานี รังสิต ติวานนท์ ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 119584,
     "ppsqm": 37315,
@@ -34750,7 +34878,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว เซนโทร ชัยพฤกษ์-345 ปทุมธานี",
     "subdistrict_th": "บางคูวัด",
     "district_th": "เมืองปทุมธานี",
-    "province_th": "ปทุมธานี"
+    "province_th": "ปทุมธานี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13497",
@@ -34770,7 +34899,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/c411fa44-5a3e-4230-8027-c9a3e0ba6aa4/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13497 | ประเภท: ทาวน์โฮม | ทำเล: Sai Mai • กรุงเทพมหานคร | ขนาด: 16.9 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: สายไหม รามอินทรา พหลโยธิน วัชรพล หทัยราษฎร์ ลำลูกกา สะพานใหม่]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 118343,
     "ppsqm": 18416,
@@ -34785,7 +34914,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,000,000 บาท",
     "special_price": "1,800,000 บาท",
     "promo_start_date": "2026-08-31",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13503",
@@ -34805,7 +34935,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7f170b38-4ffe-40ee-9de0-9869ba03bb57/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13503 | ประเภท: บ้านเดี่ยว | ทำเล: Khlong Luang • ปทุมธานี | ขนาด: 26.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: คลองหลวง รังสิต ปทุมธานี นวนคร มธ. พหลโยธิน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 68966,
     "ppsqm": 10976,
@@ -34816,7 +34946,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านแฝด สวนเทพประทาน คลองสอง ปทุมธานี",
     "subdistrict_th": "คลองสอง",
     "district_th": "คลองหลวง",
-    "province_th": "ปทุมธานี"
+    "province_th": "ปทุมธานี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13506",
@@ -34836,7 +34967,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7c3fee75-f55e-470c-abe0-a0b094453af1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13506 | ประเภท: คอนโด | ทำเล: Huai Khwang • กรุงเทพมหานคร | ขนาด: 23.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ห้วยขวาง รัชดา พระราม 9 ลาดพร้าว เหม่งจ๋าย เลียบด่วน]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 109914,
     "latitude": 13.77126,
@@ -34846,7 +34977,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "คอนโด แชปเตอร์วัน อีโค่ รัชดา-ห้วยขวาง",
     "subdistrict_th": "ห้วยขวาง",
     "district_th": "ห้วยขวาง",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13510",
@@ -34866,7 +34998,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/1f5bf039-1c6e-407b-961b-0aa0590b9068/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13510 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 23.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 74841,
     "latitude": 13.58606162,
@@ -34880,7 +35012,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,764,000 บาท",
     "special_price": "1,538,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13518",
@@ -34900,7 +35033,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/99588de7-2336-4e76-b0df-04a99d0b1c09/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13518 | ประเภท: ทาวน์โฮม | ทำเล: Bang Bo • สมุทรปราการ | ขนาด: 16 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางบ่อ บางนา-ตราด สมุทรปราการ]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 98750,
     "ppsqm": 13484,
@@ -34915,7 +35048,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,580,000 บาท",
     "special_price": "1,353,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13529",
@@ -34935,7 +35069,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b1d87d4e-23cc-40fc-9f56-1e691abe1c2a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13529 | ประเภท: บ้านเดี่ยว | ทำเล: Thanyaburi • ปทุมธานี | ขนาด: 50 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ธัญบุรี รังสิต รังสิต-นครนายก คลองหลวง ลำลูกกา ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 86000,
     "ppsqm": 45745,
@@ -34950,7 +35084,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,300,000 บาท",
     "special_price": "3,600,000 บาท",
     "promo_start_date": "2026-08-31",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13530",
@@ -34970,7 +35105,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3dadff2a-07ba-4e9c-a899-4cb591c1d2c3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13530 | ประเภท: บ้านเดี่ยว | ทำเล: Sam Phran • นครปฐม | ขนาด: 53.9 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: สามพราน เพชรเกษม พุทธมณฑลสาย 4 พุทธมณฑลสาย 5 อ้อมใหญ่ นครปฐม]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 83488,
     "ppsqm": 30352,
@@ -34981,7 +35116,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านแฝด บ้านฟ้ากรีนเนอรี่ ปิ่นเกล้า-สาย 5",
     "subdistrict_th": "บางกระทึก",
     "district_th": "สามพราน",
-    "province_th": "นครปฐม"
+    "province_th": "นครปฐม",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13531",
@@ -35001,7 +35137,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3e390555-46a0-4f60-84e9-23a0cb9701f0/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13531 | ประเภท: บ้านเดี่ยว | ทำเล: Mueang Pathum Thani • ปทุมธานี | ขนาด: 36.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองปทุมธานี รังสิต ติวานนท์ ปทุมธานี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 114441,
     "ppsqm": 35000,
@@ -35016,7 +35152,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,200,000 บาท",
     "special_price": "3,746,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13532",
@@ -35036,7 +35173,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/22e47d30-581a-42cc-9b4c-4d4ac4dec872/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13532 | ประเภท: ทาวน์โฮม | ทำเล: Phutthamonthon • นครปฐม | ขนาด: 18.7 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พุทธมณฑล ศาลายา บรมราชชนนี ทวีวัฒนา นครปฐม]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 104278,
     "ppsqm": 16905,
@@ -35047,7 +35184,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ พฤกษาวิลล์ 88 ศาลายา",
     "subdistrict_th": "ศาลายา",
     "district_th": "พุทธมณฑล",
-    "province_th": "นครปฐม"
+    "province_th": "นครปฐม",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13534",
@@ -35067,7 +35205,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5caac056-ab32-4f75-ab2f-92e8da41ceca/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13534 | ประเภท: คอนโด | ทำเล: Bang Kapi • กรุงเทพมหานคร | ขนาด: 30.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 82006,
     "latitude": 13.7509,
@@ -35081,7 +35219,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,502,000 บาท",
     "special_price": "2,315,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13535",
@@ -35101,7 +35240,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/4175a9af-9c33-4bc2-8fae-5d49b7a2eb92/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13535 | ประเภท: คอนโด | ทำเล: Bang Kapi • กรุงเทพมหานคร | ขนาด: 30 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางกะปิ ลาดพร้าว รามคำแหง ศรีนครินทร์ นวมินทร์]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 60985,
     "latitude": 13.763311,
@@ -35115,7 +35254,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,832,000 บาท",
     "special_price": "1,676,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13537",
@@ -35135,7 +35275,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/da9867dc-c0cf-4a1b-a0fc-0390215864d7/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13537 | ประเภท: คอนโด | ทำเล: Mueang Samut Prakan • สมุทรปราการ | ขนาด: 22.7 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: เมืองสมุทรปราการ ศรีนครินทร์ แพรกษา สุขุมวิท เทพารักษ์ บางนา]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 67901,
     "latitude": 13.660176,
@@ -35149,7 +35289,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,540,000 บาท",
     "special_price": "1,359,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13539",
@@ -35169,7 +35310,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/8b626d87-b2b7-4084-ae69-44a4c8f5a3f4/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13539 | ประเภท: บ้านเดี่ยว | ทำเล: Bang Yai • นนทบุรี | ขนาด: 61 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: บางใหญ่ กาญจนาภิเษก เวสต์เกต บางบัวทอง รัตนาธิเบศร์ นนทบุรี]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 104590,
     "ppsqm": 23116,
@@ -35184,7 +35325,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "6,380,000 บาท",
     "special_price": "5,800,000 บาท",
     "promo_start_date": "2026-03-23",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13547",
@@ -35204,7 +35346,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/98985118-f0a2-4232-84f1-dbbb641a2d86/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13547 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 17.5 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 134286,
     "ppsqm": 21963,
@@ -35219,7 +35361,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,350,000 บาท",
     "special_price": "2,160,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13556",
@@ -35239,7 +35382,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a9bf3eb5-e39d-4553-a4e8-bfae0859dff8/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13556 | ประเภท: ทาวน์โฮม | ทำเล: Phra Samut Chedi • สมุทรปราการ | ขนาด: 17.4 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: พระสมุทรเจดีย์ สุขสวัสดิ์ ประชาอุทิศ พระราม 2]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 109195,
     "ppsqm": 20000,
@@ -35254,7 +35397,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,900,000 บาท",
     "special_price": "1,668,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13559",
@@ -35274,7 +35418,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5f85adbb-d2be-49c3-9c61-3c9c118152a3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13559 | ประเภท: ทาวน์โฮม | ทำเล: Don Mueang • กรุงเทพมหานคร | ขนาด: 17.1 ตร.ว. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: ดอนเมือง วิภาวดี สรงประภา แจ้งวัฒนะ พหลโยธิน รังสิต]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqw": 134503,
     "ppsqm": 21296,
@@ -35289,7 +35433,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,300,000 บาท",
     "special_price": "2,135,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13561",
@@ -35309,7 +35454,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/e23a6776-6875-4ad9-abfc-9098ee78d3ce/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13561 | ประเภท: คอนโด | ทำเล: Sai Mai • กรุงเทพมหานคร | ขนาด: 25.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดพิเศษจาก TTB พร้อมยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนทำเล: สายไหม รามอินทรา พหลโยธิน วัชรพล หทัยราษฎร์ ลำลูกกา สะพานใหม่]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "ppsqm": 40985,
     "latitude": 13.890088,
@@ -35323,7 +35468,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,057,000 บาท",
     "special_price": "940,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "BKK620093",
@@ -64114,7 +64260,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/bf3808c3-303f-44e6-ae3f-f39383c339f5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B12953 | ประเภท: สำนักงาน | ทำเล: บางแค (Bang Khae) • กรุงเทพมหานคร | ขนาดที่ดิน: 32.4 ตร.ว. | พื้นที่ใช้สอย: 301.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางแค เพชรเกษม กัลปพฤกษ์ กาญจนาภิเษก บางแคเหนือ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "bf3808c3-303f-44e6-ae3f-f39383c339f5",
     "ppsqw": 614198,
@@ -64126,7 +64272,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน ตลาดบางแค",
     "subdistrict_th": "บางแค",
     "district_th": "บางแค",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13026",
@@ -64145,7 +64292,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b5b5b4cc-1c7e-40d4-a4c4-8f8347ef9a3d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13026 | ประเภท: สำนักงาน | ทำเล: บางพลัด (Bang Phlat) • กรุงเทพมหานคร | ขนาดที่ดิน: 634.0 ตร.ว. | พื้นที่ใช้สอย: 10315.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางพลัด จรัญสนิทวงศ์ สะพานกรุงธน สิรินธร พระราม 7 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "b5b5b4cc-1c7e-40d4-a4c4-8f8347ef9a3d",
     "ppsqw": 279890,
@@ -64157,7 +64304,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน สะพานพระราม 7",
     "subdistrict_th": "บางอ้อ",
     "district_th": "บางพลัด",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10002",
@@ -64176,7 +64324,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/046039c2-ab70-4d27-9a5d-6e9a7578a4c1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10002 | ประเภท: สำนักงาน | ทำเล: บางพลัด (Bang Phlat) • กรุงเทพมหานคร | ขนาดที่ดิน: 58.0 ตร.ว. | พื้นที่ใช้สอย: 871.7 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางพลัด จรัญสนิทวงศ์ สะพานกรุงธน สิรินธร พระราม 7 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "046039c2-ab70-4d27-9a5d-6e9a7578a4c1",
     "ppsqw": 527586,
@@ -64188,7 +64336,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน บางพลัด",
     "subdistrict_th": "บางพลัด",
     "district_th": "บางพลัด",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10045",
@@ -64207,7 +64356,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b4496fb4-d4cb-482c-8f3b-6b8d2671508b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10045 | ประเภท: สำนักงาน | ทำเล: จอมทอง (Chom Thong) • กรุงเทพมหานคร | ขนาดที่ดิน: 65.0 ตร.ว. | พื้นที่ใช้สอย: 918.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: จอมทอง ดาวคะนอง วุฒากาศ พระราม 2 เอกชัย บางขุนเทียน เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "b4496fb4-d4cb-482c-8f3b-6b8d2671508b",
     "ppsqw": 421538,
@@ -64219,7 +64368,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน ถนนพระราม 2 ซอย 3",
     "subdistrict_th": "จอมทอง",
     "district_th": "จอมทอง",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "C10274",
@@ -64238,7 +64388,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9705f51c-c220-402a-b68e-55759c4ee093/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: C10274 | ประเภท: บ้านเดี่ยว | ทำเล: ทวีวัฒนา (Thawi Watthana) • กรุงเทพมหานคร | ขนาดที่ดิน: 119.6 ตร.ว. | พื้นที่ใช้สอย: 367.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทวีวัฒนา บรมราชชนนี ศาลายา พุทธมณฑลสาย 2 สาย 3 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "9705f51c-c220-402a-b68e-55759c4ee093",
     "bedrooms": 7,
@@ -64252,7 +64402,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว แกรนด์ บางกอก บูเลอวาร์ด ปิ่นเกล้า",
     "subdistrict_th": "ศาลาธรรมสพน์",
     "district_th": "ทวีวัฒนา",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13375",
@@ -64271,7 +64422,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f2adf6fb-ced6-4d16-952b-1199debb21af/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13375 | ประเภท: คอนโด | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 39.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "f2adf6fb-ced6-4d16-952b-1199debb21af",
     "ppsqm": 15020,
@@ -64286,7 +64437,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "590,000 บาท",
     "special_price": "445,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13422",
@@ -64305,7 +64457,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5239bbf5-92ed-409d-97b2-bca7ad45e595/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13422 | ประเภท: สำนักงาน | ทำเล: บางกอกใหญ่ (Bangkok Yai) • กรุงเทพมหานคร | ขนาดที่ดิน: 197.5 ตร.ว. | พื้นที่ใช้สอย: 1670.3 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางกอกใหญ่ ท่าพระ วังเดิม พาณิชยการธนบุรี เพชรเกษม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "5239bbf5-92ed-409d-97b2-bca7ad45e595",
     "ppsqw": 192405,
@@ -64317,7 +64469,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "สำนักงาน จรัญสนิทวงศ์ 13",
     "subdistrict_th": "วัดท่าพระ",
     "district_th": "บางกอกใหญ่",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13423",
@@ -64368,7 +64521,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/4aa412d4-2363-4da6-8aaf-f6f3117d1180/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13589 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 23.8 ตร.ว. | พื้นที่ใช้สอย: 120.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "4aa412d4-2363-4da6-8aaf-f6f3117d1180",
     "ppsqw": 92437,
@@ -64380,7 +64533,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ โมดิวิลล่า บางบัวทอง",
     "subdistrict_th": "บางบัวทอง",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13595",
@@ -64399,7 +64553,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/25de05fe-1722-4e8e-8eba-6601fd75a4a2/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13595 | ประเภท: คอนโด | ทำเล: ราษฎร์บูรณะ (Rat Burana) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 35.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ราษฎร์บูรณะ สุขสวัสดิ์ ประชาอุทิศ ราษฎร์พัฒนา ทางด่วนเฉลิมมหานคร เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "25de05fe-1722-4e8e-8eba-6601fd75a4a2",
     "ppsqm": 60999,
@@ -64414,7 +64568,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,185,000 บาท",
     "special_price": "1,926,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13620",
@@ -64433,7 +64588,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/c1ecdfb9-708e-465d-b406-983c94c11010/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13620 | ประเภท: คอนโด | ทำเล: บางขุนเทียน (Bang Khun Thian) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 28.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางขุนเทียน พระราม 2 ท่าข้าม บางกระดี่ เทียนทะเล สะแกงาม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "c1ecdfb9-708e-465d-b406-983c94c11010",
     "ppsqm": 63991,
@@ -64448,7 +64603,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,802,000 บาท",
     "special_price": "1,480,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13636",
@@ -64467,7 +64623,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/89f5eff2-a8f3-4d66-a48e-21184e97d276/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13636 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 17.8 ตร.ว. | พื้นที่ใช้สอย: 92.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "89f5eff2-a8f3-4d66-a48e-21184e97d276",
     "ppsqw": 101124,
@@ -64479,7 +64635,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ พฤกษา กาญจนาฯ-กันตนา บางใหญ่",
     "subdistrict_th": "บางใหญ่",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13669",
@@ -64498,7 +64655,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/174e1ae9-c8c1-44f5-9cd7-8649bf39f58b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13669 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 19.2 ตร.ว. | พื้นที่ใช้สอย: 117.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "174e1ae9-c8c1-44f5-9cd7-8649bf39f58b",
     "ppsqw": 182292,
@@ -64514,7 +64671,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,500,000 บาท",
     "special_price": "2,895,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13693",
@@ -64533,7 +64691,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/625be732-3bd7-4d4a-81c8-473ea3d1b7f6/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13693 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 28.9 ตร.ว. | พื้นที่ใช้สอย: 135.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "625be732-3bd7-4d4a-81c8-473ea3d1b7f6",
     "ppsqw": 144637,
@@ -64549,7 +64707,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,180,000 บาท",
     "special_price": "3,550,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13705",
@@ -64568,7 +64727,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/d5d564b2-cdbd-4737-817c-89982b1a1646/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13705 | ประเภท: บ้านเดี่ยว | ทำเล: บางกรวย (Bang Kruai) • นนทบุรี | ขนาดที่ดิน: 53.1 ตร.ว. | พื้นที่ใช้สอย: 144.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางกรวย ราชพฤกษ์ พระราม 5 นครอินทร์ วงเวียนพระราม 5 ชัยพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "d5d564b2-cdbd-4737-817c-89982b1a1646",
     "ppsqw": 65913,
@@ -64580,7 +64739,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว ดีไลท์ พุทธมณฑล-ศาลายา",
     "subdistrict_th": "ศาลากลาง",
     "district_th": "บางกรวย",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13714",
@@ -64631,7 +64791,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b566ab66-9a72-4c21-b0d2-83ffc1de0939/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13725 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 19.2 ตร.ว. | พื้นที่ใช้สอย: 124.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "b566ab66-9a72-4c21-b0d2-83ffc1de0939",
     "ppsqw": 138021,
@@ -64647,7 +64807,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,650,000 บาท",
     "special_price": "2,385,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13770",
@@ -64666,7 +64827,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/bb66b5d1-afaa-46ca-9dd3-81c43d82340d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13770 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 27.4 ตร.ว. | พื้นที่ใช้สอย: 112.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "bb66b5d1-afaa-46ca-9dd3-81c43d82340d",
     "ppsqw": 100365,
@@ -64682,7 +64843,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,750,000 บาท",
     "special_price": "2,500,000 บาท",
     "promo_start_date": "2026-05-27",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13780",
@@ -64701,7 +64863,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9046c56f-5c66-4efd-a159-2c45cb755944/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13780 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 17.8 ตร.ว. | พื้นที่ใช้สอย: 95.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "9046c56f-5c66-4efd-a159-2c45cb755944",
     "ppsqw": 129213,
@@ -64713,7 +64875,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์  พฤกษาไพร์ม 100 บางบัวทอง",
     "subdistrict_th": "บางรักใหญ่",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13789",
@@ -64732,7 +64895,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/34075d78-25c0-4ef0-8711-72448d90dd3c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13789 | ประเภท: อาคารพาณิชย์ | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 16.0 ตร.ว. | พื้นที่ใช้สอย: 160.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "34075d78-25c0-4ef0-8711-72448d90dd3c",
     "ppsqw": 150000,
@@ -64744,7 +64907,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ หมู่บ้านอรุณทอง หนองแขม",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13790",
@@ -64763,7 +64927,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9c7a9e86-58d7-41e2-9cfe-a1da7ad35342/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13790 | ประเภท: อาคารพาณิชย์ | ทำเล: บางแค (Bang Khae) • กรุงเทพมหานคร | ขนาดที่ดิน: 17.0 ตร.ว. | พื้นที่ใช้สอย: 300.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางแค เพชรเกษม กัลปพฤกษ์ กาญจนาภิเษก บางแคเหนือ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "9c7a9e86-58d7-41e2-9cfe-a1da7ad35342",
     "ppsqw": 176471,
@@ -64779,7 +64943,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,000,000 บาท",
     "special_price": "2,700,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13796",
@@ -64798,7 +64963,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/05626fc1-188c-40f5-8558-b5589493bba0/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13796 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 25.8 ตร.ว. | พื้นที่ใช้สอย: 100.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "05626fc1-188c-40f5-8558-b5589493bba0",
     "ppsqw": 127907,
@@ -64810,7 +64975,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ ลภาวัน ดีน่า โครงการ 23 บางบัวทอง",
     "subdistrict_th": "ลำโพ",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13799",
@@ -64829,7 +64995,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/185cf02f-15ad-4425-85d0-c207ef91e74a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13799 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 17.5 ตร.ว. | พื้นที่ใช้สอย: 109.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "185cf02f-15ad-4425-85d0-c207ef91e74a",
     "ppsqw": 131429,
@@ -64841,7 +65007,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ พฤกษาไลท์ ล็อกซ์ รัตนาธิเบศร์",
     "subdistrict_th": "เสาธงหิน",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13813",
@@ -64860,7 +65027,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ae9bfab4-7a48-402b-90a6-e12dbd117085/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13813 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 18.0 ตร.ว. | พื้นที่ใช้สอย: 117.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ae9bfab4-7a48-402b-90a6-e12dbd117085",
     "ppsqw": 83333,
@@ -64876,7 +65043,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,500,000 บาท",
     "special_price": "1,350,000 บาท",
     "promo_start_date": "2026-11-26",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13820",
@@ -64895,7 +65063,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/69e0d2bf-3422-46c2-95c5-fe8e0d21f80f/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13820 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 17.5 ตร.ว. | พื้นที่ใช้สอย: 111.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "69e0d2bf-3422-46c2-95c5-fe8e0d21f80f",
     "ppsqw": 124571,
@@ -64911,7 +65079,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,180,000 บาท",
     "special_price": "1,900,000 บาท",
     "promo_start_date": "2026-06-24",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13829",
@@ -64930,7 +65099,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/69e2396c-2f6d-4f0e-a8dd-c5f2235fe685/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13829 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 24.0 ตร.ว. | พื้นที่ใช้สอย: 131.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "69e2396c-2f6d-4f0e-a8dd-c5f2235fe685",
     "ppsqw": 108333,
@@ -64942,7 +65111,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์   โมทาวน์ไลฟ์ ชัยพฤกษ์",
     "subdistrict_th": "ละหาร",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13836",
@@ -64961,7 +65131,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7f189a64-0949-470a-a04b-3db8e628b79c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13836 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 26.5 ตร.ว. | พื้นที่ใช้สอย: 124.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "7f189a64-0949-470a-a04b-3db8e628b79c",
     "ppsqw": 105660,
@@ -64973,7 +65143,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ โมดิวิลล่า พระราม 5-วัดพระเงิน",
     "subdistrict_th": "บางใหญ่",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13841",
@@ -64992,7 +65163,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ad16ccf0-e7a9-490d-adf9-3374c6ee495f/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13841 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 18.0 ตร.ว. | พื้นที่ใช้สอย: 100.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ad16ccf0-e7a9-490d-adf9-3374c6ee495f",
     "ppsqw": 138889,
@@ -65008,7 +65179,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,500,000 บาท",
     "special_price": "2,119,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13849",
@@ -65027,7 +65199,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6bcd2648-4e6e-4dd2-9b01-7c782b4f562a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13849 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 23.4 ตร.ว. | พื้นที่ใช้สอย: 90.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "6bcd2648-4e6e-4dd2-9b01-7c782b4f562a",
     "ppsqw": 98291,
@@ -65039,7 +65211,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์  พฤกษาวิลล์ 98 แก้วอินทร์-บางใหญ่",
     "subdistrict_th": "บางแม่นาง",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13867",
@@ -65058,7 +65231,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9175096a-c373-44cf-8f88-42b68bcf46fa/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13867 | ประเภท: คอนโด | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 24.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "9175096a-c373-44cf-8f88-42b68bcf46fa",
     "ppsqm": 96801,
@@ -65073,7 +65246,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,360,000 บาท",
     "special_price": "2,070,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13890",
@@ -65092,7 +65266,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3f7638b5-57af-4308-b573-d0e76c1ae0f1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13890 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 18.0 ตร.ว. | พื้นที่ใช้สอย: 110.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "3f7638b5-57af-4308-b573-d0e76c1ae0f1",
     "ppsqw": 105556,
@@ -65108,7 +65282,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,900,000 บาท",
     "special_price": "1,619,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13896",
@@ -65127,7 +65302,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ab95ac97-eb3f-45d8-94c4-c661a78f4f24/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13896 | ประเภท: บ้านแฝด | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 39.1 ตร.ว. | พื้นที่ใช้สอย: 142.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ab95ac97-eb3f-45d8-94c4-c661a78f4f24",
     "ppsqw": 99744,
@@ -65143,7 +65318,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,900,000 บาท",
     "special_price": "3,200,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13904",
@@ -65162,7 +65338,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/99835a0f-bcda-47eb-8bbb-e99484b3cad9/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13904 | ประเภท: บ้านเดี่ยว | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 85.3 ตร.ว. | พื้นที่ใช้สอย: 164.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "99835a0f-bcda-47eb-8bbb-e99484b3cad9",
     "ppsqw": 65651,
@@ -65174,7 +65350,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว ลลิล อินเดอะพาร์ค วงแหวน-รัตนาธิเบศร์",
     "subdistrict_th": "เสาธงหิน",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13911",
@@ -65193,7 +65370,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ae8e9fb1-8151-4845-8182-838f20fd58a7/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13911 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 17.8 ตร.ว. | พื้นที่ใช้สอย: 122.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ae8e9fb1-8151-4845-8182-838f20fd58a7",
     "ppsqw": 123596,
@@ -65205,7 +65382,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์  พฤกษา ไพร์ม สถานีรถไฟฟ้าบางพูล-ราชพฤกษ์",
     "subdistrict_th": "บางรักใหญ่",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "B13913",
@@ -65224,7 +65402,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/24d1007a-78fc-46d2-b2a2-ab7c77ca105c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13913 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 16.0 ตร.ว. | พื้นที่ใช้สอย: 112.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "24d1007a-78fc-46d2-b2a2-ab7c77ca105c",
     "ppsqw": 75000,
@@ -65236,7 +65414,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์  นครทองปาร์ควิว บางบัวทอง",
     "subdistrict_th": "ละหาร",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00698",
@@ -65255,7 +65434,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/fbe45e86-bc21-4b03-8d80-b914fe17a319/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00698 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 19.5 ตร.ว. | พื้นที่ใช้สอย: 112.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "fbe45e86-bc21-4b03-8d80-b914fe17a319",
     "ppsqw": 107692,
@@ -65271,7 +65450,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,100,000 บาท",
     "special_price": "1,765,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00911",
@@ -65353,7 +65533,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/244b8325-f73e-4108-9ca8-438177131d1b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00736 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 17.1 ตร.ว. | พื้นที่ใช้สอย: 103.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "244b8325-f73e-4108-9ca8-438177131d1b",
     "ppsqw": 125146,
@@ -65369,7 +65549,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,140,000 บาท",
     "special_price": "1,857,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00912",
@@ -65388,7 +65569,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/45c4fcbe-c208-470c-a55b-bb506188ef13/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00912 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 27.6 ตร.ว. | พื้นที่ใช้สอย: 129.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "45c4fcbe-c208-470c-a55b-bb506188ef13",
     "bedrooms": 3,
@@ -65406,7 +65587,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,400,000 บาท",
     "special_price": "2,160,000 บาท",
     "promo_start_date": "2026-09-21",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00932",
@@ -65662,7 +65844,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/1da3d75e-03d1-4775-8abc-3e1ff24ff897/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00883 | ประเภท: คอนโด | ทำเล: บางพลัด (Bang Phlat) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 29.6 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางพลัด จรัญสนิทวงศ์ สะพานกรุงธน สิรินธร พระราม 7 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "1da3d75e-03d1-4775-8abc-3e1ff24ff897",
     "ppsqm": 73072,
@@ -65677,7 +65859,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,160,000 บาท",
     "special_price": "1,569,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00904",
@@ -65761,7 +65944,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ec391f69-5f22-4fda-b230-ba8bb9099daa/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00858 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางกอกน้อย (Bangkok Noi) • กรุงเทพมหานคร | ขนาดที่ดิน: 18.4 ตร.ว. | พื้นที่ใช้สอย: 130.1 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางกอกน้อย ศิริราช พรานนก อิสรภาพ จรัญสนิทวงศ์ ไฟฉาย เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ec391f69-5f22-4fda-b230-ba8bb9099daa",
     "ppsqw": 135870,
@@ -65777,7 +65960,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,500,000 บาท",
     "special_price": "2,304,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00803",
@@ -65796,7 +65980,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/941457c0-055e-43b1-9155-b2c3cd5b9afe/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00803 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 25.4 ตร.ว. | พื้นที่ใช้สอย: 145.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "941457c0-055e-43b1-9155-b2c3cd5b9afe",
     "ppsqw": 92126,
@@ -65812,7 +65996,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,340,000 บาท",
     "special_price": "2,162,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00840",
@@ -65831,7 +66016,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5e2fc1d4-c247-4dd4-b131-3ff855b3ebe8/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00840 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 21.4 ตร.ว. | พื้นที่ใช้สอย: 126.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "5e2fc1d4-c247-4dd4-b131-3ff855b3ebe8",
     "ppsqw": 102804,
@@ -65847,7 +66032,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,200,000 บาท",
     "special_price": "1,873,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00723",
@@ -65866,7 +66052,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/623d788c-9169-473e-af7b-802eea54ece6/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00723 | ประเภท: บ้านเดี่ยว | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 52.8 ตร.ว. | พื้นที่ใช้สอย: 102.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "623d788c-9169-473e-af7b-802eea54ece6",
     "ppsqw": 81439,
@@ -65882,7 +66068,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,300,000 บาท",
     "special_price": "3,870,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00861",
@@ -65935,7 +66122,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/8b4240df-e11d-4c52-947e-f2b425041275/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00824 | ประเภท: อาคารพาณิชย์ | ทำเล: ทุ่งครุ (Thung Khu) • กรุงเทพมหานคร | ขนาดที่ดิน: 17.9 ตร.ว. | พื้นที่ใช้สอย: 290.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทุ่งครุ ประชาอุทิศ ครุใน บางมด พุทธบูชา อิสลามวิทยาลัย เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "8b4240df-e11d-4c52-947e-f2b425041275",
     "ppsqw": 178212,
@@ -65951,7 +66138,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,190,000 บาท",
     "special_price": "2,700,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00727",
@@ -65970,7 +66158,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7d4d3264-5d77-4c5b-8082-55d52321d25b/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00727 | ประเภท: บ้านเดี่ยว | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 60.7 ตร.ว. | พื้นที่ใช้สอย: 239.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "7d4d3264-5d77-4c5b-8082-55d52321d25b",
     "ppsqw": 100494,
@@ -65982,7 +66170,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว เดอะเซนโทร รัตนาธิเบศร์",
     "subdistrict_th": "บางเลน",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00836",
@@ -66101,7 +66290,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/cac3bc94-7bb7-4968-9722-d28e368fb324/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: p00112 | ประเภท: บ้านแฝด | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 110.0 ตร.ว. | พื้นที่ใช้สอย: 290.7 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "cac3bc94-7bb7-4968-9722-d28e368fb324",
     "bedrooms": 4,
@@ -66115,7 +66304,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านแฝด อรุณทอง 2 หนองแขม",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00134",
@@ -66166,7 +66356,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/0e52f576-63e8-4694-aa33-bfe3e1067fc1/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00142 | ประเภท: บ้านเดี่ยว | ทำเล: บางแค (Bang Khae) • กรุงเทพมหานคร | ขนาดที่ดิน: 87.3 ตร.ว. | พื้นที่ใช้สอย: 222.7 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางแค เพชรเกษม กัลปพฤกษ์ กาญจนาภิเษก บางแคเหนือ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "0e52f576-63e8-4694-aa33-bfe3e1067fc1",
     "ppsqw": 128293,
@@ -66178,7 +66368,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว ซีรีน กัลปพฤกษ์",
     "subdistrict_th": "บางแค",
     "district_th": "บางแค",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00162",
@@ -66197,7 +66388,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ff565341-0d2a-44a5-9c37-f2f3be93deb0/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00162 | ประเภท: บ้านเดี่ยว | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 52.5 ตร.ว. | พื้นที่ใช้สอย: 183.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ff565341-0d2a-44a5-9c37-f2f3be93deb0",
     "bedrooms": 3,
@@ -66211,7 +66402,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว เดอะเซ็นโทร รัตนาธิเบศร์",
     "subdistrict_th": "บางเลน",
     "district_th": "บางใหญ่",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00173",
@@ -66262,7 +66454,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/12872cd1-14f4-41a8-8258-a257f5dc2930/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00207 | ประเภท: อาคารพาณิชย์ | ทำเล: ทวีวัฒนา (Thawi Watthana) • กรุงเทพมหานคร | ขนาดที่ดิน: 24.0 ตร.ว. | พื้นที่ใช้สอย: 318.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทวีวัฒนา บรมราชชนนี ศาลายา พุทธมณฑลสาย 2 สาย 3 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "12872cd1-14f4-41a8-8258-a257f5dc2930",
     "ppsqw": 86667,
@@ -66274,7 +66466,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ พรทวี วิลล่า 4 ทวีวัฒนา",
     "subdistrict_th": "ทวีวัฒนา",
     "district_th": "ทวีวัฒนา",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00053",
@@ -66293,7 +66486,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/22095b4d-b8d6-4126-af6a-c195b5e0f611/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00053 | ประเภท: โฮมออฟฟิศ | ทำเล: บางขุนเทียน (Bang Khun Thian) • กรุงเทพมหานคร | ขนาดที่ดิน: 140.5 ตร.ว. | พื้นที่ใช้สอย: 616.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางขุนเทียน พระราม 2 ท่าข้าม บางกระดี่ เทียนทะเล สะแกงาม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "22095b4d-b8d6-4126-af6a-c195b5e0f611",
     "ppsqw": 67260,
@@ -66305,7 +66498,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "โฮมออฟฟิศ ดี แฟคตอรี่ บางขุนเทียน",
     "subdistrict_th": "ท่าข้าม",
     "district_th": "บางขุนเทียน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00242",
@@ -66356,7 +66550,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/1d5637d9-6b18-4891-862e-4e496d0eff5d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00263 | ประเภท: อาคารพาณิชย์ | ทำเล: บางขุนเทียน (Bang Khun Thian) • กรุงเทพมหานคร | ขนาดที่ดิน: 40.0 ตร.ว. | พื้นที่ใช้สอย: 656.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางขุนเทียน พระราม 2 ท่าข้าม บางกระดี่ เทียนทะเล สะแกงาม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "1d5637d9-6b18-4891-862e-4e496d0eff5d",
     "bedrooms": 3,
@@ -66370,7 +66564,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ มั่งมีศรีสุข บางขุนเทียน",
     "subdistrict_th": "แสมดำ",
     "district_th": "บางขุนเทียน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00264",
@@ -66421,7 +66616,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/4497ef5f-3fe5-4a22-af74-e50bf37218f6/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00278 | ประเภท: คอนโด | ทำเล: ภาษีเจริญ (Phasi Charoen) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 105.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ภาษีเจริญ เพชรเกษม บางหว้า บางแค ราชพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "4497ef5f-3fe5-4a22-af74-e50bf37218f6",
     "ppsqm": 45009,
@@ -66436,7 +66631,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,761,000 บาท",
     "special_price": "2,653,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00288",
@@ -66489,7 +66685,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/a9aa7d22-b330-42c4-ac74-4cac30e2cb63/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00296 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 24.0 ตร.ว. | พื้นที่ใช้สอย: 170.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "a9aa7d22-b330-42c4-ac74-4cac30e2cb63",
     "ppsqw": 65625,
@@ -66505,7 +66701,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,575,000 บาท",
     "special_price": "1,340,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00329",
@@ -66524,7 +66721,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/c601f4b4-bf1d-4b0f-9d7c-e49f59751e85/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00329 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางแค (Bang Khae) • กรุงเทพมหานคร | ขนาดที่ดิน: 18.1 ตร.ว. | พื้นที่ใช้สอย: 93.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางแค เพชรเกษม กัลปพฤกษ์ กาญจนาภิเษก บางแคเหนือ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "c601f4b4-bf1d-4b0f-9d7c-e49f59751e85",
     "bedrooms": 2,
@@ -66542,7 +66739,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,205,000 บาท",
     "special_price": "1,913,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00451",
@@ -66595,7 +66793,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/4560f1b0-04f2-419b-b9b2-20c21383e07c/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00453 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบอน (Bang Bon) • กรุงเทพมหานคร | ขนาดที่ดิน: 20.4 ตร.ว. | พื้นที่ใช้สอย: 178.2 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบอน เอกชัย บางบอน กาญจนาภิเษก พระราม 2 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "4560f1b0-04f2-419b-b9b2-20c21383e07c",
     "bedrooms": 3,
@@ -66611,7 +66809,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,600,000 บาท",
     "special_price": "2,316,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00455",
@@ -66664,7 +66863,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/77c57eac-3d16-4cd9-b64a-c5904e08e1d2/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00460 | ประเภท: อาคารพาณิชย์ | ทำเล: ทุ่งครุ (Thung Khu) • กรุงเทพมหานคร | ขนาดที่ดิน: 42.0 ตร.ว. | พื้นที่ใช้สอย: 448.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทุ่งครุ ประชาอุทิศ ครุใน บางมด พุทธบูชา อิสลามวิทยาลัย เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "77c57eac-3d16-4cd9-b64a-c5904e08e1d2",
     "ppsqw": 124286,
@@ -66676,7 +66875,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ ทรัพย์รุ่งเรือง ทุ่งครุ",
     "subdistrict_th": "บางมด",
     "district_th": "ทุ่งครุ",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00953",
@@ -66695,7 +66895,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ab5cd775-b04f-47ed-8674-54534c1d58f5/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00953 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 38.4 ตร.ว. | พื้นที่ใช้สอย: 84.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ab5cd775-b04f-47ed-8674-54534c1d58f5",
     "ppsqw": 62500,
@@ -66711,7 +66911,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,400,000 บาท",
     "special_price": "2,160,000 บาท",
     "promo_start_date": "2026-10-30",
-    "promo_end_date": "2026-12-25"
+    "promo_end_date": "2026-12-25",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00959",
@@ -66764,7 +66965,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/eb077719-b65b-4478-ad04-b069ead22648/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00968 | ประเภท: บ้านแฝด | ทำเล: บางกรวย (Bang Kruai) • นนทบุรี | ขนาดที่ดิน: 38.0 ตร.ว. | พื้นที่ใช้สอย: 164.9 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางกรวย ราชพฤกษ์ พระราม 5 นครอินทร์ วงเวียนพระราม 5 ชัยพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "eb077719-b65b-4478-ad04-b069ead22648",
     "ppsqw": 160526,
@@ -66776,7 +66977,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านแฝด นนทรี รีเจ้นท์ บางกรวย",
     "subdistrict_th": "บางขนุน",
     "district_th": "บางกรวย",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00784",
@@ -66795,7 +66997,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/2c5527d0-84ec-420b-9d23-5e7aa1fcc48d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00784 | ประเภท: โฮมออฟฟิศ | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 19.8 ตร.ว. | พื้นที่ใช้สอย: 204.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "2c5527d0-84ec-420b-9d23-5e7aa1fcc48d",
     "ppsqw": 242424,
@@ -66807,7 +67009,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "โฮมออฟฟิศ เวิร์คเพลส เพชรเกษม 81",
     "subdistrict_th": "หนองค้างพลู",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00809",
@@ -66860,7 +67063,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/d1852a2f-e091-427a-94bd-3dbea8979b66/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00842 | ประเภท: บ้านเดี่ยว | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 56.0 ตร.ว. | พื้นที่ใช้สอย: 203.9 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "d1852a2f-e091-427a-94bd-3dbea8979b66",
     "ppsqw": 64286,
@@ -66876,7 +67079,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,600,000 บาท",
     "special_price": "3,120,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00799",
@@ -66926,7 +67130,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ee8bceea-828d-4eb3-bf59-446a8743ba1a/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00652 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 18.0 ตร.ว. | พื้นที่ใช้สอย: 119.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ee8bceea-828d-4eb3-bf59-446a8743ba1a",
     "ppsqw": 80556,
@@ -66942,7 +67146,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,450,000 บาท",
     "special_price": "1,211,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00661",
@@ -66995,7 +67200,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/7e3c1c76-f51f-4ded-8193-b81cfa5197c3/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00540 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 19.2 ตร.ว. | พื้นที่ใช้สอย: 125.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "7e3c1c76-f51f-4ded-8193-b81cfa5197c3",
     "bedrooms": 3,
@@ -67013,7 +67218,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "1,980,000 บาท",
     "special_price": "1,694,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00694",
@@ -67032,7 +67238,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3c9a5809-a8c4-4b5b-87ca-dff47f48e626/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00694 | ประเภท: บ้านเดี่ยว | ทำเล: บางบอน (Bang Bon) • กรุงเทพมหานคร | ขนาดที่ดิน: 67.9 ตร.ว. | พื้นที่ใช้สอย: 184.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบอน เอกชัย บางบอน กาญจนาภิเษก พระราม 2 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "3c9a5809-a8c4-4b5b-87ca-dff47f48e626",
     "ppsqw": 71664,
@@ -67042,7 +67248,8 @@ var ALL_PROPERTIES_DATA = [
     "source_url": "https://property.pamco.co.th/assets/ttb/p00694",
     "url": "https://property.pamco.co.th/assets/ttb/p00694",
     "project_name": "บ้านเดี่ยว วรารมย์ บางบอน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00682",
@@ -67061,7 +67268,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/ad2db26d-e1b6-4640-ad73-20d3701f02ec/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00682 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางใหญ่ (Bang Yai) • นนทบุรี | ขนาดที่ดิน: 24.8 ตร.ว. | พื้นที่ใช้สอย: 100.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางใหญ่ กาญจนาภิเษก เซ็นทรัลเวสต์เกต ตลาดบางใหญ่ แก้วอินทร์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "ad2db26d-e1b6-4640-ad73-20d3701f02ec",
     "ppsqw": 120968,
@@ -67077,7 +67284,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "3,000,000 บาท",
     "special_price": "2,829,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00595",
@@ -67096,7 +67304,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3d3fa188-b866-4281-b6bc-9316d264394d/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00595 | ประเภท: อาคารพาณิชย์ | ทำเล: ทุ่งครุ (Thung Khu) • กรุงเทพมหานคร | ขนาดที่ดิน: 23.8 ตร.ว. | พื้นที่ใช้สอย: 155.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทุ่งครุ ประชาอุทิศ ครุใน บางมด พุทธบูชา อิสลามวิทยาลัย เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "3d3fa188-b866-4281-b6bc-9316d264394d",
     "ppsqw": 131597,
@@ -67108,7 +67316,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ ทัศนีย์ โฮมออฟฟิศ ทุ่งครุ",
     "subdistrict_th": "บางมด",
     "district_th": "ทุ่งครุ",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00550",
@@ -67127,7 +67336,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5bf1f81e-3606-4333-8ffc-88bb114c95e6/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00550 | ประเภท: บ้านแฝด | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 49.7 ตร.ว. | พื้นที่ใช้สอย: 176.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "5bf1f81e-3606-4333-8ffc-88bb114c95e6",
     "ppsqw": 84507,
@@ -67143,7 +67352,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,200,000 บาท",
     "special_price": "2,869,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00579",
@@ -67324,7 +67534,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/878a3eae-417b-429a-ba8e-dad9ff1c6067/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00679 | ประเภท: คอนโด | ทำเล: ราษฎร์บูรณะ (Rat Burana) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 29.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ราษฎร์บูรณะ สุขสวัสดิ์ ประชาอุทิศ ราษฎร์พัฒนา ทางด่วนเฉลิมมหานคร เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "878a3eae-417b-429a-ba8e-dad9ff1c6067",
     "ppsqm": 70003,
@@ -67339,7 +67549,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,084,000 บาท",
     "special_price": "1,570,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00649",
@@ -67426,7 +67637,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/fee417ea-6dfc-4b34-b831-226f04505291/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00670 | ประเภท: อาคารพาณิชย์ | ทำเล: บางขุนเทียน (Bang Khun Thian) • กรุงเทพมหานคร | ขนาดที่ดิน: 21.0 ตร.ว. | พื้นที่ใช้สอย: 254.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางขุนเทียน พระราม 2 ท่าข้าม บางกระดี่ เทียนทะเล สะแกงาม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "fee417ea-6dfc-4b34-b831-226f04505291",
     "ppsqw": 142857,
@@ -67438,7 +67649,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "อาคารพาณิชย์ พระรามที่ 2 ซอย 63",
     "subdistrict_th": "แสมดำ",
     "district_th": "บางขุนเทียน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00627",
@@ -67491,7 +67703,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/012566fd-472d-4a2a-bdc8-d6a4c2c2e54e/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00630 | ประเภท: คอนโด | ทำเล: ภาษีเจริญ (Phasi Charoen) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 44.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ภาษีเจริญ เพชรเกษม บางหว้า บางแค ราชพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "012566fd-472d-4a2a-bdc8-d6a4c2c2e54e",
     "ppsqm": 54509,
@@ -67506,7 +67718,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,442,000 บาท",
     "special_price": "1,631,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00631",
@@ -67525,7 +67738,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/af6a6fed-7083-450c-9a23-832b73706246/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: P00631 | ประเภท: คอนโด | ทำเล: ภาษีเจริญ (Phasi Charoen) • กรุงเทพมหานคร | ขนาดที่ดิน: - ตร.ว. | พื้นที่ใช้สอย: 45.8 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ภาษีเจริญ เพชรเกษม บางหว้า บางแค ราชพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "af6a6fed-7083-450c-9a23-832b73706246",
     "ppsqm": 54496,
@@ -67540,7 +67753,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "2,497,000 บาท",
     "special_price": "1,670,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "P00558",
@@ -67591,7 +67805,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/6ae9e08c-8c13-4f72-b6b5-8e3f746d66c7/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: B13953 | ประเภท: บ้านเดี่ยว | ทำเล: ทวีวัฒนา (Thawi Watthana) • กรุงเทพมหานคร | ขนาดที่ดิน: 83.1 ตร.ว. | พื้นที่ใช้สอย: 439.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทวีวัฒนา บรมราชชนนี ศาลายา พุทธมณฑลสาย 2 สาย 3 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "6ae9e08c-8c13-4f72-b6b5-8e3f746d66c7",
     "ppsqw": 87834,
@@ -67603,7 +67817,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว ภาวรินทร์ ทวีวัฒนา",
     "subdistrict_th": "ทวีวัฒนา",
     "district_th": "ทวีวัฒนา",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "p00588",
@@ -67622,7 +67837,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f605338f-79f3-4904-831c-e523738e1178/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: p00588 | ประเภท: บ้านเดี่ยว | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 89.9 ตร.ว. | พื้นที่ใช้สอย: 345.9 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "f605338f-79f3-4904-831c-e523738e1178",
     "ppsqw": 48053,
@@ -67638,7 +67853,8 @@ var ALL_PROPERTIES_DATA = [
     "original_price": "4,320,000 บาท",
     "special_price": "3,749,000 บาท",
     "promo_start_date": "2026-11-02",
-    "promo_end_date": "2027-01-31"
+    "promo_end_date": "2027-01-31",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b14009",
@@ -67657,7 +67873,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/f5604cb0-980f-4eed-a941-5400cb0c8c58/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b14009 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: หนองแขม (Nong Khaem) • กรุงเทพมหานคร | ขนาดที่ดิน: 20.7 ตร.ว. | พื้นที่ใช้สอย: 115.5 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: หนองแขม เพชรเกษม 81 พุทธมณฑลสาย 3 สาย 4 มาเจริญ หนองแขม เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "f5604cb0-980f-4eed-a941-5400cb0c8c58",
     "ppsqw": 142512,
@@ -67669,7 +67885,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮ้าส์ โมดิ วิลล่า หนองแขม",
     "subdistrict_th": "หนองแขม",
     "district_th": "หนองแขม",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13703",
@@ -67688,7 +67905,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/3d22f671-f798-4553-87e0-7245f07ee331/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13703 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบอน (Bang Bon) • กรุงเทพมหานคร | ขนาดที่ดิน: 30.0 ตร.ว. | พื้นที่ใช้สอย: 132.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบอน เอกชัย บางบอน กาญจนาภิเษก พระราม 2 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "3d22f671-f798-4553-87e0-7245f07ee331",
     "ppsqw": 63333,
@@ -67698,7 +67915,8 @@ var ALL_PROPERTIES_DATA = [
     "source_url": "https://property.pamco.co.th/assets/ttb/b13703",
     "url": "https://property.pamco.co.th/assets/ttb/b13703",
     "project_name": "ทาวน์เฮ้าส์ เกศริน วิลเลจ บางบอน",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b14010",
@@ -67717,7 +67935,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/b22d1f8e-dad4-4c58-86f4-2d16a1d68835/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b14010 | ประเภท: บ้านเดี่ยว | ทำเล: ทวีวัฒนา (Thawi Watthana) • กรุงเทพมหานคร | ขนาดที่ดิน: 116.6 ตร.ว. | พื้นที่ใช้สอย: 377.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: ทวีวัฒนา บรมราชชนนี ศาลายา พุทธมณฑลสาย 2 สาย 3 เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "b22d1f8e-dad4-4c58-86f4-2d16a1d68835",
     "ppsqw": 162950,
@@ -67729,7 +67947,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว เดอะแกรนด์ ปิ่นเกล้า (อัลพีน่า)",
     "subdistrict_th": "ศาลาธรรมสพน์",
     "district_th": "ทวีวัฒนา",
-    "province_th": "กรุงเทพมหานคร"
+    "province_th": "กรุงเทพมหานคร",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "b13949",
@@ -67748,7 +67967,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/9c9ef941-51d8-4154-a948-526603852882/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: b13949 | ประเภท: ทาวน์เฮ้าส์ | ทำเล: บางบัวทอง (Bang Bua Thong) • นนทบุรี | ขนาดที่ดิน: 20.0 ตร.ว. | พื้นที่ใช้สอย: 93.0 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางบัวทอง กาญจนาภิเษก ชัยพฤกษ์ บางกรวย-ไทรน้อย เวสต์เกต เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "9c9ef941-51d8-4154-a948-526603852882",
     "ppsqw": 110000,
@@ -67760,7 +67979,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "ทาวน์เฮาส์ เดอะ คัลเลอร์ส พรีเมี่ยม วงแหวน-ราชพฤกษ์",
     "subdistrict_th": "ละหาร",
     "district_th": "บางบัวทอง",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "p00463",
@@ -67779,7 +67999,7 @@ var ALL_PROPERTIES_DATA = [
       "https://assets.siwasup.com/ttb/5bd34e61-fa4c-4055-a12f-8554fdbba740/gallery_1.jpg"
     ],
     "description": "รหัสทรัพย์ TTB: p00463 | ประเภท: บ้านเดี่ยว | ทำเล: บางกรวย (Bang Kruai) • นนทบุรี | ขนาดที่ดิน: 87.5 ตร.ว. | พื้นที่ใช้สอย: 302.4 ตร.ม. | ทรัพย์รอการขาย (NPA) คัดสรรจาก TTB ยื่นข้อเสนอและนัดเปิดบ้านได้ทันที [โซนเด่นฝั่งธนบุรี: บางกรวย ราชพฤกษ์ พระราม 5 นครอินทร์ วงเวียนพระราม 5 ชัยพฤกษ์ เดินทางสะดวก]",
-    "status": "available",
+    "status": "sold_archive",
     "is_image_soldout": false,
     "homerun_id": "5bd34e61-fa4c-4055-a12f-8554fdbba740",
     "bedrooms": 3,
@@ -67793,7 +68013,8 @@ var ALL_PROPERTIES_DATA = [
     "project_name": "บ้านเดี่ยว สีวลี ปิ่นเกล้า-สาทร",
     "subdistrict_th": "บางขุนกอง",
     "district_th": "บางกรวย",
-    "province_th": "นนทบุรี"
+    "province_th": "นนทบุรี",
+    "archive_reason": "ttb_dedup_pamco_20261224"
   },
   {
     "id": "PAMCO_B13703",
@@ -327169,11 +327390,3 @@ var ALL_PROPERTIES_DATA = [
     "longitude": 100.018373
   }
 ];
-
-if (typeof window !== "undefined") {
-  window.SIWASUP_PROPERTIES = ALL_PROPERTIES_DATA;
-  window.ALL_PROPERTIES_DATA = ALL_PROPERTIES_DATA;
-}
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = ALL_PROPERTIES_DATA;
-}
