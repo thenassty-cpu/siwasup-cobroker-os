@@ -11133,6 +11133,7 @@
       } else if (tab === 'menu') {
         titleEl.textContent = 'เมนูหลัก Siwasup';
         const modeLabel = (typeof currentMode !== 'undefined' && currentMode === 'client') ? 'โหมดลูกค้า (Client)' : (typeof currentMode !== 'undefined' && currentMode === 'owner') ? 'โหมดแอดมิน (Admin)' : 'โหมดตัวแทน (Agent)';
+        const headerShown = document.getElementById('main-app-header')?.style.display === 'block';
         bodyEl.innerHTML = `
           <div class="space-y-2.5">
             <div class="px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
@@ -11151,8 +11152,8 @@
               <span>ติดต่อเรา / ข้อมูลบริษัท</span>
               <span class="text-xs text-[#990000]">ดูข้อมูล →</span>
             </button>
-            <button type="button" onclick="closeMobileSheet(); const h=document.getElementById('main-app-header'); if(h){h.style.setProperty('display','block','important'); window.scrollTo({top:0,behavior:'smooth'});}" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs font-semibold text-slate-500 cursor-pointer">
-              เปิดแถบเมนูเต็ม (สำหรับแอดมิน)
+            <button type="button" onclick="closeMobileSheet(); const h=document.getElementById('main-app-header'); if(h){const shown=h.style.display==='block'; h.style.setProperty('display', shown ? 'none' : 'block', 'important'); if(!shown) window.scrollTo({top:0,behavior:'smooth'});}" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs font-semibold ${headerShown ? 'text-[#990000]' : 'text-slate-500'} cursor-pointer">
+              ${headerShown ? '← ซ่อนแถบเมนูเต็ม (กลับโหมดมือถือ)' : 'เปิดแถบเมนูเต็ม (สำหรับแอดมิน)'}
             </button>
           </div>
         `;
@@ -11160,6 +11161,7 @@
         titleEl.textContent = 'ติดต่อเรา / ข้อมูลบริษัท';
         bodyEl.innerHTML = `
           <div class="space-y-3 text-sm text-slate-700">
+            <button type="button" onclick="openMobileSheet('menu')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">← กลับเมนูหลัก</button>
             <div class="p-3.5 rounded-2xl bg-[#0a0e17] text-white border border-[#C2A460]/40 space-y-1.5">
               <div class="font-extrabold text-base text-[#DEC084]">บริษัท ศิวาทรัพย์ แอสเซท จำกัด</div>
               <div class="text-[11px] text-slate-300 tracking-wide">SIWASUP ASSET CO., LTD.</div>
