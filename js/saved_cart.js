@@ -750,7 +750,7 @@
                     </button>
                   </div>
                 </div>
-                <div id="saved-drawer-filters" class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"></div>
+                <div id="saved-drawer-filters" class="mt-2.5 flex flex-wrap items-center gap-1.5"></div>
                 <div id="saved-color-editor" class="mt-2.5 hidden rounded-xl border border-slate-200 bg-slate-50 p-2.5">
                   <div class="mb-1.5 flex items-center justify-between">
                     <span class="text-[11px] font-semibold text-slate-700">ตั้งชื่อป้ายสีแยกเคสลูกค้า / สถานะ</span>
