@@ -783,11 +783,11 @@
         <span class="font-extrabold text-sm tracking-wide">SIWASUP</span>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="if(typeof openSavedCartModal==='function'){openSavedCartModal();}else{document.getElementById('btn-saved-cart')?.click();}" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 flex items-center gap-1.5 cursor-pointer hover:bg-white/25 transition" aria-label="รายการโปรด">
+        <button type="button" onclick="if(typeof openSavedDrawer==='function'){openSavedDrawer();}else if(typeof openBundleModal==='function'){openBundleModal();}" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 flex items-center gap-1.5 cursor-pointer hover:bg-white/25 transition" aria-label="รายการโปรด">
           <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           <span id="mobile-header-fav-count" class="text-[11px] font-bold text-[#DEC084]">0</span>
         </button>
-        <button type="button" onclick="const h=document.getElementById('main-app-header'); if(h){ const shown=h.style.display==='block'; h.style.setProperty('display', shown ? 'none' : 'block', 'important'); if(!shown) window.scrollTo({top:0,behavior:'smooth'}); }" class="p-1.5 rounded-xl hover:bg-white/10 cursor-pointer" aria-label="เมนู">
+        <button type="button" onclick="if(typeof openMobileSheet==='function') openMobileSheet('menu');" class="p-1.5 rounded-xl hover:bg-white/10 cursor-pointer" aria-label="เมนู">
           <svg class="w-6 h-6 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
         </button>
       </div>
@@ -4427,7 +4427,7 @@
       let ownerHeaderHtml = '';
       if (currentMode === 'owner') {
         ownerHeaderHtml = `
-          <div class="bg-white rounded-2xl border border-neutral-200/80 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] overflow-hidden mb-3">
+          <div class="hidden md:block bg-white rounded-2xl border border-neutral-200/80 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] overflow-hidden mb-3">
             <!-- Top Header ของแผงควบคุม -->
             <div class="px-5 py-3.5 flex items-center justify-between border-b border-neutral-100">
               <div class="flex items-center gap-2.5">
@@ -4633,8 +4633,8 @@
                 </button>
               </div>
 
-              <!-- Floating Media Toggle [รูป | แผนที่] High Z-Index & Clickable Always -->
-              <div class="absolute top-2.5 left-1/2 -translate-x-1/2 flex items-center bg-slate-900/75 backdrop-blur-md rounded-full p-0.5 border border-white/30 z-30 shadow-lg pointer-events-auto" onclick="event.stopPropagation()">
+              <!-- Floating Media Toggle [รูป | แผนที่] High Z-Index & Clickable Always (Desktop/iPad only) -->
+              <div class="hidden md:flex absolute top-2.5 left-1/2 -translate-x-1/2 items-center bg-slate-900/75 backdrop-blur-md rounded-full p-0.5 border border-white/30 z-30 shadow-lg pointer-events-auto" onclick="event.stopPropagation()">
                 <button type="button" id="toggle-btn-img-${p.id}" onclick="toggleCardMedia('${p.id}', 'img')" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold text-slate-900 bg-white shadow-xs transition-all flex items-center gap-1 cursor-pointer">
                   <i data-lucide="image" class="w-3 h-3"></i>
                   <span>รูป</span>
@@ -4719,11 +4719,11 @@
               ${((pInfo) => `
               <div class="pt-2.5 border-t border-slate-100 space-y-1 mt-2">
                 <div class="flex items-start justify-between text-xs gap-2">
-                  <span class="text-neutral-500 flex items-center gap-1.5 font-medium pt-0.5">
+                  <span class="text-[10px] md:text-xs text-neutral-500 flex items-center gap-1.5 font-medium pt-0.5">
                     ${pInfo.isPromo ? `<span class="px-1.5 py-0.5 rounded bg-[#990000] text-white text-[9.5px] font-extrabold leading-none">โปรดสอบถาม${pInfo.discountPct > 0 ? ` -${pInfo.discountPct}%` : ''}</span>` : `<span class="w-4 h-4 rounded-full border border-[#C2A460]/40 text-[#8A6A1F] font-bold text-[10px] inline-flex items-center justify-center leading-none select-none bg-[#F8F3E6] shrink-0">฿</span><span>${currentMode === 'owner' ? 'ราคาตั้งขาย' : 'ราคาก่อนต่อรอง'}</span>`}
                   </span>
                   <div class="text-right">
-                    <span class="text-base font-extrabold ${pInfo.isPromo ? 'text-[#990000]' : 'text-neutral-900'} tracking-tight whitespace-nowrap">฿ ${pInfo.effectiveText}</span>
+                    <span class="text-2xl md:text-base font-extrabold text-[#990000] ${pInfo.isPromo ? '' : 'md:text-neutral-900'} tracking-tight whitespace-nowrap">฿ ${pInfo.effectiveText}</span>
                     ${pInfo.isPromo ? `<span class="block text-[11px] text-neutral-400 line-through leading-tight">฿ ${pInfo.originalText}</span>` : ''}
                     ${pInfo.isPromo && pInfo.endDateTh ? `<span class="block text-[10px] font-semibold text-amber-800 leading-tight">โปรฯ ถึง ${escapeHtmlIntake(pInfo.endDateTh)}</span>` : ''}
                   </div>
@@ -4766,9 +4766,9 @@
                 `}
               </div>
 
-              <!-- แถวที่ 2: Compact Utility Bar (ยุบรวมทุกอย่างเหลือแถวเดียว Minimal!) -->
+              <!-- แถวที่ 2: Compact Utility Bar (ยุบรวมทุกอย่างเหลือแถวเดียว Minimal! Desktop/iPad only) -->
               ${currentMode === 'owner' ? `
-                <div class="mt-2.5 flex items-center justify-between px-3 py-1.5 rounded-xl bg-neutral-50 border border-neutral-200/70">
+                <div class="hidden md:flex mt-2.5 items-center justify-between px-3 py-1.5 rounded-xl bg-neutral-50 border border-neutral-200/70">
                   <!-- ซ้าย: Status Selector (แทน 3 ปุ่มเดิม) -->
                   <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full ${isTransferred ? 'bg-rose-500' : isBooked ? 'bg-amber-500' : 'bg-emerald-500'} shrink-0"></span>
@@ -10940,25 +10940,39 @@
     
   </script>
 
+  <!-- Mobile-Only Bottom Sheet Overlay (<768px) -->
+  <div id="mobile-sheet-backdrop" class="md:hidden fixed inset-0 z-50 hidden items-end justify-center bg-slate-900/50 backdrop-blur-[2px]" onclick="if(event.target===this) closeMobileSheet()">
+    <div id="mobile-sheet-panel" class="w-full max-w-[480px] bg-white rounded-t-3xl shadow-2xl max-h-[82vh] flex flex-col overflow-hidden" style="padding-bottom: env(safe-area-inset-bottom);">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h3 id="mobile-sheet-title" class="text-sm font-extrabold text-slate-900">ตัวกรอง</h3>
+        <button type="button" onclick="closeMobileSheet()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer" aria-label="ปิด">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="mobile-sheet-body" class="p-4 overflow-y-auto flex-1 space-y-3"></div>
+    </div>
+  </div>
+
   <!-- Mobile-Only Floating Glass Bottom Nav Bar (<768px) -->
   <nav class="md:hidden fixed bottom-2.5 left-1/2 -translate-x-1/2 w-[calc(100%-20px)] max-w-[410px] rounded-2xl bg-white/85 backdrop-blur-md border border-slate-200/90 shadow-[0_8px_28px_rgba(15,23,42,0.14)] z-40 px-1 py-1.5 grid grid-cols-5 items-end" style="padding-bottom: calc(0.375rem + env(safe-area-inset-bottom));">
-    <button type="button" onclick="if(typeof openSavedCartModal==='function'){openSavedCartModal();}else{document.getElementById('btn-saved-cart')?.click();}" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+    <button id="mnav-basket" type="button" onclick="if(typeof openSavedDrawer==='function'){openSavedDrawer();}else if(typeof openBundleModal==='function'){openBundleModal();}" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span id="mnav-basket-badge" class="hidden absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-[#990000] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
       <span class="text-[10px] font-semibold mt-0.5">Basket</span>
     </button>
-    <button type="button" onclick="const h=document.getElementById('main-app-header'); if(h){h.style.setProperty('display','block','important');} window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>(document.getElementById('filter-province')||document.getElementById('location-filter-btn'))?.focus(),200);" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+    <button id="mnav-location" type="button" onclick="openMobileSheet('location')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
       <span class="text-[10px] font-semibold mt-0.5">Location</span>
     </button>
-    <button type="button" onclick="const h=document.getElementById('main-app-header'); if(h){h.style.setProperty('display','block','important');} window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>(document.getElementById('filter-price')||document.getElementById('price-filter-btn'))?.focus(),200);" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+    <button id="mnav-price" type="button" onclick="openMobileSheet('price')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
       <span class="text-[10px] font-semibold mt-0.5">Price</span>
     </button>
-    <button type="button" onclick="const h=document.getElementById('main-app-header'); if(h){h.style.setProperty('display','block','important');} window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>document.getElementById('search-input')?.focus(),200);" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+    <button id="mnav-search" type="button" onclick="openMobileSheet('search')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <span class="text-[10px] font-semibold mt-0.5">Search</span>
     </button>
-    <button type="button" onclick="if(typeof openMyProfileModal==='function') openMyProfileModal();" class="flex flex-col items-center justify-center py-0.5 text-[#990000] cursor-pointer">
+    <button id="mnav-myid" type="button" onclick="if(typeof openMyProfileModal==='function'){openMyProfileModal();}else if(typeof promptAgentModeLogin==='function'){promptAgentModeLogin();}" class="flex flex-col items-center justify-center py-0.5 text-[#990000] cursor-pointer">
       <span class="w-8 h-8 rounded-full border border-[#C2A460] bg-[#FDFBF7] flex items-center justify-center shadow-xs">
         <svg class="w-4 h-4 text-[#990000]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
       </span>
@@ -10966,11 +10980,213 @@
     </button>
   </nav>
   <script>
+    function normalizeMobileDistrict(d) {
+      return String(d || '').replace(/^(อ\.|อำเภอ|เขต)\s*/g, '').trim();
+    }
+
+    function syncMobileBadges() {
+      const favCount = (typeof savedFavorites !== 'undefined' && savedFavorites && typeof savedFavorites.size === 'number') ? savedFavorites.size : 0;
+      const bundleCount = (typeof selectedBundleIds !== 'undefined' && selectedBundleIds && typeof selectedBundleIds.size === 'number') ? selectedBundleIds.size : 0;
+      const favEl = document.getElementById('mobile-header-fav-count');
+      if (favEl) favEl.textContent = String(favCount);
+      const bEl = document.getElementById('mnav-basket-badge');
+      const total = favCount + bundleCount;
+      if (bEl) {
+        bEl.textContent = String(total);
+        bEl.classList.toggle('hidden', total <= 0);
+      }
+      const locVal = document.getElementById('filter-location')?.value || 'all';
+      const upVal = document.getElementById('filter-upcountry-province')?.value || 'all';
+      const locActive = locVal !== 'all' || upVal !== 'all';
+      document.getElementById('mnav-location')?.classList.toggle('text-[#990000]', locActive);
+      const budVal = document.getElementById('filter-budget')?.value || 'all';
+      document.getElementById('mnav-price')?.classList.toggle('text-[#990000]', budVal !== 'all');
+      const qVal = (document.getElementById('search-input')?.value || '').trim();
+      document.getElementById('mnav-search')?.classList.toggle('text-[#990000]', qVal.length > 0);
+    }
+
+    function getMobileBaseProps(opts) {
+      const props = Array.isArray(window.allProperties) ? window.allProperties : [];
+      const cat = document.getElementById('filter-category')?.value || 'all';
+      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const bud = (opts && opts.ignoreBudget) ? 'all' : (document.getElementById('filter-budget')?.value || 'all');
+      return props.filter(p => {
+        if (!p || p.status === 'transferred' || p.status === 'sold_archive') return false;
+        if (cat !== 'all' && (p.category || '') !== cat) return false;
+        if (q) {
+          const hay = [p.title, p.code, p.id, p.location, p.province_th, p.district_th].filter(Boolean).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (bud !== 'all') {
+          const num = typeof parsePriceNumber === 'function' ? parsePriceNumber(p.price) : Number(String(p.price || 0).replace(/[^0-9.]/g, ''));
+          if (bud === 'under2m' && !(num > 0 && num < 2000000)) return false;
+          if (bud === '2to3.5m' && !(num >= 2000000 && num <= 3500000)) return false;
+          if (bud === '3.5to5m' && !(num > 3500000 && num <= 5000000)) return false;
+          if (bud === 'above5m' && !(num > 5000000)) return false;
+        }
+        return true;
+      });
+    }
+
+    function closeMobileSheet() {
+      const el = document.getElementById('mobile-sheet-backdrop');
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function openMobileSheet(tab) {
+      const backdrop = document.getElementById('mobile-sheet-backdrop');
+      const titleEl = document.getElementById('mobile-sheet-title');
+      const bodyEl = document.getElementById('mobile-sheet-body');
+      if (!backdrop || !titleEl || !bodyEl) return;
+
+      if (tab === 'location') {
+        titleEl.textContent = 'เลือกทำเล (จังหวัด / อำเภอ)';
+        const base = getMobileBaseProps();
+        const provMap = new Map();
+        base.forEach(p => {
+          const pv = String(p.province_th || '').trim();
+          if (pv) provMap.set(pv, (provMap.get(pv) || 0) + 1);
+        });
+        const sortedProvs = Array.from(provMap.entries()).sort((a, b) => b[1] - a[1]);
+        const curLoc = document.getElementById('filter-location')?.value || 'all';
+        const curUp = document.getElementById('filter-upcountry-province')?.value || 'all';
+        const curDist = document.getElementById('filter-district')?.value || 'all';
+
+        const activeProv = curLoc === 'upcountry' && curUp !== 'all' ? curUp : (curLoc !== 'all' && curLoc !== 'upcountry' ? curLoc : '');
+        let distHtml = '';
+        if (activeProv) {
+          const dMap = new Map();
+          base.filter(p => String(p.province_th || '').trim() === activeProv).forEach(p => {
+            const dn = normalizeMobileDistrict(p.district_th || '');
+            if (dn) dMap.set(dn, (dMap.get(dn) || 0) + 1);
+          });
+          const sortedDists = Array.from(dMap.entries()).sort((a, b) => b[1] - a[1]);
+          if (sortedDists.length > 0) {
+            distHtml = `
+              <div class="pt-2 border-t border-slate-100">
+                <div class="text-[11px] font-bold text-slate-500 mb-2">อำเภอ / เขต ใน${activeProv}</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="applyMobileLocation('${activeProv.replace(/'/g, "\\'")}', 'all')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${curDist === 'all' ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">ทุกเขต/อำเภอ</button>
+                  ${sortedDists.map(([dn, cnt]) => {
+                    const active = normalizeMobileDistrict(curDist) === dn;
+                    return `<button type="button" onclick="applyMobileLocation('${activeProv.replace(/'/g, "\\'")}', '${dn.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${active ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">${dn} (${cnt})</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        bodyEl.innerHTML = `
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyMobileLocation('all', 'all')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${!activeProv ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">ทุกจังหวัด (${base.length})</button>
+            ${sortedProvs.map(([pv, cnt]) => {
+              const active = activeProv === pv;
+              return `<button type="button" onclick="applyMobileLocation('${pv.replace(/'/g, "\\'")}', 'all')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${active ? 'bg-[#990000] text-white border-[#990000]' : 'bg-slate-50 text-slate-700 border-slate-200'}">${pv} (${cnt})</button>`;
+            }).join('')}
+          </div>
+          ${distHtml}
+        `;
+      } else if (tab === 'price') {
+        titleEl.textContent = 'เลือกช่วงราคา';
+        const base = getMobileBaseProps({ ignoreBudget: true });
+        const curBud = document.getElementById('filter-budget')?.value || 'all';
+        const ranges = [
+          { val: 'all', label: 'ทุกช่วงราคา', count: base.length },
+          { val: 'under2m', label: 'ต่ำกว่า 2 ล้าน', count: base.filter(p => { const n = parsePriceNumber(p.price); return n > 0 && n < 2000000; }).length },
+          { val: '2to3.5m', label: '2 - 3.5 ล้าน', count: base.filter(p => { const n = parsePriceNumber(p.price); return n >= 2000000 && n <= 3500000; }).length },
+          { val: '3.5to5m', label: '3.5 - 5 ล้าน', count: base.filter(p => { const n = parsePriceNumber(p.price); return n > 3500000 && n <= 5000000; }).length },
+          { val: 'above5m', label: '5 ล้านขึ้นไป', count: base.filter(p => { const n = parsePriceNumber(p.price); return n > 5000000; }).length }
+        ];
+        bodyEl.innerHTML = `
+          <div class="space-y-2">
+            ${ranges.map(r => {
+              const active = curBud === r.val;
+              const disabled = r.val !== 'all' && r.count === 0;
+              return `<button type="button" ${disabled ? 'disabled' : ''} onclick="applyMobilePrice('${r.val}')" class="w-full px-4 py-3 rounded-2xl border flex items-center justify-between text-sm font-bold transition cursor-pointer ${active ? 'bg-[#990000] text-white border-[#990000]' : disabled ? 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed' : 'bg-white text-slate-800 border-slate-200 hover:border-[#990000]'}">
+                <span>${r.label}</span>
+                <span class="text-xs font-semibold ${active ? 'text-white/90' : 'text-slate-400'}">${r.count} หลัง</span>
+              </button>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (tab === 'search') {
+        titleEl.textContent = 'ค้นหาทรัพย์';
+        const curQ = document.getElementById('search-input')?.value || '';
+        bodyEl.innerHTML = `
+          <div class="space-y-3">
+            <input id="mobile-sheet-search-input" type="search" value="${curQ.replace(/"/g, '&quot;')}" placeholder="พิมพ์ชื่อหมู่บ้าน ทำเล เขต หรือรหัสทรัพย์..." class="w-full px-4 py-3 rounded-2xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#990000]" oninput="const s=document.getElementById('search-input'); if(s){s.value=this.value;}" onkeydown="if(event.key==='Enter'){applyAllFilters(); syncMobileBadges(); closeMobileSheet();}">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="const s=document.getElementById('search-input'); if(s){s.value='';} const ms=document.getElementById('mobile-sheet-search-input'); if(ms){ms.value='';} applyAllFilters(); syncMobileBadges();" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">ล้างคำค้น</button>
+              <button type="button" onclick="applyAllFilters(); syncMobileBadges(); closeMobileSheet();" class="py-2.5 rounded-xl bg-[#990000] text-white text-xs font-bold cursor-pointer">ดูผลลัพธ์</button>
+            </div>
+          </div>
+        `;
+        setTimeout(() => document.getElementById('mobile-sheet-search-input')?.focus(), 80);
+      } else if (tab === 'menu') {
+        titleEl.textContent = 'เมนูหลัก Siwasup';
+        const modeLabel = (typeof currentMode !== 'undefined' && currentMode === 'client') ? 'โหมดลูกค้า (Client)' : (typeof currentMode !== 'undefined' && currentMode === 'owner') ? 'โหมดแอดมิน (Admin)' : 'โหมดตัวแทน (Agent)';
+        bodyEl.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <span class="text-xs text-slate-500 font-medium">สถานะปัจจุบัน</span>
+              <span class="text-xs font-extrabold text-[#990000]">${modeLabel}</span>
+            </div>
+            <button type="button" onclick="closeMobileSheet(); if(typeof openMyProfileModal==='function'){openMyProfileModal();}else if(typeof promptAgentModeLogin==='function'){promptAgentModeLogin();}" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-left text-sm font-bold text-slate-800 flex items-center justify-between cursor-pointer">
+              <span>ข้อมูลตัวแทน / นามบัตร (MY ID)</span>
+              <span class="text-xs text-[#990000]">เปิด →</span>
+            </button>
+            <button type="button" onclick="closeMobileSheet(); window.location.href='exclusive_contracts.html';" class="w-full px-4 py-3 rounded-2xl bg-[#FDFBF7] border border-[#C2A460]/50 text-left text-sm font-bold text-[#7A5C29] flex items-center justify-between cursor-pointer">
+              <span>ฝากขายฟรี / ส่งทรัพย์เข้าคลัง</span>
+              <span class="text-xs">เปิด →</span>
+            </button>
+            <button type="button" onclick="closeMobileSheet(); const h=document.getElementById('main-app-header'); if(h){h.style.setProperty('display','block','important'); window.scrollTo({top:0,behavior:'smooth'});}" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs font-semibold text-slate-500 cursor-pointer">
+              เปิดแถบเมนูเต็ม (สำหรับแอดมิน)
+            </button>
+          </div>
+        `;
+      }
+
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function applyMobileLocation(prov, dist) {
+      const locEl = document.getElementById('filter-location');
+      const upEl = document.getElementById('filter-upcountry-province');
+      const distEl = document.getElementById('filter-district');
+      if (prov === 'all') {
+        if (locEl) locEl.value = 'all';
+        if (upEl) upEl.value = 'all';
+        if (distEl) distEl.value = 'all';
+      } else {
+        if (locEl) locEl.value = 'upcountry';
+        if (upEl) upEl.value = prov;
+        if (distEl) distEl.value = dist || 'all';
+      }
+      if (typeof applyAllFilters === 'function') applyAllFilters();
+      syncMobileBadges();
+      if (dist !== 'all' || prov === 'all') closeMobileSheet();
+      else openMobileSheet('location');
+    }
+
+    function applyMobilePrice(val) {
+      const budEl = document.getElementById('filter-budget');
+      if (budEl) budEl.value = val;
+      if (typeof applyAllFilters === 'function') applyAllFilters();
+      syncMobileBadges();
+      closeMobileSheet();
+    }
+
     function mobileQuickSelectCategory(val) {
       const sel = document.getElementById('filter-category');
-      if (sel) sel.value = val;
-      if (typeof syncCategoryToChips === 'function') syncCategoryToChips(val);
+      if (sel) sel.value = val || 'all';
+      if (typeof syncCategoryToChips === 'function') syncCategoryToChips(val || 'all');
       if (typeof applyAllFilters === 'function') applyAllFilters();
+      syncMobileBadges();
       document.querySelectorAll('#mobile-cat-bar .mcat-btn').forEach(btn => {
         const active = (btn.dataset.mcat || '') === val;
         btn.classList.toggle('text-[#990000]', active);
@@ -10984,6 +11200,7 @@
     }
     document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.add('pb-24', 'md:pb-0');
+      setTimeout(syncMobileBadges, 600);
     });
   </script>
 </body>
