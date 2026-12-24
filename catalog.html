@@ -4346,7 +4346,7 @@
             if (upProv && upProv !== 'all' && pv !== upProv) return false;
           } else if (_scbLocIndex && _scbLocIndex.has(loc)) {
             if (pv !== loc) return false;
-            if (dist !== 'all' && pd.district !== dist) return false;
+            if (dist !== 'all' && normalizeMobileDistrict(pd.district) !== normalizeMobileDistrict(dist)) return false;
           } else {
             const LOCATION_ZONE_KEYWORDS = {
               'สาทร': ['สาทร', 'สีลม', 'บางรัก', 'พระราม 3', 'พระราม3', 'ยานนาวา', 'บางคอแหลม', 'ทุ่งมหาเมฆ', 'สุริยวงศ์', 'สี่พระยา', 'นราธิวาส'],
@@ -11205,16 +11205,17 @@
     }
 
     function applyMobileLocation(prov, dist) {
+      const regEl = document.getElementById('filter-region');
       const locEl = document.getElementById('filter-location');
       const upEl = document.getElementById('filter-upcountry-province');
       const distEl = document.getElementById('filter-district');
+      if (regEl) regEl.value = 'all';
+      if (upEl) upEl.value = 'all';
       if (prov === 'all') {
         if (locEl) locEl.value = 'all';
-        if (upEl) upEl.value = 'all';
         if (distEl) distEl.value = 'all';
       } else {
-        if (locEl) locEl.value = 'upcountry';
-        if (upEl) upEl.value = prov;
+        if (locEl) locEl.value = prov;
         if (distEl) distEl.value = dist || 'all';
       }
       if (typeof applyAllFilters === 'function') applyAllFilters();
