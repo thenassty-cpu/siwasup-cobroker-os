@@ -1839,9 +1839,9 @@
     <div 
       id="modal-my-profile" 
       onclick="if(event.target === this) closeMyProfileModal()" 
-      class="hidden modal-backdrop fixed inset-0 z-[9999] bg-neutral-950/60 backdrop-blur-xs flex items-center justify-center px-3 pt-6 pb-6 sm:p-6"
+      class="hidden modal-backdrop fixed inset-0 z-[9999] bg-neutral-950/60 backdrop-blur-xs flex items-center justify-center p-0 md:p-6"
     >
-      <div class="modal-card relative w-full max-w-md max-h-[84dvh] sm:max-h-[88dvh] bg-white rounded-3xl shadow-2xl border border-neutral-200/80 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 !p-0">
+      <div class="modal-card relative w-full md:max-w-md h-[100dvh] md:h-auto max-h-[100dvh] md:max-h-[88dvh] bg-white rounded-none md:rounded-3xl shadow-2xl border-0 md:border border-neutral-200/80 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 !p-0">
         
         <!-- 1. Sticky Header with Pinned Luxury Close Button ("คาไว้" ตลอดเวลา & ใหญ่เท่ากันกับอันอื่น) -->
         <div class="sticky top-0 z-30 px-4 sm:px-5 py-3.5 bg-white/95 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between shrink-0 shadow-xs">
