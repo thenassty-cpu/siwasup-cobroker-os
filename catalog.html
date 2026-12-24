@@ -10960,15 +10960,18 @@
       <span id="mnav-basket-badge" class="hidden absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-[#990000] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
       <span class="text-[10px] font-semibold mt-0.5">Basket</span>
     </button>
-    <button id="mnav-location" type="button" onclick="openMobileSheet('location')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+    <button id="mnav-location" type="button" onclick="openMobileSheet('location')" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+      <span id="mpill-location" class="hidden absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-[#990000] text-white text-[9px] font-bold whitespace-nowrap shadow-sm max-w-[78px] truncate pointer-events-none"></span>
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
       <span class="text-[10px] font-semibold mt-0.5">Location</span>
     </button>
-    <button id="mnav-price" type="button" onclick="openMobileSheet('price')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+    <button id="mnav-price" type="button" onclick="openMobileSheet('price')" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+      <span id="mpill-price" class="hidden absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-[#990000] text-white text-[9px] font-bold whitespace-nowrap shadow-sm max-w-[78px] truncate pointer-events-none"></span>
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
       <span class="text-[10px] font-semibold mt-0.5">Price</span>
     </button>
-    <button id="mnav-search" type="button" onclick="openMobileSheet('search')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+    <button id="mnav-search" type="button" onclick="openMobileSheet('search')" class="relative flex flex-col items-center justify-center py-1 text-slate-600 hover:text-[#990000] cursor-pointer">
+      <span id="mpill-search" class="hidden absolute -top-5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-[#990000] text-white text-[9px] font-bold whitespace-nowrap shadow-sm max-w-[78px] truncate pointer-events-none"></span>
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       <span class="text-[10px] font-semibold mt-0.5">Search</span>
     </button>
@@ -10996,13 +10999,34 @@
         bEl.classList.toggle('hidden', total <= 0);
       }
       const locVal = document.getElementById('filter-location')?.value || 'all';
+      const distVal = document.getElementById('filter-district')?.value || 'all';
       const upVal = document.getElementById('filter-upcountry-province')?.value || 'all';
       const locActive = locVal !== 'all' || upVal !== 'all';
       document.getElementById('mnav-location')?.classList.toggle('text-[#990000]', locActive);
+      const pillLoc = document.getElementById('mpill-location');
+      if (pillLoc) {
+        const locText = (distVal && distVal !== 'all') ? distVal : (locVal !== 'all' && locVal !== 'upcountry' ? locVal : (upVal !== 'all' ? upVal : ''));
+        pillLoc.textContent = locText;
+        pillLoc.classList.toggle('hidden', !locText);
+      }
+
       const budVal = document.getElementById('filter-budget')?.value || 'all';
       document.getElementById('mnav-price')?.classList.toggle('text-[#990000]', budVal !== 'all');
+      const pillPrice = document.getElementById('mpill-price');
+      if (pillPrice) {
+        const priceMap = { under2m: '< 2M', '2to3.5m': '2-3.5M', '3.5to5m': '3.5-5M', above5m: '> 5M' };
+        const pText = priceMap[budVal] || '';
+        pillPrice.textContent = pText;
+        pillPrice.classList.toggle('hidden', !pText);
+      }
+
       const qVal = (document.getElementById('search-input')?.value || '').trim();
       document.getElementById('mnav-search')?.classList.toggle('text-[#990000]', qVal.length > 0);
+      const pillSearch = document.getElementById('mpill-search');
+      if (pillSearch) {
+        pillSearch.textContent = qVal;
+        pillSearch.classList.toggle('hidden', qVal.length === 0);
+      }
     }
 
     function getMobileBaseProps(opts) {
@@ -11205,6 +11229,9 @@
     }
 
     function applyMobileLocation(prov, dist) {
+      if (typeof buildScbLocationIndex === 'function' && (!_scbLocIndex || _scbLocIndex.size === 0)) {
+        buildScbLocationIndex();
+      }
       const regEl = document.getElementById('filter-region');
       const locEl = document.getElementById('filter-location');
       const upEl = document.getElementById('filter-upcountry-province');
