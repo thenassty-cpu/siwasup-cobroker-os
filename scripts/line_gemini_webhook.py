@@ -9614,7 +9614,22 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 reply_line(rtoken, "ขออภัยครับ ลิงก์ชุดนี้ไม่พบหรือหมดอายุแล้ว รบกวนค้นหาใหม่อีกครั้งนะครับ")
                             return
 
-                        if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and (pdata.startswith("action=page") or pdata.startswith("action=switch_prov")):
+                        def _v2_find_secret_hiend_ids(_sess):
+                            if V2_ENGINE is None or not _sess or not getattr(_sess, "filters", None):
+                                return []
+                            _f = _sess.filters
+                            if _f.get("max_p") or _f.get("unlimited"):
+                                return []
+                            try:
+                                _hi_f = {**_f, "min_p": 60_000_001, "max_p": None, "unlimited": True}
+                                _is_v3 = any(k in _hi_f for k in ("features", "min_parking", "extra_keywords", "sort_by_distance"))
+                                _hi_res = V2_ENGINE.search_v3(**_hi_f) if _is_v3 else V2_ENGINE.search(**_hi_f)
+                                _seen = set(getattr(_sess, "matched_ids", None) or [])
+                                return [pid for pid in (_hi_res.ids or []) if pid not in _seen]
+                            except Exception:
+                                return []
+
+                        if USE_V2_SEARCH_ENGINE and V2_ENGINE is not None and V2_SESSIONS is not None and (pdata.startswith("action=page") or pdata.startswith("action=switch_prov") or pdata.startswith("action=secret_hiend")):
                             pb_t0 = time.time()
                             from urllib.parse import parse_qs as _parse_qs
                             params = {k: v[0] for k, v in _parse_qs(pdata).items() if v}
@@ -9649,6 +9664,25 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     fallback_note=res.fallback_note,
                                 )
                                 adv = V2_SESSIONS.advance_cursor(pb_uid, count=sess.page_size, offset=0, expected_sid=sess.sid)
+                            elif act == "secret_hiend":
+                                sess = V2_SESSIONS.get(pb_uid)
+                                if not sess or sess.sid != req_sid:
+                                    reply_line(rtoken, "รายการค้นหาชุดนี้หมดอายุหรือเปลี่ยนรอบไปแล้วครับ พิมพ์โซนที่สนใจใหม่ได้เลยนะครับ")
+                                    return
+                                hi_ids = _v2_find_secret_hiend_ids(sess)
+                                if not hi_ids:
+                                    reply_line(rtoken, "ไม่พบทรัพย์พิเศษราคาเกิน 60 ล้านบาทในโซนนี้ครับ")
+                                    return
+                                hi_filters = {**sess.filters, "min_p": 60_000_001, "max_p": None, "unlimited": True}
+                                hi_page_sz = min(5, len(hi_ids))
+                                sess = V2_SESSIONS.create(
+                                    pb_uid,
+                                    f"{sess.query_label} (ทรัพย์พิเศษ > 60 ล้าน)",
+                                    hi_ids,
+                                    page_size=hi_page_sz,
+                                    filters=hi_filters,
+                                )
+                                adv = V2_SESSIONS.advance_cursor(pb_uid, count=hi_page_sz, offset=0, expected_sid=sess.sid)
                             else:
                                 try:
                                     req_offset = max(0, int(params.get("offset", 0)))
@@ -9698,11 +9732,32 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 _bk_tag = f" ({_sp.get('bank_source') or 'Siwasup'})" if is_agent_user else ""
                                 _loc_disp = _format_sp_loc_display(_sp)
                                 lines.append(f"• รหัส {_code_disp}{_bk_tag} - {_sp.get('category') or 'บ้าน'} {_loc_disp} ราคา {_format_prop_price_text(_sp.get('price'))}")
+                            _remaining = sess.total - end
+                            _secret_hi_ids = _v2_find_secret_hiend_ids(sess) if (_remaining <= 0 and act != "secret_hiend") else []
+                            if _remaining <= 0:
+                                if _secret_hi_ids:
+                                    lines.append(f"\nแสดงครบทั้ง {sess.total} หลังแล้วครับ ✨ ปล. โซนนี้ยังมีทรัพย์พิเศษระดับ Hi-End (ราคาเกิน 60 ล้าน) ซ่อนอยู่อีก {len(_secret_hi_ids)} หลัง อยากลองเปิดดูด้วยไหมครับ?")
+                                else:
+                                    lines.append(f"\nแสดงครบทั้ง {sess.total} หลังแล้วครับ สนใจหลังไหนแจ้งรหัสทรัพย์เพื่อนัดเข้าชม หรือระบุงบประมาณ/ประเภททรัพย์เพิ่มเติมได้เลยครับ")
+                            else:
+                                lines.append(f"\nเหลืออีก {_remaining} หลัง — กด 'เปิดดูทั้งหมด' หรือกดปุ่มดูเพิ่มด้านล่าง หรือแจ้งรหัสทรัพย์เพื่อนัดเข้าชมได้เลยครับ")
                             _pb_fb_ids = slice_ids if is_agent_user else [_mask_client_prop_code(x) for x in slice_ids]
                             _pb_masked_ids = [_mask_client_prop_code(x) for x in slice_ids]
                             prefiltered_url = _build_session_aware_catalog_url(pb_uid, sess, agent_ref=req_agent_ref, fallback_ids=_pb_masked_ids)
                             _pb_all_active = [V2_ENGINE.get_active(pid) for pid in (sess.matched_ids[:70] if getattr(sess, "matched_ids", None) else []) if V2_ENGINE.get_active(pid)] or None
                             qr = _v2_build_quick_replies(sess, end)
+                            if _secret_hi_ids:
+                                _secret_qr = {
+                                    "type": "action",
+                                    "action": {
+                                        "type": "postback",
+                                        "label": f"💎 ทรัพย์พิเศษ ({len(_secret_hi_ids)})"[:20],
+                                        "data": f"action=secret_hiend&sid={sess.sid}",
+                                        "displayText": f"ดูทรัพย์พิเศษเกิน 60 ล้าน ({len(_secret_hi_ids)} หลัง)",
+                                    },
+                                }
+                                qr = [_secret_qr] + list(qr or [])
+                                qr = qr[:13]
                             _pb_more_btns = [it["action"] for it in (qr or []) if it.get("action", {}).get("type") == "postback" and "action=page" in it.get("action", {}).get("data", "")][:3]
                             flex_carousel = build_property_flex_carousels(full_props, client_name=prof.get("displayName", "คุณลูกค้า"), agent_ref=req_agent_ref, view_all_url=prefiltered_url, is_agent=is_agent_user, more_buttons=_pb_more_btns, all_props=_pb_all_active)
                             reply_text = "\n".join(lines)
@@ -9711,7 +9766,11 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 pb_label = (
                                     f"[กดปุ่ม] สลับดู จ.{params.get('prov', '')}"
                                     if act == "switch_prov"
-                                    else f"[กดปุ่ม] ดูเพิ่ม {len(full_props)} หลัง ({sess.query_label})"
+                                    else (
+                                        f"[กดปุ่ม] ดูทรัพย์พิเศษ > 60 ล้าน ({sess.query_label})"
+                                        if act == "secret_hiend"
+                                        else f"[กดปุ่ม] ดูเพิ่ม {len(full_props)} หลัง ({sess.query_label})"
+                                    )
                                 )
                                 append_chat_log({
                                     "id": f"LOG_{int(time.time()*1000)}",
@@ -9723,7 +9782,11 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                     "user_text": pb_label,
                                     "ai_reply": reply_text,
                                     "matched_codes": _pb_fb_ids,
-                                    "search_mode": "V2_POSTBACK_SWITCH_PROV" if act == "switch_prov" else "V2_POSTBACK_PAGE",
+                                    "search_mode": (
+                                        "V2_POSTBACK_SWITCH_PROV"
+                                        if act == "switch_prov"
+                                        else ("V2_POSTBACK_SECRET_HIEND" if act == "secret_hiend" else "V2_POSTBACK_PAGE")
+                                    ),
                                     "agent_ref": req_agent_ref,
                                     "catalog_url": prefiltered_url,
                                     "latency_ms": int((time.time() - pb_t0) * 1000),
