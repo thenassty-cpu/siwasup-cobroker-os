@@ -2146,21 +2146,6 @@
             </button>
           </div>
           </div>
-          <script>
-            window.switchProfileModalTab = function(tab) {
-              ['profile', 'docs', 'score'].forEach(t => {
-                const el = document.getElementById('profile-tab-' + t);
-                if (el) el.classList.toggle('hidden', t !== tab);
-              });
-              document.querySelectorAll('.ptab-btn').forEach(btn => {
-                const active = btn.dataset.ptab === tab;
-                btn.classList.toggle('bg-[#990000]', active);
-                btn.classList.toggle('text-white', active);
-                btn.classList.toggle('shadow-xs', active);
-                btn.classList.toggle('text-slate-600', !active);
-              });
-            };
-          </script>
 
           <!-- View Full Leaderboard Link -->
           <button type="button" onclick="closeMyProfileModal(); openAgentLeaderboardModal();" class="hidden w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-3 rounded-xl text-xs items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
@@ -2781,3 +2766,17 @@
         updateOfferSummaryBox();
       }
     }
+
+window.switchProfileModalTab = function(tab) {
+  ['profile', 'docs', 'score'].forEach(t => {
+    const el = document.getElementById('profile-tab-' + t);
+    if (el) el.classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('.ptab-btn').forEach(btn => {
+    const active = btn.dataset.ptab === tab;
+    btn.classList.toggle('bg-[#990000]', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('shadow-xs', active);
+    btn.classList.toggle('text-slate-600', !active);
+  });
+};
