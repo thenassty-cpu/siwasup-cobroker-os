@@ -410,6 +410,10 @@
       return '';
     }
 
+    function normalizeDistrictName(d) {
+      return String(d || '').trim().replace(/^(อ\.|อำเภอ|เขต)\s*/g, '').trim();
+    }
+
     function buildLocationIndex() {
       locationIndex = new Map();
       rawProps.forEach(p => {
@@ -420,7 +424,7 @@
         }
         const entry = locationIndex.get(prov);
         entry.count += 1;
-        const dist = getPropDistrict(p);
+        const dist = normalizeDistrictName(getPropDistrict(p));
         if (dist) {
           entry.districts.set(dist, (entry.districts.get(dist) || 0) + 1);
         }
@@ -594,11 +598,53 @@
       applyFilters();
     }
 
+    function getPrePriceFilteredProps() {
+      const catObj = CATEGORIES.find(c => c.id === state.category);
+      const provKw = state.province.trim().toLowerCase();
+      const distKw = normalizeDistrictName(state.district).toLowerCase();
+      const searchKw = state.search.trim().toLowerCase();
+
+      return rawProps.filter((p, idx) => {
+        if (showFavoritesOnly) {
+          const key = getPropKey(p, idx);
+          const idStr = String(p.id || '');
+          const codeStr = String(p.code || '');
+          if (!favoriteIds.has(key) && !favoriteIds.has(idStr) && !favoriteIds.has(codeStr)) return false;
+        }
+        if (bundleFilterIds && bundleFilterIds.size > 0) {
+          const key = getPropKey(p, idx);
+          const idStr = String(p.id || '');
+          const codeStr = String(p.code || '');
+          if (!bundleFilterIds.has(key) && !bundleFilterIds.has(idStr) && !bundleFilterIds.has(codeStr)) return false;
+        }
+        if (catObj && catObj.id !== 'all') {
+          const t = String(p.property_type || p.type || p.category || '').toLowerCase();
+          if (!catObj.match.some(m => t.includes(m))) return false;
+        }
+        if (provKw) {
+          const pProv = getPropProvince(p).toLowerCase();
+          const pLoc = String(p.location || '').toLowerCase();
+          if (pProv !== provKw && !pLoc.includes(provKw)) return false;
+        }
+        if (distKw) {
+          const pDist = normalizeDistrictName(getPropDistrict(p)).toLowerCase();
+          const pLoc = String(p.location || '').toLowerCase();
+          if (pDist !== distKw && !pLoc.includes(distKw)) return false;
+        }
+        if (searchKw) {
+          const hay = [p.title, p.location, p.province, p.district, p.code, p.id, p.category, p.bank_source, p.bank]
+            .map(v => String(v || '').toLowerCase()).join(' ');
+          if (!hay.includes(searchKw)) return false;
+        }
+        return true;
+      });
+    }
+
     function applyFilters() {
       const catObj = CATEGORIES.find(c => c.id === state.category);
       const priceObj = PRICE_RANGES.find(p => p.id === state.priceId) || PRICE_RANGES[0];
       const provKw = state.province.trim().toLowerCase();
-      const distKw = state.district.trim().toLowerCase();
+      const distKw = normalizeDistrictName(state.district).toLowerCase();
       const searchKw = state.search.trim().toLowerCase();
 
       filteredProps = rawProps.filter((p, idx) => {
@@ -624,7 +670,7 @@
           if (pProv !== provKw && !pLoc.includes(provKw)) return false;
         }
         if (distKw) {
-          const pDist = getPropDistrict(p).toLowerCase();
+          const pDist = normalizeDistrictName(getPropDistrict(p)).toLowerCase();
           const pLoc = String(p.location || '').toLowerCase();
           if (pDist !== distKw && !pLoc.includes(distKw)) return false;
         }
@@ -922,12 +968,17 @@
         `;
         renderProvinceList('');
       } else if (type === 'price') {
+        const baseList = getPrePriceFilteredProps();
         box.innerHTML = `
           <h3 class="font-bold text-base text-slate-900 mb-3">ช่วงราคา</h3>
           <div class="grid grid-cols-2 gap-2">
             ${PRICE_RANGES.map(pr => {
               const active = state.priceId === pr.id;
-              return `<button type="button" onclick="setPrice('${pr.id}')" class="py-2.5 px-3 rounded-xl text-xs font-bold border cursor-pointer ${active ? 'bg-[#990000] text-white border-[#990000]' : 'bg-white text-slate-700 border-slate-200'}">${pr.label}</button>`;
+              const cnt = pr.id === 'all'
+                ? baseList.length
+                : baseList.filter(p => { const price = parsePrice(p); return price >= pr.min && price <= pr.max; }).length;
+              const disabled = cnt === 0 && pr.id !== 'all';
+              return `<button type="button" ${disabled ? 'disabled' : `onclick="setPrice('${pr.id}')"`} class="py-2.5 px-3 rounded-xl text-xs font-bold border ${disabled ? 'opacity-40 cursor-not-allowed bg-slate-50 text-slate-400 border-slate-100' : (active ? 'bg-[#990000] text-white border-[#990000] cursor-pointer' : 'bg-white text-slate-700 border-slate-200 cursor-pointer')}">${pr.label} <span class="font-normal opacity-80">(${cnt.toLocaleString()})</span></button>`;
             }).join('')}
           </div>
         `;
