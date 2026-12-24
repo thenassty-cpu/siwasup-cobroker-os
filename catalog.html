@@ -11154,7 +11154,7 @@
               <span>ข้อมูลตัวแทน / นามบัตร (MY ID)</span>
               <span class="text-xs text-[#990000]">เปิด →</span>
             </button>
-            <button type="button" onclick="closeMobileSheet(); window.location.href='exclusive_contracts.html';" class="w-full px-4 py-3 rounded-2xl bg-[#FDFBF7] border border-[#C2A460]/50 text-left text-sm font-bold text-[#7A5C29] flex items-center justify-between cursor-pointer">
+            <button type="button" onclick="closeMobileSheet(); window.location.href='exclusive_contracts.html?from=mobile_menu';" class="w-full px-4 py-3 rounded-2xl bg-[#FDFBF7] border border-[#C2A460]/50 text-left text-sm font-bold text-[#7A5C29] flex items-center justify-between cursor-pointer">
               <span>ฝากขายฟรี / ส่งทรัพย์เข้าคลัง</span>
               <span class="text-xs">เปิด →</span>
             </button>
@@ -11317,6 +11317,13 @@
     document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.add('pb-24', 'md:pb-0');
       setTimeout(syncMobileBadges, 600);
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get('open_menu') === '1' && window.innerWidth < 768) {
+        setTimeout(() => openMobileSheet('menu'), 120);
+        sp.delete('open_menu');
+        const cleanUrl = window.location.pathname + (sp.toString() ? '?' + sp.toString() : '') + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+      }
     });
   </script>
 </body>
