@@ -756,8 +756,31 @@
       </div>
     </header>
 
+    <style>
+      @media (max-width: 767px) {
+        #main-app-header { display: none !important; }
+        #btn-floating-bug, #floating-bug-btn, #staff-hub-fab, #agent-hub-fab, .floating-hub-btn { bottom: 84px !important; }
+      }
+    </style>
+
+    <!-- Mobile-Only Slim Top Header (<768px) -->
+    <div id="mobile-slim-header" class="md:hidden sticky top-0 z-40 bg-[#990000] border-b-2 border-[#C2A460] px-3.5 py-2.5 flex items-center justify-between text-white shadow-sm">
+      <div class="flex items-center gap-2">
+        <img src="assets/daimond.svg" alt="Siwasup" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
+        <span class="font-extrabold text-sm tracking-wide">SIWASUP</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="const h=document.getElementById('main-app-header'); if(h){ h.style.setProperty('display','block','important'); } setTimeout(()=>document.getElementById('search-input')?.focus(),150);" class="p-2 rounded-xl hover:bg-white/10 cursor-pointer" aria-label="ค้นหา">
+          <svg class="w-5 h-5 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button type="button" onclick="if(typeof openMyProfileModal==='function') openMyProfileModal();" class="p-2 rounded-xl hover:bg-white/10 cursor-pointer" aria-label="โปรไฟล์">
+          <svg class="w-5 h-5 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </button>
+      </div>
+    </div>
+
     <!-- Mobile-Only 5-Icon Minimal Category Bar (<768px) -->
-    <div id="mobile-cat-bar" class="md:hidden grid grid-cols-5 bg-white border-b border-slate-200 px-1.5 pt-1.5 pb-1 items-end sticky top-0 z-30">
+    <div id="mobile-cat-bar" class="md:hidden grid grid-cols-5 bg-white border-b border-slate-200 px-1.5 pt-1.5 pb-1 items-end sticky top-[50px] z-30">
       <button type="button" data-mcat="" onclick="mobileQuickSelectCategory('')" class="mcat-btn flex flex-col items-center justify-center py-1 text-[#990000] cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
         <span class="text-[10.5px] font-semibold mt-0.5">ทั้งหมด</span>
