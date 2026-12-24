@@ -1366,6 +1366,20 @@
         showToastAlert('🔒 บัญชี [NASSTY] (Super Tech Root) ได้รับการคุ้มครอง ห้ามผู้อื่นแก้ไขสิทธิ์', 'error');
         return;
       }
+      const curPerms = member.permissions || {};
+      const wasAdmin = !!(curPerms.standardAdmin || curPerms.keyboxAdmin || curPerms.executiveAuthority || curPerms.systemAdmin);
+      const nextPerms = preset.permissions || {};
+      const willBeAdmin = !!(nextPerms.standardAdmin || nextPerms.keyboxAdmin || nextPerms.executiveAuthority || nextPerms.systemAdmin);
+      const willBeSales = !willBeAdmin && (presetKey === 'contract_agent' || presetKey === 'free_agent');
+      const curCode = String(member.code || member.agent_ref || '').trim().toUpperCase();
+      const dispName = member.nickname || member.name || memberId;
+      if (wasAdmin && willBeSales) {
+        const msg = `⚠️ ยืนยันเปลี่ยน "${dispName}" (${curCode || 'Admin'}) จากแอดมินไปเป็นเซล?\n\n• รหัสพนักงานเดิมจะถูกฟรีส (ไม่นำกลับมาใช้ซ้ำ)\n• ระบบจะออกรหัสเซลใหม่ (SW128+) และติด Tag "เคยเป็นพนักงาน"`;
+        if (!confirm(msg)) return;
+      } else if (!wasAdmin && willBeAdmin) {
+        const msg = `⚠️ ยืนยันเลื่อนบทบาท "${dispName}" (${curCode || 'Agent'}) เป็นแอดมิน?\n\n• จะได้รับสิทธิ์เข้าถึงหลังบ้าน\n• คงรหัส ${curCode || 'SW'} เดิมไว้เพื่อไม่ให้ลิงก์ลูกค้าเก่าพัง`;
+        if (!confirm(msg)) return;
+      }
       try {
         const resData = await persistPermissionsToCloud({
           applicantId: member.id,
@@ -1462,6 +1476,20 @@
       if (member.id === 'app_office_004' && !isSuperTechRootActive()) {
         showToastAlert('🔒 บัญชี [NASSTY] (Super Tech Root) ได้รับการคุ้มครอง ห้ามผู้อื่นแก้ไขสิทธิ์', 'error');
         return;
+      }
+      const curPerms = member.permissions || {};
+      const wasAdmin = !!(curPerms.standardAdmin || curPerms.keyboxAdmin || curPerms.executiveAuthority || curPerms.systemAdmin);
+      const nextPerms = preset.permissions || {};
+      const willBeAdmin = !!(nextPerms.standardAdmin || nextPerms.keyboxAdmin || nextPerms.executiveAuthority || nextPerms.systemAdmin);
+      const willBeSales = !willBeAdmin && (presetKey === 'contract_agent' || presetKey === 'free_agent');
+      const curCode = String(member.code || member.agent_ref || '').trim().toUpperCase();
+      const dispName = member.nickname || member.name || memberId;
+      if (wasAdmin && willBeSales) {
+        const msg = `⚠️ ยืนยันเปลี่ยน "${dispName}" (${curCode || 'Admin'}) จากแอดมินไปเป็นเซล?\n\n• รหัสพนักงานเดิมจะถูกฟรีส (ไม่นำกลับมาใช้ซ้ำ)\n• ระบบจะออกรหัสเซลใหม่ (SW128+) และติด Tag "เคยเป็นพนักงาน"`;
+        if (!confirm(msg)) return;
+      } else if (!wasAdmin && willBeAdmin) {
+        const msg = `⚠️ ยืนยันเลื่อนบทบาท "${dispName}" (${curCode || 'Agent'}) เป็นแอดมิน?\n\n• จะได้รับสิทธิ์เข้าถึงหลังบ้าน\n• คงรหัส ${curCode || 'SW'} เดิมไว้เพื่อไม่ให้ลิงก์ลูกค้าเก่าพัง`;
+        if (!confirm(msg)) return;
       }
 
       if ((member.badges || []).includes(badgeToAdd)) {
@@ -1982,6 +2010,12 @@
                           <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-800 max-w-full">
                             <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
                             <span class="truncate">ลูกค้าของ: ${String(item.owner_agent_name || item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))}${item.owner_agent_ref ? ' (' + String(item.owner_agent_ref).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])) + ')' : ''}</span>
+                          </div>
+                          ` : ''}
+                          ${(item.former_staff || item.former_staff_code) ? `
+                          <div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-semibold text-slate-700 max-w-full">
+                            <i data-lucide="briefcase" class="w-3 h-3 shrink-0"></i>
+                            <span class="truncate">เคยเป็นพนักงาน${item.former_staff_code ? ' (' + String(item.former_staff_code).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])) + ')' : ''}</span>
                           </div>
                           ` : ''}
                           ${renderScreeningBadgeHtml(item)}

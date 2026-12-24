@@ -93,10 +93,15 @@
       <div class="flex items-center gap-3">
         <img src="https://assets.siwasup.com/siwasup_logo.svg" alt="ศิวาทรัพย์" class="h-9 w-auto object-contain" onerror="this.style.display='none'">
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-[#2C2218]">ศูนย์จัดการบ้านฝากขาย (Consignment Hub)</h1>
-          <p id="headerSubtitle" class="text-[11px] text-[#6E5A44]">
-            ระบบเตรียมข้อมูลร่วมกันทั้งทีม • ทรัพย์ศิวาทรัพย์: <strong>คุณบัว</strong> อนุมัติ | ทรัพย์เซลล์: <strong>คุณกูล</strong> อนุมัติ
-          </p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-[#2C2218]">ศูนย์จัดการบ้านฝากขาย (Consignment Hub)</h1>
+            <button type="button" onclick="document.getElementById('approvalHintBox').classList.toggle('hidden')" class="w-5 h-5 rounded-full bg-[#FAF5EB] hover:bg-[#F3E9D4] border border-[#C2A460] text-[#7A5B22] text-[11px] font-bold flex items-center justify-center shrink-0 cursor-pointer" title="ดูคำอธิบายสิทธิ์อนุมัติ">?</button>
+          </div>
+          <div id="approvalHintBox" class="hidden mt-1.5 px-2.5 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5D5B5]">
+            <p id="headerSubtitle" class="text-[11px] text-[#6E5A44]">
+              ระบบเตรียมข้อมูลร่วมกันทั้งทีม • ทรัพย์ศิวาทรัพย์: <strong>คุณบัว</strong> อนุมัติ | ทรัพย์เซลล์: <strong>คุณกูล</strong> อนุมัติ
+            </p>
+          </div>
         </div>
       </div>
 
@@ -105,7 +110,7 @@
           <i data-lucide="file-signature" class="w-4 h-4" stroke-width="1.5"></i>
           <span>ระบบทำสัญญา</span>
         </a>
-        <button id="btnImportCsv" onclick="openCsvModal()" class="px-3 py-2 rounded-xl bg-[#FAF5EB] hover:bg-[#F3E9D4] border border-[#C2A460] text-[#7A5B22] text-xs font-bold flex items-center gap-1.5 transition">
+        <button id="btnImportCsv" onclick="openCsvModal()" class="hidden px-3 py-2 rounded-xl bg-[#FAF5EB] hover:bg-[#F3E9D4] border border-[#C2A460] text-[#7A5B22] text-xs font-bold flex items-center gap-1.5 transition">
           <i data-lucide="file-spreadsheet" class="w-4 h-4" stroke-width="1.5"></i>
           <span>โยนตาราง CSV ตั้งต้น</span>
         </button>
@@ -236,7 +241,7 @@
 
     <!-- FILTER & SEARCH BAR (single-row horizontal scroll on mobile) -->
     <div class="gold-card rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-      <div class="flex overflow-x-auto sm:flex-wrap items-center gap-1.5 w-full sm:w-auto pb-1 sm:pb-0" id="filterPills">
+      <div class="hidden flex overflow-x-auto sm:flex-wrap items-center gap-1.5 w-full sm:w-auto pb-1 sm:pb-0" id="filterPills">
         <button onclick="setFilter('all')" data-filter="all" class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 shrink-0 rounded-xl bg-[#2C2218] text-white text-xs font-bold">ทั้งหมด</button>
         <button onclick="setFilter('hold_draft')" data-filter="hold_draft" class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 shrink-0 rounded-xl bg-[#FAF5EB] text-purple-800 text-xs font-bold flex items-center gap-1">
           <i data-lucide="pause-circle" class="w-3.5 h-3.5" stroke-width="1.5"></i><span>พักไว้ (Hold)</span>
@@ -1297,8 +1302,8 @@
           ? (allowBuaApproveAgent ? 'คุณกูล / คุณบัว' : 'คุณกูล (SW001)')
           : 'คุณบัว / คุณกูล';
         const sourceTagHtml = isAgentProp
-          ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-50 text-amber-900 border border-amber-300 inline-flex items-center gap-1"><i data-lucide="user" class="w-3 h-3" stroke-width="1.75"></i><span>ทรัพย์เซลล์${p.submitted_by_name ? ` (${escapeHtml(p.submitted_by_name)})` : ''} • สิทธิ์: ${approverOwnerText}</span></span>`
-          : `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-indigo-50 text-indigo-900 border border-indigo-200 inline-flex items-center gap-1"><i data-lucide="building-2" class="w-3 h-3" stroke-width="1.75"></i><span>ทรัพย์ศิวาทรัพย์ • สิทธิ์: ${approverOwnerText}</span></span>`;
+          ? `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-50 text-amber-900 border border-amber-300 inline-flex items-center gap-1"><i data-lucide="user" class="w-3 h-3" stroke-width="1.75"></i><span>ทรัพย์เซลล์${p.submitted_by_name ? ` (${escapeHtml(p.submitted_by_name)})` : ''}</span></span>`
+          : `<span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-indigo-50 text-indigo-900 border border-indigo-200 inline-flex items-center gap-1"><i data-lucide="building-2" class="w-3 h-3" stroke-width="1.75"></i><span>ทรัพย์ศิวาทรัพย์</span></span>`;
 
         const statusBadge = isExpired
           ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-slate-600 text-white flex items-center gap-1"><i data-lucide="archive" class="w-3 h-3"></i><span>หมดสัญญา / พับเก็บ</span></span>`
@@ -1320,13 +1325,17 @@
           <div class="gold-card rounded-3xl overflow-hidden flex flex-col justify-between transition">
             <div>
               <div class="h-1 w-full ${isAgentProp ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-amber-400' : 'bg-gradient-to-r from-indigo-500 via-[#967332] to-indigo-500'}"></div>
-              <div class="aspect-[16/10] bg-[#EFE7D8] relative flex items-center justify-center overflow-hidden">
+              <div onclick="openPropertyReadOnlyModal('${pid}')" class="aspect-[16/10] bg-[#EFE7D8] relative flex items-center justify-center overflow-hidden cursor-pointer group" title="คลิกเพื่อดูรายละเอียด (โหมดอ่านอย่างเดียว)">
                 ${hasImg
-                  ? `<img src="${imgUrl}" loading="lazy" decoding="async" class="w-full h-full object-cover">`
+                  ? `<img src="${imgUrl}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">`
                   : `<div class="text-center p-4 text-[#8A755E] flex flex-col items-center"><i data-lucide="image" class="w-9 h-9 mb-1 text-[#8A755E]" stroke-width="1.25"></i><div class="text-xs font-bold">รอลงรูปภาพ</div></div>`
                 }
                 <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-white/95 text-[#2C2218] border border-[#D8C39A]">${pid}</span>
                 ${statusBadge}
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-900/75 text-white backdrop-blur-xs inline-flex items-center gap-1 opacity-90 group-hover:opacity-100 transition">
+                  <i data-lucide="eye" class="w-3 h-3"></i>
+                  <span>ดูรายละเอียด</span>
+                </span>
               </div>
 
               <div class="p-4 space-y-2.5">
@@ -1385,6 +1394,10 @@
             </div>
 
             <div class="p-3 bg-[#FAF5EB] border-t border-[#E5D5B5] flex flex-wrap items-center gap-2 text-xs">
+              <button onclick="openPropertyReadOnlyModal('${pid}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold transition whitespace-nowrap flex items-center justify-center gap-1 cursor-pointer" title="ดูรายละเอียดทั้งหมด (อ่านอย่างเดียว ไม่เผลอแก้ไข)">
+                <i data-lucide="eye" class="w-3.5 h-3.5" stroke-width="1.75"></i>
+                <span>ดูรายละเอียด</span>
+              </button>
               ${canUpload ? `
                 <button onclick="openPropertyFormModal('${pid}')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-[#FAF7F2] border border-[#C2A460] text-[#7A5B22] font-bold transition whitespace-nowrap flex items-center justify-center gap-1" title="แก้ไขข้อมูลบ้าน/ที่อยู่/โฉนด">
                   <i data-lucide="pencil" class="w-3.5 h-3.5" stroke-width="1.5"></i>
@@ -2767,10 +2780,132 @@
       });
     }
 
+    function closePropertyReadOnlyModal() {
+      const modal = document.getElementById('readOnlyDetailModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openPropertyReadOnlyModal(pid) {
+      const p = properties.find(x => String(x.id) === String(pid));
+      if (!p) return;
+      const modal = document.getElementById('readOnlyDetailModal');
+      const body = document.getElementById('readOnlyDetailBody');
+      const titleEl = document.getElementById('readOnlyDetailTitle');
+      if (!modal || !body) return;
+
+      const cInfo = CONTRACT_BADGES[p.consignment_type] || CONTRACT_BADGES.no_contract;
+      const imgs = Array.isArray(p.images) ? p.images.map(u => safeUrl(u)).filter(Boolean) : [];
+      const contracts = Array.isArray(p.contract_files) ? p.contract_files : [];
+      const caretaker = p.assigned_agent_name ? `${escapeHtml(p.assigned_agent_name)} (ผู้ดูแล)` : 'คุณบัว (ดูแลหลัก)';
+      const phoneClean = String(p.owner_phone || '').replace(/[^0-9+]/g, '');
+
+      if (titleEl) titleEl.textContent = `${p.id || ''} • ${p.title || 'รายละเอียดทรัพย์'}`;
+
+      body.innerHTML = `
+        ${imgs.length ? `
+          <div class="space-y-2">
+            <a href="${imgs[0]}" target="_blank" rel="noopener" class="block aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+              <img src="${imgs[0]}" class="w-full h-full object-cover">
+            </a>
+            ${imgs.length > 1 ? `
+              <div class="grid grid-cols-5 gap-1.5">
+                ${imgs.slice(1, 6).map(u => `<a href="${u}" target="_blank" rel="noopener" class="aspect-square rounded-lg overflow-hidden bg-slate-100 border border-slate-200"><img src="${u}" class="w-full h-full object-cover"></a>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        ` : `<div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">ยังไม่มีรูปภาพทรัพย์</div>`}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="text-2xl font-black text-[#967332]">฿${Number(p.price || 0).toLocaleString()}</div>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 ${cInfo.cls}">
+            <span class="w-2 h-2 rounded-full ${cInfo.dot}"></span>
+            <span>${cInfo.label}</span>
+          </span>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5D5B5] space-y-2 text-xs">
+          <div class="font-extrabold text-[#2C2218] flex items-center gap-1.5">
+            <i data-lucide="user-check" class="w-4 h-4 text-[#967332]"></i>
+            <span>ผู้ดูแล & ข้อมูลประสานงาน</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#5C4B37]">
+            <div><span class="text-[#8A755E]">ผู้ดูแลทรัพย์:</span> <strong class="text-[#2C2218]">${caretaker}</strong></div>
+            <div><span class="text-[#8A755E]">ผู้นำเข้า:</span> <strong class="text-[#2C2218]">${escapeHtml(p.submitted_by_name || p.updated_by_name || '-')}</strong></div>
+            <div><span class="text-[#8A755E]">เบอร์เจ้าของ:</span> ${phoneClean ? `<a href="tel:${escapeHtml(phoneClean)}" class="font-bold text-[#990000] hover:underline">${escapeHtml(p.owner_phone)}</a>` : '<span>-</span>'}</div>
+            <div><span class="text-[#8A755E]">คอมฯ ออฟฟิศโพสต์:</span> <strong class="text-[#2C2218]">${Number(p.office_post_commission || 1)}%</strong></div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2 text-xs">
+          <div class="font-extrabold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#990000]"></i>
+            <span>ที่ตั้ง & ข้อมูลโฉนด</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-600">
+            <div><span class="text-slate-400">โครงการ:</span> <strong class="text-slate-800">${escapeHtml(p.project_name || '-')}</strong></div>
+            <div><span class="text-slate-400">โซน:</span> <strong class="text-slate-800">${escapeHtml(p.zone || '-')}</strong></div>
+            <div><span class="text-slate-400">บ้านเลขที่/ที่อยู่:</span> <strong class="text-slate-800">${escapeHtml([p.house_no, p.subdistrict, p.district, p.province].filter(Boolean).join(' ') || p.address || '-')}</strong></div>
+            <div><span class="text-slate-400">เลขโฉนด:</span> <strong class="text-slate-800">${escapeHtml(p.deed_no || '-')}</strong> ${p.land_no || p.survey_page || p.survey_no ? `(ดิน ${escapeHtml(p.land_no || '-')}/สำรวจ ${escapeHtml(p.survey_page || p.survey_no || '-')})` : ''}</div>
+            ${p.contract_expiry ? `<div><span class="text-slate-400">วันหมดสัญญา:</span> <strong class="text-slate-800">${escapeHtml(p.contract_expiry)}</strong></div>` : ''}
+          </div>
+        </div>
+
+        ${p.internal_note ? `
+          <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs space-y-1">
+            <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
+              <i data-lucide="sticky-note" class="w-4 h-4"></i>
+              <span>หมายเหตุภายใน</span>
+            </div>
+            <div class="text-amber-950 whitespace-pre-line">${escapeHtml(p.internal_note)}</div>
+          </div>
+        ` : ''}
+
+        ${contracts.length ? `
+          <div class="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-200 text-xs space-y-2">
+            <div class="font-extrabold text-emerald-900 flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>เอกสารสัญญา (${contracts.length} ไฟล์)</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${contracts.map((c, idx) => {
+                const u = safeUrl(typeof c === 'string' ? c : (c && c.url));
+                const name = escapeHtml((c && c.name) ? c.name : `เอกสารสัญญา #${idx + 1}`);
+                return u ? `<a href="${u}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-semibold hover:bg-emerald-50 inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i><span>${name}</span></a>` : '';
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       checkFoundersGateAndInit();
     });
   </script>
+  <!-- Read-Only Property Detail Modal -->
+  <div id="readOnlyDetailModal" onclick="if(event.target === this) closePropertyReadOnlyModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white border border-[#C2A460] rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-[#FAF7F2]">
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700 text-[10px] font-bold mb-1">
+            <i data-lucide="eye" class="w-3 h-3"></i>
+            <span>โหมดดูข้อมูล (อ่านอย่างเดียว)</span>
+          </div>
+          <h3 id="readOnlyDetailTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">รายละเอียดทรัพย์</h3>
+        </div>
+        <button type="button" onclick="closePropertyReadOnlyModal()" class="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center shrink-0 cursor-pointer" aria-label="ปิด">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="readOnlyDetailBody" class="p-5 overflow-y-auto space-y-4"></div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button type="button" onclick="closePropertyReadOnlyModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

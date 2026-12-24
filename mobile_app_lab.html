@@ -39,13 +39,21 @@
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-white border border-[#C2A460]/50 uppercase tracking-wider">App Lab</span>
           </div>
         </a>
-        <button type="button" onclick="openDrawer()" class="p-2 rounded-xl hover:bg-white/10 active:scale-95 transition cursor-pointer" aria-label="เมนู">
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-header-favs" type="button" onclick="toggleFavoritesFilter()" class="relative px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[#C2A460]/50 text-white flex items-center gap-1.5 active:scale-95 transition cursor-pointer" aria-label="รายการที่ถูกใจ">
+            <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="header-fav-count" class="text-[11px] font-bold text-[#DEC084]">0</span>
+          </button>
+          <button type="button" onclick="openDrawer()" class="p-2 rounded-xl hover:bg-white/10 active:scale-95 transition cursor-pointer" aria-label="เมนู">
           <svg class="w-6 h-6 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="6" x2="20" y2="6"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="18" x2="20" y2="18"></line>
           </svg>
-        </button>
+          </button>
+        </div>
       </div>
 
       <!-- 2. Category Strip (1 horizontal scrollable row) -->
@@ -127,7 +135,8 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="18 15 12 9 6 15"></polyline>
           </svg>
-        </button>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -254,12 +263,13 @@
   <script>
     const CATEGORIES = [
       { id: 'all', label: 'ทั้งหมด' },
+      { id: 'home', label: 'บ้านเดี่ยว', match: ['บ้านเดี่ยว', 'house', 'detached'] },
       { id: 'townhome', label: 'ทาวน์โฮม', match: ['ทาวน์โฮม', 'ทาวน์เฮ้าส์', 'townhome', 'townhouse'] },
+      { id: 'twin', label: 'บ้านแฝด', match: ['บ้านแฝด', 'twin'] },
       { id: 'condo', label: 'คอนโด', match: ['คอนโด', 'condo'] },
-      { id: 'home', label: 'บ้านเดี่ยว', match: ['บ้านเดี่ยว', 'บ้านแฝด', 'house', 'detached'] },
+      { id: 'commercial', label: 'อาคารพาณิชย์', match: ['อาคารพาณิชย์', 'ตึกแถว', 'commercial'] },
       { id: 'land', label: 'ที่ดิน', match: ['ที่ดิน', 'land'] },
-      { id: 'factory', label: 'โรงงาน', match: ['โรงงาน', 'โกดัง', 'factory', 'warehouse'] },
-      { id: 'commercial', label: 'อาคารพาณิชย์', match: ['อาคารพาณิชย์', 'ตึกแถว', 'commercial'] }
+      { id: 'factory', label: 'โรงงาน/โกดัง', match: ['โรงงาน', 'โกดัง', 'factory', 'warehouse'] }
     ];
 
     const PRICE_RANGES = [
@@ -275,6 +285,42 @@
     let filteredProps = [];
     let pageLimit = 20;
     let basketIds = new Set();
+    const STORAGE_FAVS_KEY = 'siwasup_favorites';
+    let favoriteIds = new Set();
+    try {
+      const rawFavs = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || '[]');
+      if (Array.isArray(rawFavs)) favoriteIds = new Set(rawFavs.map(String));
+    } catch (_) {}
+    let showFavoritesOnly = false;
+
+    function updateHeaderFavBadge() {
+      const cntEl = document.getElementById('header-fav-count');
+      const btnEl = document.getElementById('btn-header-favs');
+      if (cntEl) cntEl.textContent = String(favoriteIds.size);
+      if (btnEl) {
+        btnEl.classList.toggle('bg-rose-600', showFavoritesOnly);
+        btnEl.classList.toggle('border-rose-300', showFavoritesOnly);
+        btnEl.classList.toggle('bg-white/10', !showFavoritesOnly);
+      }
+    }
+
+    function toggleFavorite(pid) {
+      const key = String(pid || '').trim();
+      if (!key) return;
+      if (favoriteIds.has(key)) favoriteIds.delete(key);
+      else favoriteIds.add(key);
+      try { localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(Array.from(favoriteIds))); } catch (_) {}
+      updateHeaderFavBadge();
+      if (showFavoritesOnly) applyFilters();
+      else renderFeed();
+    }
+
+    function toggleFavoritesFilter() {
+      showFavoritesOnly = !showFavoritesOnly;
+      updateHeaderFavBadge();
+      pageLimit = 20;
+      applyFilters();
+    }
     let appMode = 'client'; // 'agent' | 'client' (Fail-Closed Default)
     let agentRef = 'SW001';
     let isMapView = false;
@@ -531,6 +577,8 @@
       state.district = '';
       state.priceId = 'all';
       state.search = '';
+      showFavoritesOnly = false;
+      updateHeaderFavBadge();
       pageLimit = 20;
       renderCategoryStrip();
       applyFilters();
@@ -544,6 +592,12 @@
       const searchKw = state.search.trim().toLowerCase();
 
       filteredProps = rawProps.filter((p, idx) => {
+        if (showFavoritesOnly) {
+          const key = getPropKey(p, idx);
+          const idStr = String(p.id || '');
+          const codeStr = String(p.code || '');
+          if (!favoriteIds.has(key) && !favoriteIds.has(idStr) && !favoriteIds.has(codeStr)) return false;
+        }
         if (bundleFilterIds && bundleFilterIds.size > 0) {
           const key = getPropKey(p, idx);
           const idStr = String(p.id || '');
@@ -636,9 +690,14 @@
             <div data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); handleCardImageTap(event, this, this.dataset.pid)" class="relative h-48 bg-slate-100 select-none">
               <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/siwasup_og_logo.png';">
               <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/65 text-white text-[11px] font-semibold backdrop-blur-xs">${escapeHtml(typeLabel)}</span>
-              <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); shareSingleProperty(this.dataset.pid)" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900/55 text-white flex items-center justify-center backdrop-blur-xs hover:bg-slate-900/75 cursor-pointer" aria-label="แชร์">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-              </button>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5" onclick="event.stopPropagation()">
+                <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); toggleFavorite(this.dataset.pid)" class="w-8 h-8 rounded-full ${favoriteIds.has(String(pid)) ? 'bg-rose-600 text-white' : 'bg-slate-900/55 text-white hover:bg-slate-900/75'} flex items-center justify-center backdrop-blur-xs cursor-pointer transition active:scale-90" aria-label="ถูกใจ">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${favoriteIds.has(String(pid)) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <button type="button" data-pid="${escapeHtml(pid)}" onclick="event.stopPropagation(); shareSingleProperty(this.dataset.pid)" class="w-8 h-8 rounded-full bg-slate-900/55 text-white flex items-center justify-center backdrop-blur-xs hover:bg-slate-900/75 cursor-pointer" aria-label="แชร์">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </button>
+              </div>
 
               <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
                 ${(appMode === 'agent' && bankSource) ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-900/75 text-sky-300 text-[10px] font-bold">• ${escapeHtml(bankSource)}</span>` : ''}

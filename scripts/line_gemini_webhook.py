@@ -3778,7 +3778,8 @@ def _resolve_agent_card_info(agent_code: str) -> tuple:
         for m in (store.get("approved") or []):
             if not isinstance(m, dict) or not is_real_agent_member(m):
                 continue
-            if resolve_agent_ref_for_member(m).upper() == code_u:
+            prev_codes_u = [str(pc).strip().upper() for pc in (m.get("prev_codes") or []) if str(pc).strip()]
+            if resolve_agent_ref_for_member(m).upper() == code_u or code_u in prev_codes_u:
                 raw_name = str(m.get("nickname") or m.get("name") or "").strip()
                 raw_name = re.sub(r"^(?:SW\d+|SA\d+)\s*", "", raw_name, flags=re.I).strip()
                 disp_name = raw_name if raw_name else default_names.get(code_u, (f"ตัวแทน {code_u}", "@siwasup"))[0]
@@ -5273,11 +5274,24 @@ def _next_agent_sw_code(store: dict) -> str:
 def _next_admin_sa_code(store: dict) -> str:
     """Assign next available SA003+ code for newly approved admin/staff members."""
     used_nums = {0, 1, 2}  # Reserved: SA000 (Tech/Ton), SA001 (Bua), SA002 (Lily)
-    for m in (store or {}).get("approved", []):
-        c = str(m.get("code") or m.get("agent_ref") or "").strip().upper()
+    def _add_sa(val):
+        c = str(val or "").strip().upper()
         m_sa = re.match(r"^SA(\d{3,})$", c)
         if m_sa:
             used_nums.add(int(m_sa.group(1)))
+
+    for rc in (store or {}).get("retired_codes", []) or []:
+        _add_sa(rc)
+
+    for bucket in ("approved", "pending", "revoked"):
+        for m in (store or {}).get(bucket, []) or []:
+            if not isinstance(m, dict):
+                continue
+            _add_sa(m.get("code") or m.get("agent_ref"))
+            _add_sa(m.get("former_staff_code"))
+            for pc in m.get("prev_codes", []) or []:
+                _add_sa(pc)
+
     nxt = 3
     while nxt in used_nums:
         nxt += 1
@@ -9014,11 +9028,33 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                 "phone": re.sub(r"\D", "", str(m.get("phone") or ""))
                             }
                     perms_now = m.get("permissions") or {}
-                    if not str(m.get("code") or "").strip() and any(bool(perms_now.get(k)) for k in ("standardAdmin", "keyboxAdmin", "executiveAuthority", "systemAdmin")):
+                    role_code_now = str(m.get("role_code") or "").strip().upper()
+                    has_admin_perm = any(bool(perms_now.get(k)) for k in ("standardAdmin", "keyboxAdmin", "executiveAuthority", "systemAdmin"))
+                    is_sales_role = (not has_admin_perm) and (role_code_now in ("CONTRACT_AGENT", "FREE_AGENT") or bool(perms_now.get("contractAgent")))
+                    current_code = str(m.get("code") or m.get("agent_ref") or "").strip().upper()
+                    code_transition_note = ""
+                    if is_sales_role and re.match(r"^SA\d{3,}$", current_code) and current_code != "SA000":
+                        retired = store.setdefault("retired_codes", [])
+                        if current_code not in retired:
+                            retired.append(current_code)
+                        prev_codes = m.setdefault("prev_codes", [])
+                        if current_code not in prev_codes:
+                            prev_codes.append(current_code)
+                        m["former_staff"] = True
+                        m["former_staff_code"] = current_code
+                        new_sw = _next_agent_sw_code(store)
+                        m["code"] = new_sw
+                        m["agent_ref"] = new_sw
+                        for bucket in ("approved", "pending"):
+                            for other in store.get(bucket, []) or []:
+                                if isinstance(other, dict) and str(other.get("owner_agent_ref") or "").strip().upper() == current_code:
+                                    other["owner_agent_ref"] = new_sw
+                        code_transition_note = f" [ฟรีส {current_code} → ออกรหัสเซล {new_sw} • เคยเป็นพนักงาน]"
+                    elif not str(m.get("code") or "").strip() and has_admin_perm:
                         m["code"] = _next_admin_sa_code(store)
                     m["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
                     
-                    audit_entry = f"[{m['updated_at']}] ⚙️ ปรับสิทธิ์: {m.get('name')} เป็น {m.get('role')} ({len(m.get('badges', []))} สิทธิ์){owner_note}"
+                    audit_entry = f"[{m['updated_at']}] ⚙️ ปรับสิทธิ์: {m.get('name')} เป็น {m.get('role')} ({len(m.get('badges', []))} สิทธิ์){owner_note}{code_transition_note}"
                     store.setdefault("audit_log", []).insert(0, audit_entry)
                     store["audit_log"] = store["audit_log"][:100]
                     save_lobby_data(store, create_snapshot=True, snapshot_reason=f"update_perms:{m.get('name', app_id)}")
