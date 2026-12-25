@@ -1216,7 +1216,7 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261225-2330"></script>
+  <script src="modals.js?v=20261225-2342"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261219-1820"></script>
   <script src="js/saved_cart.js?v=20261216-1838"></script>
@@ -7586,6 +7586,43 @@
       if (det && count === 3) det.open = false;
     }
 
+    window.handleMyProfilePhotoUpload = function(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const size = 480;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const code = String((typeof resolveMyProfileShareCode === 'function' ? resolveMyProfileShareCode() : '') || (typeof getActiveAgentRef === 'function' ? getActiveAgentRef() : '') || 'SW000').trim().toUpperCase();
+          try {
+            localStorage.setItem(`siwasup_custom_avatar_${code}`, dataUrl);
+          } catch (e) {}
+          const heroImg = document.getElementById('profile-3d-badge-img');
+          if (heroImg) heroImg.src = dataUrl;
+          if (window._liveAgentProfileCache && window._liveAgentProfileCache[code]) {
+            window._liveAgentProfileCache[code].avatar = dataUrl;
+          }
+          if (typeof AGENT_PROFILES !== 'undefined' && AGENT_PROFILES[code]) {
+            AGENT_PROFILES[code].avatar = dataUrl;
+          }
+          if (typeof showToast === 'function') showToast('✅ เปลี่ยนรูปโปรไฟล์เรียบร้อยแล้ว');
+          input.value = '';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
     function saveMyCardDisplayName() {
       const input = document.getElementById('my-profile-card-name-input');
       if (!input) return;
@@ -7741,6 +7778,7 @@
       const isClientView = (typeof currentMode !== 'undefined' && currentMode === 'client')
         || new URLSearchParams(window.location.search).get('view') === 'client';
       document.getElementById('profile-modal-tabs-bar')?.classList.toggle('hidden', isClientView);
+      document.getElementById('btn-profile-change-photo')?.classList.toggle('hidden', isClientView);
       document.getElementById('btn-profile-set-zone')?.classList.toggle('hidden', isClientView);
       document.getElementById('profile-agent-stats-strip')?.classList.toggle('hidden', isClientView);
       document.getElementById('profile-agent-cta-row')?.classList.toggle('hidden', isClientView);
@@ -7802,7 +7840,9 @@
         const badge3dImg = document.getElementById('profile-3d-badge-img');
         if (badge3dImg) {
           if (arch.badgeImg) badge3dImg.dataset.tierBadgeSrc = arch.badgeImg;
-          const realPhoto = (verified && (verified.pictureUrl || verified.avatar)) || agent.pictureUrl || agent.photo || agent.linePictureUrl || '';
+          let customAvatar = '';
+          try { customAvatar = localStorage.getItem(`siwasup_custom_avatar_${cleanCode}`) || ''; } catch (e) {}
+          const realPhoto = customAvatar || (verified && (verified.pictureUrl || verified.avatar)) || agent.pictureUrl || agent.photo || agent.linePictureUrl || '';
           if (realPhoto) {
             badge3dImg.src = realPhoto;
           } else {

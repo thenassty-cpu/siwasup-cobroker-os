@@ -1893,6 +1893,11 @@
             <div class="relative h-52 sm:h-60 bg-gradient-to-br from-slate-900 via-[#2a0a0a] to-slate-950 overflow-hidden">
               <img id="profile-3d-badge-img" src="assets/siwasup_logo.png" alt="Agent Photo" class="w-full h-full object-cover object-top">
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+              <button id="btn-profile-change-photo" type="button" onclick="document.getElementById('my-profile-photo-file-input')?.click()" class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold flex items-center gap-1.5 backdrop-blur-sm border border-white/20 cursor-pointer transition active:scale-95">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span>เปลี่ยนรูป</span>
+              </button>
+              <input type="file" id="my-profile-photo-file-input" accept="image/*" class="hidden" onchange="if(typeof handleMyProfilePhotoUpload==='function') handleMyProfilePhotoUpload(this)">
               <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span id="profile-code" class="px-2 py-0.5 rounded-md bg-[#C2A460] text-slate-950 font-mono font-extrabold text-[11px]">S90</span>
