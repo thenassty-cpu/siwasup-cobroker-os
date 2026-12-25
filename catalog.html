@@ -1216,7 +1216,7 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261225-2325"></script>
+  <script src="modals.js?v=20261225-2330"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261219-1820"></script>
   <script src="js/saved_cart.js?v=20261216-1838"></script>
@@ -7723,10 +7723,28 @@
       if (copyBtnText) copyBtnText.textContent = 'คัดลอกลิงก์แคตตาล็อก';
       if (startDateEl) startDateEl.textContent = agent.startDate || '';
       const phoneVal = agent.phone || '06-2396-5161';
+      const telClean = phoneVal.replace(/[^0-9+]/g, '');
       if (phoneEl) phoneEl.textContent = phoneVal;
       const phoneLinkEl = document.getElementById('profile-phone-link');
-      if (phoneLinkEl) phoneLinkEl.href = `tel:${phoneVal.replace(/[^0-9+]/g, '')}`;
-      if (lineEl) lineEl.textContent = agent.lineId ? agent.lineId : '@siwasup';
+      if (phoneLinkEl) phoneLinkEl.href = `tel:${telClean}`;
+      const clientCallBtn = document.getElementById('profile-client-call-btn');
+      if (clientCallBtn) clientCallBtn.href = `tel:${telClean}`;
+      const lineVal = agent.lineId ? agent.lineId : '@siwasup';
+      if (lineEl) lineEl.textContent = lineVal;
+      const lineLinkEl = document.getElementById('profile-line-link');
+      if (lineLinkEl) {
+        const cleanLineId = lineVal.trim().replace(/^@/, '');
+        lineLinkEl.href = lineVal.startsWith('@')
+          ? `https://line.me/R/ti/p/@${encodeURIComponent(cleanLineId)}`
+          : `https://line.me/ti/p/~${encodeURIComponent(cleanLineId)}`;
+      }
+      const isClientView = (typeof currentMode !== 'undefined' && currentMode === 'client')
+        || new URLSearchParams(window.location.search).get('view') === 'client';
+      document.getElementById('profile-modal-tabs-bar')?.classList.toggle('hidden', isClientView);
+      document.getElementById('btn-profile-set-zone')?.classList.toggle('hidden', isClientView);
+      document.getElementById('profile-agent-stats-strip')?.classList.toggle('hidden', isClientView);
+      document.getElementById('profile-agent-cta-row')?.classList.toggle('hidden', isClientView);
+      document.getElementById('profile-client-cta-row')?.classList.toggle('hidden', !isClientView);
 
       // Tier & Progress
       const nextTierMap = {
@@ -7740,8 +7758,8 @@
       const pct = Math.min(100, Math.round((agent.totalPoints / next.target) * 100));
 
       if (tierBadge) {
-        tierBadge.textContent = `${agent.tierIcon} ${agent.tierName}`;
-        tierBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${agent.tierId === 'diamond' ? 'bg-purple-100 text-purple-900 border-purple-300' : agent.tierId === 'gold' ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-slate-100 text-slate-800 border-slate-300'}`;
+        const isExec = agent.tierId === 'diamond' || String(agent.code || '').toUpperCase().startsWith('SA');
+        tierBadge.textContent = isExec ? '✓ Executive Partner' : '✓ Verified Partner';
       }
 
       const nextNameEl = document.getElementById('profile-next-tier-name');

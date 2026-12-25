@@ -1881,69 +1881,90 @@
           </div>
 
           <!-- 3-Tab Segmented Switcher -->
-          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
+          <div id="profile-modal-tabs-bar" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
             <button type="button" data-ptab="profile" onclick="window.switchProfileModalTab('profile')" class="ptab-btn py-1.5 rounded-lg bg-[#990000] text-white shadow-xs transition cursor-pointer">โปรไฟล์</button>
             <button type="button" data-ptab="docs" onclick="window.switchProfileModalTab('docs')" class="ptab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">เอกสาร</button>
             <button type="button" data-ptab="score" onclick="window.switchProfileModalTab('score')" class="ptab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">คะแนน</button>
           </div>
 
           <div id="profile-tab-profile" class="space-y-3">
-          <!-- Profile Hero Card (Minimal Modern Pro) -->
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <div class="flex items-center gap-3.5">
-              <img id="profile-3d-badge-img" src="assets/siwasup_logo.png" alt="Agent Photo" class="w-14 h-14 rounded-2xl object-cover border border-[#C2A460] bg-slate-100 shrink-0">
-              <div class="min-w-0 flex-1">
-                <div id="profile-nickname" class="text-lg font-extrabold text-slate-900 leading-tight truncate">นัญ</div>
-                <div id="profile-fullname" class="text-xs text-slate-500 truncate mt-0.5">นางสาว อนัญญา สาททอง</div>
-                <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
-                  <span id="profile-code" class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">S90</span>
-                  <span id="profile-tier-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">🌱 Trainee</span>
+          <!-- Profile Hero Card (Vertical Full-Bleed Digital Business Card) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="relative h-52 sm:h-60 bg-gradient-to-br from-slate-900 via-[#2a0a0a] to-slate-950 overflow-hidden">
+              <img id="profile-3d-badge-img" src="assets/siwasup_logo.png" alt="Agent Photo" class="w-full h-full object-cover object-top">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="profile-code" class="px-2 py-0.5 rounded-md bg-[#C2A460] text-slate-950 font-mono font-extrabold text-[11px]">S90</span>
+                  <span id="profile-tier-badge" class="inline-flex items-center gap-1 text-emerald-300 text-xs font-semibold">✓ Verified Partner</span>
                 </div>
+                <div id="profile-nickname" class="text-xl font-extrabold tracking-tight leading-snug mt-1.5 truncate">นัญ</div>
+                <div id="profile-fullname" class="text-xs text-[#E5CF94] font-medium truncate">Verified Property Consultant</div>
               </div>
             </div>
 
-            <!-- Bio / Zone & Contact -->
-            <div class="flex items-center justify-between gap-2 text-xs text-slate-600">
-              <div class="min-w-0 flex-1 space-y-1">
-                <div id="profile-farming-zone-label" class="text-slate-700 leading-snug" style="word-break: keep-all; overflow-wrap: break-word;">ทุกพื้นที่ / ทั่วประเทศ</div>
-                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-slate-500">
-                  <a id="profile-phone-link" href="tel:0623965161" class="text-slate-900 font-bold hover:text-[#990000] whitespace-nowrap">โทร <span id="profile-phone">06-2396-5161</span></a>
-                  <span class="text-slate-300">•</span>
-                  <span class="whitespace-nowrap">LINE: <strong id="profile-line" class="text-slate-900">Run4536</strong></span>
+            <div class="p-4 space-y-3.5">
+              <!-- Specialty Pills -->
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-[#990000] border border-red-100 text-[11px] font-bold">NPA Specialist</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-[#990000] border border-red-100 text-[11px] font-bold">Consignment Partner</span>
+              </div>
+
+              <!-- 3-Row Contact & Zone List Card -->
+              <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs bg-white">
+                <div class="flex items-center gap-2.5 px-3 py-2.5">
+                  <i data-lucide="globe" class="w-4 h-4 text-[#990000] shrink-0"></i>
+                  <span id="profile-farming-zone-label" class="flex-1 min-w-0 text-slate-700 font-medium leading-snug" style="word-break: keep-all; overflow-wrap: break-word;">ทุกพื้นที่ / ทั่วประเทศ</span>
+                  <button id="btn-profile-set-zone" type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="text-[#990000] font-bold shrink-0 cursor-pointer hover:underline">ตั้งค่าโซน</button>
+                </div>
+                <div class="flex items-center gap-2.5 px-3 py-2.5">
+                  <i data-lucide="phone" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                  <span id="profile-phone" class="flex-1 font-semibold text-slate-800">06-2396-5161</span>
+                  <a id="profile-phone-link" href="tel:0623965161" class="text-[#990000] font-bold shrink-0 hover:underline">โทรเลย</a>
+                </div>
+                <div class="flex items-center gap-2.5 px-3 py-2.5">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                  <span id="profile-line" class="flex-1 font-semibold text-slate-800">@siwasup</span>
+                  <a id="profile-line-link" href="https://line.me/R/ti/p/@siwasup" target="_blank" rel="noopener" class="text-emerald-600 font-bold shrink-0 hover:underline">แชท LINE</a>
                 </div>
                 <span id="profile-start-date" class="hidden"></span>
               </div>
-              <button type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer transition active:scale-95 shrink-0">
-                ตั้งค่าโซน
-              </button>
-            </div>
 
-            <!-- 3-Column Stats Strip -->
-            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center">
-              <div>
-                <div class="text-[11px] text-slate-500 font-medium">คะแนนรวม</div>
-                <div class="text-lg font-extrabold text-slate-900 mt-0.5"><span class="text-[#C2A460]">★</span> <span id="profile-card-total-pts">0</span></div>
+              <!-- Agent-Only 3-Column Stats Strip -->
+              <div id="profile-agent-stats-strip" class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center">
+                <div>
+                  <div class="text-[11px] text-slate-500 font-medium">คะแนนรวม</div>
+                  <div class="text-lg font-extrabold text-slate-900 mt-0.5"><span class="text-[#C2A460]">★</span> <span id="profile-card-total-pts">0</span></div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-slate-500 font-medium">กิจกรรม</div>
+                  <div id="profile-card-act-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+                </div>
+                <div>
+                  <div class="text-[11px] text-slate-500 font-medium">ผลงาน</div>
+                  <div id="profile-card-perf-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+                </div>
               </div>
-              <div>
-                <div class="text-[11px] text-slate-500 font-medium">กิจกรรม</div>
-                <div id="profile-card-act-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
-              </div>
-              <div>
-                <div class="text-[11px] text-slate-500 font-medium">ผลงาน</div>
-                <div id="profile-card-perf-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
-              </div>
-            </div>
 
-            <!-- Side-by-Side CTA Buttons -->
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <button type="button" onclick="copyMyCatalogLink()" class="bg-[#990000] hover:bg-[#7A0000] text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 min-w-0">
-                <i data-lucide="share-2" class="w-4 h-4 shrink-0"></i>
-                <span id="btn-copy-catalog-text" class="truncate">คัดลอกลิงก์</span>
-              </button>
-              <button type="button" onclick="previewMyCatalogClientMode()" class="bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs py-2.5 px-3 rounded-xl border border-slate-200 flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer min-w-0" title="เปิดดูหน้าเว็บในมุมมองของลูกค้าที่ได้รับลิงก์นี้">
-                <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
-                <span>ดูตัวอย่าง</span>
-              </button>
+              <!-- Agent-Only CTA Row -->
+              <div id="profile-agent-cta-row" class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="copyMyCatalogLink()" class="bg-[#990000] hover:bg-[#7A0000] text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 min-w-0">
+                  <i data-lucide="share-2" class="w-4 h-4 shrink-0"></i>
+                  <span id="btn-copy-catalog-text" class="truncate">คัดลอกลิงก์</span>
+                </button>
+                <button type="button" onclick="previewMyCatalogClientMode()" class="bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs py-2.5 px-3 rounded-xl border border-slate-200 flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer min-w-0" title="เปิดดูหน้าเว็บในมุมมองของลูกค้าที่ได้รับลิงก์นี้">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>ดูตัวอย่าง</span>
+                </button>
+              </div>
+
+              <!-- Client-Only CTA Row -->
+              <div id="profile-client-cta-row" class="hidden space-y-2 pt-1">
+                <a id="profile-client-call-btn" href="tel:0623965161" class="w-full bg-[#990000] hover:bg-[#7A0000] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
+                  <i data-lucide="phone-call" class="w-4 h-4"></i>
+                  <span>โทรปรึกษา / นัดชมทรัพย์</span>
+                </a>
+              </div>
             </div>
           </div>
           </div>
