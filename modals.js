@@ -1888,61 +1888,59 @@
           </div>
 
           <div id="profile-tab-profile" class="space-y-3">
-          <!-- Profile Hero Card -->
-          <div class="bg-gradient-to-br from-amber-50/80 via-white to-red-50/40 p-3.5 rounded-2xl border border-amber-200/80 relative shadow-2xs space-y-3">
-            <div class="flex items-center gap-3">
-              <div class="relative shrink-0">
-                <img id="profile-3d-badge-img" src="assets/siwasup_logo.png" alt="Agent Photo" class="w-14 h-14 rounded-2xl object-cover border-2 border-[#C2A460] shadow-xs bg-slate-100">
-                <div id="profile-avatar-circle" class=" -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-slate-900 text-amber-300 font-mono font-black text-[10px] border border-amber-400 shadow-xs">
-                  S90
-                </div>
-              </div>
+          <!-- Profile Hero Card (Minimal Modern Pro) -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center gap-3.5">
+              <img id="profile-3d-badge-img" src="assets/siwasup_logo.png" alt="Agent Photo" class="w-14 h-14 rounded-2xl object-cover border border-[#C2A460] bg-slate-100 shrink-0">
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span id="profile-nickname" class="font-black text-base text-gray-900">นัญ</span>
-                  <span id="profile-code" class="text-xs font-mono font-bold bg-neutral-900 text-white px-2 py-0.5 rounded-md shadow-2xs">S90</span>
-                  <span id="profile-tier-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-800 border border-slate-300">🌱 Trainee</span>
-                </div>
-                <div id="profile-fullname" class="text-xs text-gray-600 truncate mt-0.5">นางสาว อนัญญา สาททอง</div>
-                <div class="flex items-center gap-2 text-[10px] text-gray-500 mt-1">
-                  <span>📅 เริ่มงาน: <strong id="profile-start-date" class="text-gray-700">29.05.2568</strong></span>
-                  <span>•</span>
-                  <span>💬 LINE: <strong id="profile-line" class="text-gray-700">Run4536</strong></span>
+                <div id="profile-nickname" class="text-lg font-extrabold text-slate-900 leading-tight truncate">นัญ</div>
+                <div id="profile-fullname" class="text-xs text-slate-500 truncate mt-0.5">นางสาว อนัญญา สาททอง</div>
+                <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                  <span id="profile-code" class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">S90</span>
+                  <span id="profile-tier-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">🌱 Trainee</span>
                 </div>
               </div>
             </div>
 
-            <!-- 🌟 Golden Action Button: Share Full Catalog with Agent Referral (1-Row) -->
-            <div class="pt-2 border-t border-amber-200/60 flex gap-2">
-              <button type="button" onclick="copyMyCatalogLink()" class="flex-1 bg-gradient-to-r from-[#C2A460] via-[#E5CF94] to-[#A98B45] text-neutral-950 hover:opacity-95 font-bold text-xs py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 min-w-0">
-                <i data-lucide="share-2" class="w-4 h-4 text-neutral-950 shrink-0"></i>
+            <!-- Bio / Zone & LINE -->
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-600">
+              <div class="min-w-0 flex-1 leading-relaxed">
+                <span id="profile-farming-zone-label" class="text-slate-700">ทุกพื้นที่ / ทั่วประเทศ</span>
+                <span class="mx-1 text-slate-300">•</span>
+                <span>LINE: <strong id="profile-line" class="text-slate-900">Run4536</strong></span>
+                <span id="profile-start-date" class="hidden"></span>
+              </div>
+              <button type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer transition active:scale-95 shrink-0">
+                ตั้งค่าโซน
+              </button>
+            </div>
+
+            <!-- 3-Column Stats Strip -->
+            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center">
+              <div>
+                <div class="text-[11px] text-slate-500 font-medium">คะแนนรวม</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5"><span class="text-[#C2A460]">★</span> <span id="profile-card-total-pts">0</span></div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500 font-medium">กิจกรรม</div>
+                <div id="profile-card-act-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-500 font-medium">ผลงาน</div>
+                <div id="profile-card-perf-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+              </div>
+            </div>
+
+            <!-- Side-by-Side CTA Buttons -->
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="copyMyCatalogLink()" class="bg-[#990000] hover:bg-[#7A0000] text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95 min-w-0">
+                <i data-lucide="share-2" class="w-4 h-4 shrink-0"></i>
                 <span id="btn-copy-catalog-text" class="truncate">คัดลอกลิงก์</span>
               </button>
-              <button type="button" onclick="previewMyCatalogClientMode()" class="px-3 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-[#E5C985] text-xs font-bold flex items-center justify-center gap-1.5 border border-neutral-700 shadow-2xs transition active:scale-95 cursor-pointer shrink-0" title="เปิดดูหน้าเว็บในมุมมองของลูกค้าที่ได้รับลิงก์นี้">
-                <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#E5C985]"></i>
+              <button type="button" onclick="previewMyCatalogClientMode()" class="bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs py-2.5 px-3 rounded-xl border border-slate-200 flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer min-w-0" title="เปิดดูหน้าเว็บในมุมมองของลูกค้าที่ได้รับลิงก์นี้">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>ดูตัวอย่าง</span>
               </button>
-            </div>
-
-            <!-- 📍 Primary Farming Zone Setting -->
-            <div class="pt-2 border-t border-amber-200/60 flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-700 min-w-0 flex-1">
-                <span class="font-bold text-slate-900">📍 โซนถนัด:</span>
-                <span id="profile-farming-zone-label" class="text-slate-600">ทุกพื้นที่ / ทั่วประเทศ</span>
-              </div>
-              <button type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-bold flex items-center gap-1 shadow-2xs cursor-pointer transition active:scale-95 shrink-0">
-                <span>ตั้งค่าโซนทำเลหลัก</span>
-              </button>
-            </div>
-            <div class="pt-2 border-t border-amber-200/60 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-slate-800">✏️ ชื่อที่แสดงบนนามบัตร / การ์ด</span>
-                <button type="button" onclick="document.getElementById('my-profile-card-name-editor')?.classList.toggle('hidden')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-[10px] font-bold cursor-pointer hover:bg-slate-50">แก้ไข</button>
-              </div>
-              <div id="my-profile-card-name-editor" class="hidden flex items-center gap-1.5">
-                <input type="text" id="my-profile-card-name-input" placeholder="ระบุชื่อ-นามสกุลที่ต้องการแสดงบนการ์ด" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500" />
-                <button type="button" onclick="saveMyCardDisplayName()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-[#E5C985] text-[11px] font-bold shrink-0 cursor-pointer transition active:scale-95">บันทึก</button>
-              </div>
             </div>
           </div>
           </div>

@@ -7691,13 +7691,24 @@
       if (typeof refreshMyProfileMissions === 'function') refreshMyProfileMissions(cleanCode);
       const lineEl = document.getElementById('profile-line');
 
+      const nickDisplay = agent.nickname || agent.name || agent.code;
+      const cleanFullName = String(agent.name || '').replace(/^\[|\]$/g, '').trim();
+      const cleanNick = String(nickDisplay || '').replace(/^\[|\]$/g, '').trim();
       if (avatarEl) avatarEl.textContent = agent.code;
-      if (nicknameEl) nicknameEl.textContent = agent.nickname || agent.name;
+      if (nicknameEl) nicknameEl.textContent = nickDisplay;
       if (codePill) codePill.textContent = agent.code;
-      if (fullnameEl) fullnameEl.textContent = agent.name;
+      if (fullnameEl) {
+        if (cleanFullName && cleanFullName !== cleanNick) {
+          fullnameEl.textContent = cleanFullName;
+          fullnameEl.classList.remove('hidden');
+        } else {
+          fullnameEl.textContent = '';
+          fullnameEl.classList.add('hidden');
+        }
+      }
       const copyBtnText = document.getElementById('btn-copy-catalog-text');
-      if (copyBtnText) copyBtnText.textContent = `คัดลอกลิงก์แคตตาล็อกของ ${agent.nickname || agent.name} (ส่งลูกค้า)`;
-      if (startDateEl) startDateEl.textContent = agent.startDate ? `เริ่มงานเมื่อ: ${agent.startDate}` : 'ตัวแทนศิวาทรัพย์';
+      if (copyBtnText) copyBtnText.textContent = 'คัดลอกลิงก์แคตตาล็อก';
+      if (startDateEl) startDateEl.textContent = agent.startDate || '';
       if (phoneEl) phoneEl.textContent = agent.phone || '06-2396-5161';
       if (lineEl) lineEl.textContent = agent.lineId ? agent.lineId : '@siwasup';
 
@@ -7743,6 +7754,12 @@
       if (actEl) actEl.textContent = agent.activityPoints || 0;
       if (perfEl) perfEl.textContent = agent.performancePoints || 0;
       if (totalEl) totalEl.textContent = agent.totalPoints || 0;
+      const cardActEl = document.getElementById('profile-card-act-pts');
+      const cardPerfEl = document.getElementById('profile-card-perf-pts');
+      const cardTotalEl = document.getElementById('profile-card-total-pts');
+      if (cardActEl) cardActEl.textContent = agent.activityPoints || 0;
+      if (cardPerfEl) cardPerfEl.textContent = agent.performancePoints || 0;
+      if (cardTotalEl) cardTotalEl.textContent = agent.totalPoints || 0;
 
       // 🦁 3D Character Archetype & Turnaround Card (Visible for Agents & Owners)
       const ownerBox = document.getElementById('profile-owner-intelligence-box');
@@ -10500,7 +10517,7 @@
   </div>
 
   <!-- 🛡️ PDPA Consent Capsule (Bottom floating banner) -->
-  <div id="pdpa-consent-capsule" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-40 bg-neutral-900/95 text-white border border-[#C2A460]/60 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs animate-in fade-in slide-in-from-bottom-4 duration-300">
+  <div id="pdpa-consent-capsule" class="hidden fixed bottom-24 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-neutral-900/95 text-white border border-[#C2A460]/60 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs animate-in fade-in slide-in-from-bottom-4 duration-300">
     <div class="flex items-center gap-2.5 min-w-0">
       <span class="w-8 h-8 rounded-full bg-[#FAF7F2] text-[#8C734B] flex items-center justify-center shrink-0 border border-[#DFD3C3]">
         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
