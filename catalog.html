@@ -6962,6 +6962,13 @@
       const verifiedRef = (typeof resolveVerifiedMemberRef === 'function' && window._siwasupVerifiedMember)
         ? resolveVerifiedMemberRef(window._siwasupVerifiedMember)
         : '';
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlRef = (urlParams.get('ref') || urlParams.get('agent') || '').trim().toUpperCase();
+      if (typeof currentMode !== 'undefined' && currentMode === 'client') {
+        const storedClientRef = (typeof getStoredAgentRef === 'function') ? getStoredAgentRef() : '';
+        if (urlRef) return urlRef;
+        if (storedClientRef) return storedClientRef;
+      }
       const switcherContainer = document.getElementById('profile-agent-switcher-container');
       const switcherVisible = switcherContainer && !switcherContainer.classList.contains('hidden');
       const switcher = document.getElementById('profile-agent-switcher');
@@ -6969,6 +6976,7 @@
         return switcher.value;
       }
       return verifiedRef
+        || urlRef
         || localStorage.getItem('siwasup_my_agent_ref')
         || (typeof getActiveAgentRef === 'function' ? getActiveAgentRef() : 'SW001');
     }
@@ -7232,7 +7240,16 @@
     function openMyProfileModal(targetCode = null) {
       const verified = window._siwasupVerifiedMember;
       const verifiedRef = verified ? resolveVerifiedMemberRef(verified) : '';
-      const code = targetCode || verifiedRef || getActiveAgentRef();
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlRef = (urlParams.get('ref') || urlParams.get('agent') || '').trim().toUpperCase();
+      let code = targetCode;
+      if (!code) {
+        if (typeof currentMode !== 'undefined' && currentMode === 'client') {
+          code = urlRef || (typeof getStoredAgentRef === 'function' ? getStoredAgentRef() : '') || getActiveAgentRef();
+        } else {
+          code = verifiedRef || urlRef || getActiveAgentRef();
+        }
+      }
       renderMyProfile(code);
       if (typeof syncAdminLobbyBadge === 'function') {
         syncAdminLobbyBadge(window._siwasupLobbyPendingCount || 0, window._siwasupVerifiedIsAdmin);
@@ -7604,7 +7621,30 @@
           performancePoints: (baseAgent && typeof baseAgent.performancePoints === 'number') ? baseAgent.performancePoints : (isAdm ? 900 : 50)
         });
       } else {
-        agent = baseAgent || window.SiwasupAgents.find('S90');
+        const live = (window._liveAgentProfileCache && window._liveAgentProfileCache[cleanCode])
+          || (cleanCode && cleanCode !== 'S90' && typeof getAgentProfile === 'function' ? getAgentProfile(cleanCode) : null);
+        if (baseAgent) {
+          agent = baseAgent;
+        } else if (live) {
+          agent = {
+            code: live.agentId || cleanCode,
+            nickname: live.nickname || (live.shortName ? live.shortName.replace(/^คุณ/, '') : '') || live.name || cleanCode,
+            name: live.name || live.shortName || cleanCode,
+            phone: live.phone || '06-2396-5161',
+            lineId: live.lineId || '@siwasup',
+            pictureUrl: live.avatar || '',
+            zone: live.zone || 'ทุกพื้นที่ / ทั่วประเทศ',
+            startDate: live.startDate || '',
+            tierId: live.tier || 'active',
+            tierIcon: '🦁',
+            tierName: live.publicTitle || 'Verified Property Consultant',
+            totalPoints: 100,
+            activityPoints: 50,
+            performancePoints: 50
+          };
+        } else {
+          agent = window.SiwasupAgents.find('S90');
+        }
       }
       if (!agent) return;
 
@@ -8622,6 +8662,7 @@
                 const firstName = cleanName.split(' ')[0] || cleanName;
                 window._liveAgentProfileCache[upper] = {
                   agentId: ag.code || upper,
+                  nickname: ag.nickname || '',
                   name: ag.name || ag.nickname || `ตัวแทน ${upper}`,
                   shortName: ag.nickname ? `คุณ${ag.nickname}` : (firstName ? `คุณ${firstName}` : `ตัวแทน ${upper}`),
                   tier: 'active',
@@ -8629,7 +8670,9 @@
                   badgeClass: 'bg-neutral-900 text-[#C2A460] border border-neutral-700',
                   avatar: ag.avatar || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
                   phone: ag.phone || '094-462-9796',
-                  lineId: ag.line_id || ''
+                  lineId: ag.line_id || '',
+                  zone: ag.zone || '',
+                  startDate: ag.start_date || ''
                 };
               }
               if (ag.avatar) {
@@ -8637,6 +8680,10 @@
                 if (sAv && sAv.src.includes('unsplash.com')) sAv.src = ag.avatar;
                 const dAv = document.getElementById('detail-card-agent-avatar');
                 if (dAv && dAv.src.includes('unsplash.com')) dAv.src = ag.avatar;
+              }
+              const profileModal = document.getElementById('modal-my-profile');
+              if (profileModal && !profileModal.classList.contains('hidden') && typeof renderMyProfile === 'function') {
+                renderMyProfile(upper);
               }
             }
           }).catch(() => {});
