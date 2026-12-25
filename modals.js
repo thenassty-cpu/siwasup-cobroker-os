@@ -1902,11 +1902,15 @@
               </div>
             </div>
 
-            <!-- Bio / Zone & LINE -->
+            <!-- Bio / Zone & Contact -->
             <div class="flex items-center justify-between gap-2 text-xs text-slate-600">
               <div class="min-w-0 flex-1 space-y-1">
-                <div id="profile-farming-zone-label" class="text-slate-700 leading-snug">ทุกพื้นที่ / ทั่วประเทศ</div>
-                <div class="text-slate-500 whitespace-nowrap">LINE: <strong id="profile-line" class="text-slate-900">Run4536</strong></div>
+                <div id="profile-farming-zone-label" class="text-slate-700 leading-snug" style="word-break: keep-all; overflow-wrap: break-word;">ทุกพื้นที่ / ทั่วประเทศ</div>
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-slate-500">
+                  <a id="profile-phone-link" href="tel:0623965161" class="text-slate-900 font-bold hover:text-[#990000] whitespace-nowrap">โทร <span id="profile-phone">06-2396-5161</span></a>
+                  <span class="text-slate-300">•</span>
+                  <span class="whitespace-nowrap">LINE: <strong id="profile-line" class="text-slate-900">Run4536</strong></span>
+                </div>
                 <span id="profile-start-date" class="hidden"></span>
               </div>
               <button type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer transition active:scale-95 shrink-0">
