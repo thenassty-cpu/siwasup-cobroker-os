@@ -822,6 +822,19 @@
       </button>
     </div>
 
+    <!-- Client Caretaker & Agent Preview Return Strip -->
+    <div id="client-caretaker-strip" class="hidden bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between gap-2 text-xs border-b border-[#C2A460]/40">
+      <button type="button" onclick="if(typeof openMyProfileModal==='function') openMyProfileModal();" class="flex items-center gap-1.5 min-w-0 text-left cursor-pointer hover:opacity-90">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span class="text-slate-300 shrink-0">ผู้ดูแลของคุณ:</span>
+        <strong id="client-caretaker-name" class="text-[#E5CF94] truncate">ทีมศิวาทรัพย์</strong>
+        <span id="client-caretaker-code" class="text-[10px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-slate-200 shrink-0">SW000</span>
+      </button>
+      <button id="btn-exit-agent-preview" type="button" onclick="if(typeof exitAgentPreviewMode==='function') exitAgentPreviewMode();" class="hidden px-2.5 py-1 rounded-lg bg-[#990000] hover:bg-[#7A0000] text-white text-[11px] font-bold shrink-0 cursor-pointer transition active:scale-95">
+        ← กลับโหมดตัวแทน
+      </button>
+    </div>
+
     <!-- 💎 3. Contextual Banners (Compact & Clean) -->
 
     <!-- VIP Micro-Catalog Banner (Luxury Off-White & Satin Gold) -->
@@ -8702,10 +8715,50 @@
               if (profileModal && !profileModal.classList.contains('hidden') && typeof renderMyProfile === 'function') {
                 renderMyProfile(upper);
               }
+              if (typeof window.updateClientCaretakerStrip === 'function') {
+                window.updateClientCaretakerStrip();
+              }
             }
           }).catch(() => {});
       } catch (e) {}
     })();
+
+    window.exitAgentPreviewMode = function() {
+      if (window.opener && !window.opener.closed) {
+        window.close();
+        return;
+      }
+      window.location.href = 'catalog.html';
+    };
+
+    window.updateClientCaretakerStrip = function() {
+      const strip = document.getElementById('client-caretaker-strip');
+      if (!strip) return;
+      const params = new URLSearchParams(window.location.search);
+      const isClient = (typeof currentMode !== 'undefined' && currentMode === 'client') || params.get('view') === 'client';
+      if (!isClient) {
+        strip.classList.add('hidden');
+        return;
+      }
+      strip.classList.remove('hidden');
+      const ref = (params.get('ref') || params.get('agent') || (typeof getStoredAgentRef === 'function' ? getStoredAgentRef() : '') || 'SW000').trim();
+      const profile = (typeof getAgentProfile === 'function') ? getAgentProfile(ref) : null;
+      const nameEl = document.getElementById('client-caretaker-name');
+      const codeEl = document.getElementById('client-caretaker-code');
+      if (nameEl) nameEl.textContent = (profile && (profile.shortName || profile.name)) || ref;
+      if (codeEl) codeEl.textContent = (profile && profile.agentId) || ref.toUpperCase();
+      const exitBtn = document.getElementById('btn-exit-agent-preview');
+      if (exitBtn) {
+        if (params.get('src') === 'agent_preview') {
+          exitBtn.classList.remove('hidden');
+        } else {
+          exitBtn.classList.add('hidden');
+        }
+      }
+    };
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.updateClientCaretakerStrip === 'function') window.updateClientCaretakerStrip();
+    });
 
     function getAgentProfile(refId) {
       const cleanId = (refId || '').trim();
