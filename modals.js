@@ -2665,8 +2665,8 @@
               <i data-lucide="qr-code" class="w-4 h-4"></i>
             </span>
             <div class="min-w-0">
-              <h3 class="text-sm font-black text-white truncate">การ์ด QR ฝากคอมเมนต์ Facebook</h3>
-              <p class="text-[10px] text-amber-300/90 truncate">แนบเป็นรูปแทนลิงก์ ไม่โดนกลุ่มบล็อก URL</p>
+              <h3 class="text-xs sm:text-sm font-black text-white leading-snug">การ์ด QR ฝากคอมเมนต์ Facebook</h3>
+              <p class="text-[10px] text-amber-300/90 leading-snug">แนบเป็นรูปแทนลิงก์ ไม่โดนกลุ่มบล็อก URL</p>
             </div>
           </div>
           <button type="button" onclick="closeMyCatalogQrCardModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer shrink-0">
@@ -2687,7 +2687,7 @@
           <div class="bg-white p-2.5 rounded-2xl border border-neutral-200 shadow-inner flex flex-col items-center">
             <canvas id="catalog-qr-card-canvas" width="1080" height="1080" class="hidden"></canvas>
             <img id="catalog-qr-card-preview" alt="การ์ด QR ส่วนตัว" class="w-full max-w-[320px] aspect-square rounded-xl shadow-md bg-[#0B0F19] object-contain" />
-            <p id="qr-card-target-caption" class="text-[10px] text-neutral-500 font-mono mt-2 truncate max-w-full"></p>
+            <p id="qr-card-target-caption" class="text-[10px] text-neutral-500 font-mono mt-2 break-words text-center leading-relaxed max-w-full"></p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
