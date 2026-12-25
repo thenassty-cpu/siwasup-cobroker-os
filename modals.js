@@ -1846,8 +1846,8 @@
         <!-- 1. Sticky Header with Pinned Luxury Close Button ("คาไว้" ตลอดเวลา & ใหญ่เท่ากันกับอันอื่น) -->
         <div class="sticky top-0 z-30 px-4 sm:px-5 py-3.5 bg-white/95 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between shrink-0 shadow-xs">
           <div class="flex items-center gap-2.5 min-w-0 pr-2">
-            <span class="icon-circle w-8 h-8 rounded-xl bg-amber-500 text-white shadow-xs shrink-0 flex items-center justify-center">
-              <i data-lucide="user-check" class="w-4 h-4 stroke-[2]"></i>
+            <span class="icon-circle w-8 h-8 rounded-xl bg-[#990000] text-[#E5CF94] shadow-xs shrink-0 flex items-center justify-center">
+              <i data-lucide="user-check" class="w-4 h-4 stroke-[1.75]"></i>
             </span>
             <div class="min-w-0">
               <h3 class="font-bold text-sm sm:text-base text-gray-900 leading-tight truncate">โปรไฟล์ตัวแทน & กระเป๋าคะแนน</h3>
@@ -2089,7 +2089,8 @@
           <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-2xs space-y-2.5">
             <div class="text-xs font-extrabold text-slate-900 flex items-center justify-between">
               <span class="flex items-center gap-1.5">
-                <span>📊 คะแนน &amp; เกจพลังตัวแทน</span>
+                <i data-lucide="bar-chart-2" class="w-4 h-4 text-[#990000]"></i>
+                <span>คะแนน &amp; เกจพลังตัวแทน</span>
                 <button type="button" onclick="document.getElementById('profile-scoring-help-box')?.classList.toggle('hidden')" class="w-4 h-4 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold inline-flex items-center justify-center cursor-pointer hover:bg-slate-300" title="กติกาการนับคะแนน">?</button>
               </span>
               <span class="text-[10px] text-slate-500 font-normal">อัปเดตตามกิจกรรมจริง</span>
@@ -2130,45 +2131,47 @@
             </div>
           </div>
 
-          <!-- Score Breakdown Grid -->
-          <div class="grid grid-cols-2 gap-2 text-center">
-            <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200/80 space-y-0.5">
-              <div class="text-[10px] text-emerald-700 font-bold flex items-center justify-center gap-1">
-                <span>🎪 คะแนนกิจกรรม</span>
+          <!-- Score Breakdown Grid (Minimal Modern Pro) -->
+          <div class="grid grid-cols-2 gap-2.5 text-center">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-1">
+              <div class="text-[11px] text-slate-500 font-semibold flex items-center justify-center gap-1.5">
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-[#C2A460]"></i>
+                <span>คะแนนกิจกรรม</span>
               </div>
-              <div id="profile-act-pts" class="text-xl font-black text-emerald-800 font-mono">0</div>
-              <div class="text-[9px] text-emerald-600">ประชุม / ป้าย GPS / แชร์</div>
+              <div id="profile-act-pts" class="text-2xl font-extrabold text-slate-900 font-mono">0</div>
+              <div class="text-[10px] text-slate-400">ประชุม / ป้าย GPS / แชร์</div>
             </div>
 
-            <div class="bg-blue-50/70 p-2.5 rounded-xl border border-blue-200/80 space-y-0.5">
-              <div class="text-[10px] text-blue-700 font-bold flex items-center justify-center gap-1">
-                <span>💰 คะแนนผลงาน</span>
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-1">
+              <div class="text-[11px] text-slate-500 font-semibold flex items-center justify-center gap-1.5">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-[#990000]"></i>
+                <span>คะแนนผลงาน</span>
               </div>
-              <div id="profile-perf-pts" class="text-xl font-black text-blue-800 font-mono">0</div>
-              <div class="text-[9px] text-blue-600">ฝากทรัพย์ / จอง / ปิดโอน</div>
+              <div id="profile-perf-pts" class="text-2xl font-extrabold text-slate-900 font-mono">0</div>
+              <div class="text-[10px] text-slate-400">ฝากทรัพย์ / จอง / ปิดโอน</div>
             </div>
           </div>
 
           <!-- Total Points Big Pill -->
-          <div class="bg-gradient-to-r from-[#800000] via-[#990000] to-[#730000] text-white p-2.5 rounded-xl shadow-xs flex items-center justify-between px-3">
-            <div class="flex items-center gap-2">
-              <i data-lucide="award" class="w-5 h-5 text-amber-300"></i>
+          <div class="bg-[#990000] text-white p-3 rounded-2xl shadow-xs flex items-center justify-between px-4">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="award" class="w-5 h-5 text-[#E5CF94] stroke-[1.75]"></i>
               <div>
-                <div class="text-[10px] text-red-200">คะแนนสะสมรวมทั้งหมด</div>
+                <div class="text-[10px] text-red-100/80">คะแนนสะสมรวมทั้งหมด</div>
                 <div class="font-bold text-xs">จัดอันดับใน Leaderboard</div>
               </div>
             </div>
-            <div id="profile-total-pts" class="text-2xl font-black font-mono text-amber-300">0</div>
+            <div id="profile-total-pts" class="text-2xl font-extrabold font-mono text-[#E5CF94]">0</div>
           </div>
 
           <!-- Quick Action Buttons -->
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="closeMyProfileModal(); openMeetingCheckinModal();" class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 px-2 rounded-xl text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-              <i data-lucide="qr-code" class="w-3.5 h-3.5 text-amber-600"></i>
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="closeMyProfileModal(); openMeetingCheckinModal();" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#C2A460] font-bold py-2.5 px-2.5 rounded-xl text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
+              <i data-lucide="qr-code" class="w-4 h-4 text-[#990000] stroke-[1.75]"></i>
               <span>เช็คชื่อเข้าประชุม (+10)</span>
             </button>
-            <button type="button" onclick="closeMyProfileModal(); openVinylProofModal();" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold py-2 px-2 rounded-xl text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
-              <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <button type="button" onclick="closeMyProfileModal(); openVinylProofModal();" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-[#C2A460] font-bold py-2.5 px-2.5 rounded-xl text-xs shadow-2xs flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer">
+              <i data-lucide="camera" class="w-4 h-4 text-[#C2A460] stroke-[1.75]"></i>
               <span>ส่งภาพติดป้าย GPS (+15)</span>
             </button>
           </div>
