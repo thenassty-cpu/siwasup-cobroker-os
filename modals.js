@@ -1904,10 +1904,9 @@
 
             <!-- Bio / Zone & LINE -->
             <div class="flex items-center justify-between gap-2 text-xs text-slate-600">
-              <div class="min-w-0 flex-1 leading-relaxed">
-                <span id="profile-farming-zone-label" class="text-slate-700">ทุกพื้นที่ / ทั่วประเทศ</span>
-                <span class="mx-1 text-slate-300">•</span>
-                <span>LINE: <strong id="profile-line" class="text-slate-900">Run4536</strong></span>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div id="profile-farming-zone-label" class="text-slate-700 leading-snug">ทุกพื้นที่ / ทั่วประเทศ</div>
+                <div class="text-slate-500 whitespace-nowrap">LINE: <strong id="profile-line" class="text-slate-900">Run4536</strong></div>
                 <span id="profile-start-date" class="hidden"></span>
               </div>
               <button type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer transition active:scale-95 shrink-0">
