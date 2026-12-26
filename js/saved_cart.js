@@ -670,17 +670,12 @@
     let isOpen = false;
     let showColorEditor = false;
     let editingNotePropId = null;
-    let pendingRemovePropId = null;
-    let pendingRemoveTimer = null;
+    const pendingRemoveSet = new Set();
     let toastTimer = null;
     let lastToastPropId = null;
 
     function clearPendingRemove() {
-      pendingRemovePropId = null;
-      if (pendingRemoveTimer) {
-        clearTimeout(pendingRemoveTimer);
-        pendingRemoveTimer = null;
-      }
+      pendingRemoveSet.clear();
     }
 
     let activeFilter = {
@@ -843,7 +838,20 @@
           </button>`;
       }
 
-      if (agent) {
+      if (pendingRemoveSet.size > 0) {
+        footerEl.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button type="button" data-drawer-action="cancel-batch-remove"
+                    class="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-slate-700 active:bg-slate-100 cursor-pointer">
+              ยกเลิก
+            </button>
+            <button type="button" data-drawer-action="confirm-batch-remove"
+                    class="min-w-0 flex-1 rounded-xl bg-rose-600 hover:bg-rose-700 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.99] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
+              <span>ลบที่เลือก (${pendingRemoveSet.size} รายการ)</span>
+            </button>
+          </div>`;
+      } else if (agent) {
         CartStore.VALID_COLORS.forEach(c => {
           const count = allItems.filter(i => i.colors.includes(c)).length;
           const isSelected = activeFilter.color === c;
@@ -927,7 +935,20 @@
       }).join('');
 
       let agentRowHtml = '';
-      if (agent) {
+      if (pendingRemoveSet.size > 0) {
+        footerEl.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button type="button" data-drawer-action="cancel-batch-remove"
+                    class="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-slate-700 active:bg-slate-100 cursor-pointer">
+              ยกเลิก
+            </button>
+            <button type="button" data-drawer-action="confirm-batch-remove"
+                    class="min-w-0 flex-1 rounded-xl bg-rose-600 hover:bg-rose-700 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.99] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
+              <span>ลบที่เลือก (${pendingRemoveSet.size} รายการ)</span>
+            </button>
+          </div>`;
+      } else if (agent) {
         const colorDots = CartStore.VALID_COLORS.map(c => {
           const hasColor = item.colors.includes(c);
           const theme = COLOR_THEME[c];
@@ -968,8 +989,9 @@
             ${sentText ? `<div class="mt-0.5 text-right text-[10px] text-slate-400">${escapeHtml(sentText)}</div>` : ''}`;
       }
 
+      const isMarkedRemove = pendingRemoveSet.has(id);
       return `
-        <div class="rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm transition-opacity ${item.isSold ? 'opacity-60' : ''}">
+        <div class="rounded-xl border p-2.5 shadow-sm transition-all ${isMarkedRemove ? 'border-rose-400 bg-rose-50/50 ring-1 ring-rose-300' : 'border-slate-200 bg-white'} ${item.isSold ? 'opacity-60' : ''}">
           <div class="flex items-start gap-2.5">
             <button type="button" data-drawer-action="open-property" data-prop-id="${safeId}"
                     class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100 text-left cursor-pointer">
@@ -995,15 +1017,16 @@
                   ${priceDropBadge}
                   ${inBundleBadge}
                 </div>
-                ${pendingRemovePropId === id
+                ${isMarkedRemove
                   ? `<button type="button" data-drawer-action="remove-item" data-prop-id="${safeId}"
-                             class="rounded-full bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs hover:bg-rose-700 active:scale-95 transition-all cursor-pointer"
-                             aria-label="ยืนยันลบออกจากตะกร้า">
-                       ยืนยันลบ
+                             class="rounded-full bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs hover:bg-rose-700 active:scale-95 transition-all inline-flex items-center gap-1 cursor-pointer"
+                             aria-label="ยกเลิกการเลือกลบ">
+                       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
+                       <span>เตรียมลบ</span>
                      </button>`
                   : `<button type="button" data-drawer-action="remove-item" data-prop-id="${safeId}"
                              class="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                             aria-label="ลบออกจากตะกร้า">
+                             aria-label="เลือกลบออกจากตะกร้า">
                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
                      </button>`}
               </div>
@@ -1047,7 +1070,20 @@
         listEl.innerHTML = filteredItems.map(item => renderCardItem(item, agent)).join('');
       }
 
-      if (agent) {
+      if (pendingRemoveSet.size > 0) {
+        footerEl.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button type="button" data-drawer-action="cancel-batch-remove"
+                    class="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-slate-700 active:bg-slate-100 cursor-pointer">
+              ยกเลิก
+            </button>
+            <button type="button" data-drawer-action="confirm-batch-remove"
+                    class="min-w-0 flex-1 rounded-xl bg-rose-600 hover:bg-rose-700 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.99] inline-flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
+              <span>ลบที่เลือก (${pendingRemoveSet.size} รายการ)</span>
+            </button>
+          </div>`;
+      } else if (agent) {
         const existingBundleIds = CartStore.getBundleIds();
         const existingSet = new Set(existingBundleIds);
         const newlyAddedCount = availableFiltered.filter(i => !existingSet.has(i.id)).length;
@@ -1131,6 +1167,7 @@
       if (!root || !backdrop || !panel) return;
 
       hideMicroToast();
+      clearPendingRemove();
       isOpen = true;
       editingNotePropId = null;
       root.classList.remove('hidden');
@@ -1152,6 +1189,7 @@
       if (!root || !backdrop || !panel || !isOpen) return;
 
       isOpen = false;
+      clearPendingRemove();
       editingNotePropId = null;
       backdrop.classList.add('opacity-0');
       panel.classList.add('translate-y-full');
@@ -1332,22 +1370,27 @@
             break;
           }
           case 'remove-item':
-            if (pendingRemovePropId !== propId) {
-              clearPendingRemove();
-              pendingRemovePropId = propId;
-              renderListAndFooter();
-              pendingRemoveTimer = setTimeout(() => {
-                if (pendingRemovePropId === propId) {
-                  clearPendingRemove();
-                  if (isOpen) renderListAndFooter();
-                }
-              }, 3000);
-              break;
+            if (pendingRemoveSet.has(propId)) {
+              pendingRemoveSet.delete(propId);
+            } else {
+              pendingRemoveSet.add(propId);
             }
-            clearPendingRemove();
-            if (editingNotePropId === propId) editingNotePropId = null;
-            CartStore.remove(propId);
+            renderListAndFooter();
             break;
+          case 'cancel-batch-remove':
+            clearPendingRemove();
+            renderListAndFooter();
+            break;
+          case 'confirm-batch-remove': {
+            const idsToRemove = Array.from(pendingRemoveSet);
+            clearPendingRemove();
+            idsToRemove.forEach((idToRemove) => {
+              if (editingNotePropId === idToRemove) editingNotePropId = null;
+              CartStore.remove(idToRemove);
+            });
+            renderAll();
+            break;
+          }
           case 'open-property':
             closeDrawer();
             if (typeof window.openPropertyDetailModal === 'function') {
