@@ -1900,11 +1900,11 @@
               <input type="file" id="my-profile-photo-file-input" accept="image/*" class="hidden" onchange="if(typeof handleMyProfilePhotoUpload==='function') handleMyProfilePhotoUpload(this)">
               <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span id="profile-code" class="px-2 py-0.5 rounded-md bg-[#C2A460] text-slate-950 font-mono font-extrabold text-[11px]">S90</span>
+                  <span id="profile-code" class="px-2 py-0.5 rounded-md bg-[#C2A460] text-slate-950 font-mono font-extrabold text-[11px]">SW000</span>
                   <span id="profile-tier-badge" class="inline-flex items-center gap-1 text-emerald-300 text-xs font-semibold">✓ Verified Partner</span>
                 </div>
-                <div id="profile-nickname" class="text-xl font-extrabold tracking-tight leading-snug mt-1.5 truncate">นัญ</div>
-                <div id="profile-fullname" class="text-xs text-[#E5CF94] font-medium truncate">Verified Property Consultant</div>
+                <div id="profile-nickname" class="text-xl font-extrabold tracking-tight leading-snug mt-1.5 truncate">Siwasup Official Center</div>
+                <div id="profile-fullname" class="text-xs text-[#E5CF94] font-medium truncate">ศูนย์บริการส่วนกลาง ศิวาทรัพย์</div>
               </div>
             </div>
 

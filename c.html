@@ -115,11 +115,11 @@
       const ALIASES = {
         'jeab': 'SW001',
         'gool': 'SW001',
-        'bua': 'SW002',
+        'bua': 'SA001',
         'poppy': 'SW003',
-        'ton': 'SW004',
-        'nassty': 'SW004',
-        'lily': 'SW005',
+        'ton': 'SA000',
+        'nassty': 'SA000',
+        'lily': 'SA002',
         'boss': 'SW001',
         'admin': 'SW001'
       };
@@ -131,8 +131,11 @@
 
       function resolveTarget() {
         const fullSearch = window.location.search || '';
+        const normalizedSearch = fullSearch.startsWith('?')
+          ? '?' + fullSearch.slice(1).replace(/\?/g, '&')
+          : fullSearch;
         const rawHash = (window.location.hash || '').replace(/^#/, '');
-        const params = new URLSearchParams(fullSearch);
+        const params = new URLSearchParams(normalizedSearch);
 
         // 1. Check pathname first (e.g. /c/SW004 or /c/ton)
         const pathname = window.location.pathname || '';
@@ -147,25 +150,25 @@
           code = params.get('c') || params.get('code') || params.get('ref') || params.get('s') || '';
         }
 
-        // 3. Shorthand query check (?SW001 or ?jeab)
-        if (!code && fullSearch.length > 1) {
-          const firstKey = fullSearch.substring(1).split('&')[0].split('=')[0];
-          if (firstKey && !['view', 't', 'prop', 'property', 'ids', 'cat', 'province', 'src'].includes(firstKey)) {
-            code = firstKey;
+        // 3. Shorthand query check (?SW001 or ?jeab) — only when first segment has no '='
+        if (!code && normalizedSearch.length > 1) {
+          const firstSeg = normalizedSearch.substring(1).split('&')[0];
+          if (firstSeg && !firstSeg.includes('=') && !['view', 't', 'prop', 'property', 'ids', 'cat', 'province', 'src'].includes(firstSeg)) {
+            code = firstSeg;
           }
         }
         if (!code && rawHash) {
           code = rawHash;
         }
 
-        // Clean any leading '/c/' or '/'
-        code = code.replace(/^\/?(c\/)?/, '');
+        // Clean any leading '/c/' or '/' and strip trailing query/hash fragments
+        code = code.replace(/^\/?(c\/)?/, '').split(/[?&#]/)[0];
         code = sanitizeCode(code);
 
         const lowerCode = code.toLowerCase();
         let finalRef = 'SW001'; // Default Supreme Executive
 
-        if (ALIASES[lowerCode]) {
+        if (Object.prototype.hasOwnProperty.call(ALIASES, lowerCode)) {
           finalRef = ALIASES[lowerCode];
         } else if (/^(SW|SA|S)\d+$/i.test(code)) {
           finalRef = code.toUpperCase();

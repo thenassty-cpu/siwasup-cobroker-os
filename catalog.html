@@ -825,9 +825,9 @@
     <!-- Client Caretaker & Agent Preview Return Strip -->
     <div id="client-caretaker-strip" class="hidden bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between gap-2 text-xs border-b border-[#C2A460]/40">
       <button type="button" onclick="if(typeof openMyProfileModal==='function') openMyProfileModal();" class="flex items-center gap-1.5 min-w-0 text-left cursor-pointer hover:opacity-90">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="client-caretaker-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
         <span class="text-slate-300 shrink-0">ผู้ดูแลของคุณ:</span>
-        <strong id="client-caretaker-name" class="text-[#E5CF94] truncate">ทีมศิวาทรัพย์</strong>
+        <strong id="client-caretaker-name" class="text-[#E5CF94] truncate">Siwasup Official Center</strong>
         <span id="client-caretaker-code" class="text-[10px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-slate-200 shrink-0">SW000</span>
       </button>
       <button id="btn-exit-agent-preview" type="button" onclick="if(typeof exitAgentPreviewMode==='function') exitAgentPreviewMode();" class="hidden px-2.5 py-1 rounded-lg bg-[#990000] hover:bg-[#7A0000] text-white text-[11px] font-bold shrink-0 cursor-pointer transition active:scale-95">
@@ -8671,8 +8671,9 @@
       // 🏢 ศิวาทรัพย์ ส่วนกลาง (Official Admin / Default Fallback)
       'SW000': {
         agentId: 'SW000',
-        name: 'Siwasup Center (ศูนย์บริการส่วนกลาง)',
-        shortName: 'Siwasup Center',
+        name: 'Siwasup Official Center (ศูนย์บริการส่วนกลาง)',
+        shortName: 'Siwasup Official Center',
+        isFallback: true,
         tier: 'gryphon',
         publicTitle: 'Siwasup Official Center',
         badgeClass: 'bg-gradient-to-r from-[#8B0000] to-[#5A0000] text-[#C2A460] border border-[#C2A460]',
@@ -8804,9 +8805,22 @@
       strip.classList.remove('hidden');
       const ref = (params.get('ref') || params.get('agent') || (typeof getStoredAgentRef === 'function' ? getStoredAgentRef() : '') || 'SW000').trim();
       const profile = (typeof getAgentProfile === 'function') ? getAgentProfile(ref) : null;
+      const isFallback = !profile || Boolean(profile.isFallback) || String((profile && profile.agentId) || ref).toUpperCase() === 'SW000';
+      const dotEl = document.getElementById('client-caretaker-dot');
+      if (dotEl) {
+        dotEl.classList.toggle('bg-amber-400', isFallback);
+        dotEl.classList.toggle('bg-emerald-400', !isFallback);
+      }
+      if (isFallback && !window._siwasupFallbackLogged) {
+        window._siwasupFallbackLogged = true;
+        console.warn('[SIWASUP_FALLBACK_AGENT]', { ref: ref || 'EMPTY', url: window.location.href });
+        if (typeof sendClientBeacon === 'function') {
+          sendClientBeacon('fallback_agent_hit', { ref: ref || 'EMPTY', query: window.location.search || '' });
+        }
+      }
       const nameEl = document.getElementById('client-caretaker-name');
       const codeEl = document.getElementById('client-caretaker-code');
-      if (nameEl) nameEl.textContent = (profile && (profile.shortName || profile.name)) || ref;
+      if (nameEl) nameEl.textContent = (profile && (profile.shortName || profile.name)) || 'Siwasup Official Center';
       if (codeEl) codeEl.textContent = (profile && profile.agentId) || ref.toUpperCase();
       const exitBtn = document.getElementById('btn-exit-agent-preview');
       if (exitBtn) {
@@ -8902,8 +8916,9 @@
       const isAdminSaCode = /^SA\d+$/i.test(cleanId);
       return {
         agentId: cleanId || 'SW000',
-        name: isAdminSaCode ? `ทีมผู้ดูแลทรัพย์ ศิวาทรัพย์ (Admin ${upper})` : (cleanId ? `ตัวแทนรหัส ${cleanId}` : 'ทีมผู้ดูแลทรัพย์ ศิวาทรัพย์ (Official)'),
-        shortName: isAdminSaCode ? `ทีมศิวาทรัพย์ (${upper})` : (cleanId ? `ตัวแทน ${cleanId}` : 'ทีมศิวาทรัพย์'),
+        isFallback: !cleanId,
+        name: isAdminSaCode ? `ทีมผู้ดูแลทรัพย์ ศิวาทรัพย์ (Admin ${upper})` : (cleanId ? `ตัวแทนรหัส ${cleanId}` : 'Siwasup Official Center (ศูนย์บริการส่วนกลาง)'),
+        shortName: isAdminSaCode ? `ทีมศิวาทรัพย์ (${upper})` : (cleanId ? `ตัวแทน ${cleanId}` : 'Siwasup Official Center'),
         tier: 'gryphon',
         publicTitle: isAdminSaCode ? 'Siwasup Official Admin Desk' : 'Verified Property Consultant',
         badgeClass: 'bg-neutral-900 text-[#C2A460] border border-neutral-700',
@@ -10286,21 +10301,76 @@
       if (!modal || !content) return;
 
       if (type === 'line') {
+        const extUrlObj = new URL(window.location.href);
+        if (extUrlObj.hash && extUrlObj.hash.includes('session=')) extUrlObj.hash = '';
+        extUrlObj.searchParams.set('openExternalBrowser', '1');
+        const extUrl = extUrlObj.toString();
+
+        const cleanUrlObj = new URL(window.location.href);
+        if (cleanUrlObj.hash && cleanUrlObj.hash.includes('session=')) cleanUrlObj.hash = '';
+        cleanUrlObj.searchParams.delete('openExternalBrowser');
+        const cleanUrl = cleanUrlObj.toString();
+
         content.innerHTML = `
-          <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/50 space-y-2">
+          <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/50 space-y-2.5">
             <div class="font-bold text-amber-300 flex items-center gap-1.5">
               <span>⚠️ กำลังเปิดในแอป LINE</span>
             </div>
             <p class="text-[11px] text-amber-100/90 leading-relaxed">
-              แอป LINE ไม่อนุญาตให้ติดตั้งแอปโดยตรง กรุณาทำตาม 3 ขั้นตอนนี้ครับ:
+              แอป LINE ไม่อนุญาตให้ติดตั้งแอปโดยตรง กดปุ่มด้านล่างเพื่อเปิดใน Safari / Chrome แล้วติดตั้งได้เลยครับ:
             </p>
-            <ol class="list-decimal list-inside space-y-1 text-[11px] text-amber-200">
-              <li>แตะที่ <strong>จุด 3 จุด (⋮)</strong> หรือรูป <strong>ลูกโลก/เข็มทิศ</strong> ตรงมุมจอของ LINE</li>
-              <li>เลือก <strong>"เปิดในเบราว์เซอร์เริ่มต้น"</strong> หรือ <strong>"เปิดใน Chrome/Safari"</strong></li>
-              <li>จากนั้นจะสามารถกดติดตั้งลงหน้าจอโฮมได้ทันทีครับ!</li>
+            <div class="space-y-2">
+              <a id="pwa-line-ext-link" href="#" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#C2A460] to-[#967332] hover:brightness-110 text-neutral-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
+                <span>🌐 เปิดในเบราว์เซอร์ (Safari / Chrome) ทันที</span>
+              </a>
+              <button id="pwa-line-copy-btn" type="button" class="w-full py-2 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-[#C2A460]/40 text-[#E5C985] font-semibold text-[11px] flex items-center justify-center gap-1.5 transition active:scale-95">
+                <span>📋 คัดลอกลิงก์ไปเปิดใน Safari / Chrome</span>
+              </button>
+              <div id="pwa-copy-status" class="hidden text-center text-[11px] text-emerald-300 font-semibold">
+                ✅ คัดลอกลิงก์แล้ว! นำไปวางใน Safari หรือ Chrome ได้เลยครับ
+              </div>
+            </div>
+            <ol class="list-decimal list-inside space-y-1 text-[10px] text-amber-200/80 pt-1 border-t border-amber-500/20">
+              <li>หรือแตะที่ <strong>จุด 3 จุด (⋮)</strong> / รูป <strong>เข็มทิศ</strong> มุมจอของ LINE</li>
+              <li>เลือก <strong>"เปิดในเบราว์เซอร์เริ่มต้น"</strong> (Chrome / Safari)</li>
+              <li>จากนั้นกดติดตั้งลงหน้าจอโฮมได้ทันทีครับ</li>
             </ol>
           </div>
         `;
+
+        const extLinkEl = document.getElementById('pwa-line-ext-link');
+        if (extLinkEl) extLinkEl.href = extUrl;
+
+        const copyBtnEl = document.getElementById('pwa-line-copy-btn');
+        if (copyBtnEl) {
+          copyBtnEl.onclick = () => {
+            const onCopied = () => {
+              const el = document.getElementById('pwa-copy-status');
+              if (el) el.classList.remove('hidden');
+              if (typeof showToast === 'function') showToast('คัดลอกลิงก์แล้ว นำไปเปิดใน Safari / Chrome ได้เลย');
+            };
+            const fallbackCopy = () => {
+              try {
+                const ta = document.createElement('textarea');
+                ta.value = cleanUrl;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) { onCopied(); return; }
+              } catch (e) {}
+              if (typeof showToast === 'function') showToast('กรุณาคัดลอกลิงก์จากแถบด้านบนด้วยตนเอง');
+            };
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(cleanUrl).then(onCopied).catch(fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          };
+        }
       } else if (type === 'ios') {
         content.innerHTML = `
           <div class="p-3 rounded-xl bg-neutral-800 border border-[#C2A460]/40 space-y-2">

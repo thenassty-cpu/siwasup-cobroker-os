@@ -738,8 +738,8 @@ LOC_MAP = {
     "หนองแขม": ["Nong Khaem", "Bang Khae", "หนองแขม", "บางแค"],
     "ตลิ่งชัน": ["Taling Chan", "ตลิ่งชัน"],
     "ทวีวัฒนา": ["Thawi Watthana", "ทวีวัฒนา"],
-    "พระราม 2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน"],
-    "พระราม2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน"],
+    "พระราม 2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน", "แสมดำ", "บางบอน", "จอมทอง", "ทุ่งครุ", "ราษฎร์บูรณะ"],
+    "พระราม2": ["Bang Khun Thian", "Chom Thong", "พระราม 2", "พระราม2", "ท่าข้าม", "บางขุนเทียน", "แสมดำ", "บางบอน", "จอมทอง", "ทุ่งครุ", "ราษฎร์บูรณะ"],
     "ท่าข้าม": ["Bang Khun Thian", "ท่าข้าม", "พระราม 2"],
     "สะพานใหม่": ["สะพานใหม่", "Saphan Mai", "Bang Khen", "Sai Mai", "บางเขน", "สายไหม"],
     "บางขุนเทียน": ["Bang Khun Thian", "บางขุนเทียน", "พระราม 2", "ท่าข้าม"],
@@ -1975,6 +1975,8 @@ def search_properties(query, user_id=None):
     # Detect new locations in current message (precomputed longest LOC_MAP keys first + all districts/provinces + fuzzy typo match)
     # Strip "บริหารสินทรัพย์สุขุมวิท" (SAM) so "สุขุมวิท" inside company name never triggers Sukhumvit road filter
     q_for_geo = query.replace("บริหารสินทรัพย์สุขุมวิท", " SAM ")
+    for _tk in sorted(TYPE_MAP.keys(), key=len, reverse=True):
+        q_for_geo = re.sub(re.escape(_tk), " ", q_for_geo, flags=re.IGNORECASE)
     q_for_geo_low = q_for_geo.lower().strip()
     ctx["fuzzy_typo_note"] = (
         f"💡 ปรับคำค้นโซน '{_pre_typo_pairs[0][0]}' เป็น '{_pre_typo_pairs[0][1]}' ให้เรียบร้อยครับ"
@@ -2670,7 +2672,7 @@ def search_properties(query, user_id=None):
 
     # Nationwide Geo + Haversine Nearest Fallback when standard keyword search returns empty
     if not web_results and not eff_banks:
-        geo_hit = _extract_thai_geo(query)
+        geo_hit = _extract_thai_geo(q_for_geo)
         if not geo_hit and eff_locs:
             geo_hit = _extract_thai_geo(" ".join(eff_locs))
         if geo_hit and geo_hit.get("lat") and geo_hit.get("lng"):
@@ -10172,6 +10174,16 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                                             f"หรือเปิดดูทรัพย์ทั้งหมดบน Web Catalog ได้ที่:\n👉 {cat_link}"
                                         )
                                     matched_codes, search_mode, matched_props, flex_carousel = [], "RICH_MENU_SEARCH_GUIDE", [], None
+                                elif text_clean in ("ส่งคลิป-รีวิว สะสมแต้ม", "ส่งคลิปรีวิว สะสมแต้ม", "ส่งคลิป สะสมแต้ม"):
+                                    ai_reply = (
+                                        "🎬 ส่งคลิป-รีวิว สะสมแต้มตัวแทนศิวาทรัพย์:\n\n"
+                                        "1. ส่งลิงก์คลิป TikTok / Facebook / YouTube หรือรูปหลักฐานติดป้ายมาในแชตนี้ได้เลยครับ\n"
+                                        "2. แจ้งรหัสทรัพย์ที่รีวิว + รหัสตัวแทนของคุณ\n"
+                                        "3. ทีมแอดมินจะตรวจสอบและบันทึกแต้มสะสม (Activity Points) ให้ทันที\n\n"
+                                        "📊 เช็กคะแนนสะสมและระดับตัวแทนของคุณได้ที่:\n"
+                                        "👉 https://assets.siwasup.com/catalog.html"
+                                    )
+                                    matched_codes, search_mode, matched_props, flex_carousel = [], "RICH_MENU_CLIP_REWARD", [], None
                                 elif is_onboarding_link_req:
                                     if is_agent_user:
                                         ai_reply = (
