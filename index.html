@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="manifest" href="manifest.json">
+  <script>
+    (function () {
+      var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (isStandalone) {
+        var qs = window.location.search || '';
+        var hash = window.location.hash || '';
+        window.location.replace('https://assets.siwasup.com/catalog.html' + qs + hash);
+      }
+    })();
+  </script>
   <meta property="og:title" content="Siwasup Co-Broker OS — ศิวาทรัพย์ แอสเซท">
   <meta property="og:description" content="ศูนย์รวมทรัพย์สินรอการขาย (NPA) และบ้านรีโนเวทคุณภาพมาตรฐานธนาคาร ติดต่อนัดชมทรัพย์และรับคำปรึกษาผ่านตัวแทนผู้ดูแล">
   <meta property="og:image" content="https://assets.siwasup.com/assets/siwasup_og_logo.png">
