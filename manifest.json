@@ -2,7 +2,7 @@
   "name": "ศิวาทรัพย์ Co-Broker OS",
   "short_name": "Siwasup OS",
   "description": "ระบบบริหารคลังทรัพย์รีโนเวท & เครือข่ายตัวแทนขาย ศิวาทรัพย์ แอสเซท",
-  "start_url": "./index.html",
+  "start_url": "./catalog.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#171717",
@@ -13,7 +13,7 @@
       "name": "คลังทรัพย์รีโนเวท",
       "short_name": "คลังทรัพย์",
       "description": "ค้นหาบ้านและห้องชุดพร้อมขาย",
-      "url": "./index.html",
+      "url": "./catalog.html",
       "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
