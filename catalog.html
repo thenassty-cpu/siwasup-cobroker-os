@@ -10781,10 +10781,11 @@
       if (!isLineInApp) {
         const tParamSync = (typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '';
         const qs = `autoFlex=1&bundle=${encodeURIComponent(bundleIds)}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}${tParamSync}`;
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-        const liffShareUrl = isMobile
-          ? `line://app/${SIWASUP_LIFF_ID}?${qs}`
-          : `https://liff.line.me/${SIWASUP_LIFF_ID}?${qs}`;
+        const httpsLiffUrl = `https://liff.line.me/${SIWASUP_LIFF_ID}?${qs}`;
+        const isAndroid = /Android/i.test(navigator.userAgent || '');
+        const liffShareUrl = isAndroid
+          ? `intent://app/${SIWASUP_LIFF_ID}?${qs}#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=${encodeURIComponent(httpsLiffUrl)};end`
+          : httpsLiffUrl;
         showToast('🚀 กำลังเปิดแอป LINE เพื่อส่งการ์ดรูปสไลด์...');
         window.location.href = liffShareUrl;
         return;
