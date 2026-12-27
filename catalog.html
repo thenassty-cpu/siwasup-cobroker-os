@@ -10782,30 +10782,73 @@
       const bundleUrl = `${getBaseUrl()}?bundle=${bundleIds}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}&src=bundle_flex${tParam}`;
 
       const liffReady = await ensureSiwasupLiffReady();
-      if (liffReady && window.liff) {
-        if (!liff.isLoggedIn()) {
-          showToast('กำลังเชื่อมต่อ LINE เพื่อส่งการ์ดรูปสไลด์...');
-          liff.login({ redirectUri: window.location.href });
-          return;
-        }
-        if (typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
-          try {
-            const payload = await getBundleFlexPayload();
-            const res = await liff.shareTargetPicker([payload]);
-            if (res) {
-              showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
-              closeBundleModal();
-              if (window.CartStore) window.CartStore.markBundleSentAndClear();
-              else clearBundleSelection();
-            }
-          } catch (err) {
-            console.log("LIFF Picker Error, fallback to direct share:", err);
-            fallbackShareFlex(bundleUrl, items.length, clientName);
+      if (liffReady && window.liff && liff.isLoggedIn() && typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
+        try {
+          const payload = await getBundleFlexPayload();
+          const res = await liff.shareTargetPicker([payload]);
+          if (res) {
+            showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
+            closeBundleModal();
+            if (window.CartStore) window.CartStore.markBundleSentAndClear();
+            else clearBundleSelection();
           }
-          return;
+        } catch (err) {
+          console.log("LIFF Picker Error, fallback to direct share:", err);
+          fallbackShareFlex(bundleUrl, items.length, clientName);
+        }
+        return;
+      }
+
+      // Open LINE app directly via LIFF URL so PWA users never hit QR/password login
+      const liffShareUrl = `https://liff.line.me/${SIWASUP_LIFF_ID}?autoFlex=1&bundle=${encodeURIComponent(bundleIds)}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}${tParam}`;
+      showToast('🚀 กำลังเปิดแอป LINE เพื่อส่งการ์ดรูปสไลด์...');
+      window.location.href = liffShareUrl;
+    }
+
+    async function triggerAutoFlexFromLiffUrl() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('autoFlex') !== '1' || !p.get('bundle')) return;
+      try {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('autoFlex');
+        history.replaceState(null, '', cleanUrl.toString());
+      } catch (_) {}
+
+      const started = Date.now();
+      while ((!Array.isArray(allProperties) || allProperties.length === 0) && Date.now() - started < 10000) {
+        await new Promise(r => setTimeout(r, 200));
+      }
+      if (!Array.isArray(allProperties) || allProperties.length === 0) return;
+
+      const rawIds = String(p.get('bundle') || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (rawIds.length === 0) return;
+      selectedBundleIds.clear();
+      rawIds.forEach(id => selectedBundleIds.add(id));
+      const clientEl = document.getElementById('bundle-client-name');
+      if (clientEl && p.get('for')) clientEl.value = p.get('for');
+
+      const ok = await ensureSiwasupLiffReady();
+      if (ok && window.liff && liff.isLoggedIn() && typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
+        try {
+          const payload = await getBundleFlexPayload();
+          const res = await liff.shareTargetPicker([payload]);
+          if (res) {
+            showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
+            if (typeof liff.isInClient === 'function' && liff.isInClient()) {
+              setTimeout(() => liff.closeWindow(), 800);
+            }
+          }
+        } catch (err) {
+          console.error('AutoFlex shareTargetPicker error:', err);
+          showToast('⚠️ ไม่สามารถเปิดหน้าเลือกแชท LINE ได้ กรุณากดปุ่มแชร์อีกครั้ง');
         }
       }
-      fallbackShareFlex(bundleUrl, items.length, clientName);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', triggerAutoFlexFromLiffUrl);
+    } else {
+      triggerAutoFlexFromLiffUrl();
     }
 
     function fallbackShareFlex(bundleUrl, count, clientName) {

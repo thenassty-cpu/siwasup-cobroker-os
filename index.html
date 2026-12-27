@@ -6919,29 +6919,25 @@
       const bundleUrl = `${getBaseUrl()}?bundle=${bundleIds}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}&src=bundle_flex`;
 
       const liffReady = await ensureSiwasupLiffReady();
-      if (liffReady && window.liff) {
-        if (!liff.isLoggedIn()) {
-          showToast('กำลังเชื่อมต่อ LINE เพื่อส่งการ์ดรูปสไลด์...');
-          liff.login({ redirectUri: window.location.href });
-          return;
-        }
-        if (typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
-          try {
-            const payload = getBundleFlexPayload();
-            const res = await liff.shareTargetPicker([payload]);
-            if (res) {
-              showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
-              closeBundleModal();
-              clearBundleSelection();
-            }
-          } catch (err) {
-            console.log("LIFF Picker Error, fallback to direct share:", err);
-            fallbackShareFlex(bundleUrl, items.length, clientName);
+      if (liffReady && window.liff && liff.isLoggedIn() && typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
+        try {
+          const payload = getBundleFlexPayload();
+          const res = await liff.shareTargetPicker([payload]);
+          if (res) {
+            showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
+            closeBundleModal();
+            clearBundleSelection();
           }
-          return;
+        } catch (err) {
+          console.log("LIFF Picker Error, fallback to direct share:", err);
+          fallbackShareFlex(bundleUrl, items.length, clientName);
         }
+        return;
       }
-      fallbackShareFlex(bundleUrl, items.length, clientName);
+
+      const liffShareUrl = `https://liff.line.me/${SIWASUP_LIFF_ID}?autoFlex=1&bundle=${encodeURIComponent(bundleIds)}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}`;
+      showToast('🚀 กำลังเปิดแอป LINE เพื่อส่งการ์ดรูปสไลด์...');
+      window.location.href = liffShareUrl;
     }
 
     function fallbackShareFlex(bundleUrl, count, clientName) {
