@@ -90,9 +90,10 @@
       <!-- DESKTOP NAV LINKS -->
       <div class="hidden xl:flex items-center gap-6 text-sm font-semibold text-[#5C4B37] whitespace-nowrap">
         <a href="#welcome" class="hover:text-[#967332] transition-colors">หน้าแรก</a>
-        <a href="#announcements" class="hover:text-[#967332] transition-colors">ร่วมงานตัวแทน</a>
-        <a href="#activities" class="hover:text-[#967332] transition-colors">เครื่องมือตัวแทน (OS)</a>
-        <a href="#articles" class="admin-only-el hidden hover:text-amber-700 text-amber-700 transition-colors">⚠️ บทความ (Admin)</a>
+        <a href="#video-clips-section" class="hover:text-[#967332] transition-colors">คลิป</a>
+        <a href="#announcements" class="hover:text-[#967332] transition-colors">ตัวแทน</a>
+        <a href="#activities" class="hover:text-[#967332] transition-colors">เครื่องมือ</a>
+        <a href="#articles" onclick="const a=document.getElementById('articles'); if(!a || a.classList.contains('hidden')){ event.preventDefault(); openSiwasupNewsPopup(true); }" class="text-[#990000] hover:text-[#7A0000] transition-colors">ข่าวสาร</a>
       </div>
 
       <!-- ACTION BUTTONS -->
@@ -111,7 +112,7 @@
         </a>
 
         <!-- เข้าสู่ระบบสมาชิก -->
-        <button id="nav-news-btn" type="button" onclick="openSiwasupNewsPopup(true)" class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-[#FAF5EB] border border-[#C2A460]/60 text-[#990000] shadow-2xs transition-all cursor-pointer active:scale-95" title="ข่าวสาร &amp; โปรโมชัน">
+        <button id="nav-news-btn" type="button" onclick="openSiwasupNewsPopup(true)" class="xl:hidden relative flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-[#FAF5EB] border border-[#C2A460]/60 text-[#990000] shadow-2xs transition-all cursor-pointer active:scale-95" title="ข่าวสาร &amp; โปรโมชัน">
           <i data-lucide="bell" class="w-4 h-4"></i>
           <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#990000]"></span>
         </button>
@@ -146,6 +147,22 @@
       </a>
       <a href="admin_content_hub.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold text-amber-800 transition">
         <span>📝 จัดการบทความ (Content)</span>
+        <span>→</span>
+      </a>
+      <a href="admin_bank_rates.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold text-amber-800 transition">
+        <span>🏦 เรทค่าคอมแบงก์ (Bank Rates)</span>
+        <span>→</span>
+      </a>
+      <a href="admin_consignment.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold text-amber-800 transition">
+        <span>🏠 บ้านฝากขาย (Consignment)</span>
+        <span>→</span>
+      </a>
+      <a href="gool_executive_dashboard.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold text-amber-800 transition">
+        <span>📊 Executive Dashboard</span>
+        <span>→</span>
+      </a>
+      <a href="executive_quick_hub.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-50 text-xs font-bold text-amber-800 transition">
+        <span>⚡ Executive Quick Hub</span>
         <span>→</span>
       </a>
     </div>
