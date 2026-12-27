@@ -79,161 +79,83 @@
         <!-- Adaptive Layout: Side-by-Side on Desktop/Tablet if QR open -->
         <div class="flex flex-col md:flex-row items-stretch">
           
-          <!-- Left Column: Channel Links & Controls (LOCKED FIXED WIDTH: 380px) -->
-          <div class="w-full md:w-[380px] md:shrink-0 space-y-2 text-xs">
-            
-            <!-- Property Info Badge -->
-            <div id="share-prop-info" class="bg-amber-50/80 border border-amber-200/80 p-2 rounded-lg text-xs"></div>
+          <!-- Left Column: Smart Defaults + Icon-First Channel Selector -->
+          <div class="w-full md:w-[380px] md:shrink-0 space-y-3 text-xs">
 
-            <!-- Agent Ref Input with Autocomplete (125 Agents: S02-S126) -->
-            <div class="relative">
-              <div class="flex justify-between items-center mb-1">
-                <label class="font-medium text-[11px] text-gray-700 flex items-center gap-1.5">
-                  <span class="icon-circle w-3.5 h-3.5 bg-slate-100"><i data-lucide="user" class="w-2 h-2 stroke-[1.5]"></i></span>
-                  <span>รหัสเอเจนต์ของคุณ (ล็อกสิทธิ์ 5%):</span>
-                </label>
-                <div class="flex items-center gap-1">
-                  <span id="agent-tier-badge" class="text-[9.5px] text-amber-800 font-bold bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
-                    🏢 SW000 - ศิวาทรัพย์
-                  </span>
-                  <span class="text-[9px] text-emerald-600 font-medium">จำค่าล่าสุด</span>
-                </div>
-              </div>
-              <div class="relative">
-                <input type="text" id="agent-ref-input" value="SW000" 
-                       placeholder="พิมพ์รหัส SW/SA หรือชื่อเล่น..."
-                       oninput="handleAgentAutocomplete(this.value)"
-                       onfocus="handleAgentAutocomplete(this.value)"
-                       autocomplete="off"
-                       class="w-full border rounded-lg py-1.5 pl-8 pr-7 text-xs font-semibold focus:ring-2 focus:ring-amber-500 outline-none bg-gray-50">
-                <span class="absolute left-2.5 top-2 text-gray-400">
-                  <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            <!-- 1. Prominent Property Summary + Smart Default Agent Badge -->
+            <div class="rounded-2xl border border-[#C2A460]/50 bg-[#FAF7F2] p-3 space-y-2">
+              <div id="share-prop-info" class="text-sm font-bold text-[#2C2218] leading-snug"></div>
+              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#D8C39A]/50">
+                <span class="text-[11px] text-[#6E5A44] font-medium">รหัสตัวแทน (Smart Default):</span>
+                <span id="agent-tier-badge" class="text-[11px] text-[#7A5B22] font-extrabold bg-white px-2 py-0.5 rounded-lg border border-[#C2A460]/60 truncate">
+                  🏢 SW000 - ศิวาทรัพย์
                 </span>
-                <button type="button" onclick="clearAgentInput()" class="absolute right-2 top-1.5 text-gray-400 hover:text-gray-600 text-xs font-bold">&times;</button>
-              </div>
-
-              <!-- Autocomplete Dropdown List -->
-              <div id="agent-autocomplete-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-gray-200 rounded-xl shadow-xl z-50 max-h-48 overflow-y-auto no-scrollbar py-1"></div>
-            </div>
-
-            <!-- Optional Customer Tracking (&t=) -->
-            <div class="p-2 rounded-lg border border-amber-200/80 bg-amber-50/40 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label for="share-client-name" class="font-semibold text-[10.5px] text-amber-950 flex items-center gap-1">
-                  <span>🏷️ ติดตามลูกค้าเฉพาะราย (Optional)</span>
-                </label>
-                <span id="share-track-badge" class="text-[9.5px] font-medium text-gray-500 bg-white px-1.5 py-0.5 rounded border border-gray-200">ไม่ระบุ (แชร์ทั่วไป)</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                <input type="text" id="share-client-name" maxlength="25"
-                       placeholder="ชื่อลูกค้า (เช่น คุณเอ)"
-                       oninput="scheduleShareTrackTag()"
-                       onblur="scheduleShareTrackTag(true)"
-                       class="w-full border border-amber-200/80 rounded-lg py-1 px-2 text-[11px] font-medium focus:ring-1 focus:ring-amber-500 outline-none bg-white">
-                <input type="text" id="share-client-note" maxlength="60"
-                       placeholder="โน้ตส่วนตัว (ไม่แสดงให้ลูกค้าเห็น)"
-                       oninput="scheduleShareTrackTag()"
-                       onblur="scheduleShareTrackTag(true)"
-                       class="w-full border border-amber-200/80 rounded-lg py-1 px-2 text-[11px] focus:ring-1 focus:ring-amber-500 outline-none bg-white">
               </div>
             </div>
 
-                        <!-- Native System Share Button (1-Click Share to All Apps) -->
-            <button type="button" onclick="shareViaSystemNative()" class="w-full bg-gradient-to-r from-amber-600 to-[#8C734B] hover:from-amber-700 hover:to-[#735d3b] text-white font-bold py-2 px-3 rounded-xl shadow-xs text-xs flex items-center justify-center gap-2 active:scale-95 transition-all mb-1">
-              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-              <span>📲 แชร์ด่วนผ่านแอปมือถือ (LINE, FB, IG, แชต)</span>
-            </button>
-
-            <!-- Channel Links Header -->
-            <div class="font-bold text-gray-700 text-[11px] flex justify-between items-center px-0.5 pt-0.5">
-              <span>เลือกช่องทางโปรโมท:</span>
-              <span class="text-[9px] text-gray-400">กดแชร์ตรงหรือก๊อปแคปชั่น</span>
-            </div>
-
-            <!-- Channel 1: LINE -->
-            <div class="flex items-center justify-between p-2 rounded-lg border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50 transition-all">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 shrink-0 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shadow-2xs">L</span>
-                <div class="truncate">
-                  <div class="font-bold text-emerald-950 text-xs">LINE (แชตส่วนตัว / ส่งกลุ่ม)</div>
-                  <div class="text-[10px] text-emerald-700 truncate">เปิดส่งเข้า LINE ทันที หรือก๊อปแคปชั่น</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                <button onclick="shareDirectToLine()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1 px-2.5 rounded-lg text-[11px] shadow-xs active:scale-95 transition-all flex items-center gap-1">
-                  <span>ส่ง LINE</span>
+            <!-- 2. Icon-First Channel Selector (4 Icons) -->
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold text-slate-600">1. เลือกช่องทางแชร์:</div>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-share-ch="line" onclick="selectShareChannel('line')" class="share-ch-btn flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-bold cursor-pointer transition active:scale-95">
+                  <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center font-extrabold text-xs">L</span>
+                  <span class="text-[11px]">LINE</span>
                 </button>
-                <button onclick="copyLineCaption()" title="คัดลอกข้อความพร้อมส่ง" class="bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold py-1 px-2 rounded-lg text-[10px] shadow-2xs active:scale-95 transition-all">
-                  ก๊อปแคปชั่น
+                <button type="button" data-share-ch="facebook" onclick="selectShareChannel('facebook')" class="share-ch-btn flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border border-slate-200 bg-white text-slate-700 font-bold cursor-pointer transition active:scale-95">
+                  <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center font-extrabold text-xs">f</span>
+                  <span class="text-[11px]">Facebook</span>
+                </button>
+                <button type="button" data-share-ch="tiktok" onclick="selectShareChannel('tiktok')" class="share-ch-btn flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border border-slate-200 bg-white text-slate-700 font-bold cursor-pointer transition active:scale-95">
+                  <span class="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center font-extrabold text-xs">♪</span>
+                  <span class="text-[11px]">TikTok</span>
+                </button>
+                <button type="button" data-share-ch="qr" onclick="selectShareChannel('qr')" class="share-ch-btn flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border border-slate-200 bg-white text-slate-700 font-bold cursor-pointer transition active:scale-95">
+                  <span class="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center"><i data-lucide="qr-code" class="w-3.5 h-3.5"></i></span>
+                  <span class="text-[11px]">QR Code</span>
                 </button>
               </div>
             </div>
 
-            <!-- Channel 2: Facebook -->
-            <div class="flex items-center justify-between p-2 rounded-lg border border-blue-200 bg-blue-50/60 hover:bg-blue-50 transition-all">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 shrink-0 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs">f</span>
-                <div class="truncate">
-                  <div class="font-bold text-blue-950 text-xs">Facebook (Marketplace / โพสต์)</div>
-                  <div class="text-[10px] text-blue-700 truncate">เปิดแชร์หน้าเว็บ หรือก๊อปโพสต์ขาย</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                <button onclick="shareDirectToFacebook()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-1 px-2.5 rounded-lg text-[11px] shadow-xs active:scale-95 transition-all flex items-center gap-1">
-                  <span>แชร์ FB</span>
-                </button>
-                <button onclick="copyFacebookPost()" title="คัดลอกโพสต์ขายพร้อมลง Marketplace" class="bg-white hover:bg-blue-100 text-blue-800 border border-blue-300 font-semibold py-1 px-2 rounded-lg text-[10px] shadow-2xs active:scale-95 transition-all">
-                  ก๊อปโพสต์ขาย
-                </button>
+            <!-- 3. Dynamic Action Panel for Selected Channel -->
+            <div id="share-channel-actions" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="text-[11px] font-bold text-slate-600">2. กดแชร์หรือก๊อปข้อความ:</div>
+              <div id="share-channel-btns" class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="shareDirectToLine()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">ส่งเข้า LINE ทันที</button>
+                <button type="button" onclick="copyLineCaption()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold text-xs cursor-pointer active:scale-95 transition">ก๊อปแคปชั่น LINE</button>
               </div>
             </div>
 
-            <!-- Channel 3: TikTok / Reels -->
-            <div class="flex items-center justify-between p-2 rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100/70 transition-all">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 shrink-0 rounded-full bg-gray-900 text-white flex items-center justify-center font-bold text-xs shadow-2xs">♪</span>
-                <div class="truncate">
-                  <div class="font-bold text-gray-950 text-xs">TikTok / Reels / Shorts</div>
-                  <div class="text-[10px] text-gray-600 truncate">แคปชั่นสั้นกระชับ สำหรับแปะ Bio / คอมเมนต์</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                <button onclick="copyTikTokBioCaption()" class="bg-gray-900 hover:bg-black text-white font-semibold py-1 px-2.5 rounded-lg text-[11px] shadow-xs active:scale-95 transition-all">
-                  ก๊อปแคปชั่น & Bio
-                </button>
-              </div>
-            </div>
-
-            <!-- Channel 4: General Web / Forum -->
-            <div class="flex items-center justify-between p-2 rounded-lg border border-gray-200 bg-gray-50/70 hover:bg-gray-100/70 transition-all">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="icon-circle w-6 h-6 shrink-0 bg-gray-800 text-white"><i data-lucide="globe" class="w-3.5 h-3.5 stroke-[1.5]"></i></span>
-                <div class="truncate">
-                  <div class="font-bold text-gray-900 text-xs">เว็บบอร์ด / LivingInsider / เว็บไซต์</div>
-                  <div class="text-[10px] text-gray-500 truncate">ลิงก์กลางสำหรับโพสต์ลงเว็บไซต์ทั่วไป</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0 ml-2">
-                <button onclick="copyChannelLink('web')" class="bg-gray-800 hover:bg-gray-900 text-white font-medium py-1 px-2.5 rounded-lg text-[11px] shadow-xs active:scale-95 transition-all">
-                  คัดลอกลิงก์
-                </button>
-              </div>
-            </div>
-
-            <!-- Channel 5: QR Code Generator Action Row -->
-            <div class="flex items-center justify-between p-2 rounded-lg border border-amber-200/90 bg-amber-50/50 hover:bg-amber-50 transition-all">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="icon-circle w-6 h-6 shrink-0 bg-amber-700 text-white"><i data-lucide="qr-code" class="w-3.5 h-3.5 stroke-[1.5]"></i></span>
-                <div class="truncate">
-                  <div class="font-bold text-amber-950 text-xs">QR Code ป้ายหน้าบ้าน / นามบัตร</div>
-                  <div class="text-[10px] text-amber-700 truncate">สแกนป้ายแล้วล็อกค่าคอม 15 วัน</div>
-                </div>
-              </div>
-              <button onclick="toggleQrView()" class="shrink-0 ml-2 bg-neutral-900 hover:bg-neutral-800 text-white font-medium py-1 px-3 rounded-lg text-[11px] shadow-xs flex items-center gap-1 active:scale-95 transition-all">
-                <i data-lucide="scan-line" class="w-3 h-3"></i>
-                <span id="qr-toggle-text">เปิดดู QR</span>
+            <!-- 4. Quick Native Share & Copy Link -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="shareViaSystemNative()" class="py-2 px-3 rounded-xl bg-[#990000] hover:bg-[#7A0000] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>แชร์ผ่านแอป</span>
+              </button>
+              <button type="button" onclick="copyChannelLink('web')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>คัดลอกลิงก์</span>
               </button>
             </div>
+
+            <!-- 5. Collapsed Advanced Options (Client Tag & Agent Override) -->
+            <details class="rounded-xl border border-slate-200 bg-white">
+              <summary class="px-3 py-2 text-[11px] font-bold text-slate-600 cursor-pointer select-none flex items-center justify-between">
+                <span>ตัวเลือกเพิ่มเติม (แท็กลูกค้า / เปลี่ยนรหัส)</span>
+                <span id="share-track-badge" class="text-[10px] font-medium text-slate-400">ค่าเริ่มต้น</span>
+              </summary>
+              <div class="px-3 pb-3 pt-1 space-y-2 border-t border-slate-100">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input type="text" id="share-client-name" maxlength="25" placeholder="ชื่อลูกค้า (เช่น คุณเอ)" oninput="scheduleShareTrackTag()" onblur="scheduleShareTrackTag(true)" class="w-full border border-slate-200 rounded-lg py-1.5 px-2 text-[11px] font-medium outline-none focus:border-[#990000]">
+                  <input type="text" id="share-client-note" maxlength="60" placeholder="โน้ตส่วนตัว" oninput="scheduleShareTrackTag()" onblur="scheduleShareTrackTag(true)" class="w-full border border-slate-200 rounded-lg py-1.5 px-2 text-[11px] outline-none focus:border-[#990000]">
+                </div>
+                <div class="relative">
+                  <input type="text" id="agent-ref-input" value="SW000" placeholder="เปลี่ยนรหัสตัวแทน (SW/SA)..." oninput="handleAgentAutocomplete(this.value)" onfocus="handleAgentAutocomplete(this.value)" autocomplete="off" class="w-full border border-slate-200 rounded-lg py-1.5 pl-3 pr-7 text-[11px] font-semibold outline-none focus:border-[#990000] bg-slate-50">
+                  <button type="button" onclick="clearAgentInput()" class="absolute right-2 top-1.5 text-slate-400 hover:text-slate-600 text-xs font-bold">&times;</button>
+                  <div id="agent-autocomplete-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-40 overflow-y-auto no-scrollbar py-1"></div>
+                </div>
+              </div>
+            </details>
+
           </div>
 
           <!-- Right Column: Desktop/Tablet Side QR Panel (Smooth Sliding Drawer) -->
@@ -2817,4 +2739,44 @@ window.switchProfileModalTab = function(tab) {
     btn.classList.toggle('shadow-xs', active);
     btn.classList.toggle('text-slate-600', !active);
   });
+};
+
+window.selectShareChannel = function (ch) {
+  document.querySelectorAll('#share-modal .share-ch-btn').forEach(btn => {
+    const active = btn.getAttribute('data-share-ch') === ch;
+    btn.classList.toggle('border-2', active);
+    btn.classList.toggle('border-emerald-500', active && ch === 'line');
+    btn.classList.toggle('bg-emerald-50', active && ch === 'line');
+    btn.classList.toggle('border-blue-500', active && ch === 'facebook');
+    btn.classList.toggle('bg-blue-50', active && ch === 'facebook');
+    btn.classList.toggle('border-slate-900', active && ch === 'tiktok');
+    btn.classList.toggle('bg-slate-100', active && ch === 'tiktok');
+    btn.classList.toggle('border-amber-500', active && ch === 'qr');
+    btn.classList.toggle('bg-amber-50', active && ch === 'qr');
+    btn.classList.toggle('border-slate-200', !active);
+    btn.classList.toggle('bg-white', !active);
+  });
+  const box = document.getElementById('share-channel-btns');
+  if (!box) return;
+  if (ch === 'line') {
+    box.innerHTML = `
+      <button type="button" onclick="shareDirectToLine()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">ส่งเข้า LINE ทันที</button>
+      <button type="button" onclick="copyLineCaption()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold text-xs cursor-pointer active:scale-95 transition">ก๊อปแคปชั่น LINE</button>
+    `;
+  } else if (ch === 'facebook') {
+    box.innerHTML = `
+      <button type="button" onclick="shareDirectToFacebook()" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">แชร์ไป Facebook</button>
+      <button type="button" onclick="copyFacebookPost()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 font-bold text-xs cursor-pointer active:scale-95 transition">ก๊อปโพสต์ขาย FB</button>
+    `;
+  } else if (ch === 'tiktok') {
+    box.innerHTML = `
+      <button type="button" onclick="copyTikTokBioCaption()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">ก๊อปแคปชั่น &amp; Bio</button>
+      <button type="button" onclick="copyChannelLink('web')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer active:scale-95 transition">คัดลอกลิงก์</button>
+    `;
+  } else if (ch === 'qr') {
+    box.innerHTML = `
+      <button type="button" onclick="if(typeof toggleQrPanel==='function') toggleQrPanel();" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">เปิด / สร้าง QR Code</button>
+      <button type="button" onclick="copyChannelLink('web')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 font-bold text-xs cursor-pointer active:scale-95 transition">คัดลอกลิงก์เว็บ</button>
+    `;
+  }
 };
