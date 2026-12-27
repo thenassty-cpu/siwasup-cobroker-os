@@ -370,6 +370,11 @@
       function esc(s) {
         return String(s || '').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
       }
+      window.getSiwasupLandingClips = function () {
+        let clips = [];
+        try { clips = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+        return (Array.isArray(clips) && clips.length) ? clips : DEFAULT_CLIPS;
+      };
       window.renderLandingVideoClips = function () {
         const strip = document.getElementById('video-clips-strip');
         if (!strip) return;
@@ -980,7 +985,7 @@
           if (pubGrid) {
             pubGrid.classList.remove('hidden');
             _renderContentCards('publicContentGrid', items);
-            if (typeof updateSiwasupNewsPopupFromItem === 'function') updateSiwasupNewsPopupFromItem(items[0]);
+            if (typeof updateSiwasupNewsPopupFromItems === 'function') updateSiwasupNewsPopupFromItems(items);
           }
         }
       } catch (e) {}
@@ -1088,47 +1093,125 @@
     });
   </script>
 
-  <!-- 7-Eleven Style News & Promo Popup -->
-  <div id="siwasupNewsPopup" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4">
-    <div class="relative w-full max-w-sm rounded-3xl overflow-hidden bg-white shadow-2xl border border-[#C2A460]/50">
-      <div class="bg-[#990000] px-4 py-3 flex items-center justify-between text-white border-b-2 border-[#C2A460]">
-        <div class="flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-[#E5CF94]"></i>
-          <span class="text-xs font-extrabold tracking-wide text-[#E5CF94]">SIWASUP NEWS &amp; UPDATE</span>
+  <!-- 7-Eleven Style News & Promo Popup (Large Rounded + Sub Thumbnails + Vertical Clips) -->
+  <div id="siwasupNewsPopup" class="fixed inset-0 z-[90] hidden flex-col items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5 gap-3">
+    <div class="relative w-full max-w-md max-h-[82vh] rounded-[28px] overflow-hidden bg-white shadow-2xl border border-[#C2A460]/50 flex flex-col">
+      <!-- Big Floating Circular Close Button -->
+      <button type="button" onclick="closeSiwasupNewsPopup()" aria-label="ปิด" class="w-11 h-11 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg border border-slate-200 flex items-center justify-center absolute top-3 right-3 z-20 cursor-pointer active:scale-90 transition">
+        <i data-lucide="x" class="w-6 h-6 stroke-[2.5]"></i>
+      </button>
+
+      <!-- Scrollable Content -->
+      <div class="flex-1 overflow-y-auto">
+        <!-- 1. Featured Article (อันใหญ่) -->
+        <div id="news-popup-featured-card" onclick="openFeaturedNewsPopupItem()" class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden cursor-pointer group">
+          <img id="news-popup-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80" alt="Siwasup Featured News" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+          <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-[#990000] text-white text-[10px] font-extrabold tracking-wide shadow-sm">HOT NEWS • บทความเด่น</span>
+          <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+            <h3 id="news-popup-title" class="text-base sm:text-lg font-extrabold leading-snug line-clamp-2">คัดพิเศษ! บ้าน NPA &amp; บ้านรีโนเวท พร้อมยื่นกู้ฟรี</h3>
+            <p id="news-popup-body" class="text-xs text-slate-200 mt-1 line-clamp-2">อัปเดตทรัพย์ใหม่กว่า 5,000+ รายการทั่วไทย ฟรีค่านายหน้าผู้ซื้อ พร้อมทีมงานดูแลสินเชื่อถึงวันโอน</p>
+          </div>
         </div>
-        <button type="button" onclick="closeSiwasupNewsPopup()" aria-label="ปิด" class="w-7 h-7 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center cursor-pointer transition">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+
+        <div class="p-4 space-y-4">
+          <!-- 2. Secondary Articles (บทความรองแบบ Thumbnail) -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-extrabold text-[#7A5B22] uppercase tracking-wider">บทความน่าสนใจ</div>
+            <div id="news-popup-sub-articles" class="space-y-2"></div>
+          </div>
+
+          <!-- 3. Vertical Highlight Clips (แนวตั้ง 9:16) -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-extrabold text-[#990000] uppercase tracking-wider">Highlight Clips (แนวตั้ง)</div>
+            <div id="news-popup-vertical-clips" class="flex gap-2.5 overflow-x-auto pb-1 snap-x"></div>
+          </div>
+        </div>
       </div>
-      <div id="news-popup-img-wrap" class="aspect-[16/9] w-full bg-gradient-to-br from-[#2C2218] via-[#4A0E0E] to-[#1A120B] relative overflow-hidden flex items-center justify-center">
-        <img id="news-popup-img" src="https://assets.siwasup.com/siwasup_logo.svg" alt="Siwasup News" class="h-20 w-auto object-contain drop-shadow-md">
-      </div>
-      <div class="p-5 space-y-3">
-        <h3 id="news-popup-title" class="text-base font-extrabold text-[#2C2218] leading-snug">คัดพิเศษ! บ้าน NPA &amp; บ้านรีโนเวท พร้อมยื่นกู้ฟรี</h3>
-        <p id="news-popup-body" class="text-xs text-[#6E5A44] leading-relaxed">อัปเดตทรัพย์ใหม่กว่า 5,000+ รายการทั่วไทย ฟรีค่านายหน้าผู้ซื้อ พร้อมทีมงานดูแลสินเชื่อถึงวันโอน</p>
+
+      <!-- Sticky Bottom CTA -->
+      <div class="p-3.5 bg-white border-t border-slate-100 shrink-0">
         <a id="news-popup-cta" href="catalog.html" class="w-full gold-gradient-btn font-bold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 shadow-md active:scale-95 transition">
-          <span>เปิดดูคลังบ้านทั้งหมด</span>
+          <span>เข้าสู่คลังบ้าน 5,000+ หลัง</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
-        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-            <input id="news-popup-hide-today" type="checkbox" class="rounded border-slate-300 text-[#990000] focus:ring-[#990000]">
-            <span>ไม่ต้องแสดงอีกในวันนี้</span>
-          </label>
-          <button type="button" onclick="closeSiwasupNewsPopup()" class="font-bold text-slate-600 hover:text-[#990000] cursor-pointer">ปิด</button>
-        </div>
       </div>
     </div>
+
+    <!-- Floating Pill Underneath Card (7-Eleven Style) -->
+    <button type="button" onclick="hideSiwasupNewsPopupToday()" class="px-5 py-2 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-xs font-bold underline underline-offset-4 cursor-pointer transition">
+      ไม่ต้องแสดงหน้านี้อีกวันนี้
+    </button>
   </div>
   <script>
     function _getTodayDateKey() {
       const d = new Date();
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
+    window._newsPopupFeaturedId = null;
+    window.openFeaturedNewsPopupItem = function() {
+      if (window._newsPopupFeaturedId && typeof openContentReader === 'function') {
+        closeSiwasupNewsPopup();
+        openContentReader(window._newsPopupFeaturedId);
+      } else {
+        window.location.href = 'catalog.html';
+      }
+    };
+    window.renderNewsPopupSubArticles = function(subItems) {
+      const box = document.getElementById('news-popup-sub-articles');
+      if (!box) return;
+      const defaults = [
+        { id: null, category: 'สินเชื่อการเงิน', title: 'เตรียมพร้อมกู้บ้านปี 2570: เคล็ดลับเตรียม Statement ให้กู้ได้ 100% เต็ม', cover_image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80' },
+        { id: null, category: 'พลิกฟื้นทรัพย์', title: '3 จุดในบ้านเก่าที่รีโนเวทแล้วคุ้มที่สุด: เพิ่มมูลค่าบ้านได้เกินต้นทุนที่ลงไป', cover_image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80' }
+      ];
+      const list = (Array.isArray(subItems) && subItems.length) ? subItems.slice(0, 3) : defaults;
+      box.innerHTML = list.map(item => {
+        const img = (item.cover_image && /^https?:\/\//i.test(item.cover_image)) ? item.cover_image : 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=80';
+        const cat = (typeof _CONTENT_CAT_LABEL !== 'undefined' && _CONTENT_CAT_LABEL[item.category]) ? _CONTENT_CAT_LABEL[item.category] : (item.category || 'อัปเดต');
+        const clickFn = item.id ? `closeSiwasupNewsPopup(); openContentReader('${String(item.id).replace(/'/g, '')}')` : `window.location.href='catalog.html'`;
+        return `
+          <div onclick="${clickFn}" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-50 hover:bg-[#FAF5EB] border border-slate-100 transition cursor-pointer">
+            <img src="${img}" alt="" class="w-20 h-14 rounded-xl object-cover shrink-0 bg-slate-200">
+            <div class="min-w-0 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-white border border-[#D8C39A] text-[10px] font-bold text-[#7A5B22] mb-1">${cat}</span>
+              <div class="text-xs font-bold text-[#2C2218] leading-snug line-clamp-2">${String(item.title || '').replace(/</g, '&lt;')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+    window.renderNewsPopupVerticalClips = function() {
+      const box = document.getElementById('news-popup-vertical-clips');
+      if (!box) return;
+      const clips = (typeof window.getSiwasupLandingClips === 'function') ? window.getSiwasupLandingClips() : [];
+      box.innerHTML = clips.map(c => {
+        const url = String(c.url || '#');
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        const ytId = ytMatch ? ytMatch[1] : '';
+        const isTk = /tiktok\.com/i.test(url);
+        const bgHtml = ytId
+          ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="" class="w-full h-full object-cover">`
+          : `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-[#3b0a0a] to-[#990000] flex items-center justify-center text-white text-2xl">${isTk ? '🎵' : '▶️'}</div>`;
+        return `
+          <a href="${url.replace(/"/g, '&quot;')}" target="_blank" rel="noopener" class="relative aspect-[9/16] w-[110px] shrink-0 snap-start rounded-2xl overflow-hidden bg-slate-900 group shadow-sm">
+            ${bgHtml}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            <span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-md bg-black/60 text-white text-[9px] font-bold">${isTk ? 'TikTok' : 'YouTube'}</span>
+            <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#990000]/90 text-white text-xs flex items-center justify-center shadow-md group-hover:scale-110 transition">▶</span>
+            <div class="absolute bottom-2 left-2 right-2 text-[10px] font-bold text-white leading-tight line-clamp-2">${String(c.title || '').replace(/</g, '&lt;')}</div>
+          </a>
+        `;
+      }).join('');
+    };
     window.openSiwasupNewsPopup = function(force) {
       try {
         if (!force && localStorage.getItem('siwasup_news_popup_hide_date') === _getTodayDateKey()) return;
       } catch (e) {}
+      if (!window._newsPopupSubInitialized) {
+        window.renderNewsPopupSubArticles([]);
+        window._newsPopupSubInitialized = true;
+      }
+      window.renderNewsPopupVerticalClips();
       const el = document.getElementById('siwasupNewsPopup');
       if (!el) return;
       el.classList.remove('hidden');
@@ -1136,17 +1219,19 @@
       if (window.lucide) lucide.createIcons();
     };
     window.closeSiwasupNewsPopup = function() {
-      const cb = document.getElementById('news-popup-hide-today');
-      if (cb && cb.checked) {
-        try { localStorage.setItem('siwasup_news_popup_hide_date', _getTodayDateKey()); } catch (e) {}
-      }
       const el = document.getElementById('siwasupNewsPopup');
       if (!el) return;
       el.classList.add('hidden');
       el.classList.remove('flex');
     };
-    window.updateSiwasupNewsPopupFromItem = function(item) {
-      if (!item) return;
+    window.hideSiwasupNewsPopupToday = function() {
+      try { localStorage.setItem('siwasup_news_popup_hide_date', _getTodayDateKey()); } catch (e) {}
+      window.closeSiwasupNewsPopup();
+    };
+    window.updateSiwasupNewsPopupFromItems = function(items) {
+      if (!Array.isArray(items) || !items.length) return;
+      const item = items[0];
+      window._newsPopupFeaturedId = item.id || null;
       const t = document.getElementById('news-popup-title');
       const b = document.getElementById('news-popup-body');
       const img = document.getElementById('news-popup-img');
@@ -1154,8 +1239,9 @@
       if (b && (item.summary || item.body)) b.textContent = item.summary || item.body;
       if (img && item.cover_image && /^https?:\/\//i.test(item.cover_image)) {
         img.src = item.cover_image;
-        img.className = 'w-full h-full object-cover';
       }
+      window._newsPopupSubInitialized = true;
+      window.renderNewsPopupSubArticles(items.slice(1));
     };
   </script>
 </body>
