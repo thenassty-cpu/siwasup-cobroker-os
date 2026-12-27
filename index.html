@@ -45,6 +45,7 @@
   <!-- PDF & QR Libraries for Vinyl Sign Generator -->
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -6827,7 +6828,7 @@
           size: "kilo",
           hero: {
             type: "image",
-            url: img.startsWith("http") ? img : "https://assets.siwasup.com/fallback_property.jpg",
+            url: img.startsWith("https://") ? img : "https://assets.siwasup.com/fallback_property.jpg",
             size: "full",
             aspectRatio: "20:13",
             aspectMode: "cover",
@@ -6849,7 +6850,7 @@
                 ]
               },
               { type: "text", text: p.title || "ทรัพย์คัดสรรพิเศษ", weight: "bold", size: "sm", wrap: true, maxLines: 2, color: "#1D1D1D" },
-              { type: "text", text: p.price || "", weight: "bold", size: "md", color: "#8B0000" },
+              { type: "text", text: p.price || "ติดต่อสอบถาม", weight: "bold", size: "md", color: "#8B0000" },
               {
                 type: "box",
                 layout: "vertical",
@@ -6882,7 +6883,7 @@
 
       return {
         type: "flex",
-        altText: `🏠 คัดสรรทรัพย์พิเศษ ${bubbles.length} หลัง สำหรับ ${clientName} (ศิวาทรัพย์ Co-Broker)`,
+        altText: `🏠 คัดสรรทรัพย์พิเศษ ${bubbles.length} หลัง สำหรับ ${clientName} (ศิวาทรัพย์ Co-Broker)`.slice(0, 400),
         contents: {
           type: "carousel",
           contents: bubbles
@@ -6890,29 +6891,57 @@
       };
     }
 
-    function sendBundleAsFlexCarousel() {
+    const SIWASUP_LIFF_ID = '2012319767-dNQyjPR7';
+
+    async function ensureSiwasupLiffReady() {
+      if (!window.liff) return false;
+      try {
+        if (!window._siwasupLiffInitPromise) {
+          window._siwasupLiffInitPromise = liff.init({
+            liffId: SIWASUP_LIFF_ID,
+            withLoginOnExternalBrowser: false
+          });
+        }
+        await window._siwasupLiffInitPromise;
+        return true;
+      } catch (err) {
+        console.warn('LIFF init error:', err);
+        window._siwasupLiffInitPromise = null;
+        return false;
+      }
+    }
+
+    async function sendBundleAsFlexCarousel() {
       const clientName = (document.getElementById('bundle-client-name').value || 'คุณลูกค้า').trim();
       const savedRef = localStorage.getItem('siwasup_my_agent_ref') || 'TON';
       const items = allProperties.filter(p => selectedBundleIds.has(String(p.id)) || selectedBundleIds.has(p.id));
       const bundleIds = Array.from(selectedBundleIds).join(',');
       const bundleUrl = `${getBaseUrl()}?bundle=${bundleIds}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}&src=bundle_flex`;
 
-      // 1. If inside LINE LIFF and shareTargetPicker is supported
-      if (window.liff && typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
-        const payload = getBundleFlexPayload();
-        liff.shareTargetPicker([payload]).then((res) => {
-          if (res) {
-            showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
-            closeBundleModal();
-            clearBundleSelection();
+      const liffReady = await ensureSiwasupLiffReady();
+      if (liffReady && window.liff) {
+        if (!liff.isLoggedIn()) {
+          showToast('กำลังเชื่อมต่อ LINE เพื่อส่งการ์ดรูปสไลด์...');
+          liff.login({ redirectUri: window.location.href });
+          return;
+        }
+        if (typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
+          try {
+            const payload = getBundleFlexPayload();
+            const res = await liff.shareTargetPicker([payload]);
+            if (res) {
+              showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
+              closeBundleModal();
+              clearBundleSelection();
+            }
+          } catch (err) {
+            console.log("LIFF Picker Error, fallback to direct share:", err);
+            fallbackShareFlex(bundleUrl, items.length, clientName);
           }
-        }).catch((err) => {
-          console.log("LIFF Picker Error, fallback to direct share:", err);
-          fallbackShareFlex(bundleUrl, items.length, clientName);
-        });
-      } else {
-        fallbackShareFlex(bundleUrl, items.length, clientName);
+          return;
+        }
       }
+      fallbackShareFlex(bundleUrl, items.length, clientName);
     }
 
     function fallbackShareFlex(bundleUrl, count, clientName) {
