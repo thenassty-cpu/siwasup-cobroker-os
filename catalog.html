@@ -778,10 +778,10 @@
 
     <!-- Mobile-Only Slim Top Header (<768px) -->
     <div id="mobile-slim-header" class="md:hidden sticky top-0 z-40 bg-[#990000] border-b-2 border-[#C2A460] px-3.5 py-2.5 flex items-center justify-between text-white shadow-sm">
-      <div class="flex items-center gap-2">
+      <a href="welcome_landing.html" class="flex items-center gap-2 hover:opacity-90 active:scale-95 transition" title="กลับหน้าแรก">
         <img src="assets/daimond.svg" alt="Siwasup" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
         <span class="font-extrabold text-sm tracking-wide">SIWASUP</span>
-      </div>
+      </a>
       <div class="flex items-center gap-2">
         <button type="button" onclick="if(typeof openSavedDrawer==='function'){openSavedDrawer();}else if(typeof openBundleModal==='function'){openBundleModal();}" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 flex items-center gap-1.5 cursor-pointer hover:bg-white/25 transition" aria-label="รายการโปรด">
           <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
@@ -11452,6 +11452,10 @@
               <span class="text-xs font-extrabold text-[#990000]">${modeLabel}</span>
             </div>
             ${authActionHtml}
+            <button type="button" onclick="closeMobileSheet(); window.location.href='welcome_landing.html';" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-left text-sm font-bold text-slate-800 flex items-center justify-between cursor-pointer">
+              <span>กลับหน้าแรก (Welcome)</span>
+              <span class="text-xs text-[#990000]">ไปหน้าแรก →</span>
+            </button>
             <button type="button" onclick="closeMobileSheet(); if(typeof openMyProfileModal==='function'){openMyProfileModal();}else if(typeof promptAgentModeLogin==='function'){promptAgentModeLogin();}" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-left text-sm font-bold text-slate-800 flex items-center justify-between cursor-pointer">
               <span>ข้อมูลตัวแทน / นามบัตร (MY ID)</span>
               <span class="text-xs text-[#990000]">เปิด →</span>
