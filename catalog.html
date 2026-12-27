@@ -6922,30 +6922,113 @@
     async function downloadQrImage() {
       if (!currentShareProp) return;
       const refInput = document.getElementById('agent-ref-input');
-      const rawRef = refInput ? refInput.value.trim() : 'SW000';
-      const ref = encodeURIComponent(rawRef || 'SW000');
-      const safePropId = encodeURIComponent(maskClientPropCode(currentShareProp.id));
+      const rawRef = (refInput ? refInput.value.trim() : 'SW000') || 'SW000';
+      const ref = encodeURIComponent(rawRef);
+      const maskedCode = maskClientPropCode(currentShareProp.id);
+      const safePropId = encodeURIComponent(maskedCode);
       const tParam = (typeof ensureActiveShareTrackParam === 'function') ? await ensureActiveShareTrackParam() : '';
       const qrUrl = `${getBaseUrl()}?view=client&prop=${safePropId}&ref=${ref}&src=qr_sign${tParam}`;
-      const filename = `QR_${maskClientPropCode(currentShareProp.id)}_${rawRef || 'SW000'}.png`;
+      const filename = `QR_${maskedCode}_${rawRef}.png`;
 
-      showToast('⏳ กำลังเตรียมไฟล์รูป QR Code...');
+      showToast('⏳ กำลังสร้างการ์ดรูป QR Code...');
       try {
-        let blob = null;
+        let qrDataUrl = '';
         if (window.QRCode && typeof window.QRCode.toDataURL === 'function') {
-          const dataUrl = await window.QRCode.toDataURL(qrUrl, { width: 500, margin: 2 });
-          const res = await fetch(dataUrl);
-          blob = await res.blob();
+          qrDataUrl = await window.QRCode.toDataURL(qrUrl, { width: 460, margin: 1 });
         } else {
-          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(qrUrl)}`;
-          const res = await fetch(qrSrc);
-          blob = await res.blob();
+          qrDataUrl = `https://api.qrserver.com/v1/create-qr-code/?size=460x460&data=${encodeURIComponent(qrUrl)}`;
         }
-        const status = await savePngBlobCrossPlatform(blob, filename, 'QR Code ทรัพย์ Siwasup');
+
+        const qrImg = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = qrDataUrl;
+        });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 1040;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 800, 1040);
+
+        // Top Crimson Header + Gold Strip
+        ctx.fillStyle = '#990000';
+        ctx.fillRect(0, 0, 800, 112);
+        ctx.fillStyle = '#C2A460';
+        ctx.fillRect(0, 112, 800, 8);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 34px Prompt, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SIWASUP ASSET', 400, 56);
+        ctx.fillStyle = '#E5CF94';
+        ctx.font = '600 20px Prompt, sans-serif';
+        ctx.fillText('สแกนดูรูปจริงและรายละเอียดบ้าน', 400, 92);
+
+        // Sanitize property title (strip bank prefixes)
+        const rawTitle = String(currentShareProp.title || 'ทรัพย์คัดพิเศษ ศิวาทรัพย์');
+        const cleanTitle = rawTitle.replace(/^(ทรัพย์\s*NPA\s*[A-Z0-9]+\s*:\s*|ทรัพย์\s*[A-Z0-9]+\s*:\s*)/i, '').trim();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 30px Prompt, sans-serif';
+        const maxW = 700;
+        const words = cleanTitle.split(/\s+/);
+        let line1 = '';
+        let line2 = '';
+        for (const w of words) {
+          const test = line1 ? `${line1} ${w}` : w;
+          if (ctx.measureText(test).width <= maxW && !line2) {
+            line1 = test;
+          } else {
+            const test2 = line2 ? `${line2} ${w}` : w;
+            if (ctx.measureText(test2).width <= maxW) line2 = test2;
+          }
+        }
+        ctx.fillText(line1, 400, 182);
+        if (line2) ctx.fillText(line2, 400, 224);
+
+        // Price + Masked Code
+        const priceNum = Number(String(currentShareProp.price || '').replace(/[^0-9.]/g, ''));
+        const priceText = priceNum > 0 ? `ราคา ${priceNum.toLocaleString('th-TH')} บาท` : 'ราคาพิเศษ โปรดสอบถาม';
+        ctx.fillStyle = '#990000';
+        ctx.font = 'bold 32px Prompt, sans-serif';
+        ctx.fillText(priceText, 400, line2 ? 278 : 244);
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 22px monospace';
+        ctx.fillText(`รหัสทรัพย์: ${maskedCode}`, 400, line2 ? 316 : 284);
+
+        // QR Frame
+        const qrBoxY = 348;
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(150, qrBoxY, 500, 500);
+        ctx.drawImage(qrImg, 170, qrBoxY + 20, 460, 460);
+
+        // Agent Footer
+        const agentObj = (window.SiwasupAgents && typeof window.SiwasupAgents.getAgent === 'function')
+          ? window.SiwasupAgents.getAgent(rawRef)
+          : null;
+        const agentNick = (agentObj && (agentObj.nickname || agentObj.name)) ? (agentObj.nickname || agentObj.name) : 'ศิวาทรัพย์';
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 26px Prompt, sans-serif';
+        ctx.fillText(`ผู้ดูแล: ${rawRef} • ${agentNick}`, 400, 916);
+
+        ctx.fillStyle = '#047857';
+        ctx.font = '600 20px Prompt, sans-serif';
+        ctx.fillText('เมื่อลูกค้าสแกนแล้ว ระบบล็อกสิทธิ์ผู้ดูแล 15 วัน', 400, 960);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const status = await savePngBlobCrossPlatform(blob, filename, 'การ์ด QR ทรัพย์ Siwasup');
         if (status === 'shared') {
-          showToast('📤 เลือก "บันทึกรูปภาพ" ในเมนูเพื่อเก็บลงเครื่องได้เลย');
+          showToast('📤 เลือก "บันทึกรูปภาพ" หรือส่งเข้า LINE/FB ได้เลย');
         } else if (status === 'downloaded') {
-          showToast('📥 ดาวน์โหลดภาพ QR Code เรียบร้อยแล้ว');
+          showToast('📥 ดาวน์โหลดการ์ด QR Code เรียบร้อยแล้ว');
         } else if (status === 'manual_longpress') {
           showToast('💡 กดค้างที่รูป QR Code เพื่อบันทึกลงเครื่องได้เลยครับ');
         }
