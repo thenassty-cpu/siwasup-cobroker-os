@@ -7639,6 +7639,21 @@
       if (typeof showToast === 'function') showToast(newName ? '✅ อัปเดตชื่อบนนามบัตร/การ์ดแล้ว' : '↩️ คืนค่าชื่อเดิมเรียบร้อย');
     }
 
+    window.logoutFromCatalog = function() {
+      if (!confirm('ยืนยันออกจากระบบใช่หรือไม่?')) return;
+      try {
+        if (typeof _siwasupSafeStorage === 'function') {
+          _siwasupSafeStorage('local', 'remove', 'siwasup_session');
+          _siwasupSafeStorage('local', 'remove', 'siwasup_my_agent_ref');
+        }
+        localStorage.removeItem('siwasup_session');
+        localStorage.removeItem('siwasup_my_agent_ref');
+      } catch (e) {}
+      window._siwasupVerifiedMember = null;
+      window._siwasupVerifiedIsAdmin = false;
+      window.location.href = 'agent_registration.html?mode=login';
+    };
+
     function renderMyProfile(code) {
       if (typeof initPlatformEnvironment === "function") initPlatformEnvironment();
       if (!window.SiwasupAgents) return;
@@ -7782,6 +7797,7 @@
       document.getElementById('btn-profile-set-zone')?.classList.toggle('hidden', isClientView);
       document.getElementById('profile-agent-stats-strip')?.classList.toggle('hidden', isClientView);
       document.getElementById('profile-agent-cta-row')?.classList.toggle('hidden', isClientView);
+      document.getElementById('profile-agent-logout-row')?.classList.toggle('hidden', isClientView);
       document.getElementById('profile-client-cta-row')?.classList.toggle('hidden', !isClientView);
 
       // Tier & Progress
@@ -11395,12 +11411,47 @@
         titleEl.textContent = 'เมนูหลัก Siwasup';
         const modeLabel = (typeof currentMode !== 'undefined' && currentMode === 'client') ? 'โหมดลูกค้า (Client)' : (typeof currentMode !== 'undefined' && currentMode === 'owner') ? 'โหมดแอดมิน (Admin)' : 'โหมดตัวแทน (Agent)';
         const headerShown = document.getElementById('main-app-header')?.style.display === 'block';
+        const isVerifiedStaff = Boolean(window._siwasupVerifiedMember) && (typeof isVerifiedCustomerMember !== 'function' || !isVerifiedCustomerMember(window._siwasupVerifiedMember));
+        const isAdm = Boolean(window._siwasupVerifiedIsAdmin);
+        const isClient = (typeof currentMode !== 'undefined' && currentMode === 'client');
+        let authActionHtml = '';
+        if (isVerifiedStaff && isClient) {
+          authActionHtml = `
+            <button type="button" onclick="closeMobileSheet(); if(typeof switchBackToAgentMode==='function'){switchBackToAgentMode();}else if(typeof setMode==='function'){setMode('${isAdm ? 'owner' : 'free_agent'}');}" class="w-full px-4 py-3 rounded-2xl bg-[#0F172A] hover:bg-slate-800 text-[#E5C985] border border-[#C2A460]/50 text-left text-sm font-bold flex items-center justify-between cursor-pointer shadow-xs">
+              <span>${isAdm ? 'สลับกลับโหมดแอดมิน (Admin)' : 'สลับกลับโหมดตัวแทน (Agent)'}</span>
+              <span class="text-xs">สลับเลย →</span>
+            </button>
+          `;
+        } else if (!isVerifiedStaff) {
+          authActionHtml = `
+            <button type="button" onclick="closeMobileSheet(); window.location.href='agent_registration.html?mode=login';" class="w-full px-4 py-3 rounded-2xl bg-[#990000] hover:bg-[#7A0000] text-white text-left text-sm font-bold flex items-center justify-between cursor-pointer shadow-xs">
+              <span>เข้าสู่ระบบตัวแทน / แอดมิน (LINE)</span>
+              <span class="text-xs text-[#E5CF94]">เข้าสู่ระบบ →</span>
+            </button>
+          `;
+        } else if (isVerifiedStaff && !isClient && isAdm) {
+          const curM = (typeof currentMode !== 'undefined') ? currentMode : 'owner';
+          authActionHtml = `
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200 text-xs font-bold">
+              <button type="button" onclick="closeMobileSheet(); if(typeof setMode==='function') setMode('owner');" class="py-2 rounded-xl transition cursor-pointer ${curM==='owner' ? 'bg-[#0F172A] text-[#E5C985] shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Admin</button>
+              <button type="button" onclick="closeMobileSheet(); if(typeof setMode==='function') setMode('free_agent');" class="py-2 rounded-xl transition cursor-pointer ${curM==='free_agent' ? 'bg-[#990000] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Agent</button>
+              <button type="button" onclick="closeMobileSheet(); if(typeof setMode==='function') setMode('client');" class="py-2 rounded-xl transition cursor-pointer ${curM==='client' ? 'bg-emerald-700 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Client</button>
+            </div>
+          `;
+        }
+        const logoutBtnHtml = isVerifiedStaff ? `
+            <button type="button" onclick="closeMobileSheet(); if(typeof logoutFromCatalog==='function') logoutFromCatalog();" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-left text-xs font-bold text-slate-500 hover:text-red-700 hover:bg-red-50 hover:border-red-200 flex items-center justify-between cursor-pointer transition">
+              <span>ออกจากระบบ (Logout)</span>
+              <span class="text-[11px]">ออก →</span>
+            </button>
+        ` : '';
         bodyEl.innerHTML = `
           <div class="space-y-2.5">
             <div class="px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
               <span class="text-xs text-slate-500 font-medium">สถานะปัจจุบัน</span>
               <span class="text-xs font-extrabold text-[#990000]">${modeLabel}</span>
             </div>
+            ${authActionHtml}
             <button type="button" onclick="closeMobileSheet(); if(typeof openMyProfileModal==='function'){openMyProfileModal();}else if(typeof promptAgentModeLogin==='function'){promptAgentModeLogin();}" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-left text-sm font-bold text-slate-800 flex items-center justify-between cursor-pointer">
               <span>ข้อมูลตัวแทน / นามบัตร (MY ID)</span>
               <span class="text-xs text-[#990000]">เปิด →</span>
@@ -11416,6 +11467,7 @@
             <button type="button" onclick="closeMobileSheet(); const h=document.getElementById('main-app-header'); if(h){const shown=h.style.display==='block'; h.style.setProperty('display', shown ? 'none' : 'block', 'important'); if(!shown) window.scrollTo({top:0,behavior:'smooth'});}" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs font-semibold ${headerShown ? 'text-[#990000]' : 'text-slate-500'} cursor-pointer">
               ${headerShown ? '← ซ่อนแถบเมนูเต็ม (กลับโหมดมือถือ)' : 'เปิดแถบเมนูเต็ม (สำหรับแอดมิน)'}
             </button>
+            ${logoutBtnHtml}
           </div>
         `;
       } else if (tab === 'contact') {

@@ -1963,6 +1963,14 @@
                 </button>
               </div>
 
+              <!-- Agent-Only Logout Row -->
+              <div id="profile-agent-logout-row" class="pt-2 border-t border-slate-100">
+                <button type="button" onclick="if(typeof logoutFromCatalog==='function') logoutFromCatalog()" class="w-full py-2 px-3 rounded-xl border border-slate-200 text-slate-500 hover:text-red-700 hover:bg-red-50 hover:border-red-200 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+                  <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                  <span>ออกจากระบบ</span>
+                </button>
+              </div>
+
               <!-- Client-Only CTA Row -->
               <div id="profile-client-cta-row" class="hidden space-y-2 pt-1">
                 <a id="profile-client-call-btn" href="tel:0623965161" class="w-full bg-[#990000] hover:bg-[#7A0000] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 transition active:scale-95">
