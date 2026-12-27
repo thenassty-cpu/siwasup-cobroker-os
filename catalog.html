@@ -1216,7 +1216,7 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261227-1558"></script>
+  <script src="modals.js?v=20261227-1605"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261219-1820"></script>
   <script src="js/saved_cart.js?v=20261216-1838"></script>
@@ -6538,17 +6538,19 @@
       const propInfo = document.getElementById('share-prop-info');
       if (propInfo) {
         propInfo.innerHTML = `
-          <div class="font-bold text-gray-900 flex items-center gap-1.5 truncate">
-            <span class="icon-circle w-4 h-4 shrink-0"><i data-lucide="home" class="w-2.5 h-2.5 stroke-[1.5]"></i></span>
-            <span class="truncate" id="share-modal-title-span"></span>
+          <div class="text-base font-extrabold text-slate-900 leading-snug" id="share-modal-title-span"></div>
+          <div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-red-50 border border-red-200 text-xs">
+            <span class="text-slate-600 font-semibold">รหัสทรัพย์:</span>
+            <span class="font-mono text-[#990000] font-extrabold" id="share-modal-id-span"></span>
           </div>
-          <div class="text-[10px] text-gray-600">รหัสทรัพย์: <span class="font-mono text-amber-800 font-bold" id="share-modal-id-span"></span></div>
         `;
         const titleSpan = document.getElementById('share-modal-title-span');
         const idSpan = document.getElementById('share-modal-id-span');
         if (titleSpan) titleSpan.textContent = title || '';
         if (idSpan) idSpan.textContent = id || '';
       }
+      const agentOverrideWrap = document.getElementById('share-agent-override-wrap');
+      if (agentOverrideWrap) agentOverrideWrap.classList.toggle('hidden', !window._siwasupVerifiedIsAdmin);
 
       // Reset desktop QR panel state on fresh open
       const desktopPanel = document.getElementById('desktop-qr-panel');

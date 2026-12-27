@@ -82,12 +82,12 @@
           <!-- Left Column: Smart Defaults + Icon-First Channel Selector -->
           <div class="w-full md:w-[380px] md:shrink-0 space-y-3 text-xs">
 
-            <!-- 1. Prominent Property Summary + Smart Default Agent Badge -->
-            <div class="rounded-2xl border border-[#C2A460]/50 bg-[#FAF7F2] p-3 space-y-2">
-              <div id="share-prop-info" class="text-sm font-bold text-[#2C2218] leading-snug"></div>
-              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#D8C39A]/50">
-                <span class="text-[11px] text-[#6E5A44] font-medium">รหัสตัวแทน (Smart Default):</span>
-                <span id="agent-tier-badge" class="text-[11px] text-[#7A5B22] font-extrabold bg-white px-2 py-0.5 rounded-lg border border-[#C2A460]/60 truncate">
+            <!-- 1. Prominent Borderless Property Summary + Smart Default Agent Badge -->
+            <div class="pb-3 border-b border-slate-100 space-y-2">
+              <div id="share-prop-info"></div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="text-[11px] text-slate-500 font-medium">รหัสตัวแทน (Smart Default):</span>
+                <span id="agent-tier-badge" class="text-[11px] text-[#7A5B22] font-extrabold bg-[#FAF7F2] px-2 py-0.5 rounded-lg border border-[#C2A460]/60 truncate">
                   🏢 SW000 - ศิวาทรัพย์
                 </span>
               </div>
@@ -148,7 +148,7 @@
                   <input type="text" id="share-client-name" maxlength="25" placeholder="ชื่อลูกค้า (เช่น คุณเอ)" oninput="scheduleShareTrackTag()" onblur="scheduleShareTrackTag(true)" class="w-full border border-slate-200 rounded-lg py-1.5 px-2 text-[11px] font-medium outline-none focus:border-[#990000]">
                   <input type="text" id="share-client-note" maxlength="60" placeholder="โน้ตส่วนตัว" oninput="scheduleShareTrackTag()" onblur="scheduleShareTrackTag(true)" class="w-full border border-slate-200 rounded-lg py-1.5 px-2 text-[11px] outline-none focus:border-[#990000]">
                 </div>
-                <div class="relative">
+                <div id="share-agent-override-wrap" class="relative">
                   <input type="text" id="agent-ref-input" value="SW000" placeholder="เปลี่ยนรหัสตัวแทน (SW/SA)..." oninput="handleAgentAutocomplete(this.value)" onfocus="handleAgentAutocomplete(this.value)" autocomplete="off" class="w-full border border-slate-200 rounded-lg py-1.5 pl-3 pr-7 text-[11px] font-semibold outline-none focus:border-[#990000] bg-slate-50">
                   <button type="button" onclick="clearAgentInput()" class="absolute right-2 top-1.5 text-slate-400 hover:text-slate-600 text-xs font-bold">&times;</button>
                   <div id="agent-autocomplete-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-40 overflow-y-auto no-scrollbar py-1"></div>
