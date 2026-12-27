@@ -104,6 +104,10 @@
         </a>
 
         <!-- เข้าสู่ระบบสมาชิก -->
+        <button id="nav-news-btn" type="button" onclick="openSiwasupNewsPopup(true)" class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-[#FAF5EB] border border-[#C2A460]/60 text-[#990000] shadow-2xs transition-all cursor-pointer active:scale-95" title="ข่าวสาร &amp; โปรโมชัน">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#990000]"></span>
+        </button>
         <a id="nav-login-btn" href="agent_registration.html?mode=login" class="flex bg-white hover:bg-[#FAF5EB] border border-[#C2A460] text-[#7A5B22] font-bold px-2.5 sm:px-3.5 py-2 sm:py-2.5 min-h-[40px] max-w-[140px] sm:max-w-none rounded-xl text-xs sm:text-sm items-center gap-1.5 shadow-2xs transition-all">
           <i data-lucide="log-in" class="w-4 h-4 text-[#967332] shrink-0"></i>
           <span id="nav-login-text" class="truncate">เข้าสู่ระบบ</span>
@@ -112,6 +116,84 @@
 
     </div>
   </nav>
+
+  <!-- 1. HERO GATE / WELCOME SECTION (หน้าเกิดต้อนรับ) -->
+  <header id="welcome" class="relative hero-gradient py-10 sm:py-24 flex items-center justify-center border-b border-[#D8C39A]/60 overflow-hidden">
+    <!-- Ambient Warm Cream & Gold Glow -->
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[32rem] h-[32rem] bg-[#E6CA85]/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-10 w-96 h-96 bg-[#D4BA7A]/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <!-- Pill Badge -->
+      <div class="inline-flex items-center gap-2 bg-white/85 border border-[#C2A460]/50 text-[#7A5B22] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-7 backdrop-blur-sm shadow-sm">
+        <i data-lucide="sparkles" class="w-4 h-4 text-[#A58442]"></i>
+        <span id="hero-badge-text">ศูนย์รวมบ้านคัดพิเศษกว่า 5,000+ หลัง ทั่วไทย</span>
+      </div>
+
+      <!-- CENTER HERO LOGO (Large Vector SVG) -->
+      <div class="flex justify-center mb-4 sm:mb-7">
+        <img 
+          src="https://assets.siwasup.com/siwasup_logo.svg" 
+          alt="ศิวาทรัพย์ แอสเซท" 
+          class="h-20 sm:h-36 w-auto object-contain drop-shadow-md hover:scale-105 transition-transform duration-300" 
+          onerror="this.onerror=null; this.src='assets/siwasup_logo.png';"
+        >
+      </div>
+
+      <h1 id="hero-headline" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2C2218]" style="line-height: 1.38; letter-spacing: 0.03em;">
+        บ้านคัดสรรคุณภาพ ในราคาที่คุ้มค่า <br class="hidden sm:inline">
+        พร้อมระบบ <span class="gold-gradient-text">ตัวแทนมืออาชีพ</span> ครบวงจร
+      </h1>
+
+      <p id="hero-subtitle" class="mt-6 text-sm sm:text-lg text-[#5C4B37] max-w-2xl mx-auto font-normal leading-[1.75] tracking-[0.01em]">
+        ค้นหาบ้านรีโนเวทและทรัพย์ทำเลดีพร้อมบริการยื่นกู้ฟรี หรือเข้าร่วมเป็นพาร์ทเนอร์ตัวแทนกับ ศิวาทรัพย์ แอสเซท เพื่อเข้าถึงคลังบ้านพร้อมขายทันที
+      </p>
+
+      <!-- Main Action Call-to-Actions -->
+      <div class="mt-6 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="catalog.html" class="w-full sm:w-auto gold-gradient-btn font-bold px-8 py-4 rounded-2xl text-base sm:text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#C2A460]/30 active:scale-95 transition-all">
+          <i data-lucide="search" class="w-5 h-5 text-[#241A0E]"></i>
+          <span>เลือกชมแคตาล็อกบ้านทั้งหมด</span>
+        </a>
+        <a id="hero-login-btn" href="agent_registration.html?mode=login" class="w-full sm:w-auto bg-white/90 hover:bg-white text-[#7A5B22] border border-[#C2A460]/60 font-bold px-6 py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 backdrop-blur-sm shadow-sm transition-all">
+          <i data-lucide="log-in" class="w-4 h-4 text-[#967332]"></i>
+          <span id="hero-login-text">เข้าสู่ระบบสมาชิก</span>
+        </a>
+      </div>
+
+      <!-- Subtle Role Copy Switcher (Admin Only) -->
+      <div class="admin-only-el hidden mt-5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-[#8A755E]">
+        <span class="mr-1 opacity-75">มุมมอง:</span>
+        <button type="button" onclick="previewHeroRole('guest')" data-role-preview="guest" class="px-2.5 py-0.5 rounded-full border border-[#C2A460] bg-white/80 text-[#7A5B22] font-semibold transition">ทั่วไป</button>
+        <button type="button" onclick="previewHeroRole('agent')" data-role-preview="agent" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">ตัวแทน</button>
+        <button type="button" onclick="previewHeroRole('vip')" data-role-preview="vip" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">VIP</button>
+        <button type="button" onclick="previewHeroRole('seller')" data-role-preview="seller" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">ฝากขาย</button>
+        <button type="button" onclick="previewHeroRole('exec')" data-role-preview="exec" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">ผู้บริหาร</button>
+      </div>
+
+      <!-- Trust Badges (Warm White & Champagne Gold Tone) -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center border-t border-[#C2A460]/30 pt-8">
+        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
+          <span class="block text-2xl sm:text-3xl font-extrabold text-[#2C2218]">5,000+</span>
+          <span class="text-xs text-[#6E5A44] font-medium">คลังบ้าน NPA &amp; โครงการ</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
+          <span class="block text-2xl sm:text-3xl font-extrabold text-[#967332]">0 บาท</span>
+          <span class="text-xs text-[#6E5A44] font-medium">ค่านายหน้าผู้ซื้อ &amp; ชมฟรี</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
+          <span class="block text-2xl sm:text-3xl font-extrabold text-[#2C2218]">100%</span>
+          <span class="text-xs text-[#6E5A44] font-medium">ตรวจเอกสารสิทธิ์ถูกต้อง</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
+          <span class="block text-2xl sm:text-3xl font-extrabold text-[#967332]">ฟรีทุกแบงก์</span>
+          <span class="text-xs text-[#6E5A44] font-medium">บริการยื่นกู้สินเชื่อถึงวันโอน</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
 
   <!-- 10. CONTENT & SEO & [HOT NEWS] สำหรับลูกค้า (ซ่อนจากบุคคลทั่วไป รอบทความจริงจากป๊อบปี้และบัว) -->
   <section id="articles" class="admin-only-el hidden py-16 sm:py-20 bg-[#FAF7F2] border-b border-[#D8C39A]/60 relative">
@@ -341,84 +423,6 @@
 
   
 
-
-  <!-- 1. HERO GATE / WELCOME SECTION (หน้าเกิดต้อนรับ) -->
-  <header id="welcome" class="relative hero-gradient py-20 sm:py-28 flex items-center justify-center border-b border-[#D8C39A]/60 overflow-hidden">
-    <!-- Ambient Warm Cream & Gold Glow -->
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[32rem] h-[32rem] bg-[#E6CA85]/25 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 right-10 w-96 h-96 bg-[#D4BA7A]/20 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      
-      <!-- Pill Badge -->
-      <div class="inline-flex items-center gap-2 bg-white/85 border border-[#C2A460]/50 text-[#7A5B22] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-7 backdrop-blur-sm shadow-sm">
-        <i data-lucide="sparkles" class="w-4 h-4 text-[#A58442]"></i>
-        <span id="hero-badge-text">ศูนย์รวมบ้านคัดพิเศษกว่า 5,000+ หลัง ทั่วไทย</span>
-      </div>
-
-      <!-- CENTER HERO LOGO (Large Vector SVG) -->
-      <div class="flex justify-center mb-7">
-        <img 
-          src="https://assets.siwasup.com/siwasup_logo.svg" 
-          alt="ศิวาทรัพย์ แอสเซท" 
-          class="h-28 sm:h-40 w-auto object-contain drop-shadow-md hover:scale-105 transition-transform duration-300" 
-          onerror="this.onerror=null; this.src='assets/siwasup_logo.png';"
-        >
-      </div>
-
-      <h1 id="hero-headline" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2C2218]" style="line-height: 1.38; letter-spacing: 0.03em;">
-        บ้านคัดสรรคุณภาพ ในราคาที่คุ้มค่า <br class="hidden sm:inline">
-        พร้อมระบบ <span class="gold-gradient-text">ตัวแทนมืออาชีพ</span> ครบวงจร
-      </h1>
-
-      <p id="hero-subtitle" class="mt-6 text-sm sm:text-lg text-[#5C4B37] max-w-2xl mx-auto font-normal leading-[1.75] tracking-[0.01em]">
-        ค้นหาบ้านรีโนเวทและทรัพย์ทำเลดีพร้อมบริการยื่นกู้ฟรี หรือเข้าร่วมเป็นพาร์ทเนอร์ตัวแทนกับ ศิวาทรัพย์ แอสเซท เพื่อเข้าถึงคลังบ้านพร้อมขายทันที
-      </p>
-
-      <!-- Main Action Call-to-Actions -->
-      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="catalog.html" class="w-full sm:w-auto gold-gradient-btn font-bold px-8 py-4 rounded-2xl text-base sm:text-lg flex items-center justify-center gap-3 shadow-lg shadow-[#C2A460]/30 active:scale-95 transition-all">
-          <i data-lucide="search" class="w-5 h-5 text-[#241A0E]"></i>
-          <span>เลือกชมแคตาล็อกบ้านทั้งหมด</span>
-        </a>
-        <a id="hero-login-btn" href="agent_registration.html?mode=login" class="w-full sm:w-auto bg-white/90 hover:bg-white text-[#7A5B22] border border-[#C2A460]/60 font-bold px-6 py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 backdrop-blur-sm shadow-sm transition-all">
-          <i data-lucide="log-in" class="w-4 h-4 text-[#967332]"></i>
-          <span id="hero-login-text">เข้าสู่ระบบสมาชิก</span>
-        </a>
-      </div>
-
-      <!-- Subtle Role Copy Switcher (Admin Only) -->
-      <div class="admin-only-el hidden mt-5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-[#8A755E]">
-        <span class="mr-1 opacity-75">มุมมอง:</span>
-        <button type="button" onclick="previewHeroRole('guest')" data-role-preview="guest" class="px-2.5 py-0.5 rounded-full border border-[#C2A460] bg-white/80 text-[#7A5B22] font-semibold transition">ทั่วไป</button>
-        <button type="button" onclick="previewHeroRole('agent')" data-role-preview="agent" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">ตัวแทน</button>
-        <button type="button" onclick="previewHeroRole('vip')" data-role-preview="vip" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">VIP</button>
-        <button type="button" onclick="previewHeroRole('seller')" data-role-preview="seller" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">ฝากขาย</button>
-        <button type="button" onclick="previewHeroRole('exec')" data-role-preview="exec" class="px-2.5 py-0.5 rounded-full border border-[#E5D5B5]/80 bg-white/40 hover:bg-white/80 transition">ผู้บริหาร</button>
-      </div>
-
-      <!-- Trust Badges (Warm White & Champagne Gold Tone) -->
-      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center border-t border-[#C2A460]/30 pt-8">
-        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
-          <span class="block text-2xl sm:text-3xl font-extrabold text-[#2C2218]">5,000+</span>
-          <span class="text-xs text-[#6E5A44] font-medium">คลังบ้าน NPA &amp; โครงการ</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
-          <span class="block text-2xl sm:text-3xl font-extrabold text-[#967332]">0 บาท</span>
-          <span class="text-xs text-[#6E5A44] font-medium">ค่านายหน้าผู้ซื้อ &amp; ชมฟรี</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
-          <span class="block text-2xl sm:text-3xl font-extrabold text-[#2C2218]">100%</span>
-          <span class="text-xs text-[#6E5A44] font-medium">ตรวจเอกสารสิทธิ์ถูกต้อง</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-white/70 border border-[#E5D5B5]/70">
-          <span class="block text-2xl sm:text-3xl font-extrabold text-[#967332]">ฟรีทุกแบงก์</span>
-          <span class="text-xs text-[#6E5A44] font-medium">บริการยื่นกู้สินเชื่อถึงวันโอน</span>
-        </div>
-      </div>
-
-    </div>
-  </header>
 
   <!-- 2. AGENT ONBOARDING & LOGIN PORTAL -->
   <section id="announcements" class="py-16 sm:py-24 bg-white border-y border-[#E5D5B5]/60 relative">
@@ -976,6 +980,7 @@
           if (pubGrid) {
             pubGrid.classList.remove('hidden');
             _renderContentCards('publicContentGrid', items);
+            if (typeof updateSiwasupNewsPopupFromItem === 'function') updateSiwasupNewsPopupFromItem(items[0]);
           }
         }
       } catch (e) {}
@@ -1013,6 +1018,7 @@
     });
 
     document.addEventListener('DOMContentLoaded', async () => {
+      setTimeout(() => { if (typeof openSiwasupNewsPopup === 'function') openSiwasupNewsPopup(false); }, 450);
       const params = new URLSearchParams(window.location.search);
       // 1. Admin preview via ?admin=1
       if (params.get('admin') === '1') {
@@ -1080,6 +1086,77 @@
         } catch (e) {}
       }
     });
+  </script>
+
+  <!-- 7-Eleven Style News & Promo Popup -->
+  <div id="siwasupNewsPopup" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4">
+    <div class="relative w-full max-w-sm rounded-3xl overflow-hidden bg-white shadow-2xl border border-[#C2A460]/50">
+      <div class="bg-[#990000] px-4 py-3 flex items-center justify-between text-white border-b-2 border-[#C2A460]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#E5CF94]"></i>
+          <span class="text-xs font-extrabold tracking-wide text-[#E5CF94]">SIWASUP NEWS &amp; UPDATE</span>
+        </div>
+        <button type="button" onclick="closeSiwasupNewsPopup()" aria-label="ปิด" class="w-7 h-7 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center cursor-pointer transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="news-popup-img-wrap" class="aspect-[16/9] w-full bg-gradient-to-br from-[#2C2218] via-[#4A0E0E] to-[#1A120B] relative overflow-hidden flex items-center justify-center">
+        <img id="news-popup-img" src="https://assets.siwasup.com/siwasup_logo.svg" alt="Siwasup News" class="h-20 w-auto object-contain drop-shadow-md">
+      </div>
+      <div class="p-5 space-y-3">
+        <h3 id="news-popup-title" class="text-base font-extrabold text-[#2C2218] leading-snug">คัดพิเศษ! บ้าน NPA &amp; บ้านรีโนเวท พร้อมยื่นกู้ฟรี</h3>
+        <p id="news-popup-body" class="text-xs text-[#6E5A44] leading-relaxed">อัปเดตทรัพย์ใหม่กว่า 5,000+ รายการทั่วไทย ฟรีค่านายหน้าผู้ซื้อ พร้อมทีมงานดูแลสินเชื่อถึงวันโอน</p>
+        <a id="news-popup-cta" href="catalog.html" class="w-full gold-gradient-btn font-bold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 shadow-md active:scale-95 transition">
+          <span>เปิดดูคลังบ้านทั้งหมด</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="news-popup-hide-today" type="checkbox" class="rounded border-slate-300 text-[#990000] focus:ring-[#990000]">
+            <span>ไม่ต้องแสดงอีกในวันนี้</span>
+          </label>
+          <button type="button" onclick="closeSiwasupNewsPopup()" class="font-bold text-slate-600 hover:text-[#990000] cursor-pointer">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function _getTodayDateKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    window.openSiwasupNewsPopup = function(force) {
+      try {
+        if (!force && localStorage.getItem('siwasup_news_popup_hide_date') === _getTodayDateKey()) return;
+      } catch (e) {}
+      const el = document.getElementById('siwasupNewsPopup');
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    };
+    window.closeSiwasupNewsPopup = function() {
+      const cb = document.getElementById('news-popup-hide-today');
+      if (cb && cb.checked) {
+        try { localStorage.setItem('siwasup_news_popup_hide_date', _getTodayDateKey()); } catch (e) {}
+      }
+      const el = document.getElementById('siwasupNewsPopup');
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    };
+    window.updateSiwasupNewsPopupFromItem = function(item) {
+      if (!item) return;
+      const t = document.getElementById('news-popup-title');
+      const b = document.getElementById('news-popup-body');
+      const img = document.getElementById('news-popup-img');
+      if (t && item.title) t.textContent = item.title;
+      if (b && (item.summary || item.body)) b.textContent = item.summary || item.body;
+      if (img && item.cover_image && /^https?:\/\//i.test(item.cover_image)) {
+        img.src = item.cover_image;
+        img.className = 'w-full h-full object-cover';
+      }
+    };
   </script>
 </body>
 </html>
