@@ -58,7 +58,7 @@
 <body class="bg-[#FAF7F2] text-[#2C2218] flex flex-col min-h-screen">
 
   <!-- TOP BRAND NAVBAR -->
-  <nav class="sm:sticky sm:top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#D8C39A]/60 shadow-2xs">
+  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#D8C39A]/60 shadow-2xs">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
       
       <!-- LOGO & COMPANY NAME -->
@@ -117,8 +117,19 @@
     </div>
   </nav>
 
+  <!-- STICKY SECTION JUMP BAR (Mobile + Desktop) -->
+  <div id="landing-section-jump-bar" class="sticky top-16 sm:top-20 z-40 bg-white/95 backdrop-blur-md border-b border-[#D8C39A]/50 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <a href="#welcome" class="shrink-0 px-3 py-1.5 rounded-full bg-[#FAF5EB] hover:bg-[#990000] hover:text-white text-[#7A5B22] border border-[#D8C39A]/70 text-xs font-bold transition">หน้าแรก</a>
+      <a href="#video-clips-section" class="shrink-0 px-3 py-1.5 rounded-full bg-[#FAF5EB] hover:bg-[#990000] hover:text-white text-[#7A5B22] border border-[#D8C39A]/70 text-xs font-bold transition">คลิปไฮไลท์</a>
+      <a href="#announcements" class="shrink-0 px-3 py-1.5 rounded-full bg-[#FAF5EB] hover:bg-[#990000] hover:text-white text-[#7A5B22] border border-[#D8C39A]/70 text-xs font-bold transition">ร่วมงานตัวแทน</a>
+      <a href="#activities" class="shrink-0 px-3 py-1.5 rounded-full bg-[#FAF5EB] hover:bg-[#990000] hover:text-white text-[#7A5B22] border border-[#D8C39A]/70 text-xs font-bold transition">เครื่องมือ OS</a>
+      <button type="button" onclick="openSiwasupNewsPopup(true)" class="shrink-0 px-3 py-1.5 rounded-full bg-[#FEF2F2] hover:bg-[#990000] hover:text-white text-[#990000] border border-red-200 text-xs font-bold transition cursor-pointer">ข่าวสาร &amp; บทความ</button>
+    </div>
+  </div>
+
   <!-- 1. HERO GATE / WELCOME SECTION (หน้าเกิดต้อนรับ) -->
-  <header id="welcome" class="relative hero-gradient py-10 sm:py-24 flex items-center justify-center border-b border-[#D8C39A]/60 overflow-hidden">
+  <header id="welcome" style="scroll-margin-top: 8.5rem;" class="relative hero-gradient py-10 sm:py-24 flex items-center justify-center border-b border-[#D8C39A]/60 overflow-hidden">
     <!-- Ambient Warm Cream & Gold Glow -->
     <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[32rem] h-[32rem] bg-[#E6CA85]/25 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-0 right-10 w-96 h-96 bg-[#D4BA7A]/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -196,7 +207,7 @@
   </header>
 
   <!-- 10. CONTENT & SEO & [HOT NEWS] สำหรับลูกค้า (ซ่อนจากบุคคลทั่วไป รอบทความจริงจากป๊อบปี้และบัว) -->
-  <section id="articles" class="admin-only-el hidden py-16 sm:py-20 bg-[#FAF7F2] border-b border-[#D8C39A]/60 relative">
+  <section id="articles" style="scroll-margin-top: 8.5rem;" class="admin-only-el hidden py-16 sm:py-20 bg-[#FAF7F2] border-b border-[#D8C39A]/60 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- ⚠️ ADMIN WARNING BANNER -->
@@ -324,7 +335,7 @@
   </section>
 
   <!-- ==================== VIDEO CLIPS ROW (TikTok / YouTube) ==================== -->
-  <section id="video-clips-section" class="py-12 sm:py-16 bg-white border-b border-[#D8C39A]/60">
+  <section id="video-clips-section" style="scroll-margin-top: 8.5rem;" class="py-12 sm:py-16 bg-white border-b border-[#D8C39A]/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -340,6 +351,11 @@
         </button>
       </div>
       <div id="video-clips-strip" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      <div id="video-clips-see-all-wrap" class="flex justify-center pt-2">
+        <button id="btn-toggle-all-clips" type="button" onclick="window._showAllLandingClips = !window._showAllLandingClips; renderLandingVideoClips();" class="px-5 py-2.5 rounded-full bg-[#FAF5EB] hover:bg-[#990000] hover:text-white text-[#7A5B22] border border-[#C2A460]/70 text-xs font-bold transition cursor-pointer">
+          ดูคลิปทั้งหมด (See All)
+        </button>
+      </div>
     </div>
   </section>
 
@@ -381,7 +397,13 @@
         let clips = [];
         try { clips = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
         if (!Array.isArray(clips) || !clips.length) clips = DEFAULT_CLIPS;
-        strip.innerHTML = clips.map(c => {
+        const visibleClips = window._showAllLandingClips ? clips : clips.slice(0, 2);
+        const toggleBtn = document.getElementById('btn-toggle-all-clips');
+        if (toggleBtn) {
+          toggleBtn.classList.toggle('hidden', clips.length <= 2);
+          toggleBtn.textContent = window._showAllLandingClips ? 'ย่อกลับ (แสดงไฮไลท์ 2 คลิป)' : `ดูคลิปทั้งหมด (${clips.length}) • See All`;
+        }
+        strip.innerHTML = visibleClips.map(c => {
           const ytId = getYouTubeId(c.url);
           const isTk = /tiktok\.com/i.test(c.url);
           const thumb = ytId
@@ -430,7 +452,7 @@
 
 
   <!-- 2. AGENT ONBOARDING & LOGIN PORTAL -->
-  <section id="announcements" class="py-16 sm:py-24 bg-white border-y border-[#E5D5B5]/60 relative">
+  <section id="announcements" style="scroll-margin-top: 8.5rem;" class="py-16 sm:py-24 bg-white border-y border-[#E5D5B5]/60 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
       <!-- Section Header -->
@@ -592,7 +614,7 @@
   </div>
 
   <!-- 4. SIWASUP CO-BROKER OS CORE TOOLS (4 เครื่องมือมาตรฐานวิชาชีพสำหรับตัวแทน) -->
-  <section id="activities" class="py-16 sm:py-20 bg-[#F5EFE4] border-b border-[#D8C39A]/60">
+  <section id="activities" style="scroll-margin-top: 8.5rem;" class="py-16 sm:py-20 bg-[#F5EFE4] border-b border-[#D8C39A]/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
@@ -1243,6 +1265,24 @@
       window._newsPopupSubInitialized = true;
       window.renderNewsPopupSubArticles(items.slice(1));
     };
+  </script>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="btn-back-to-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="กลับขึ้นด้านบน" class="fixed bottom-20 right-4 z-40 hidden w-11 h-11 rounded-full bg-[#990000] hover:bg-[#7A0000] text-white shadow-lg border-2 border-[#C2A460] items-center justify-center cursor-pointer active:scale-90 transition">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+  <script>
+    window.addEventListener('scroll', function () {
+      const btn = document.getElementById('btn-back-to-top');
+      if (!btn) return;
+      if (window.scrollY > 300) {
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+      }
+    }, { passive: true });
   </script>
 </body>
 </html>
