@@ -6935,8 +6935,12 @@
         return;
       }
 
-      const liffShareUrl = `https://liff.line.me/${SIWASUP_LIFF_ID}?autoFlex=1&bundle=${encodeURIComponent(bundleIds)}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}`;
-      showToast('🚀 กำลังเปิดแอป LINE เพื่อส่งการ์ดรูปสไลด์...');
+      const qs = `autoFlex=1&bundle=${encodeURIComponent(bundleIds)}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}`;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      const liffShareUrl = isMobile
+        ? `line://app/${SIWASUP_LIFF_ID}?${qs}`
+        : `https://liff.line.me/${SIWASUP_LIFF_ID}?${qs}`;
+      showToast('🚀 กำลังสลับไปเปิดแอป LINE เพื่อส่งการ์ดรูปสไลด์...');
       window.location.href = liffShareUrl;
     }
 
