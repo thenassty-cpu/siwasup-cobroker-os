@@ -197,7 +197,7 @@
         <i data-lucide="layers" class="w-4 h-4 stroke-[1.75]"></i>
         <span class="text-[10.5px] font-bold leading-tight">เครื่องมือ</span>
       </a>
-      <a href="#articles" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[#990000] hover:text-[#7A0000] transition">
+      <a href="#articles" onclick="const a=document.getElementById('articles'); if(!a || a.classList.contains('hidden')){ event.preventDefault(); openSiwasupNewsPopup(true); }" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[#990000] hover:text-[#7A0000] transition">
         <i data-lucide="newspaper" class="w-4 h-4 stroke-[1.75]"></i>
         <span class="text-[10.5px] font-bold leading-tight">ข่าวสาร</span>
       </a>
@@ -1072,7 +1072,7 @@
             ${isAgentBoard ? '<div class="h-1.5 w-full bg-gradient-to-r from-[#8A6525] via-[#C2A460] to-[#8A6525] shrink-0"></div>' : ''}
             ${safeImg ? `<div class="aspect-[16/9] w-full bg-[#EFE7D8] relative overflow-hidden">
               <img src="${safeImg}" alt="${_escHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-[#7A5B22] border border-[#D8C39A] text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs"><i data-lucide="${catIcon}" class="w-3 h-3 text-[#8A6525]"></i><span>${cat}</span></span>
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md text-[#7A5B22] border border-[#D8C39A] text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs"><i data-lucide="${catIcon}" class="w-3 h-3 text-[#8A6525]"></i><span>${String(cat).replace(/</g, '&lt;')}</span></span>
             </div>` : `<div class="px-6 pt-5"><span class="inline-flex items-center gap-1.5 bg-[#FAF7F2] text-[#7A5B22] border border-[#D8C39A] text-[11px] font-semibold px-2.5 py-1 rounded-lg"><i data-lucide="${catIcon}" class="w-3 h-3 text-[#8A6525]"></i><span>${cat}</span></span></div>`}
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
@@ -1310,7 +1310,7 @@
       if (!box) return;
       const clips = (typeof window.getSiwasupLandingClips === 'function') ? window.getSiwasupLandingClips() : [];
       box.innerHTML = clips.map(c => {
-        const url = String(c.url || '#');
+        const rawUrl = String(c.url || '#'); const url = /^https?:\/\//i.test(rawUrl) ? rawUrl : '#';
         const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
         const ytId = ytMatch ? ytMatch[1] : '';
         const isTk = /tiktok\.com/i.test(url);
@@ -1341,6 +1341,7 @@
       if (!el) return;
       el.classList.remove('hidden');
       el.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
       if (window.lucide) lucide.createIcons();
     };
     window.closeSiwasupNewsPopup = function() {
@@ -1348,7 +1349,9 @@
       if (!el) return;
       el.classList.add('hidden');
       el.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
     };
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSiwasupNewsPopup(); });
     window.hideSiwasupNewsPopupToday = function() {
       try { localStorage.setItem('siwasup_news_popup_hide_date', _getTodayDateKey()); } catch (e) {}
       window.closeSiwasupNewsPopup();
