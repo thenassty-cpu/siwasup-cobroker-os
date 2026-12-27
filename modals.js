@@ -226,7 +226,7 @@
 
         <div>
           <span class="inline-block text-[10px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-medium border border-emerald-200">
-            ✓ สแกนแล้วระบบล็อกสิทธิ์เอเจนต์ 15 วัน
+            ✓ เมื่อลูกค้าสแกนแล้วระบบล็อกสิทธิ์เอเจ้นท์ 15 วัน
           </span>
           <p class="text-[10px] text-gray-400 mt-1">แตะค้างที่รูปเพื่อบันทึก หรือกดปุ่มด้านล่าง</p>
         </div>
