@@ -614,17 +614,17 @@
   </div>
 
   <!-- 4. SIWASUP CO-BROKER OS CORE TOOLS (4 เครื่องมือมาตรฐานวิชาชีพสำหรับตัวแทน) -->
-  <section id="activities" style="scroll-margin-top: 8.5rem;" class="py-16 sm:py-20 bg-[#F5EFE4] border-b border-[#D8C39A]/60">
+  <section id="activities" style="scroll-margin-top: 8.5rem;" class="py-10 sm:py-16 bg-[#F5EFE4] border-b border-[#D8C39A]/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3">
         <div>
           <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A6525] bg-white border border-[#D8C39A] px-3 py-1 rounded-full mb-2 shadow-2xs">
             <i data-lucide="layers" class="w-3.5 h-3.5 text-[#A58442]"></i>
             <span>SIWASUP CO-BROKER OS • 4 CORE PILLARS</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#2C2218] tracking-tight">4 เครื่องมือมาตรฐานวิชาชีพที่ตัวแทนได้รับทันที</h2>
-          <p class="text-xs sm:text-sm text-[#6E5A44] mt-1">ยกระดับการทำงานของตัวแทนศิวาทรัพย์ด้วยระบบดิจิทัลที่ปกป้องสิทธิ์และบันทึกผลงานอัตโนมัติ</p>
+          <h2 class="text-xl sm:text-3xl font-bold text-[#2C2218] tracking-tight">4 เครื่องมือมาตรฐานวิชาชีพที่ตัวแทนได้รับทันที</h2>
+          <p class="text-xs sm:text-sm text-[#6E5A44] mt-1">แตะเลือกหัวข้อเพื่อดูรายละเอียดแต่ละเครื่องมือ</p>
         </div>
 
         <div class="admin-only-el hidden flex flex-wrap items-center gap-2">
@@ -639,83 +639,127 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        
-        <!-- Tool 1: Digital Card -->
-        <a href="agent_registration.html?mode=login" class="bronze-card p-6 rounded-3xl flex flex-col justify-between transition group">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-[#FAF2E1] border border-[#D8C39A] text-[#967332] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <i data-lucide="credit-card" class="w-6 h-6"></i>
+      <!-- Interactive Focus Accordion (1 Expanded Focus + 3 Slim Collapsed Bars) -->
+      <div id="os-tools-accordion" class="space-y-2.5 max-w-3xl mx-auto">
+
+        <!-- Tool 1: Digital Card (Default Focused) -->
+        <div data-tool-idx="0" class="os-tool-item bg-white border-2 border-[#C2A460] shadow-md rounded-3xl overflow-hidden transition-all">
+          <button type="button" onclick="focusOsTool(0)" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-[#FAF2E1] border border-[#D8C39A] text-[#967332] flex items-center justify-center shrink-0">
+                <i data-lucide="credit-card" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] text-[#967332] font-extrabold uppercase tracking-wider block">1. VERIFIED IDENTITY</span>
+                <h3 class="text-sm sm:text-base font-bold text-[#2C2218] truncate">นามบัตรดิจิทัลทางการ</h3>
+              </div>
             </div>
-            <span class="text-[11px] text-[#967332] font-bold">1. VERIFIED IDENTITY</span>
-            <h3 class="text-base font-bold text-[#2C2218] mt-1">นามบัตรดิจิทัลทางการ</h3>
-            <p class="text-xs text-[#6E5A44] mt-2 leading-relaxed">
+            <i data-lucide="chevron-down" class="os-tool-chevron w-5 h-5 text-[#8A6525] shrink-0 rotate-180 transition-transform"></i>
+          </button>
+          <div class="os-tool-body px-4 sm:px-5 pb-4 pt-1 border-t border-[#E5D5B5]/60 space-y-3">
+            <p class="text-xs sm:text-sm text-[#6E5A44] leading-relaxed">
               ออกนามบัตรดิจิทัลรับรองโดยศิวาทรัพย์ แอสเซท พร้อมลิงก์พอร์ตทรัพย์ส่วนตัวและปุ่มติดต่อ LINE ทันที
             </p>
+            <a href="agent_registration.html?mode=login" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FAF2E1] hover:bg-[#F3E6C8] text-[#8A6525] text-xs font-bold transition">
+              <span>เข้าสู่ระบบ / เปิดนามบัตร</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
-          <div class="mt-5 pt-3 border-t border-[#E5D5B5] text-xs font-bold text-[#8A6525] flex items-center justify-between">
-            <span>เข้าสู่ระบบ / เปิดนามบัตร</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </div>
-        </a>
+        </div>
 
         <!-- Tool 2: Smart Share & 15-Day Lead Lock -->
-        <a href="catalog.html" class="bronze-card p-6 rounded-3xl flex flex-col justify-between transition group">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <i data-lucide="shield-check" class="w-6 h-6"></i>
+        <div data-tool-idx="1" class="os-tool-item bg-white/80 hover:bg-white border border-[#D8C39A]/60 rounded-2xl overflow-hidden transition-all">
+          <button type="button" onclick="focusOsTool(1)" class="w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] text-emerald-700 font-extrabold uppercase tracking-wider block">2. 15-DAY LEAD LOCK</span>
+                <h3 class="text-sm sm:text-base font-bold text-[#2C2218] truncate">แชร์ทรัพย์ &amp; ล็อกสิทธิ์ลูกค้า</h3>
+              </div>
             </div>
-            <span class="text-[11px] text-emerald-700 font-bold">2. 15-DAY LEAD LOCK</span>
-            <h3 class="text-base font-bold text-[#2C2218] mt-1">แชร์ทรัพย์ & ล็อกสิทธิ์ลูกค้า</h3>
-            <p class="text-xs text-[#6E5A44] mt-2 leading-relaxed">
+            <i data-lucide="chevron-down" class="os-tool-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+          </button>
+          <div class="os-tool-body hidden px-4 sm:px-5 pb-4 pt-1 border-t border-[#E5D5B5]/60 space-y-3">
+            <p class="text-xs sm:text-sm text-[#6E5A44] leading-relaxed">
               ส่งลิงก์บ้านให้ลูกค้าพร้อมฝังรหัสตัวแทนอัตโนมัติ ล็อกสิทธิ์คุ้มครองคอมมิชชั่นนาน 15 วัน (+5 แต้มต่อการแชร์)
             </p>
+            <a href="catalog.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">
+              <span>เลือกทรัพย์เพื่อแชร์</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
-          <div class="mt-5 pt-3 border-t border-[#E5D5B5] text-xs font-bold text-emerald-700 flex items-center justify-between">
-            <span>เลือกทรัพย์เพื่อแชร์</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </div>
-        </a>
+        </div>
 
         <!-- Tool 3: Auto Vinyl & GPS Proof -->
-        <a href="catalog.html" class="bronze-card p-6 rounded-3xl flex flex-col justify-between transition group">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <i data-lucide="map-pin" class="w-6 h-6"></i>
+        <div data-tool-idx="2" class="os-tool-item bg-white/80 hover:bg-white border border-[#D8C39A]/60 rounded-2xl overflow-hidden transition-all">
+          <button type="button" onclick="focusOsTool(2)" class="w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] text-amber-700 font-extrabold uppercase tracking-wider block">3. SMART VINYL &amp; GPS</span>
+                <h3 class="text-sm sm:text-base font-bold text-[#2C2218] truncate">สร้างแบบป้ายไวนิล &amp; พิกัด GPS</h3>
+              </div>
             </div>
-            <span class="text-[11px] text-amber-700 font-bold">3. SMART VINYL & GPS</span>
-            <h3 class="text-base font-bold text-[#2C2218] mt-1">สร้างแบบป้ายไวนิล & พิกัด GPS</h3>
-            <p class="text-xs text-[#6E5A44] mt-2 leading-relaxed">
+            <i data-lucide="chevron-down" class="os-tool-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+          </button>
+          <div class="os-tool-body hidden px-4 sm:px-5 pb-4 pt-1 border-t border-[#E5D5B5]/60 space-y-3">
+            <p class="text-xs sm:text-sm text-[#6E5A44] leading-relaxed">
               ระบบดึงเบอร์โทรตัวแทนลงแบบป้ายไวนิลอัตโนมัติ พร้อมส่งภาพติดป้ายหน้างานยืนยันพิกัด GPS (+15 แต้ม)
             </p>
+            <a href="catalog.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">
+              <span>ใช้งานในหน้าคลังทรัพย์</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
-          <div class="mt-5 pt-3 border-t border-[#E5D5B5] text-xs font-bold text-amber-700 flex items-center justify-between">
-            <span>ใช้งานในหน้าคลังทรัพย์</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </div>
-        </a>
+        </div>
 
         <!-- Tool 4: Keybox OTP Protocol -->
-        <a id="card-login-btn" href="agent_registration.html?mode=login" class="bronze-card p-6 rounded-3xl flex flex-col justify-between transition group">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-              <i data-lucide="key" class="w-6 h-6"></i>
+        <div data-tool-idx="3" class="os-tool-item bg-white/80 hover:bg-white border border-[#D8C39A]/60 rounded-2xl overflow-hidden transition-all">
+          <button type="button" onclick="focusOsTool(3)" class="w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+                <i data-lucide="key" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] text-blue-700 font-extrabold uppercase tracking-wider block">4. KEYBOX OTP PROTOCOL</span>
+                <h3 class="text-sm sm:text-base font-bold text-[#2C2218] truncate">จองคิวเปิดบ้าน &amp; รหัสกุญแจ OTP</h3>
+              </div>
             </div>
-            <span class="text-[11px] text-blue-700 font-bold">4. KEYBOX OTP PROTOCOL</span>
-            <h3 class="text-base font-bold text-[#2C2218] mt-1">จองคิวเปิดบ้าน &amp; รหัสกุญแจ OTP</h3>
-            <p class="text-xs text-[#6E5A44] mt-2 leading-relaxed">
+            <i data-lucide="chevron-down" class="os-tool-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform"></i>
+          </button>
+          <div class="os-tool-body hidden px-4 sm:px-5 pb-4 pt-1 border-t border-[#E5D5B5]/60 space-y-3">
+            <p class="text-xs sm:text-sm text-[#6E5A44] leading-relaxed">
               นัดหมายพาชมบ้านล่วงหน้า รับรหัสเปิดกล่องกุญแจดิจิทัลหน้างาน และบันทึกผลงานพาชมบ้านจริงผ่านระบบตัวแทน
             </p>
+            <a id="card-login-btn" href="agent_registration.html?mode=login" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold transition">
+              <span id="card-login-text">เข้าสู่ระบบเพื่อใช้งาน</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
-          <div class="mt-5 pt-3 border-t border-[#E5D5B5] text-xs font-bold text-blue-700 flex items-center justify-between">
-            <span id="card-login-text">เข้าสู่ระบบเพื่อใช้งาน</span>
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </div>
-        </a>
+        </div>
 
       </div>
-
     </div>
+    <script>
+      window.focusOsTool = function (idx) {
+        document.querySelectorAll('#os-tools-accordion .os-tool-item').forEach((el, i) => {
+          const isActive = i === idx;
+          const body = el.querySelector('.os-tool-body');
+          const chev = el.querySelector('.os-tool-chevron');
+          if (body) body.classList.toggle('hidden', !isActive);
+          if (chev) chev.classList.toggle('rotate-180', isActive);
+          if (isActive) {
+            el.className = 'os-tool-item bg-white border-2 border-[#C2A460] shadow-md rounded-3xl overflow-hidden transition-all';
+          } else {
+            el.className = 'os-tool-item bg-white/80 hover:bg-white border border-[#D8C39A]/60 rounded-2xl overflow-hidden transition-all';
+          }
+        });
+      };
+    </script>
   </section>
 
   <!-- BOTTOM CALL TO ACTION (Warm Champagne Gold & Cream Tone) -->
