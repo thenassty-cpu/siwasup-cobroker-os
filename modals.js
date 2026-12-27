@@ -82,14 +82,18 @@
           <!-- Left Column: Smart Defaults + Icon-First Channel Selector -->
           <div class="w-full md:w-[380px] md:shrink-0 space-y-3 text-xs">
 
-            <!-- 1. Prominent Borderless Property Summary + Smart Default Agent Badge -->
-            <div class="pb-3 border-b border-slate-100 space-y-2">
-              <div id="share-prop-info"></div>
-              <div class="flex items-center justify-between gap-2 pt-1">
-                <span class="text-[11px] text-slate-500 font-medium">รหัสตัวแทน (Smart Default):</span>
-                <span id="agent-tier-badge" class="text-[11px] text-[#7A5B22] font-extrabold bg-[#FAF7F2] px-2 py-0.5 rounded-lg border border-[#C2A460]/60 truncate">
-                  🏢 SW000 - ศิวาทรัพย์
-                </span>
+            <!-- 1. Prominent Borderless 2-Column Property & Agent Header -->
+            <div class="pb-3 border-b border-slate-100 space-y-3">
+              <div id="share-prop-info" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug"></div>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-slate-400">รหัสทรัพย์</div>
+                  <div id="share-modal-id-span" class="text-base font-extrabold font-mono text-slate-900 tracking-tight truncate">-</div>
+                </div>
+                <div class="min-w-0 text-right">
+                  <div id="share-agent-code-label" class="text-[11px] font-semibold font-mono text-slate-400">SW000</div>
+                  <div id="agent-tier-badge" class="text-base font-extrabold text-slate-900 truncate">ศิวาทรัพย์</div>
+                </div>
               </div>
             </div>
 

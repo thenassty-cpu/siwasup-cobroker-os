@@ -1216,7 +1216,7 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261227-1605"></script>
+  <script src="modals.js?v=20261227-1615"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261219-1820"></script>
   <script src="js/saved_cart.js?v=20261216-1838"></script>
@@ -6536,19 +6536,11 @@
       if (refInput) refInput.value = savedRef;
 
       const propInfo = document.getElementById('share-prop-info');
-      if (propInfo) {
-        propInfo.innerHTML = `
-          <div class="text-base font-extrabold text-slate-900 leading-snug" id="share-modal-title-span"></div>
-          <div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-red-50 border border-red-200 text-xs">
-            <span class="text-slate-600 font-semibold">รหัสทรัพย์:</span>
-            <span class="font-mono text-[#990000] font-extrabold" id="share-modal-id-span"></span>
-          </div>
-        `;
-        const titleSpan = document.getElementById('share-modal-title-span');
-        const idSpan = document.getElementById('share-modal-id-span');
-        if (titleSpan) titleSpan.textContent = title || '';
-        if (idSpan) idSpan.textContent = id || '';
-      }
+      if (propInfo) propInfo.textContent = title || '';
+      const idSpan = document.getElementById('share-modal-id-span');
+      if (idSpan) idSpan.textContent = id || '-';
+      const agentCodeLbl = document.getElementById('share-agent-code-label');
+      if (agentCodeLbl) agentCodeLbl.textContent = savedRef || 'SW000';
       const agentOverrideWrap = document.getElementById('share-agent-override-wrap');
       if (agentOverrideWrap) agentOverrideWrap.classList.toggle('hidden', !window._siwasupVerifiedIsAdmin);
 
