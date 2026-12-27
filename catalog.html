@@ -10670,10 +10670,10 @@
       }).join('');
     }
 
-    async function getBundleFlexPayload() {
+    async function getBundleFlexPayload(overrideItems = null) {
       const clientName = (document.getElementById('bundle-client-name').value || 'คุณลูกค้า').trim();
       const savedRef = (typeof resolveVerifiedMemberRef === 'function' ? resolveVerifiedMemberRef(window._siwasupVerifiedMember) : '') || localStorage.getItem('siwasup_my_agent_ref') || 'SW000';
-      const items = getOrderedSelectedBundleProperties();
+      const items = (Array.isArray(overrideItems) && overrideItems.length > 0) ? overrideItems : getOrderedSelectedBundleProperties();
 
       const tParam = (typeof ensureActiveBundleTrackParam === 'function')
         ? await ensureActiveBundleTrackParam()
@@ -10841,15 +10841,23 @@
 
       const rawIds = String(p.get('bundle') || '').split(',').map(s => s.trim()).filter(Boolean);
       if (rawIds.length === 0) return;
-      selectedBundleIds.clear();
-      rawIds.forEach(id => selectedBundleIds.add(id));
+      const propMap = new Map(allProperties.map(prop => [String(prop.id), prop]));
+      const urlItems = rawIds.map(id => propMap.get(String(id))).filter(Boolean);
+      if (urlItems.length === 0) {
+        showToast('⚠️ ไม่พบข้อมูลทรัพย์สำหรับสร้างการ์ดสไลด์');
+        return;
+      }
       const clientEl = document.getElementById('bundle-client-name');
       if (clientEl && p.get('for')) clientEl.value = p.get('for');
 
       const ok = await ensureSiwasupLiffReady();
       if (ok && window.liff && liff.isLoggedIn() && typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
         try {
-          const payload = await getBundleFlexPayload();
+          const payload = await getBundleFlexPayload(urlItems);
+          if (!payload || !payload.contents || !Array.isArray(payload.contents.contents) || payload.contents.contents.length === 0) {
+            showToast('⚠️ ไม่สามารถสร้างการ์ดสไลด์ได้ (รายการทรัพย์ว่าง)');
+            return;
+          }
           const res = await liff.shareTargetPicker([payload]);
           if (res) {
             showToast('🎉 ส่งการ์ดรูปสไลด์ (Flex Carousel) เข้าแชท LINE สำเร็จแล้ว!');
@@ -10859,7 +10867,7 @@
           }
         } catch (err) {
           console.error('AutoFlex shareTargetPicker error:', err);
-          showToast('⚠️ ไม่สามารถเปิดหน้าเลือกแชท LINE ได้ กรุณากดปุ่มแชร์อีกครั้ง');
+          showToast(`⚠️ ส่งการ์ดไม่สำเร็จ: ${err && err.message ? err.message : err}`);
         }
       }
     }
