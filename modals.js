@@ -850,25 +850,25 @@
     </div>
 
     <!-- Instant Bundle Floating Action Bar (White 60% Glassmorphism + Satin Gold 10%) -->
-    <div id="bundle-bar" class="hidden fixed bottom-0 inset-x-0 max-w-md mx-auto bg-white/95 backdrop-blur-md text-gray-900 p-3 z-40 shadow-xl flex items-center justify-between border-t-2 border-[#C2A460] border-x border-b border-gray-200 rounded-t-xl">
-      <div>
-        <div class="font-extrabold text-xs text-gray-900 flex items-center gap-1.5">
-          <span class="icon-circle w-5 h-5"><i data-lucide="package" class="w-3 h-3 stroke-[1.5]"></i></span>
-          <span>มัดรวมส่งลูกค้า (<span id="bundle-count" class="text-[#990000]">0</span> หลัง)</span>
+    <div id="bundle-bar" role="region" aria-label="เครื่องมือมัดรวมส่งลูกค้า" class="hidden fixed bottom-0 inset-x-0 max-w-md mx-auto bg-white/95 backdrop-blur-md text-gray-900 px-2 sm:px-2.5 py-2 md:p-3 z-[46] shadow-[0_10px_28px_rgba(15,23,42,0.18)] items-center justify-between gap-1.5 sm:gap-2 border-t-2 border-[#C2A460] border-x border-b border-gray-200 rounded-t-xl">
+      <div class="min-w-0 flex-1 overflow-hidden">
+        <div class="font-extrabold text-xs text-gray-900 flex items-center gap-1.5 whitespace-nowrap">
+          <span class="icon-circle w-5 h-5 shrink-0"><i data-lucide="package" class="w-3 h-3 stroke-[1.5]"></i></span>
+          <span class="truncate">มัดรวม<span class="hidden md:inline">ส่งลูกค้า</span> (<span id="bundle-count" class="text-[#990000]">0</span><span class="hidden min-[360px]:inline"> หลัง</span>)</span>
         </div>
-        <div class="text-[10px] text-gray-500">สร้างหน้าเว็บ VIP + แคปชั่นส่งในไลน์</div>
+        <div class="hidden md:block text-[10px] text-gray-500">สร้างหน้าเว็บ VIP + แคปชั่นส่งในไลน์</div>
       </div>
-      <div class="flex items-center gap-1.5">
-        <button type="button" onclick="openSavedDrawer()" class="text-[11px] font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg border border-rose-200 flex items-center gap-1">
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button type="button" onclick="if(typeof openSavedDrawer==='function'){openSavedDrawer();}" class="hidden md:flex text-[11px] font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg border border-rose-200 items-center gap-1 cursor-pointer">
           <span>ตะกร้า</span>
           <span data-saved-count class="font-bold">0</span>
         </button>
-        <button onclick="clearBundleSelection()" class="text-[11px] text-gray-400 hover:text-gray-700 px-2 py-1">
+        <button type="button" onclick="clearBundleSelection()" aria-label="ล้างรายการมัดรวม" class="min-h-[38px] md:min-h-0 text-[11px] font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 px-2 py-1 rounded-xl md:rounded-lg transition cursor-pointer">
           ล้าง
         </button>
-        <button onclick="openBundleModal()" class="bg-siwasup-gold hover:opacity-95 text-gray-950 font-bold py-1.5 px-3 rounded-lg text-xs shadow-xs flex items-center gap-1.5">
-          <span class="icon-circle w-4 h-4"><i data-lucide="send" class="w-2.5 h-2.5 stroke-[1.5]"></i></span>
-          <span>ส่งลูกค้าทันที</span>
+        <button type="button" onclick="openBundleModal()" class="min-h-[40px] md:min-h-0 bg-siwasup-gold hover:opacity-95 text-gray-950 font-extrabold py-1.5 px-2.5 min-[360px]:px-3 rounded-xl md:rounded-lg text-xs shadow-xs flex items-center gap-1.5 active:scale-95 transition cursor-pointer whitespace-nowrap">
+          <span class="icon-circle w-4 h-4 shrink-0"><i data-lucide="send" class="w-2.5 h-2.5 stroke-[1.5]"></i></span>
+          <span>ส่ง<span class="hidden min-[360px]:inline">ลูกค้า</span>ทันที</span>
         </button>
       </div>
     </div>

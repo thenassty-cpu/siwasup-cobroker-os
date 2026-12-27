@@ -769,25 +769,95 @@
           padding: 0 !important;
           border-radius: 9999px !important;
           justify-content: center !important;
+          transition: bottom 0.2s ease !important;
         }
-        #nassty-hub-fab { bottom: 72px !important; }
-        #team-bug-fab { bottom: 116px !important; }
+        #nassty-hub-fab { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+        #team-bug-fab { bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important; }
         #nassty-hub-fab span, #team-bug-fab span { display: none !important; }
+        #bundle-bar {
+          bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+          left: 50% !important;
+          right: auto !important;
+          transform: translateX(-50%) !important;
+          width: calc(100% - 20px) !important;
+          max-width: 410px !important;
+          border-radius: 1rem !important;
+          z-index: 46 !important;
+        }
+        body.has-bundle-bar {
+          padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        html:has(body.has-bundle-bar) {
+          scroll-padding-bottom: calc(168px + env(safe-area-inset-bottom, 0px));
+        }
+        body.has-bundle-bar #nassty-hub-fab {
+          bottom: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        body.has-bundle-bar #team-bug-fab {
+          bottom: calc(206px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        #pdpa-consent-capsule {
+          bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        body.has-bundle-bar #pdpa-consent-capsule {
+          bottom: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        body.has-bundle-bar #saved-micro-toast {
+          bottom: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        #siwasup-content-hub-pill {
+          bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+          left: 56px !important;
+          right: auto !important;
+          max-width: calc(100% - 116px) !important;
+          z-index: 43 !important;
+        }
+        body.has-bundle-bar #siwasup-content-hub-pill {
+          bottom: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        #toast {
+          bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+          max-width: calc(100% - 24px) !important;
+          text-align: center !important;
+        }
+        body.has-bundle-bar #toast {
+          bottom: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+        #btn-back-to-top {
+          bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+          right: 12px !important;
+          z-index: 43 !important;
+        }
+        body.has-bundle-bar #btn-back-to-top {
+          bottom: calc(162px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+      }
+      @media (min-width: 768px) {
+        body.has-bundle-bar #pdpa-consent-capsule {
+          bottom: 5.25rem !important;
+        }
+        body.has-bundle-bar #toast {
+          bottom: 5rem !important;
+        }
       }
     </style>
 
     <!-- Mobile-Only Slim Top Header (<768px) -->
-    <div id="mobile-slim-header" class="md:hidden sticky top-0 z-40 bg-[#990000] border-b-2 border-[#C2A460] px-3.5 py-2.5 flex items-center justify-between text-white shadow-sm">
-      <a href="welcome_landing.html" class="flex items-center gap-2 hover:opacity-90 active:scale-95 transition" title="กลับหน้าแรก">
-        <img src="assets/daimond.svg" alt="Siwasup" class="h-7 w-auto object-contain" onerror="this.style.display='none'" />
+    <div id="mobile-slim-header" class="md:hidden sticky top-0 z-40 bg-[#990000] border-b-2 border-[#C2A460] px-3 sm:px-3.5 py-1.5 min-h-[50px] flex items-center justify-between gap-1.5 text-white shadow-sm">
+      <a href="welcome_landing.html" class="flex items-center gap-1.5 sm:gap-2 shrink-0 hover:opacity-90 active:scale-95 transition" title="กลับหน้าแรก">
+        <img src="assets/daimond.svg" alt="Siwasup" class="h-6 sm:h-7 w-auto object-contain" onerror="this.style.display='none'" />
         <span class="font-extrabold text-sm tracking-wide">SIWASUP</span>
       </a>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="if(typeof openSavedDrawer==='function'){openSavedDrawer();}else if(typeof openBundleModal==='function'){openBundleModal();}" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 flex items-center gap-1.5 cursor-pointer hover:bg-white/25 transition" aria-label="รายการโปรด">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="mobile-header-bundle-btn" type="button" onclick="if(typeof openBundleModal==='function'){openBundleModal();}" class="hidden min-h-[36px] px-2.5 py-1 rounded-full bg-[#C2A460] hover:bg-[#D4BA7A] text-slate-950 border border-[#E5CF94] items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer shadow-xs active:scale-95 transition" aria-label="เปิดเครื่องมือมัดรวมส่งลูกค้า">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"></path><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" y1="22" x2="12" y2="12"></line></svg>
+          <span id="mobile-header-bundle-count" data-bundle-count class="text-[11px] font-extrabold leading-none">0</span>
+        </button>
+        <button type="button" onclick="if(typeof openSavedDrawer==='function'){openSavedDrawer();}else if(typeof openBundleModal==='function'){openBundleModal();}" class="min-h-[36px] px-2.5 py-1 rounded-full bg-white/15 border border-white/20 flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer hover:bg-white/25 transition" aria-label="รายการโปรด">
           <svg class="w-4 h-4 text-rose-300" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           <span id="mobile-header-fav-count" class="text-[11px] font-bold text-[#DEC084]">0</span>
         </button>
-        <button type="button" onclick="if(typeof openMobileSheet==='function') openMobileSheet('menu');" class="p-1.5 rounded-xl hover:bg-white/10 cursor-pointer" aria-label="เมนู">
+        <button type="button" onclick="if(typeof openMobileSheet==='function') openMobileSheet('menu');" class="min-h-[36px] min-w-[36px] flex items-center justify-center shrink-0 p-1 rounded-xl hover:bg-white/10 cursor-pointer" aria-label="เมนู">
           <svg class="w-6 h-6 text-[#C2A460]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
         </button>
       </div>
@@ -1216,10 +1286,10 @@
   </div>
 
   <script src="siwasup_agents.js?v=20261203-0115"></script>
-  <script src="modals.js?v=20261227-1618"></script>
+  <script src="modals.js?v=20261227-2015"></script>
   <script src="vinyl_generator.js?v=20261019-2350"></script>
   <script src="siwasup_all_properties.js?v=20261219-1820"></script>
-  <script src="js/saved_cart.js?v=20261216-1838"></script>
+  <script src="js/saved_cart.js?v=20261227-2015"></script>
   <script src="js/farming_zone.js?v=20261216-1748"></script>
   <script>
     if (window.SiwasupFarmingZone) {
@@ -2316,7 +2386,7 @@
         }
 
         if (backToTopBtn) {
-          backToTopBtn.classList.remove('bottom-5');
+          backToTopBtn.classList.remove('bottom-6');
           backToTopBtn.classList.add('bottom-20');
         }
 
@@ -2378,7 +2448,7 @@
         }
         if (stickyBottomBar) stickyBottomBar.classList.add('hidden');
         if (backToTopBtn) {
-          backToTopBtn.classList.add('bottom-5');
+          backToTopBtn.classList.add('bottom-6');
           backToTopBtn.classList.remove('bottom-20');
         }
 
@@ -4189,11 +4259,21 @@
     function updateBundleBar() {
       const bar = document.getElementById('bundle-bar');
       const countSpan = document.getElementById('bundle-count');
-      countSpan.textContent = selectedBundleIds.size;
-      if (selectedBundleIds.size > 0 && currentMode !== 'client') {
-        bar.classList.remove('hidden');
-      } else {
-        bar.classList.add('hidden');
+      const count = selectedBundleIds ? selectedBundleIds.size : 0;
+      if (countSpan) countSpan.textContent = count;
+      const isWL = (typeof isWhiteLabelMode === 'function' && isWhiteLabelMode());
+      const showBundle = count > 0 && currentMode !== 'client' && currentMode !== 'trainee' && !isWL;
+      if (bar) {
+        bar.classList.toggle('hidden', !showBundle);
+        bar.classList.toggle('flex', showBundle);
+      }
+      document.body.classList.toggle('has-bundle-bar', showBundle);
+      const mBundleBtn = document.getElementById('mobile-header-bundle-btn');
+      const mBundleCnt = document.getElementById('mobile-header-bundle-count');
+      if (mBundleCnt) mBundleCnt.textContent = String(count);
+      if (mBundleBtn) {
+        mBundleBtn.classList.toggle('hidden', !showBundle);
+        mBundleBtn.classList.toggle('flex', showBundle);
       }
       if (window.lucide) { lucide.createIcons(); }
     }
@@ -9235,6 +9315,8 @@
 
     // --- INSTANT BUNDLE (มัดรวมส่งลูกค้า) FUNCTIONS ---
     function openBundleModal() {
+      const isWL = (typeof isWhiteLabelMode === 'function' && isWhiteLabelMode());
+      if (currentMode === 'client' || currentMode === 'trainee' || isWL) return;
       if (selectedBundleIds.size === 0) {
         showToast("กรุณาเลือกทรัพย์อย่างน้อย 1 หลังเพื่อมัดรวม");
         return;
@@ -9249,7 +9331,13 @@
     }
 
     function closeBundleModal() {
-      document.getElementById('bundle-modal').classList.add('hidden');
+      const modal = document.getElementById('bundle-modal');
+      if (modal) modal.classList.add('hidden');
+      if (typeof window.restoreSavedDrawerOverlays === 'function') {
+        window.restoreSavedDrawerOverlays();
+      } else {
+        document.body.style.overflow = '';
+      }
     }
 
     function removeBundleItemFromModal(id) {
@@ -10500,7 +10588,7 @@
     // 📲 Register PWA Service Worker (Enables 1-Click Install on Android, Chrome, Edge, and iOS)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261227-1525').then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=20261227-2015').then((reg) => {
           console.log('Siwasup PWA Service Worker Registered (v2):', reg.scope);
           // Auto check for updates on each load
           if (reg.update) reg.update();
@@ -10794,7 +10882,7 @@
   </div>
 
   <!-- 🛡️ PDPA Consent Capsule (Bottom floating banner) -->
-  <div id="pdpa-consent-capsule" class="hidden fixed bottom-24 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-neutral-900/95 text-white border border-[#C2A460]/60 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs animate-in fade-in slide-in-from-bottom-4 duration-300">
+  <div id="pdpa-consent-capsule" class="hidden fixed bottom-24 md:bottom-6 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 bg-neutral-900/95 text-white border border-[#C2A460]/60 rounded-2xl p-3.5 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs animate-in fade-in slide-in-from-bottom-4 duration-300">
     <div class="flex items-center gap-2.5 min-w-0">
       <span class="w-8 h-8 rounded-full bg-[#FAF7F2] text-[#8C734B] flex items-center justify-center shrink-0 border border-[#DFD3C3]">
         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
@@ -11333,6 +11421,24 @@
     function syncMobileBadges() {
       const favCount = (typeof savedFavorites !== 'undefined' && savedFavorites && typeof savedFavorites.size === 'number') ? savedFavorites.size : 0;
       const bundleCount = (typeof selectedBundleIds !== 'undefined' && selectedBundleIds && typeof selectedBundleIds.size === 'number') ? selectedBundleIds.size : 0;
+      const isWL = (typeof isWhiteLabelMode === 'function' && isWhiteLabelMode());
+      const modeNow = (typeof currentMode !== 'undefined') ? currentMode : 'client';
+      const showBundle = bundleCount > 0 && modeNow !== 'client' && modeNow !== 'trainee' && !isWL;
+      const bar = document.getElementById('bundle-bar');
+      const countSpan = document.getElementById('bundle-count');
+      if (countSpan) countSpan.textContent = String(bundleCount);
+      if (bar) {
+        bar.classList.toggle('hidden', !showBundle);
+        bar.classList.toggle('flex', showBundle);
+      }
+      const mBundleBtn = document.getElementById('mobile-header-bundle-btn');
+      const mBundleCnt = document.getElementById('mobile-header-bundle-count');
+      if (mBundleCnt) mBundleCnt.textContent = String(bundleCount);
+      if (mBundleBtn) {
+        mBundleBtn.classList.toggle('hidden', !showBundle);
+        mBundleBtn.classList.toggle('flex', showBundle);
+      }
+      document.body.classList.toggle('has-bundle-bar', showBundle);
       const favEl = document.getElementById('mobile-header-fav-count');
       if (favEl) favEl.textContent = String(favCount);
       const isMap = (window.currentViewMode || 'grid') === 'map';

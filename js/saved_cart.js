@@ -287,9 +287,17 @@
         el.textContent = String(bundleCount);
       });
 
+      const showBundle = bundleCount > 0 && isAgentMode();
       const bundleBar = document.getElementById('bundle-bar');
       if (bundleBar) {
-        bundleBar.classList.toggle('hidden', bundleCount === 0 || !isAgentMode());
+        bundleBar.classList.toggle('hidden', !showBundle);
+        bundleBar.classList.toggle('flex', showBundle);
+      }
+      document.body.classList.toggle('has-bundle-bar', showBundle);
+      const mBundleBtn = document.getElementById('mobile-header-bundle-btn');
+      if (mBundleBtn) {
+        mBundleBtn.classList.toggle('hidden', !showBundle);
+        mBundleBtn.classList.toggle('flex', showBundle);
       }
 
       const fab = document.getElementById('saved-floating-fab');
@@ -1158,6 +1166,13 @@
       });
     }
 
+    if (typeof window !== 'undefined') {
+      window.restoreSavedDrawerOverlays = () => {
+        document.body.style.overflow = '';
+        setBottomBarsTemporarilyHidden(false);
+      };
+    }
+
     function openDrawer() {
       injectDOM();
       bindEvents();
@@ -1197,9 +1212,9 @@
       setTimeout(() => {
         if (!isOpen) {
           root.classList.add('hidden');
-          if (!keepBodyLock) {
+          setBottomBarsTemporarilyHidden(false);
+          if (!keepBodyLock || document.body.classList.contains('modal-open')) {
             document.body.style.overflow = '';
-            setBottomBarsTemporarilyHidden(false);
           }
         }
       }, 200);
@@ -1210,7 +1225,7 @@
       const result = CartStore.transferFilteredToBundle(buildStoreFilterQuery());
       if (!result.addedIds.length) return;
 
-      closeDrawer(true);
+      closeDrawer(false);
       if (typeof window.updateBundleBar === 'function') window.updateBundleBar();
       if (typeof window.openBundleModal === 'function') {
         window.openBundleModal();
