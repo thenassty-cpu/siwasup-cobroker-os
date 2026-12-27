@@ -10776,12 +10776,34 @@
       const savedRef = (typeof resolveVerifiedMemberRef === 'function' ? resolveVerifiedMemberRef(window._siwasupVerifiedMember) : '') || localStorage.getItem('siwasup_my_agent_ref') || 'SW000';
       const items = getOrderedSelectedBundleProperties();
       const bundleIds = items.map(p => String(p.id)).join(',');
-      const tParam = (typeof ensureActiveBundleTrackParam === 'function')
-        ? await ensureActiveBundleTrackParam()
-        : ((typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '');
+      const isLineInApp = /Line\//i.test(navigator.userAgent || '');
+
+      if (!isLineInApp) {
+        const tParamSync = (typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '';
+        const qs = `autoFlex=1&bundle=${encodeURIComponent(bundleIds)}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}${tParamSync}`;
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        const liffShareUrl = isMobile
+          ? `line://app/${SIWASUP_LIFF_ID}?${qs}`
+          : `https://liff.line.me/${SIWASUP_LIFF_ID}?${qs}`;
+        showToast('🚀 กำลังเปิดแอป LINE เพื่อส่งการ์ดรูปสไลด์...');
+        window.location.href = liffShareUrl;
+        return;
+      }
+
+      let tParam = '';
+      try {
+        tParam = (typeof ensureActiveBundleTrackParam === 'function')
+          ? await ensureActiveBundleTrackParam()
+          : ((typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '');
+      } catch (_) {
+        tParam = (typeof getActiveBundleTrackParam === 'function') ? getActiveBundleTrackParam() : '';
+      }
       const bundleUrl = `${getBaseUrl()}?bundle=${bundleIds}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}&src=bundle_flex${tParam}`;
 
-      const liffReady = await ensureSiwasupLiffReady();
+      const liffReady = await Promise.race([
+        ensureSiwasupLiffReady(),
+        new Promise(r => setTimeout(() => r(false), 3000))
+      ]);
       if (liffReady && window.liff && liff.isLoggedIn() && typeof liff.isApiAvailable === 'function' && liff.isApiAvailable('shareTargetPicker')) {
         try {
           const payload = await getBundleFlexPayload();
@@ -10798,15 +10820,7 @@
         }
         return;
       }
-
-      // Open native LINE app directly on mobile so PWA users never hit QR/password login
-      const qs = `autoFlex=1&bundle=${encodeURIComponent(bundleIds)}&for=${encodeURIComponent(clientName)}&ref=${encodeURIComponent(savedRef)}${tParam}`;
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-      const liffShareUrl = isMobile
-        ? `line://app/${SIWASUP_LIFF_ID}?${qs}`
-        : `https://liff.line.me/${SIWASUP_LIFF_ID}?${qs}`;
-      showToast('🚀 กำลังสลับไปเปิดแอป LINE เพื่อส่งการ์ดรูปสไลด์...');
-      window.location.href = liffShareUrl;
+      fallbackShareFlex(bundleUrl, items.length, clientName);
     }
 
     async function triggerAutoFlexFromLiffUrl() {
