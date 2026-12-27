@@ -2779,7 +2779,7 @@ window.selectShareChannel = function (ch) {
     `;
   } else if (ch === 'qr') {
     box.innerHTML = `
-      <button type="button" onclick="if(typeof toggleQrPanel==='function') toggleQrPanel();" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">เปิด / สร้าง QR Code</button>
+      <button type="button" onclick="if(typeof toggleQrView==='function') toggleQrView();" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">เปิด / สร้าง QR Code</button>
       <button type="button" onclick="copyChannelLink('web')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 font-bold text-xs cursor-pointer active:scale-95 transition">คัดลอกลิงก์เว็บ</button>
     `;
   }
