@@ -36,6 +36,17 @@ BKK_VICINITY_PROVINCES = (
     "นครปฐม",
 )
 
+INCLUDE_MAJOR_PROVINCES = True
+MAJOR_PROVINCES = (
+    "ชลบุรี",
+    "ระยอง",
+    "เชียงใหม่",
+    "นครราชสีมา",
+    "ขอนแก่น",
+    "ภูเก็ต",
+    "ประจวบคีรีขันธ์",
+)
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 os.makedirs(DATA_DIR, exist_ok=True)
@@ -522,9 +533,16 @@ def main():
         json.dump(alpha_all, f, ensure_ascii=False, indent=2)
     print(f"[SAVED] Master files: KTB ({len(ktb_all)}), ALPHA ({len(alpha_all)})")
 
-    # 2. Filter for active website dataset (BKK & Vicinity 6 provinces per ONLY_BKK_AND_VICINITY)
-    ktb_active = [p for p in ktb_all if (p["is_bkk_vicinity"] or not ONLY_BKK_AND_VICINITY)]
-    alpha_active = [p for p in alpha_all if (p["is_bkk_vicinity"] or not ONLY_BKK_AND_VICINITY)]
+    # 2. Filter for active website dataset (BKK & Vicinity + 7 Major Provinces)
+    def _is_active(p):
+        return (
+            p.get("is_bkk_vicinity")
+            or (INCLUDE_MAJOR_PROVINCES and str(p.get("province", "")).strip() in MAJOR_PROVINCES)
+            or not ONLY_BKK_AND_VICINITY
+        )
+
+    ktb_active = [p for p in ktb_all if _is_active(p)]
+    alpha_active = [p for p in alpha_all if _is_active(p)]
 
     # 3. Merge into siwasup_all_properties.json & .js
     main_json_path = os.path.join(ROOT_DIR, "siwasup_all_properties.json")
