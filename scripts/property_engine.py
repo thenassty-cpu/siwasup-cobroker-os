@@ -182,6 +182,7 @@ ZONE_ALIAS: Dict[str, Tuple[str, List[str]]] = {
     "สีลม": ("กรุงเทพมหานคร", ["บางรัก", "สาทร"]),
     "ถนนสีลม": ("กรุงเทพมหานคร", ["บางรัก", "สาทร"]),
     "ถ.สีลม": ("กรุงเทพมหานคร", ["บางรัก", "สาทร"]),
+    "สามย่าน": ("กรุงเทพมหานคร", ["ปทุมวัน", "บางรัก"]),
 }
 
 _ISAN_PROVINCES: List[str] = [
@@ -683,7 +684,7 @@ class PropertyEngine:
     ) -> Tuple[str, List[str], str]:
         prov = clean_geo(province)
         if raw_zone:
-            key = re.sub(r"^(?:โซน|โวน|แถวๆ|แถว|แถบ|ย่าน|ทำเล|ตรง|ใกล้|หน้า|หลัง|บริเวณ)\s*", "", raw_zone.strip()).strip()
+            key = re.sub(r"^(?:โซน|โวน|แถวๆ|แถว|แถบ|ย่าน|ทำเล|ตรง|ใกล้|หน้า|หลัง|บริเวณ|พิกัด|ละแวก)\s*", "", raw_zone.strip()).strip()
             key_low = key.lower()
             zone_kw_clean = re.sub(r"^(?:ถนน|ถ\.)\s*", "", key_low).strip() or key_low
             alias_hit = ZONE_ALIAS.get(key) or ZONE_ALIAS.get(key_low)
