@@ -915,42 +915,70 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function downloadJson() {
-      if (!currentLogs.length) return;
-      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(currentLogs, null, 2));
-      const a = document.createElement('a');
-      a.setAttribute('href', dataStr);
-      a.setAttribute('download', `siwasup_chat_logs_${new Date().toISOString().slice(0, 10)}.json`);
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+    function getExportFilename(ext) {
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const rangeTag = selectedDays === '1'
+        ? 'today'
+        : (selectedDays === 'all'
+          ? 'all'
+          : (String(selectedDays).endsWith('h') ? String(selectedDays) : `${selectedDays}d`));
+      return `siwasup_chat_logs_${dateStr}_${rangeTag}.${ext}`;
     }
 
-    function downloadCsv() {
+    async function saveBlobFile(blob, filename, description, mimeType, ext) {
+      if (typeof window.showSaveFilePicker === 'function') {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [{ description, accept: { [mimeType]: ['.' + ext] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }
+
+    async function downloadJson() {
+      if (!currentLogs.length) return;
+      const blob = new Blob([JSON.stringify(currentLogs, null, 2)], { type: 'application/json;charset=utf-8' });
+      await saveBlobFile(blob, getExportFilename('json'), 'JSON File', 'application/json', 'json');
+    }
+
+    async function downloadCsv() {
       if (!currentLogs.length) return;
       const headers = ['ลำดับ', 'Log_ID', 'วัน-เวลา', 'ชื่อผู้ใช้ (LINE)', 'Line_ID', 'คำถามของผู้ใช้', 'คำตอบของน้องศิวา', 'รหัสทรัพย์ที่แมทช์', 'ความเร็ว (ms)'];
       const rows = currentLogs.map((c, i) => [
         `"${i + 1}"`,
-        `"${(c.id || '').replace(/"/g, '""')}"`,
-        `"${(c.timestamp || '').replace(/"/g, '""')}"`,
-        `"${(c.user_name || '').replace(/"/g, '""')}"`,
-        `"${(c.user_id_tail || '').replace(/"/g, '""')}"`,
-        `"${(c.user_text || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`,
-        `"${(c.ai_reply || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`,
-        `"${((c.matched_codes || []).join('; ')).replace(/"/g, '""')}"`,
-        `"${c.latency_ms || ''}"`
+        `"${String(c.id ?? '').replace(/"/g, '""')}"`,
+        `"${String(c.timestamp ?? '').replace(/"/g, '""')}"`,
+        `"${String(c.user_name ?? '').replace(/"/g, '""')}"`,
+        `"${String(c.user_id_tail ?? '').replace(/"/g, '""')}"`,
+        `"${String(c.user_text ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`,
+        `"${String(c.ai_reply ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`,
+        `"${String((c.matched_codes || []).join('; ')).replace(/"/g, '""')}"`,
+        `"${String(c.latency_ms ?? '')}"`
       ]);
 
       const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\r\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.setAttribute('href', url);
-      const rangeTag = selectedDays === '1' ? 'today' : (selectedDays === 'all' ? 'all' : `${selectedDays}d`);
-      a.setAttribute('download', `siwasup_chat_logs_${new Date().toISOString().slice(0, 10)}_${rangeTag}.csv`);
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+      await saveBlobFile(blob, getExportFilename('csv'), 'CSV File (Excel)', 'text/csv', 'csv');
     }
 
     function copyJson() {
