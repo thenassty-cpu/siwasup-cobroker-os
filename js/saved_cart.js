@@ -846,20 +846,7 @@
           </button>`;
       }
 
-      if (pendingRemoveSet.size > 0) {
-        footerEl.innerHTML = `
-          <div class="flex items-center gap-2">
-            <button type="button" data-drawer-action="cancel-batch-remove"
-                    class="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-slate-700 active:bg-slate-100 cursor-pointer">
-              ยกเลิก
-            </button>
-            <button type="button" data-drawer-action="confirm-batch-remove"
-                    class="min-w-0 flex-1 rounded-xl bg-rose-600 hover:bg-rose-700 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.99] inline-flex items-center justify-center gap-1.5 cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
-              <span>ลบที่เลือก (${pendingRemoveSet.size} รายการ)</span>
-            </button>
-          </div>`;
-      } else if (agent) {
+      if (agent) {
         CartStore.VALID_COLORS.forEach(c => {
           const count = allItems.filter(i => i.colors.includes(c)).length;
           const isSelected = activeFilter.color === c;
@@ -943,20 +930,7 @@
       }).join('');
 
       let agentRowHtml = '';
-      if (pendingRemoveSet.size > 0) {
-        footerEl.innerHTML = `
-          <div class="flex items-center gap-2">
-            <button type="button" data-drawer-action="cancel-batch-remove"
-                    class="shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-slate-700 active:bg-slate-100 cursor-pointer">
-              ยกเลิก
-            </button>
-            <button type="button" data-drawer-action="confirm-batch-remove"
-                    class="min-w-0 flex-1 rounded-xl bg-rose-600 hover:bg-rose-700 py-3 text-sm font-bold text-white shadow-sm active:scale-[0.99] inline-flex items-center justify-center gap-1.5 cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0v14a2 2 0 002 2h6a2 2 0 002-2V6"/></svg>
-              <span>ลบที่เลือก (${pendingRemoveSet.size} รายการ)</span>
-            </button>
-          </div>`;
-      } else if (agent) {
+      if (agent) {
         const colorDots = CartStore.VALID_COLORS.map(c => {
           const hasColor = item.colors.includes(c);
           const theme = COLOR_THEME[c];
