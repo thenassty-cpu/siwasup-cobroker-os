@@ -1767,10 +1767,10 @@
       onclick="if(event.target === this) closeMyProfileModal()" 
       class="hidden modal-backdrop fixed inset-0 z-[9999] bg-neutral-950/60 backdrop-blur-xs flex items-center justify-center p-0 md:p-6"
     >
-      <div class="modal-card relative w-full md:max-w-md h-[100dvh] md:h-auto max-h-[100dvh] md:max-h-[88dvh] bg-white rounded-none md:rounded-3xl shadow-2xl border-0 md:border border-neutral-200/80 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 !p-0">
+      <div class="modal-card relative w-full md:max-w-md h-[100dvh] md:h-auto max-h-[100dvh] md:max-h-[94dvh] bg-white rounded-none md:rounded-3xl shadow-2xl border-0 md:border border-neutral-200/80 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 !p-0">
         
         <!-- 1. Sticky Header with Pinned Luxury Close Button ("คาไว้" ตลอดเวลา & ใหญ่เท่ากันกับอันอื่น) -->
-        <div class="sticky top-0 z-30 px-4 sm:px-5 py-3.5 bg-white/95 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between shrink-0 shadow-xs">
+        <div class="sticky top-0 z-30 px-4 sm:px-5 py-2.5 bg-white/95 backdrop-blur-md border-b border-neutral-100 flex items-center justify-between shrink-0 shadow-xs">
           <div class="flex items-center gap-2.5 min-w-0 pr-2">
             <span class="icon-circle w-8 h-8 rounded-xl bg-[#990000] text-[#E5CF94] shadow-xs shrink-0 flex items-center justify-center">
               <i data-lucide="user-check" class="w-4 h-4 stroke-[1.75]"></i>
@@ -1794,7 +1794,7 @@
         </div>
 
         <!-- 2. Scrollable Body (เลื่อนดูข้อมูลได้ โดยที่หัวและปุ่มปิดยังคาอยู่ด้านบนเสมอ) -->
-        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 custom-scrollbar">
+        <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5 custom-scrollbar">
           <!-- Identity Switcher Dropdown (Hidden in Production OS) -->
           <div id="profile-agent-switcher-container" class="hidden bg-gray-50 p-2 rounded-xl border border-gray-200 items-center justify-between text-xs">
             <label class="text-[11px] font-medium text-gray-600 flex items-center gap-1 shrink-0">
@@ -1813,10 +1813,10 @@
             <button type="button" data-ptab="score" onclick="window.switchProfileModalTab('score')" class="ptab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">คะแนน</button>
           </div>
 
-          <div id="profile-tab-profile" class="space-y-3">
+          <div id="profile-tab-profile" class="space-y-2.5">
           <!-- Profile Hero Card (Vertical Full-Bleed Digital Business Card) -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="relative h-52 sm:h-60 bg-gradient-to-br from-slate-900 via-[#2a0a0a] to-slate-950 overflow-hidden">
+            <div class="relative h-40 sm:h-44 bg-gradient-to-br from-slate-900 via-[#2a0a0a] to-slate-950 overflow-hidden">
               <img id="profile-3d-badge-img" src="assets/siwasup_logo.png" alt="Agent Photo" class="w-full h-full object-cover object-top">
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
               <button id="btn-profile-change-photo" type="button" onclick="document.getElementById('my-profile-photo-file-input')?.click()" class="absolute top-3 right-3 px-2.5 py-1.5 rounded-full bg-black/55 hover:bg-black/75 text-white text-[11px] font-bold flex items-center gap-1.5 backdrop-blur-sm border border-white/20 cursor-pointer transition active:scale-95">
@@ -1824,7 +1824,7 @@
                 <span>เปลี่ยนรูป</span>
               </button>
               <input type="file" id="my-profile-photo-file-input" accept="image/*" class="hidden" onchange="if(typeof handleMyProfilePhotoUpload==='function') handleMyProfilePhotoUpload(this)">
-              <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <div class="absolute bottom-0 left-0 right-0 p-3 text-white">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span id="profile-code" class="px-2 py-0.5 rounded-md bg-[#C2A460] text-slate-950 font-mono font-extrabold text-[11px]">SW000</span>
                   <span id="profile-tier-badge" class="inline-flex items-center gap-1 text-emerald-300 text-xs font-semibold">✓ Verified Partner</span>
@@ -1834,7 +1834,7 @@
               </div>
             </div>
 
-            <div class="p-4 space-y-3.5">
+            <div class="p-3 space-y-2.5">
               <!-- Specialty Pills -->
               <div class="flex flex-wrap gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-[#990000] border border-red-100 text-[11px] font-bold">NPA Specialist</span>
@@ -1843,17 +1843,17 @@
 
               <!-- 3-Row Contact & Zone List Card -->
               <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs bg-white">
-                <div class="flex items-center gap-2.5 px-3 py-2.5">
+                <div class="flex items-center gap-2.5 px-3 py-1.5">
                   <i data-lucide="globe" class="w-4 h-4 text-[#990000] shrink-0"></i>
                   <span id="profile-farming-zone-label" class="flex-1 min-w-0 text-slate-700 font-medium leading-snug" style="word-break: keep-all; overflow-wrap: break-word;">ทุกพื้นที่ / ทั่วประเทศ</span>
                   <button id="btn-profile-set-zone" type="button" onclick="if(window.SiwasupFarmingZone){window.SiwasupFarmingZone.openModal(()=>{if(typeof renderMyProfile==='function')renderMyProfile();if(typeof renderProperties==='function')renderProperties();});}" class="text-[#990000] font-bold shrink-0 cursor-pointer hover:underline">ตั้งค่าโซน</button>
                 </div>
-                <div class="flex items-center gap-2.5 px-3 py-2.5">
+                <div class="flex items-center gap-2.5 px-3 py-1.5">
                   <i data-lucide="phone" class="w-4 h-4 text-slate-400 shrink-0"></i>
                   <span id="profile-phone" class="flex-1 font-semibold text-slate-800">06-2396-5161</span>
                   <a id="profile-phone-link" href="tel:0623965161" class="text-[#990000] font-bold shrink-0 hover:underline">โทรเลย</a>
                 </div>
-                <div class="flex items-center gap-2.5 px-3 py-2.5">
+                <div class="flex items-center gap-2.5 px-3 py-1.5">
                   <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
                   <span id="profile-line" class="flex-1 font-semibold text-slate-800">@siwasup</span>
                   <a id="profile-line-link" href="https://line.me/R/ti/p/@siwasup" target="_blank" rel="noopener" class="text-emerald-600 font-bold shrink-0 hover:underline">แชท LINE</a>
@@ -1862,18 +1862,18 @@
               </div>
 
               <!-- Agent-Only 3-Column Stats Strip -->
-              <div id="profile-agent-stats-strip" class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center">
+              <div id="profile-agent-stats-strip" class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
                 <div>
                   <div class="text-[11px] text-slate-500 font-medium">คะแนนรวม</div>
-                  <div class="text-lg font-extrabold text-slate-900 mt-0.5"><span class="text-[#C2A460]">★</span> <span id="profile-card-total-pts">0</span></div>
+                  <div class="text-base font-extrabold text-slate-900 mt-0.5"><span class="text-[#C2A460]">★</span> <span id="profile-card-total-pts">0</span></div>
                 </div>
                 <div>
                   <div class="text-[11px] text-slate-500 font-medium">กิจกรรม</div>
-                  <div id="profile-card-act-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+                  <div id="profile-card-act-pts" class="text-base font-extrabold text-slate-900 mt-0.5">0</div>
                 </div>
                 <div>
                   <div class="text-[11px] text-slate-500 font-medium">ผลงาน</div>
-                  <div id="profile-card-perf-pts" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+                  <div id="profile-card-perf-pts" class="text-base font-extrabold text-slate-900 mt-0.5">0</div>
                 </div>
               </div>
 
