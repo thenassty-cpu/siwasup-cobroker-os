@@ -45,6 +45,8 @@ MAJOR_PROVINCES = (
     "ขอนแก่น",
     "ภูเก็ต",
     "ประจวบคีรีขันธ์",
+    "ร้อยเอ็ด",
+    "มหาสารคาม",
 )
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -59,6 +59,8 @@ MAJOR_PROVINCES = (
     "ขอนแก่น",
     "ภูเก็ต",
     "ประจวบคีรีขันธ์",
+    "ร้อยเอ็ด",
+    "มหาสารคาม",
 )
 
 ctx = ssl._create_unverified_context()
