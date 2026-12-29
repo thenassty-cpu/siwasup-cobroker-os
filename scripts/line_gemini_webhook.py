@@ -2687,6 +2687,32 @@ def search_properties(query, user_id=None):
                 _req_area_lbl = (matched_loc_keys[0] if matched_loc_keys else (eff_locs[0] if eff_locs else (geo_hit.get("district") or geo_hit.get("province") or "")))
                 if _req_area_lbl:
                     ctx["v2_fallback_note"] = f"📍 ยังไม่พบทรัพย์ในเขต '{_req_area_lbl}' โดยตรง น้องศิวาจึงคัดรายการในพื้นที่ใกล้เคียงมาให้ดูก่อนนะครับ"
+                    try:
+                        _ud_path = os.path.join(DATA_DIR, "unmet_demand_log.json")
+                        _ud_list = []
+                        if os.path.exists(_ud_path):
+                            with open(_ud_path, "r", encoding="utf-8") as _uf:
+                                _ud_list = json.load(_uf)
+                        _ud_cat = (list(allowed_cats)[0] if allowed_cats else "")
+                        _ud_dup = any(
+                            x.get("status") == "open" and x.get("userId") == (user_id or "") and x.get("zone") == _req_area_lbl and x.get("category") == _ud_cat
+                            for x in _ud_list
+                        )
+                        if not _ud_dup:
+                            _ud_list.append({
+                                "id": f"UD_{int(time.time())}",
+                                "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S+07:00"),
+                                "userId": user_id or "",
+                                "displayName": ctx.get("display_name") or "",
+                                "query": user_text or "",
+                                "zone": _req_area_lbl,
+                                "category": _ud_cat,
+                                "status": "open",
+                            })
+                            with open(_ud_path, "w", encoding="utf-8") as _uf:
+                                json.dump(_ud_list, _uf, ensure_ascii=False, indent=2)
+                    except Exception:
+                        pass
                 ctx["last_total_matched"] = len(nearest_pool)
                 ctx["last_bank_counts"] = dict(_Counter(str(x.get("bank") or "Siwasup") for x in nearest_pool).most_common())
                 ctx["snapshot_results"] = []
