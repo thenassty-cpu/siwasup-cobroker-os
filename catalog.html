@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="ศูนย์รวมบ้านมือสอง ทรัพย์สินรอการขาย (NPA) และบ้านรีโนเวทคุณภาพมาตรฐานธนาคารกว่า 5,000 รายการทั่วไทย ค้นหาง่าย นัดชมทรัพย์และปรึกษาสินเชื่อผ่านตัวแทนศิวาทรัพย์ แอสเซท">
+    <link rel="canonical" href="https://assets.siwasup.com/catalog.html">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": "บริษัท ศิวาทรัพย์ แอสเซท จำกัด (Siwasup Asset)",
+        "url": "https://www.siwasup.com",
+        "logo": "https://assets.siwasup.com/assets/siwasup_og_logo.png"
+      }
+    </script>
     <link rel="manifest" href="manifest.json">
   <meta property="og:title" content="Siwasup Co-Broker OS — ศิวาทรัพย์ แอสเซท">
   <meta property="og:description" content="ศูนย์รวมทรัพย์สินรอการขาย (NPA) และบ้านรีโนเวทคุณภาพมาตรฐานธนาคาร ติดต่อนัดชมทรัพย์และรับคำปรึกษาผ่านตัวแทนผู้ดูแล">
@@ -1005,6 +1016,7 @@
 
     <!-- 4. Property Cards Stream with Skeleton Loading State -->
     <main class="p-3 sm:p-6 space-y-4 flex-1" id="property-list">
+      <h1 class="sr-only">แคตตาล็อกบ้านมือสอง ทรัพย์ NPA และบ้านรีโนเวท — ศิวาทรัพย์ แอสเซท (Siwasup Asset)</h1>
       
       <!-- 💀 Skeleton Loading Cards (Tailwind animate-pulse) -->
       <div class="space-y-4 animate-pulse" id="skeleton-loading-state">
@@ -1519,7 +1531,18 @@
 
     function getDisplayTitle(p, forceClient = false) {
       if (!p) return '';
-      return sanitizeForClientMode(p.title || '', forceClient);
+      const rawTitle = sanitizeForClientMode(p.title || '', forceClient).trim();
+      const cleanProjectName = (p.project_name && p.project_name !== '-')
+        ? sanitizeForClientMode(p.project_name, forceClient).trim()
+        : '';
+      if (cleanProjectName && !rawTitle.toLowerCase().includes(cleanProjectName.toLowerCase())) {
+        const isGenericZoneTitle = !rawTitle || /^(บ้านเดี่ยว|บ้านแฝด|ทาวน์เฮาส์|ทาวน์โฮม|คอนโด|อาคารพาณิชย์|ที่ดิน|อสังหาฯ)\s+โซน/.test(rawTitle);
+        if (isGenericZoneTitle) {
+          const hasTypePrefix = /^(บ้านเดี่ยว|บ้านแฝด|ทาวน์เฮาส์|ทาวน์โฮม|คอนโด|อาคารพาณิชย์|ที่ดิน|อสังหาฯ|หมู่บ้าน|โครงการ)/.test(cleanProjectName);
+          return (!hasTypePrefix && p.category) ? `${p.category} ${cleanProjectName}` : cleanProjectName;
+        }
+      }
+      return rawTitle;
     }
 
     function getDisplayDesc(p) {
@@ -3518,6 +3541,24 @@
       document.getElementById('detail-location').textContent = formatPropertyLocation(p);
       document.getElementById('detail-desc').textContent = compactDesc;
 
+      // Dynamic SEO & Direct URL Sync (?id=...)
+      if (!window._defaultCatalogTitle) window._defaultCatalogTitle = document.title;
+      const metaDescEl = document.querySelector('meta[name="description"]');
+      if (metaDescEl && !window._defaultCatalogMetaDesc) window._defaultCatalogMetaDesc = metaDescEl.getAttribute('content') || '';
+      document.title = `${modalHeadingTitle} | ศิวาทรัพย์ แอสเซท`;
+      if (metaDescEl) {
+        const priceLabel = (typeof formatPriceClean === 'function' && p.price) ? ` ราคา ${formatPriceClean(p.price)} บาท` : '';
+        metaDescEl.setAttribute('content', `${modalHeadingTitle} ${formatPropertyLocation(p)}${priceLabel}`.trim());
+      }
+      try {
+        const url = new URL(window.location.href);
+        const publicOrRawId = (currentMode === 'client' && typeof maskClientPropCode === 'function') ? maskClientPropCode(p.id) : p.id;
+        if (publicOrRawId) {
+          url.searchParams.set('id', publicOrRawId);
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch (e) {}
+
       // Render multi-image slider + thumbnail strip & full property specs
       renderDetailCarousel(p);
       renderDetailSpecs(p);
@@ -3764,6 +3805,20 @@
       }
       document.body.classList.remove('modal-open');
       document.body.style.top = '';
+      if (window._defaultCatalogTitle) document.title = window._defaultCatalogTitle;
+      const metaDescEl = document.querySelector('meta[name="description"]');
+      if (metaDescEl && window._defaultCatalogMetaDesc) {
+        metaDescEl.setAttribute('content', window._defaultCatalogMetaDesc);
+      }
+      if (!window.activeSinglePropertyFocus) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has('id')) {
+            url.searchParams.delete('id');
+            window.history.replaceState({}, '', url.toString());
+          }
+        } catch (e) {}
+      }
     }
 
     // Global ESC & Arrow key listener for modals
@@ -4669,6 +4724,7 @@
         const bankBadge = isWhiteLabelMode() ? '' : getBankBadge(p.bank_source);
         const displayTitle = getDisplayTitle(p);
         const safeTitleAttr = displayTitle.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        const safeAltAttr = displayTitle.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
         const isConsignmentOrSiwasup = (p.bank_source === 'Siwasup' || p.b === 'Siwasup' || p.is_exclusive === true || p.exclusive === true || p.consignment === true);
         const num = parsePriceNumber(p.price);
@@ -4697,7 +4753,7 @@
               
               <!-- Layer 1: Image -->
               <div id="card-img-layer-${p.id}" class="w-full h-full relative cursor-pointer" onclick="openPropertyDetailModal('${p.id}')">
-                <img src="${img}" alt="${safeTitleAttr}" 
+                <img src="${img}" alt="${safeAltAttr}" 
                      onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600';"
                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isBooked || isTransferred ? 'contrast-105 opacity-85' : ''}">
               </div>
