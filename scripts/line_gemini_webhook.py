@@ -4869,15 +4869,6 @@ HYBRID_HOME_LOCK = threading.Lock()
 
 
 def load_hybrid_home_data():
-    if get_object_r2:
-        try:
-            body, _, status = get_object_r2("hybrid_home_sandbox.json")
-            if status == 200 and body:
-                data = json.loads(body.decode("utf-8"))
-                if isinstance(data, dict) and isinstance(data.get("items"), list):
-                    return data
-        except Exception:
-            pass
     if os.path.exists(HYBRID_HOME_DATA_FILE):
         try:
             with open(HYBRID_HOME_DATA_FILE, "r", encoding="utf-8") as f:
@@ -4886,6 +4877,16 @@ def load_hybrid_home_data():
                     return data
         except Exception:
             pass
+    try:
+        url = f"https://assets.siwasup.com/hybrid_home_sandbox.json?t={int(time.time())}"
+        req = urllib.request.Request(url, headers={"User-Agent": "SiwasupRenderVault/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            if r.status == 200:
+                data = json.loads(r.read().decode("utf-8"))
+                if isinstance(data, dict) and isinstance(data.get("items"), list):
+                    return data
+    except Exception:
+        pass
     return {"updated_at": "", "sheet_url": "", "count": 0, "items": []}
 
 
