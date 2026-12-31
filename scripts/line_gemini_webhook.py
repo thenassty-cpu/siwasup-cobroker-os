@@ -1464,6 +1464,36 @@ def _save_pending_conflict_filters(user_id, query: str) -> None:
     ctx["updated_at"] = time.time()
 
 
+def _extract_fuzzy_geo_tokens(query: str) -> list[str]:
+    _fuzzy_geo_stop = {
+        "อยากได้", "ต้องการ", "แนะนำ", "มัดรวม", "ส่งมา", "บ้าน", "บ้านเดี่ยว", "บ้านแฝด",
+        "ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "คอนโด", "คอนโดมิเนียม", "ที่ดิน",
+        "อาคารพาณิชย์", "สำนักงาน", "โกดัง", "โรงงาน", "ราคา", "ไม่เกิน",
+        "บ้านราคา", "บ้านงบ", "ขึ้นไป", "ไม่ต่ำกว่า", "ตั้งแต่", "อย่างน้อย", "เริ่มต้น", "มากกว่า", "เกิน",
+        "ราคาไม่เกิน", "ราคาตั้งแต่", "งบไม่เกิน", "งบประมาณ", "ล้าน", "แสน", "บาท", "ล้านบาท",
+        "หลังมุม", "หัวมุม", "บ้านหลังมุม", "บ้านหัวมุม", "แปลงมุม", "ห้องมุม", "บ้านมุม",
+        "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "รีโนเวท", "พร้อมอยู่",
+    }
+    tokens_raw = re.findall(r'[ก-๙a-zA-Z]{4,24}', query)
+    tokens_chk = []
+    _GLUED_PREFIX_RE = re.compile(
+        r'^(?:คอนโดมิเนียม|คอนโด|บ้านเดี่ยว|บ้านเดียว|บ้านแฝด|ทาวน์โฮม|ทาวน์เฮ้าส์|ทาวน์เฮาส์|'
+        r'อาคารพาณิชย์|ตึกแถว|ที่ดินเปล่า|ที่ดิน|หมู่บ้าน|โครงการ|ถนน|ซอย|แถว|โซน|ย่าน|ทำเล|เขต|แขวง|อำเภอ)+'
+    )
+    for _t in tokens_raw:
+        _tc = re.sub(r'(?:นะครับ|นะคะ|ครับ|คับ|ค่ะ|จ้า|จ๊ะ|นะ|หน่อย|ที)$', '', _t).strip()
+        if re.match(r'^บ้าน(?:ราคา|งบ|ไม่เกิน|ตั้งแต่|ขึ้นไป|ไม่ต่ำกว่า)', _tc):
+            continue
+        _tc_stripped = _GLUED_PREFIX_RE.sub('', _tc).strip()
+        if re.match(r'^(?:ราคา|งบ|ไม่เกิน|ตั้งแต่|ขึ้นไป|ไม่ต่ำกว่า|อย่างน้อย|เริ่มต้น|มากกว่า|เกิน)', _tc_stripped):
+            continue
+        if len(_tc_stripped) >= 3:
+            _tc = _tc_stripped
+        if len(_tc) >= 4 and _tc not in _fuzzy_geo_stop:
+            tokens_chk.append(_tc)
+    return tokens_chk
+
+
 def search_properties(query, user_id=None):
     # Pre-normalize common Thai location spelling variations before tokenizing/routing (prevents 'คอนโดสาธร' -> 'คอนสาร' or 'ถนนสาธร' -> 'คลองถนน')
     _COMMON_LOC_TYPOS = (
@@ -2066,26 +2096,7 @@ def search_properties(query, user_id=None):
 
     # Fallback fuzzy check on standalone Thai/Eng tokens if still no location matched
     if not new_locs:
-        _fuzzy_geo_stop = {
-            "อยากได้", "ต้องการ", "แนะนำ", "มัดรวม", "ส่งมา", "บ้าน", "บ้านเดี่ยว", "บ้านแฝด",
-            "ทาวน์โฮม", "ทาวน์เฮ้าส์", "ทาวน์เฮาส์", "คอนโด", "คอนโดมิเนียม", "ที่ดิน",
-            "อาคารพาณิชย์", "สำนักงาน", "โกดัง", "โรงงาน", "ราคา", "ไม่เกิน",
-            "หลังมุม", "หัวมุม", "บ้านหลังมุม", "บ้านหัวมุม", "แปลงมุม", "ห้องมุม", "บ้านมุม",
-            "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "รีโนเวท", "พร้อมอยู่",
-        }
-        tokens_raw = re.findall(r'[ก-๙a-zA-Z]{4,24}', query)
-        tokens_chk = []
-        _GLUED_PREFIX_RE = re.compile(
-            r'^(?:คอนโดมิเนียม|คอนโด|บ้านเดี่ยว|บ้านเดียว|บ้านแฝด|ทาวน์โฮม|ทาวน์เฮ้าส์|ทาวน์เฮาส์|'
-            r'อาคารพาณิชย์|ตึกแถว|ที่ดินเปล่า|ที่ดิน|หมู่บ้าน|โครงการ|ถนน|ซอย|แถว|โซน|ย่าน|ทำเล|เขต|แขวง|อำเภอ)+'
-        )
-        for _t in tokens_raw:
-            _tc = re.sub(r'(?:นะครับ|นะคะ|ครับ|คับ|ค่ะ|จ้า|จ๊ะ|นะ|หน่อย|ที)$', '', _t).strip()
-            _tc_stripped = _GLUED_PREFIX_RE.sub('', _tc).strip()
-            if len(_tc_stripped) >= 3:
-                _tc = _tc_stripped
-            if len(_tc) >= 4 and _tc not in _fuzzy_geo_stop:
-                tokens_chk.append(_tc)
+        tokens_chk = _extract_fuzzy_geo_tokens(query)
         for tok in tokens_chk[:6]:
             close_raw = difflib.get_close_matches(tok, all_candidates, n=5, cutoff=0.75)
             if close_raw:
@@ -2203,7 +2214,7 @@ def search_properties(query, user_id=None):
     has_price = bool(parsed_min_p or parsed_max_p) or bool(ctx.get("unlimited", False))
     has_bank = bool(new_banks)
 
-    _want_special_features = any(w in q_low for w in ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม", "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "วัดเสด็จ"))
+    _want_special_features = any(w in q_low for w in ("หัวมุม", "หลังมุม", "แปลงมุม", "บ้านมุม", "ห้องมุม", "น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง", "วัดเสด็จ", "ที่ดินพร้อมสิ่งปลูกสร้าง"))
     _v3_eligible = (
         USE_V3_HYBRID_ROUTER
         and USE_V2_SEARCH_ENGINE
@@ -2339,6 +2350,14 @@ def search_properties(query, user_id=None):
                             _v3_merged.min_p = None
                             _v3_merged.max_p = None
                     _v3_merged.features = list(dict.fromkeys(list(_pend_conflict.get("features") or []) + list(_v3_sf.features or [])))
+                if _v3_sf.min_p is None and _v3_sf.max_p is None and (parsed_min_p is not None or parsed_max_p is not None):
+                    _v3_merged.min_p = parsed_min_p
+                    _v3_merged.max_p = parsed_max_p
+                if "ที่ดินพร้อมสิ่งปลูกสร้าง" in q_low:
+                    _ek_list = list(_v3_merged.extra_keywords or [])
+                    if "สิ่งปลูกสร้าง" not in _ek_list:
+                        _ek_list.append("สิ่งปลูกสร้าง")
+                    _v3_merged.extra_keywords = _ek_list
                 _v3_ref_coords = _v3_resolve_ref_coords(_v3_merged.zone, _v3_merged.district, _v3_merged.province) if (_v3_merged.sort_by_distance or _v3_merged.zone) else None
 
                 _v3_res = V2_ENGINE.search_v3(
@@ -2495,6 +2514,8 @@ def search_properties(query, user_id=None):
         if any(w in q_low for w in ("น้ำไม่ท่วม", "ไม่ท่วม", "ถมสูง")) and "NO_FLOOD" not in _v2_features:
             _v2_features.append("NO_FLOOD")
         _v2_extra_kws = [detected_brand_label] if detected_brand_label else []
+        if "ที่ดินพร้อมสิ่งปลูกสร้าง" in q_low and "สิ่งปลูกสร้าง" not in _v2_extra_kws:
+            _v2_extra_kws.append("สิ่งปลูกสร้าง")
         if _v2_zone or _v2_dist or _v2_prov or _v2_norm_types or _v2_sub_type or eff_max_p or eff_min_p or eff_banks or _v2_features or _v2_extra_kws:
             _use_v3_bkk_fb = _v2_zone in ("ถนนสาทร", "ถ.สาทร", "ถนนสีลม", "ถ.สีลม", "ถนนสุขุมวิท", "ถ.สุขุมวิท", "ถนนศรีอยุธยา", "ถ.ศรีอยุธยา", "ถนนพิษณุโลก", "ถ.พิษณุโลก", "ถนนสุโขทัย", "ถ.สุโขทัย", "ถนนเพชรบุรี", "ถ.เพชรบุรี", "เพชรบุรีตัดใหม่", "ถนนนราธิวาส", "ถนนกำแพงเพชร")
             if _use_v3_bkk_fb or _v2_features or _v2_extra_kws:

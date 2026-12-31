@@ -279,6 +279,33 @@ class TestV3Pipeline(unittest.TestCase):
         sf_sam = _enforce_bkk_road_guard("หาบ้าน บริหารสินทรัพย์สุขุมวิท เชียงใหม่", SearchFilter(province="เชียงใหม่", zone="สุขุมวิท"))
         self.assertIsNone(sf_sam.zone)
 
+    def test_baan_raka_min_price_and_land_with_building_guard(self):
+        from line_gemini_webhook import _extract_fuzzy_geo_tokens, parse_price_range
+
+        # 1. parse_price_range handles comma-formatted 10,000,000 ขึ้นไป
+        min_p, max_p = parse_price_range("บ้านราคา 10,000,000 ขึ้นไป")
+        self.assertEqual(min_p, 10_000_000)
+        self.assertIsNone(max_p)
+
+        # 2. Real _extract_fuzzy_geo_tokens helper: glued price/budget words must NOT enter fuzzy geo match
+        self.assertEqual(_extract_fuzzy_geo_tokens("บ้านราคา 10,000,000 ขึ้นไป"), [])
+        self.assertEqual(_extract_fuzzy_geo_tokens("บ้านราคาไม่เกิน 5 ล้าน"), [])
+        self.assertEqual(_extract_fuzzy_geo_tokens("ทาวน์โฮมราคาไม่เกิน 3 ล้าน"), [])
+        self.assertEqual(_extract_fuzzy_geo_tokens("คอนโดงบ 2 ล้าน"), [])
+        # Negative test: real Baan-* district still passes through
+        self.assertIn("บ้านค่าย", _extract_fuzzy_geo_tokens("แถวบ้านค่าย"))
+
+        # 3. Land with building extra_keyword emits fallback_note when only vacant land exists
+        res_land = self.engine.search_v3(
+            province="กรุงเทพมหานคร",
+            district="สาทร",
+            norm_types=["ที่ดิน"],
+            extra_keywords=["สิ่งปลูกสร้าง"],
+        )
+        if res_land.ids:
+            self.assertIsNotNone(res_land.fallback_note)
+            self.assertIn("สิ่งปลูกสร้าง", res_land.fallback_note)
+
 
 if __name__ == "__main__":
     unittest.main()
