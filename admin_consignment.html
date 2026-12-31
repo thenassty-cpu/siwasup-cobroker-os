@@ -971,6 +971,12 @@
       const isFounderView = (role === 'bua' && actualRole === 'founder');
       const isRealAgent = (actualRole === 'agent');
       const isSimAgent = (actualRole === 'founder' && role === 'agent');
+      const hhPanel = document.getElementById('hybridHomeTabPanel');
+      if (hhPanel && !hhPanel.classList.contains('hidden')) {
+        const syncBtn = document.getElementById('btnSyncHybridSheet');
+        if (syncBtn) syncBtn.classList.toggle('hidden', !_canEditHybrid());
+        if (typeof renderHybridGrid === 'function') renderHybridGrid();
+      }
       const btnAdd = document.getElementById('btnAddProperty');
       const btnCsv = document.getElementById('btnImportCsv');
       const kpiBar = document.getElementById('kpiBarSection');

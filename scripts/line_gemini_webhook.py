@@ -4866,9 +4866,31 @@ def _default_consignment_store():
 
 HYBRID_HOME_DATA_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "hybrid_home_sandbox.json")
 HYBRID_HOME_LOCK = threading.Lock()
+_R2_HYBRID_VAULT_KEY = "_vault/hybrid_home_" + hmac.new(ADMIN_EXPORT_SECRET.encode("utf-8"), b"hybrid_home_sandbox", hashlib.sha256).hexdigest()[:16] + ".json"
+_R2_HYBRID_RESTORED = False
 
 
 def load_hybrid_home_data():
+    global _R2_HYBRID_RESTORED
+    if not _R2_HYBRID_RESTORED and os.environ.get("PORT"):
+        for r2_key in (_R2_HYBRID_VAULT_KEY, "hybrid_home_sandbox.json"):
+            try:
+                url = f"https://assets.siwasup.com/{r2_key}?t={int(time.time())}"
+                req = urllib.request.Request(url, headers={"User-Agent": "SiwasupRenderVault/1.0"})
+                with urllib.request.urlopen(req, timeout=8) as r:
+                    if r.status == 200:
+                        data = json.loads(r.read().decode("utf-8"))
+                        if isinstance(data, dict) and isinstance(data.get("items"), list):
+                            os.makedirs(os.path.dirname(HYBRID_HOME_DATA_FILE), exist_ok=True)
+                            tmp_path = HYBRID_HOME_DATA_FILE + ".tmp"
+                            with open(tmp_path, "w", encoding="utf-8") as f:
+                                json.dump(data, f, ensure_ascii=False, indent=2)
+                            os.replace(tmp_path, HYBRID_HOME_DATA_FILE)
+                            _R2_HYBRID_RESTORED = True
+                            return data
+            except Exception:
+                pass
+        _R2_HYBRID_RESTORED = True
     if os.path.exists(HYBRID_HOME_DATA_FILE):
         try:
             with open(HYBRID_HOME_DATA_FILE, "r", encoding="utf-8") as f:
@@ -4877,27 +4899,19 @@ def load_hybrid_home_data():
                     return data
         except Exception:
             pass
-    try:
-        url = f"https://assets.siwasup.com/hybrid_home_sandbox.json?t={int(time.time())}"
-        req = urllib.request.Request(url, headers={"User-Agent": "SiwasupRenderVault/1.0"})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            if r.status == 200:
-                data = json.loads(r.read().decode("utf-8"))
-                if isinstance(data, dict) and isinstance(data.get("items"), list):
-                    return data
-    except Exception:
-        pass
     return {"updated_at": "", "sheet_url": "", "count": 0, "items": []}
 
 
 def save_hybrid_home_data(store):
     raw_bytes = json.dumps(store, ensure_ascii=False, indent=2).encode("utf-8")
     os.makedirs(os.path.dirname(HYBRID_HOME_DATA_FILE), exist_ok=True)
-    with open(HYBRID_HOME_DATA_FILE, "w", encoding="utf-8") as f:
+    tmp_path = HYBRID_HOME_DATA_FILE + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         f.write(raw_bytes.decode("utf-8"))
+    os.replace(tmp_path, HYBRID_HOME_DATA_FILE)
     if put_object_r2:
         try:
-            put_object_r2("hybrid_home_sandbox.json", raw_bytes, "application/json; charset=utf-8")
+            put_object_r2(_R2_HYBRID_VAULT_KEY, raw_bytes, "application/json; charset=utf-8")
         except Exception as e:
             print(f"[HYBRID HOME] R2 save error: {e}")
 
@@ -7021,7 +7035,8 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             if not is_real_agent_member(acting):
                 self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
                 return
-            hh_store = load_hybrid_home_data()
+            with HYBRID_HOME_LOCK:
+                hh_store = load_hybrid_home_data()
             hh_items = hh_store.get("items", [])
             self._send_json(200, {
                 "status": "success",
@@ -8648,6 +8663,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 with urllib.request.urlopen(req_hh, timeout=20) as resp_hh:
                     raw_hh = resp_hh.read().decode("utf-8-sig")
                 rows_hh = list(_hh_csv.reader(_hh_io.StringIO(raw_hh)))
+                if not rows_hh:
+                    self._send_json(400, {"status": "error", "error": "ไม่พบข้อมูลใน Google Sheet (0 บรรทัด)"})
+                    return
                 h_idx = 0
                 for idx_r, row_r in enumerate(rows_hh[:10]):
                     joined_r = " ".join(row_r)
