@@ -6697,6 +6697,12 @@
 
       closeMobileQrModal();
       document.getElementById('share-modal').classList.remove('hidden');
+      const _fbPrevWrap = document.getElementById('fb-group-caption-preview-wrap');
+      if (_fbPrevWrap) _fbPrevWrap.classList.add('hidden');
+      const _fbPrevBox = document.getElementById('fb-group-caption-preview');
+      if (_fbPrevBox) _fbPrevBox.value = '';
+      const _fbComBox = document.getElementById('fb-group-comment-preview');
+      if (_fbComBox) _fbComBox.value = '';
       if (window.lucide) { lucide.createIcons(); }
       if (typeof scheduleShareTrackTag === 'function') scheduleShareTrackTag(true);
       updateShareUrls();
@@ -6913,15 +6919,18 @@
       const locTag = loc.split(/[\s,]+/).find(w => w.length >= 3 && /^[ก-๙a-zA-Z]+$/.test(w));
       const tags = ['#ขายบ้าน', '#บ้านมือสอง', '#อสังหาริมทรัพย์', locTag ? `#${locTag}` : '#ทำเลดี'].join(' ');
 
-      const caption = `${hooks[hIdx]}\n\n${specs.join('\n')}\n\n✅ ${cta}\n👉 ${targetUrl}\n\n${tags}`;
+      const mainPost = `${hooks[hIdx]}\n\n${specs.join('\n')}\n\n👇 ดูรูปเพิ่มเติม / พิกัด / นัดชมบ้าน คลิกที่คอมเมนต์แรกได้เลยครับ\n\n${tags}`;
+      const firstComment = `✅ ${cta}\n👉 ${targetUrl}`;
 
       const prevWrap = document.getElementById('fb-group-caption-preview-wrap');
       const prevBox = document.getElementById('fb-group-caption-preview');
+      const comBox = document.getElementById('fb-group-comment-preview');
       if (prevBox && prevWrap) {
-        prevBox.value = caption;
+        prevBox.value = mainPost;
+        if (comBox) comBox.value = firstComment;
         prevWrap.classList.remove('hidden');
       }
-      copyTextToClipboard(caption, '✨ สุ่มแคปชันไม่ซ้ำ & คัดลอกลงคลิปบอร์ดแล้ว!');
+      copyTextToClipboard(mainPost, '✨ สุ่มต้นโพสต์ & คอมเมนต์แรกแล้ว! (ก๊อปต้นโพสต์ให้แล้ว)');
     }
 
     async function copyTikTokBioCaption() {

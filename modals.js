@@ -2775,9 +2775,21 @@ window.selectShareChannel = function (ch) {
         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
         <span>สุ่มแคปชันโพสต์กลุ่ม FB (ไม่ซ้ำ / กันโดนแบน)</span>
       </button>
-      <div id="fb-group-caption-preview-wrap" class="hidden col-span-2 space-y-1 pt-1">
-        <div class="text-[10px] font-bold text-emerald-700">✓ คัดลอกลงคลิปบอร์ดแล้ว (กดปุ่มด้านบนซ้ำเพื่อสุ่มคำใหม่):</div>
-        <textarea id="fb-group-caption-preview" readonly rows="5" class="w-full text-[11px] p-2 rounded-xl border border-slate-200 bg-white text-slate-700 leading-relaxed focus:outline-none"></textarea>
+      <div id="fb-group-caption-preview-wrap" class="hidden col-span-2 space-y-2 pt-1">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-emerald-700">1) ต้นโพสต์ (ไม่มีลิงก์ — กัน FB ลดการมองเห็น):</span>
+            <button type="button" onclick="copyTextToClipboard(document.getElementById('fb-group-caption-preview').value, '📋 คัดลอกต้นโพสต์แล้ว!')" class="px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold cursor-pointer">ก๊อปต้นโพสต์</button>
+          </div>
+          <textarea id="fb-group-caption-preview" readonly rows="4" class="w-full text-[11px] p-2 rounded-xl border border-slate-200 bg-white text-slate-700 leading-relaxed focus:outline-none"></textarea>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold text-blue-700">2) คอมเมนต์แรก (วางลิงก์ใต้โพสต์):</span>
+            <button type="button" onclick="copyTextToClipboard(document.getElementById('fb-group-comment-preview').value, '💬 คัดลอกคอมเมนต์แรก (พร้อมลิงก์) แล้ว!')" class="px-2 py-0.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold cursor-pointer">ก๊อปคอมเมนต์แรก</button>
+          </div>
+          <textarea id="fb-group-comment-preview" readonly rows="2" class="w-full text-[11px] p-2 rounded-xl border border-blue-200 bg-blue-50/40 text-slate-700 leading-relaxed focus:outline-none"></textarea>
+        </div>
       </div>
     `;
   } else if (ch === 'tiktok') {
