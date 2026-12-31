@@ -8657,6 +8657,10 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 with HYBRID_HOME_LOCK:
                     prev_hh = load_hybrid_home_data()
                     prev_map = {str(x.get("code") or "").strip(): x for x in prev_hh.get("items", []) if x.get("code")}
+                    photo_vault = dict(prev_hh.get("photo_vault") or {})
+                    for pcode, pitem in prev_map.items():
+                        if pitem.get("photos"):
+                            photo_vault[pcode] = list(pitem["photos"])
                     headers_hh = [h.strip() or f"col_{j}" for j, h in enumerate(rows_hh[h_idx])]
                     col_idx_hh = {h: j for j, h in enumerate(headers_hh)}
 
@@ -8672,6 +8676,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                         if not code_v or not code_v[0].isdigit():
                             continue
                         old_v = prev_map.get(code_v, {})
+                        restored_photos = list(old_v.get("photos") or photo_vault.get(code_v) or [])
+                        if restored_photos:
+                            photo_vault[code_v] = restored_photos
                         new_items.append({
                             "id": f"HH-{code_v}",
                             "code": code_v,
@@ -8686,13 +8693,17 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             "credit_update": _hh_cell(row_v, "Update สถานะสินเชื่อ"),
                             "location_url": _hh_cell(row_v, "Location"),
                             "note": _hh_cell(row_v, "หมายเหตุ"),
-                            "photos": list(old_v.get("photos") or []),
+                            "photos": restored_photos,
                             "approved": bool(old_v.get("approved", False)),
                         })
+                    if not new_items:
+                        self._send_json(400, {"status": "error", "error": "ไม่พบข้อมูลใน Google Sheet (0 รายการ) — ยกเลิกการซิงก์เพื่อป้องกันข้อมูลเดิมสูญหาย"})
+                        return
                     hh_store = {
                         "updated_at": bkk_now().isoformat(timespec="seconds"),
                         "sheet_url": "https://docs.google.com/spreadsheets/d/1UKL_dSmorC_vVQv3KtpChkhHzhKCdpO3g42mauWt-4g/edit?gid=0#gid=0",
                         "count": len(new_items),
+                        "photo_vault": photo_vault,
                         "items": new_items,
                     }
                     save_hybrid_home_data(hh_store)
@@ -8731,6 +8742,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                             if u_str and re.match(r"^https?://", u_str, re.IGNORECASE):
                                 clean_photos.append(u_str)
                         target_item["photos"] = clean_photos
+                        hh_store.setdefault("photo_vault", {})[code_v] = clean_photos
                     if "approved" in payload:
                         target_item["approved"] = bool(payload["approved"])
                     hh_store["updated_at"] = bkk_now().isoformat(timespec="seconds")
