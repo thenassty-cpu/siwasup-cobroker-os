@@ -4864,6 +4864,43 @@ def _default_consignment_store():
     }
 
 
+HYBRID_HOME_DATA_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "hybrid_home_sandbox.json")
+HYBRID_HOME_LOCK = threading.Lock()
+
+
+def load_hybrid_home_data():
+    if get_object_r2:
+        try:
+            body, _, status = get_object_r2("hybrid_home_sandbox.json")
+            if status == 200 and body:
+                data = json.loads(body.decode("utf-8"))
+                if isinstance(data, dict) and isinstance(data.get("items"), list):
+                    return data
+        except Exception:
+            pass
+    if os.path.exists(HYBRID_HOME_DATA_FILE):
+        try:
+            with open(HYBRID_HOME_DATA_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict) and isinstance(data.get("items"), list):
+                    return data
+        except Exception:
+            pass
+    return {"updated_at": "", "sheet_url": "", "count": 0, "items": []}
+
+
+def save_hybrid_home_data(store):
+    raw_bytes = json.dumps(store, ensure_ascii=False, indent=2).encode("utf-8")
+    os.makedirs(os.path.dirname(HYBRID_HOME_DATA_FILE), exist_ok=True)
+    with open(HYBRID_HOME_DATA_FILE, "w", encoding="utf-8") as f:
+        f.write(raw_bytes.decode("utf-8"))
+    if put_object_r2:
+        try:
+            put_object_r2("hybrid_home_sandbox.json", raw_bytes, "application/json; charset=utf-8")
+        except Exception as e:
+            print(f"[HYBRID HOME] R2 save error: {e}")
+
+
 def load_consignment_data():
     global _R2_CONSIGNMENT_RESTORED, _CONSIGNMENT_MEM_CACHE
     with CONSIGNMENT_DEMO_LOCK:
@@ -6976,6 +7013,24 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             })
             return
 
+        if path == "/api/hybrid-home/list":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            hh_store = load_hybrid_home_data()
+            hh_items = hh_store.get("items", [])
+            self._send_json(200, {
+                "status": "success",
+                "updated_at": hh_store.get("updated_at", ""),
+                "sheet_url": hh_store.get("sheet_url", ""),
+                "count": len(hh_items),
+                "items": hh_items,
+            })
+            return
+
         if path == "/api/content/list":
             aud = str(query.get("audience", ["public"])[0] or "public").strip().lower()
             if aud not in ("public", "agent", "all"):
@@ -8573,6 +8628,113 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     "count": len(store.get("properties", [])),
                     "properties": store.get("properties", []) if action == "reset_seed" else None,
                 })
+            except Exception as e:
+                self._send_json(500, {"status": "error", "message": str(e)})
+            return
+
+        if path == "/api/hybrid-home/sync":
+            acting = self._require("member")
+            if not acting:
+                return
+            if _consignment_role(acting) not in ("founder", "staff"):
+                self._send_json(403, {"error": "เฉพาะผู้บริหารหรือทีมงานเท่านั้น"})
+                return
+            try:
+                import csv as _hh_csv
+                import io as _hh_io
+                csv_url = "https://docs.google.com/spreadsheets/d/1UKL_dSmorC_vVQv3KtpChkhHzhKCdpO3g42mauWt-4g/export?format=csv&gid=0"
+                req_hh = urllib.request.Request(csv_url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req_hh, timeout=20) as resp_hh:
+                    raw_hh = resp_hh.read().decode("utf-8-sig")
+                rows_hh = list(_hh_csv.reader(_hh_io.StringIO(raw_hh)))
+                h_idx = 0
+                for idx_r, row_r in enumerate(rows_hh[:10]):
+                    joined_r = " ".join(row_r)
+                    if "รหัสทรัพย์" in joined_r and "ชื่อหมู่บ้าน" in joined_r:
+                        h_idx = idx_r
+                        break
+                with HYBRID_HOME_LOCK:
+                    prev_hh = load_hybrid_home_data()
+                    prev_map = {str(x.get("code") or "").strip(): x for x in prev_hh.get("items", []) if x.get("code")}
+                    headers_hh = [h.strip() or f"col_{j}" for j, h in enumerate(rows_hh[h_idx])]
+                    col_idx_hh = {h: j for j, h in enumerate(headers_hh)}
+
+                    def _hh_cell(row_v, key_part):
+                        for hk, hj in col_idx_hh.items():
+                            if key_part in hk:
+                                return row_v[hj].strip() if hj < len(row_v) else ""
+                        return ""
+
+                    new_items = []
+                    for row_v in rows_hh[h_idx + 1:]:
+                        code_v = _hh_cell(row_v, "รหัสทรัพย์")
+                        if not code_v or not code_v[0].isdigit():
+                            continue
+                        old_v = prev_map.get(code_v, {})
+                        new_items.append({
+                            "id": f"HH-{code_v}",
+                            "code": code_v,
+                            "project_name": _hh_cell(row_v, "ชื่อหมู่บ้าน"),
+                            "house_no": _hh_cell(row_v, "เลขที่ทรัพย์"),
+                            "price": _hh_cell(row_v, "ราคาขาย"),
+                            "discount": _hh_cell(row_v, "ส่วนลด"),
+                            "special_price": _hh_cell(row_v, "ราคาพิเศษ"),
+                            "status": _hh_cell(row_v, "สถานะ"),
+                            "comm": _hh_cell(row_v, "Comm"),
+                            "booking_date": _hh_cell(row_v, "วันที่จอง"),
+                            "credit_update": _hh_cell(row_v, "Update สถานะสินเชื่อ"),
+                            "location_url": _hh_cell(row_v, "Location"),
+                            "note": _hh_cell(row_v, "หมายเหตุ"),
+                            "photos": list(old_v.get("photos") or []),
+                            "approved": bool(old_v.get("approved", False)),
+                        })
+                    hh_store = {
+                        "updated_at": bkk_now().isoformat(timespec="seconds"),
+                        "sheet_url": "https://docs.google.com/spreadsheets/d/1UKL_dSmorC_vVQv3KtpChkhHzhKCdpO3g42mauWt-4g/edit?gid=0#gid=0",
+                        "count": len(new_items),
+                        "items": new_items,
+                    }
+                    save_hybrid_home_data(hh_store)
+                self._send_json(200, {"status": "success", **hh_store})
+            except Exception as e:
+                self._send_json(500, {"status": "error", "message": str(e)})
+            return
+
+        if path == "/api/hybrid-home/save":
+            acting = self._require("member")
+            if not acting:
+                return
+            if _consignment_role(acting) not in ("founder", "staff"):
+                self._send_json(403, {"error": "เฉพาะผู้บริหารหรือทีมงานเท่านั้น"})
+                return
+            content_length = int(self.headers.get('Content-Length', 0))
+            if content_length <= 0 or content_length > 2 * 1024 * 1024:
+                self._send_json(400, {"error": "Invalid payload size"})
+                return
+            try:
+                payload = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                code_v = str(payload.get("code") or "").strip()
+                if not code_v:
+                    self._send_json(400, {"error": "ต้องระบุรหัสทรัพย์"})
+                    return
+                with HYBRID_HOME_LOCK:
+                    hh_store = load_hybrid_home_data()
+                    target_item = next((x for x in hh_store.get("items", []) if str(x.get("code") or "").strip() == code_v), None)
+                    if not target_item:
+                        self._send_json(404, {"error": "ไม่พบรหัสทรัพย์นี้ใน Hybrid Home Sandbox"})
+                        return
+                    if "photos" in payload and isinstance(payload["photos"], list):
+                        clean_photos = []
+                        for u in payload["photos"][:30]:
+                            u_str = str(u).strip()[:500]
+                            if u_str and re.match(r"^https?://", u_str, re.IGNORECASE):
+                                clean_photos.append(u_str)
+                        target_item["photos"] = clean_photos
+                    if "approved" in payload:
+                        target_item["approved"] = bool(payload["approved"])
+                    hh_store["updated_at"] = bkk_now().isoformat(timespec="seconds")
+                    save_hybrid_home_data(hh_store)
+                self._send_json(200, {"status": "success", "item": target_item, "updated_at": hh_store["updated_at"]})
             except Exception as e:
                 self._send_json(500, {"status": "error", "message": str(e)})
             return

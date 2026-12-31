@@ -16,6 +16,9 @@ __pycache__/
 *.bak*
 *.log
 data/daemon_run.log
+backups/
+temp_cache_images/
+data/bam_property_master.json
 
 # OS & Editor
 .DS_Store
