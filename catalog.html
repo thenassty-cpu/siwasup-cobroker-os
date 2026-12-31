@@ -6861,6 +6861,69 @@
       closeShareModal();
     }
 
+    async function generateAndCopyUniqueFbGroupPost() {
+      const p = getSharePropertyObject();
+      if (!p) return;
+      const refInput = document.getElementById('agent-ref-input');
+      const rawRef = refInput ? refInput.value.trim() : 'S90';
+      const ref = encodeURIComponent(rawRef || 'S90');
+      const maskedCode = maskClientPropCode(p.id);
+      const safePropId = encodeURIComponent(maskedCode);
+      const tParam = (typeof ensureActiveShareTrackParam === 'function')
+        ? await ensureActiveShareTrackParam()
+        : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
+      const targetUrl = `https://siwasup.com/c/${ref}?prop=${safePropId}${tParam}`;
+
+      const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || 'ทรัพย์คัดพิเศษ'));
+      const price = p.price || 'โปรดสอบถาม';
+      const loc = p.location || '';
+      const size = p.size || '';
+      const usable = p.usable_area || '';
+
+      const hooks = [
+        `🏡 บ้านทำเลดีพร้อมนัดชม: ${title}`,
+        `✨ คัดมาให้แล้ว ทำเลน่าอยู่ — ${title}`,
+        `📍 ใครกำลังมองหาบ้านโซนนี้ ลองดูหลังนี้ครับ: ${title}`,
+        `🔑 หลุดเข้ามาใหม่ ราคาดีน่าจับจอง: ${title}`,
+        `🌟 แนะนำทรัพย์น่าสนใจวันนี้: ${title}`,
+        `📌 พิกัดทำเลทอง ใกล้แหล่งอำนวยความสะดวก: ${title}`,
+        `🏠 บ้านสวยราคาจับต้องได้ — ${title}`,
+        `💎 อัปเดตทรัพย์น่าอยู่ประจำวัน: ${title}`,
+      ];
+      let hIdx = Math.floor(Math.random() * hooks.length);
+      if (window._lastFbHookIdx === hIdx) hIdx = (hIdx + 1) % hooks.length;
+      window._lastFbHookIdx = hIdx;
+
+      const ctas = [
+        'ทักแชทสอบถามหรือขอนัดชมบ้านจริงได้เลยครับ',
+        'สนใจดูรูปเพิ่มเติม / นัดชมบ้าน กดลิงก์ด้านล่างได้เลยครับ',
+        'ยื่นกู้ฟรี ดูแลให้ครบทุกขั้นตอน สนใจดูรายละเอียดคลิกเลยครับ',
+        'นัดเข้าชมสถานที่จริงได้ทุกวัน ดูข้อมูลเพิ่มเติมที่ลิงก์ครับ',
+        'สอบถามรายละเอียดเพิ่มเติมหรือเช็กวงเงินกู้เบื้องต้นทักได้เลยครับ',
+      ];
+      const cta = ctas[Math.floor(Math.random() * ctas.length)];
+
+      const specs = [
+        `💰 ราคา: ${price}`,
+        loc ? `📍 พิกัด: ${loc}` : '',
+        size ? `📐 เนื้อที่: ${size}${usable ? ` | พื้นที่ใช้สอย ${usable}` : ''}` : (usable ? `📐 พื้นที่ใช้สอย: ${usable}` : ''),
+        `🔖 รหัสอ้างอิง: ${maskedCode}`,
+      ].filter(Boolean);
+
+      const locTag = loc.split(/[\s,]+/).find(w => w.length >= 3 && /^[ก-๙a-zA-Z]+$/.test(w));
+      const tags = ['#ขายบ้าน', '#บ้านมือสอง', '#อสังหาริมทรัพย์', locTag ? `#${locTag}` : '#ทำเลดี'].join(' ');
+
+      const caption = `${hooks[hIdx]}\n\n${specs.join('\n')}\n\n✅ ${cta}\n👉 ${targetUrl}\n\n${tags}`;
+
+      const prevWrap = document.getElementById('fb-group-caption-preview-wrap');
+      const prevBox = document.getElementById('fb-group-caption-preview');
+      if (prevBox && prevWrap) {
+        prevBox.value = caption;
+        prevWrap.classList.remove('hidden');
+      }
+      copyTextToClipboard(caption, '✨ สุ่มแคปชันไม่ซ้ำ & คัดลอกลงคลิปบอร์ดแล้ว!');
+    }
+
     async function copyTikTokBioCaption() {
       const p = getSharePropertyObject();
       if (!p) return;

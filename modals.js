@@ -2771,6 +2771,14 @@ window.selectShareChannel = function (ch) {
     box.innerHTML = `
       <button type="button" onclick="shareDirectToFacebook()" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition">แชร์ไป Facebook</button>
       <button type="button" onclick="copyFacebookPost()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 font-bold text-xs cursor-pointer active:scale-95 transition">ก๊อปโพสต์ขาย FB</button>
+      <button type="button" onclick="generateAndCopyUniqueFbGroupPost()" class="col-span-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#990000] to-[#B91C1C] hover:from-[#7A0000] hover:to-[#990000] text-white font-bold text-xs shadow-xs cursor-pointer active:scale-95 transition flex items-center justify-center gap-1.5">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>สุ่มแคปชันโพสต์กลุ่ม FB (ไม่ซ้ำ / กันโดนแบน)</span>
+      </button>
+      <div id="fb-group-caption-preview-wrap" class="hidden col-span-2 space-y-1 pt-1">
+        <div class="text-[10px] font-bold text-emerald-700">✓ คัดลอกลงคลิปบอร์ดแล้ว (กดปุ่มด้านบนซ้ำเพื่อสุ่มคำใหม่):</div>
+        <textarea id="fb-group-caption-preview" readonly rows="5" class="w-full text-[11px] p-2 rounded-xl border border-slate-200 bg-white text-slate-700 leading-relaxed focus:outline-none"></textarea>
+      </div>
     `;
   } else if (ch === 'tiktok') {
     box.innerHTML = `
@@ -2783,4 +2791,5 @@ window.selectShareChannel = function (ch) {
       <button type="button" onclick="copyChannelLink('web')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 font-bold text-xs cursor-pointer active:scale-95 transition">คัดลอกลิงก์เว็บ</button>
     `;
   }
+  if (window.lucide) lucide.createIcons();
 };
