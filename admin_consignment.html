@@ -127,6 +127,10 @@
         <i data-lucide="sparkles" class="w-4 h-4 text-[#A58442]"></i>
         <span>บ้านรีโนเวท (Hybrid Home / Bangkok Asset)</span>
       </button>
+      <button id="tabBtnBamCash" onclick="switchHubTab('bam_cash')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-[#FAF2E1] text-[#6E5A44] border border-[#E5D5B5] flex items-center gap-2 transition">
+        <i data-lucide="flame" class="w-4 h-4 text-[#990000]"></i>
+        <span>โปรฯ ซื้อสด BAM (193 หลัง)</span>
+      </button>
     </div>
 
     <div id="consignmentTabPanel" class="space-y-6">
@@ -323,6 +327,35 @@
       </div>
 
       <div id="hybridGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- BAM CASH PROMO SANDBOX PANEL -->
+    <div id="bamCashTabPanel" class="hidden space-y-5">
+      <div class="gold-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-extrabold text-[#2C2218] flex items-center gap-2">
+            <i data-lucide="flame" class="w-4 h-4 text-[#990000]"></i>
+            <span>BAM Smart Agent + ซื้อเงินสด ลดเพิ่ม (Sandbox)</span>
+          </h2>
+          <p class="text-xs text-[#6E5A44] mt-0.5">คัดเฉพาะทรัพย์แคมเปญ BAM Smart Agent (BSA6912030) ที่ได้ส่วนลดซื้อสด — กด "ปล่อยขึ้นเว็บ" เพื่อโชว์ในแท็บ โปรฯ ซื้อสด</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="bamCashStatsLabel" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#FAF2E1] text-[#2C2218] border border-[#E5D5B5]">กำลังโหลด...</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="bamCashFilterPills">
+          <button onclick="setBamCashFilter('all')" data-bc-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2C2218] text-white transition">ทั้งหมด</button>
+          <button onclick="setBamCashFilter('bkk')" data-bc-filter="bkk" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-[#6E5A44] hover:bg-[#FAF2E1] transition">กทม.+ปริมณฑล</button>
+          <button onclick="setBamCashFilter('upcountry')" data-bc-filter="upcountry" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-[#6E5A44] hover:bg-[#FAF2E1] transition">ต่างจังหวัด</button>
+          <button onclick="setBamCashFilter('published')" data-bc-filter="published" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-emerald-700 hover:bg-emerald-50 transition">ปล่อยขึ้นเว็บแล้ว</button>
+          <button onclick="setBamCashFilter('draft')" data-bc-filter="draft" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-amber-700 hover:bg-amber-50 transition">ยังไม่ปล่อย</button>
+        </div>
+        <input id="bamCashSearchInput" type="text" oninput="renderBamCashGrid()" placeholder="ค้นหารหัส BAM / ชื่อ / จังหวัด..." class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs w-56 focus:outline-none focus:border-[#C2A460]">
+      </div>
+
+      <div id="bamCashGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
   </main>
 
@@ -3008,24 +3041,35 @@
     function switchHubTab(tab) {
       const cPanel = document.getElementById('consignmentTabPanel');
       const hPanel = document.getElementById('hybridHomeTabPanel');
+      const bPanel = document.getElementById('bamCashTabPanel');
       const cBtn = document.getElementById('tabBtnConsignment');
       const hBtn = document.getElementById('tabBtnHybrid');
+      const bBtn = document.getElementById('tabBtnBamCash');
       const addBtn = document.getElementById('btnAddProperty');
       const syncBtn = document.getElementById('btnSyncHybridSheet');
+      const inactiveCls = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-[#FAF2E1] text-[#6E5A44] border border-[#E5D5B5] flex items-center gap-2 transition';
+      const activeCls = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#2C2218] text-[#FAF7F2] flex items-center gap-2 shadow-sm transition';
+      cPanel.classList.add('hidden');
+      hPanel.classList.add('hidden');
+      if (bPanel) bPanel.classList.add('hidden');
+      cBtn.className = inactiveCls;
+      hBtn.className = inactiveCls;
+      if (bBtn) bBtn.className = inactiveCls;
       if (tab === 'hybrid') {
-        cPanel.classList.add('hidden');
         hPanel.classList.remove('hidden');
         if (addBtn) addBtn.classList.add('hidden');
         if (syncBtn) syncBtn.classList.toggle('hidden', !_canEditHybrid());
-        hBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#2C2218] text-[#FAF7F2] flex items-center gap-2 shadow-sm transition';
-        cBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-[#FAF2E1] text-[#6E5A44] border border-[#E5D5B5] flex items-center gap-2 transition';
+        hBtn.className = activeCls;
         if (!hybridItems.length) loadHybridHomeItems();
+      } else if (tab === 'bam_cash') {
+        if (bPanel) bPanel.classList.remove('hidden');
+        if (addBtn) addBtn.classList.add('hidden');
+        if (bBtn) bBtn.className = activeCls;
+        if (!bamCashItems.length) loadBamCashItems();
       } else {
-        hPanel.classList.add('hidden');
         cPanel.classList.remove('hidden');
         if (addBtn) addBtn.classList.remove('hidden');
-        cBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#2C2218] text-[#FAF7F2] flex items-center gap-2 shadow-sm transition';
-        hBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-[#FAF2E1] text-[#6E5A44] border border-[#E5D5B5] flex items-center gap-2 transition';
+        cBtn.className = activeCls;
       }
       if (window.lucide) lucide.createIcons();
     }
@@ -3253,6 +3297,119 @@
           renderHybridGrid();
         } else {
           alert(data.error || `อัปเดตสถานะไม่สำเร็จ (HTTP ${res.status})`);
+        }
+      } catch (e) {
+        alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+      }
+    }
+
+    let bamCashItems = [];
+    let bamCashFilter = 'all';
+
+    async function loadBamCashItems() {
+      try {
+        const res = await fetch(`${API_BASE}/api/bam-cash/list`, { headers: _hybridAuthHeaders() });
+        if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          bamCashItems = Array.isArray(data.items) ? data.items : [];
+          renderBamCashGrid();
+          return;
+        }
+      } catch (e) {}
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        try {
+          const localRes = await fetch('data/bam_cash_sandbox.json');
+          if (localRes.ok) {
+            const localData = await localRes.json().catch(() => ({}));
+            bamCashItems = Array.isArray(localData.items) ? localData.items : [];
+            renderBamCashGrid();
+          }
+        } catch (e2) {}
+      }
+    }
+
+    function setBamCashFilter(f) {
+      bamCashFilter = f;
+      document.querySelectorAll('#bamCashFilterPills button').forEach(b => {
+        const active = b.getAttribute('data-bc-filter') === f;
+        b.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2C2218] text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-[#6E5A44] hover:bg-[#FAF2E1] transition';
+      });
+      renderBamCashGrid();
+    }
+
+    function renderBamCashGrid() {
+      const grid = document.getElementById('bamCashGrid');
+      const statsEl = document.getElementById('bamCashStatsLabel');
+      if (!grid) return;
+      const pubCount = bamCashItems.filter(x => x.published).length;
+      if (statsEl) statsEl.textContent = `ทั้งหมด ${bamCashItems.length} หลัง • ปล่อยขึ้นเว็บแล้ว ${pubCount} หลัง`;
+      const q = (document.getElementById('bamCashSearchInput')?.value || '').trim().toLowerCase();
+      const canEdit = _canEditHybrid();
+      const filtered = bamCashItems.filter(it => {
+        if (bamCashFilter === 'bkk' && !it.is_bkk_vicinity) return false;
+        if (bamCashFilter === 'upcountry' && it.is_bkk_vicinity) return false;
+        if (bamCashFilter === 'published' && !it.published) return false;
+        if (bamCashFilter === 'draft' && it.published) return false;
+        if (q && !`${it.id} ${it.title} ${it.location} ${it.province}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-[#6E5A44]">ไม่พบรายการทรัพย์ในหมวดนี้</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.slice(0, 60).map(it => {
+        const isPub = !!it.published;
+        const pCenter = it.price_center ? Number(it.price_center).toLocaleString() : '-';
+        const pSpecial = it.price_special ? Number(it.price_special).toLocaleString() : '-';
+        const rawImg = String(it.main_image || '').trim();
+        const imgUrl = rawImg.startsWith('https://') ? escapeHtml(rawImg) : 'https://assets.siwasup.com/fallback_property.jpg';
+        const rawSrc = String(it.source_url || '').trim();
+        const srcUrl = rawSrc.startsWith('https://') ? escapeHtml(rawSrc) : '#';
+        return `
+          <div class="gold-card rounded-2xl overflow-hidden flex flex-col justify-between bg-white">
+            <div>
+              <div class="relative h-40 bg-[#FAF2E1]">
+                <img src="${imgUrl}" alt="" class="w-full h-full object-cover" loading="lazy">
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/70 text-white">${escapeHtml(it.market_code || it.id)}</span>
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold ${isPub ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'}">${isPub ? 'ปล่อยขึ้นเว็บแล้ว' : 'Sandbox'}</span>
+              </div>
+              <div class="p-3.5 space-y-1.5">
+                <div class="text-xs font-extrabold text-[#2C2218] line-clamp-2">${escapeHtml(it.title)}</div>
+                <div class="text-[11px] text-[#6E5A44] line-clamp-1">📍 ${escapeHtml(it.location || it.province)}</div>
+                <div class="flex items-baseline justify-between pt-1 border-t border-[#F0E6D2]">
+                  <div>
+                    <div class="text-[10px] text-slate-400 line-through">ปกติ ${pCenter} บ.</div>
+                    <div class="text-sm font-extrabold text-[#990000]">ซื้อสด ${pSpecial} บ.</div>
+                  </div>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">${escapeHtml(it.category || '')}</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5 flex items-center gap-2">
+              ${canEdit ? `<button onclick="toggleBamCashPublish('${escapeHtml(it.id)}', ${!isPub})" class="flex-1 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isPub ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-[#990000] hover:bg-[#7A0000] text-white'}">${isPub ? 'เก็บเข้า Sandbox' : 'ปล่อยขึ้นเว็บ'}</button>` : ''}
+              <a href="${srcUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-bold border border-[#E5D5B5] text-[#6E5A44] hover:bg-[#FAF2E1]">ดูต้นทาง</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function toggleBamCashPublish(id, nextState) {
+      try {
+        const res = await fetch(`${API_BASE}/api/bam-cash/toggle-publish`, {
+          method: 'POST',
+          headers: { ..._hybridAuthHeaders(), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, published: nextState }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          const item = bamCashItems.find(x => x.id === id);
+          if (item) item.published = nextState;
+          renderBamCashGrid();
+        } else {
+          alert(data.error || `อัปเดตไม่สำเร็จ (HTTP ${res.status})`);
         }
       } catch (e) {
         alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');

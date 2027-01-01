@@ -4917,6 +4917,59 @@ def save_hybrid_home_data(store):
             print(f"[HYBRID HOME] R2 save error: {e}")
 
 
+BAM_CASH_DATA_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "bam_cash_sandbox.json")
+BAM_CASH_LOCK = threading.Lock()
+_R2_BAM_CASH_VAULT_KEY = "_vault/bam_cash_" + hmac.new(ADMIN_EXPORT_SECRET.encode("utf-8"), b"bam_cash_sandbox", hashlib.sha256).hexdigest()[:16] + ".json"
+
+
+_R2_BAM_CASH_RESTORED = False
+
+
+def load_bam_cash_data():
+    global _R2_BAM_CASH_RESTORED
+    if not _R2_BAM_CASH_RESTORED:
+        _R2_BAM_CASH_RESTORED = True
+        try:
+            r2_url = f"https://assets.siwasup.com/{_R2_BAM_CASH_VAULT_KEY}?t={int(time.time())}"
+            req = urllib.request.Request(r2_url, headers={"User-Agent": "SiwasupServer/1.0"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                if resp.status == 200:
+                    raw_text = resp.read().decode("utf-8")
+                    data = json.loads(raw_text)
+                    if isinstance(data, dict) and isinstance(data.get("items"), list):
+                        os.makedirs(os.path.dirname(BAM_CASH_DATA_FILE), exist_ok=True)
+                        tmp_path = BAM_CASH_DATA_FILE + ".tmp"
+                        with open(tmp_path, "w", encoding="utf-8") as f:
+                            f.write(raw_text)
+                        os.replace(tmp_path, BAM_CASH_DATA_FILE)
+                        return data
+        except Exception as e:
+            print(f"[BAM CASH] R2 restore warn: {e}")
+    if os.path.exists(BAM_CASH_DATA_FILE):
+        try:
+            with open(BAM_CASH_DATA_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and data.get("items"):
+                return data
+        except Exception as e:
+            print(f"[BAM CASH] Local read error: {e}")
+    return {"updated_at": "", "total": 0, "items": []}
+
+
+def save_bam_cash_data(store):
+    raw_bytes = json.dumps(store, ensure_ascii=False, indent=2).encode("utf-8")
+    os.makedirs(os.path.dirname(BAM_CASH_DATA_FILE), exist_ok=True)
+    tmp_path = BAM_CASH_DATA_FILE + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.write(raw_bytes.decode("utf-8"))
+    os.replace(tmp_path, BAM_CASH_DATA_FILE)
+    if put_object_r2:
+        try:
+            put_object_r2(_R2_BAM_CASH_VAULT_KEY, raw_bytes, "application/json; charset=utf-8")
+        except Exception as e:
+            print(f"[BAM CASH] R2 save error: {e}")
+
+
 def load_consignment_data():
     global _R2_CONSIGNMENT_RESTORED, _CONSIGNMENT_MEM_CACHE
     with CONSIGNMENT_DEMO_LOCK:
@@ -7128,6 +7181,62 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
             })
             return
 
+        if path == "/api/bam-cash/list":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            with BAM_CASH_LOCK:
+                bc_store = load_bam_cash_data()
+            bc_items = bc_store.get("items", [])
+            self._send_json(200, {
+                "status": "ok",
+                "updated_at": bc_store.get("updated_at", ""),
+                "count": len(bc_items),
+                "items": bc_items,
+            })
+            return
+
+        if path == "/api/bam-cash/published":
+            with BAM_CASH_LOCK:
+                bc_store = load_bam_cash_data()
+            pub_items = []
+            for it in bc_store.get("items", []):
+                if not it.get("published"):
+                    continue
+                pub_items.append({
+                    "id": _mask_client_prop_code(it.get("id")),
+                    "title": it.get("title"),
+                    "category": it.get("category"),
+                    "price": it.get("price"),
+                    "price_center": it.get("price_center"),
+                    "price_special": it.get("price_special"),
+                    "location": it.get("location"),
+                    "province": it.get("province"),
+                    "size": it.get("size"),
+                    "usable_area": it.get("usable_area"),
+                    "lat": it.get("lat"),
+                    "lng": it.get("lng"),
+                    "main_image": it.get("main_image"),
+                    "gallery": it.get("gallery") or [],
+                    "is_cash_promo": True,
+                })
+            body = json.dumps({
+                "status": "ok",
+                "count": len(pub_items),
+                "items": pub_items,
+            }, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Cache-Control", "public, max-age=120")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
         if path == "/api/hybrid-home/list":
             acting = self._require("member")
             if not acting:
@@ -8549,6 +8658,47 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 })
             except Exception as e:
                 self._send_json(500, {"status": "error", "message": str(e)})
+            return
+
+        if path == "/api/bam-cash/toggle-publish":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting) or _consignment_role(acting) not in ("founder", "staff"):
+                self._send_json(403, {"error": "เฉพาะผู้ดูแลระบบหรือทีมงานเท่านั้น"})
+                return
+            try:
+                content_length = int(self.headers.get("Content-Length", 0))
+                if content_length <= 0 or content_length > 65536:
+                    self._send_json(400, {"error": "Payload size out of range"})
+                    return
+                payload = json.loads(self.rfile.read(content_length).decode("utf-8"))
+                target_ids = payload.get("ids")
+                if not isinstance(target_ids, list):
+                    single_id = str(payload.get("id") or "").strip()
+                    target_ids = [single_id] if single_id else []
+                target_set = {str(x).strip() for x in target_ids if str(x).strip()}
+                if not target_set:
+                    self._send_json(400, {"error": "กรุณาระบุรหัสทรัพย์"})
+                    return
+                pub_flag = bool(payload.get("published", False))
+                updated_count = 0
+                with BAM_CASH_LOCK:
+                    bc_store = load_bam_cash_data()
+                    for it in bc_store.get("items", []):
+                        if str(it.get("id") or "").strip() in target_set:
+                            it["published"] = pub_flag
+                            updated_count += 1
+                    if updated_count > 0:
+                        bc_store["updated_at"] = bkk_now().isoformat()
+                        save_bam_cash_data(bc_store)
+                self._send_json(200, {
+                    "status": "ok",
+                    "updated": updated_count,
+                    "published": pub_flag,
+                })
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
             return
 
         if path == "/api/consignment/save":

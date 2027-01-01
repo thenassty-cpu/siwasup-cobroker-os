@@ -593,6 +593,9 @@
                       <option value="โรงงาน">โรงงาน / โกดัง</option>
                     </select>
                   </div>
+                  <button id="btn-cash-promo-filter" type="button" onclick="toggleCashPromoFilter()" class="hidden px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-[#990000]/30 bg-[#FEF2F2] text-[#990000] hover:bg-[#990000] hover:text-white transition whitespace-nowrap cursor-pointer">
+                    🔥 โปรฯ ซื้อสด <span id="cash-promo-count-badge" class="ml-0.5"></span>
+                  </button>
 
                   <!-- ช่องที่ 3: สถาบัน/เจ้าของ (ซ่อนถาวรจากแคปซูลหลัก ใช้แถวกรองด่วนด้านล่างแทนเพื่อลดความซ้ำซ้อน) -->
                   <div id="filter-bank-wrapper" class="hidden" style="display:none !important">
@@ -4280,6 +4283,11 @@
       if (document.getElementById('upcountry-province-bar')) document.getElementById('upcountry-province-bar').classList.add('hidden');
       if (document.getElementById('filter-budget')) document.getElementById('filter-budget').value = 'all';
       if (document.getElementById('filter-category')) document.getElementById('filter-category').value = 'all';
+      window._cashPromoOnly = false;
+      const cpBtn = document.getElementById('btn-cash-promo-filter');
+      if (cpBtn) {
+        cpBtn.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-[#990000]/30 bg-[#FEF2F2] text-[#990000] hover:bg-[#990000] hover:text-white transition whitespace-nowrap cursor-pointer' + (cpBtn.classList.contains('hidden') ? ' hidden' : '');
+      }
 
       // Reset Quick Chips UI
       document.querySelectorAll('.bank-chip').forEach((b, idx) => {
@@ -4402,7 +4410,7 @@
       }
 
       // Reset visible count to 16 whenever any filter criteria changes
-      const currentFilterKey = `${currentMode}|${query}|${bank}|${reg}|${loc}|${dist}|${upProv}|${budget}|${cat}|${(activeBundleFilter || []).join(',')}|${showSoldArchiveInOwnerMode}|${showTransferredInOwnerMode}|${showBookedInOwnerMode}`;
+      const currentFilterKey = `${currentMode}|${query}|${bank}|${reg}|${loc}|${dist}|${upProv}|${budget}|${cat}|${window._cashPromoOnly ? '1' : '0'}|${(activeBundleFilter || []).join(',')}|${showSoldArchiveInOwnerMode}|${showTransferredInOwnerMode}|${showBookedInOwnerMode}`;
       if (currentFilterKey !== lastFilterKey) {
         propertiesVisibleCount = PROPERTIES_PAGE_SIZE;
         lastFilterKey = currentFilterKey;
@@ -4410,6 +4418,7 @@
 
       const isCoOnly = isCoAgentOnly();
       const filtered = allProperties.filter(p => {
+        if (window._cashPromoOnly && !p.is_cash_promo) return false;
         if (isCoOnly && (p.source_type === 'consignment' || p.bank_source === 'Consignment')) return false;
         // คัดกรองทรัพย์ที่มีภาพปั๊ม 'Sold Out' จากระบบเก่าออกอัตโนมัติ (ยกเว้นแอดมินกดเปิดดูแฟ้มประวัติ Sold Out เก่า)
         if (p.is_image_soldout || p.status === 'sold_archive') {
@@ -12080,7 +12089,41 @@
         const cleanUrl = window.location.pathname + (sp.toString() ? '?' + sp.toString() : '') + window.location.hash;
         window.history.replaceState({}, '', cleanUrl);
       }
+      // Load published BAM Cash Promo items (non-blocking)
+      try {
+        const apiBase = (window.SIWASUP_API_BASE || 'https://siwasup-cobroker-os.onrender.com').replace(/\/$/, '');
+        fetch(`${apiBase}/api/bam-cash/published`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (!data || !Array.isArray(data.items) || !data.items.length) return;
+            const existingIds = new Set(allProperties.map(x => String(x.id || '')));
+            let added = 0;
+            data.items.forEach(it => {
+              if (!it || !it.id || existingIds.has(String(it.id))) return;
+              allProperties.unshift(it);
+              existingIds.add(String(it.id));
+              added++;
+            });
+            const btn = document.getElementById('btn-cash-promo-filter');
+            const badge = document.getElementById('cash-promo-count-badge');
+            if (btn) btn.classList.remove('hidden');
+            if (badge) badge.textContent = `(${data.items.length})`;
+            if (added > 0 && typeof applyAllFilters === 'function') applyAllFilters();
+          })
+          .catch(() => {});
+      } catch (e) {}
     });
+
+    window.toggleCashPromoFilter = function() {
+      window._cashPromoOnly = !window._cashPromoOnly;
+      const btn = document.getElementById('btn-cash-promo-filter');
+      if (btn) {
+        btn.className = window._cashPromoOnly
+          ? 'px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-[#990000] bg-[#990000] text-white transition whitespace-nowrap cursor-pointer shadow-xs'
+          : 'px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border border-[#990000]/30 bg-[#FEF2F2] text-[#990000] hover:bg-[#990000] hover:text-white transition whitespace-nowrap cursor-pointer';
+      }
+      if (typeof applyAllFilters === 'function') applyAllFilters();
+    };
   </script>
 </body>
 </html>
