@@ -6930,7 +6930,7 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     desc_parts.append(f"📐 {size_str}")
                 desc_parts.append(f"นัดชมทรัพย์และรับคำปรึกษาโดยตัวแทนศิวาทรัพย์ ({og_ref})")
                 og_desc = " | ".join(desc_parts)
-                main_img = str(matched_prop.get("main_image") or "").strip()
+                main_img = str(matched_prop.get("main_image") or (matched_prop.get("gallery") or [""])[0] or "").strip()
                 if main_img.startswith("https://"):
                     og_image = main_img
 
@@ -6967,7 +6967,6 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
   <meta name="twitter:title" content="{esc_title}">
   <meta name="twitter:description" content="{esc_desc}">
   <meta name="twitter:image" content="{esc_img}">
-  <meta http-equiv="refresh" content="0;url={esc_url}">
   <script>window.location.replace({js_url});</script>
 </head>
 <body style="font-family:sans-serif;text-align:center;padding:40px;background:#150E0B;color:#F5EBE1;">
