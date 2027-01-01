@@ -6816,8 +6816,8 @@
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
-      // Clean vanity shortlink on official domain (siwasup.com/c/...)
-      const targetUrl = `https://siwasup.com/c/${ref}?prop=${safePropId}${tParam}`;
+      // Dynamic OG Preview URL on Render so Facebook scraper sees property photo & title
+      const targetUrl = `https://siwasup-cobroker-os.onrender.com/og/${ref}?prop=${safePropId}${tParam}`;
 
       if (window.SiwasupAgents && typeof window.SiwasupAgents.award === 'function' && rawRef) {
         window.SiwasupAgents.award(rawRef, 'smart_share_click', { channel: 'facebook', propId: p.id });
@@ -6843,8 +6843,8 @@
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
-      // Clean vanity shortlink on official domain (siwasup.com/c/...)
-      const targetUrl = `https://siwasup.com/c/${ref}?prop=${safePropId}${tParam}`;
+      // Dynamic OG Preview URL on Render so Facebook scraper sees property photo & title
+      const targetUrl = `https://siwasup-cobroker-os.onrender.com/og/${ref}?prop=${safePropId}${tParam}`;
 
       const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || `ทรัพย์คัดพิเศษ`));
       const price = p.price || '';
@@ -6877,7 +6877,7 @@
       const tParam = (typeof ensureActiveShareTrackParam === 'function')
         ? await ensureActiveShareTrackParam()
         : ((typeof getActiveShareTrackParam === 'function') ? getActiveShareTrackParam() : '');
-      const targetUrl = `https://siwasup.com/c/${ref}?prop=${safePropId}${tParam}`;
+      const targetUrl = `https://siwasup-cobroker-os.onrender.com/og/${ref}?prop=${safePropId}${tParam}`;
 
       const title = (typeof getDisplayTitle === 'function' ? getDisplayTitle(p, true) : (p.title || 'ทรัพย์คัดพิเศษ'));
       const price = p.price || 'โปรดสอบถาม';
@@ -7900,8 +7900,48 @@
           if (typeof AGENT_PROFILES !== 'undefined' && AGENT_PROFILES[code]) {
             AGENT_PROFILES[code].avatar = dataUrl;
           }
-          if (typeof showToast === 'function') showToast('✅ เปลี่ยนรูปโปรไฟล์เรียบร้อยแล้ว');
           input.value = '';
+
+          // Sync profile photo to Cloudflare R2 via Render API
+          const sess = (typeof _siwasupSafeStorage === 'function'
+            ? _siwasupSafeStorage('local', 'get', 'siwasup_session')
+            : null) || localStorage.getItem('siwasup_session') || '';
+          const apiBase = (window.SIWASUP_API_BASE || 'https://siwasup-cobroker-os.onrender.com').replace(/\/$/, '');
+          if (sess) {
+            fetch(`${apiBase}/api/v1/me/avatar`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${sess}`,
+              },
+              body: JSON.stringify({ data_url: dataUrl }),
+            })
+              .then(r => r.json().then(d => ({ ok: r.ok, d })))
+              .then(({ ok, d }) => {
+                if (ok && d && d.avatar_url) {
+                  try { localStorage.setItem(`siwasup_custom_avatar_${code}`, d.avatar_url); } catch (e) {}
+                  if (heroImg) heroImg.src = d.avatar_url;
+                  if (window._liveAgentProfileCache && window._liveAgentProfileCache[code]) {
+                    window._liveAgentProfileCache[code].avatar = d.avatar_url;
+                  }
+                  if (typeof AGENT_PROFILES !== 'undefined' && AGENT_PROFILES[code]) {
+                    AGENT_PROFILES[code].avatar = d.avatar_url;
+                  }
+                  if (typeof showToast === 'function') showToast('✅ อัปโหลดรูปโปรไฟล์ขึ้น Cloud สำเร็จ!');
+                } else {
+                  if (typeof showToast === 'function') showToast('⚠️ บันทึกลงเครื่องนี้ชั่วคราว (ยังไม่ได้ซิงก์ Cloud)');
+                }
+              })
+              .catch(() => {
+                if (typeof showToast === 'function') showToast('⚠️ บันทึกลงเครื่องนี้ชั่วคราว (ยังไม่ได้ซิงก์ Cloud)');
+              });
+          } else {
+            if (typeof showToast === 'function') showToast('✅ เปลี่ยนรูปโปรไฟล์เรียบร้อยแล้ว');
+          }
+        };
+        img.onerror = function() {
+          input.value = '';
+          if (typeof showToast === 'function') showToast('❌ ไม่รองรับไฟล์รูปภาพนี้ กรุณาใช้ไฟล์ JPG หรือ PNG');
         };
         img.src = ev.target.result;
       };

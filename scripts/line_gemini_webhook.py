@@ -1029,8 +1029,9 @@ def auto_heal_member_line_profile(user_id, prof=None, text_content=""):
             return None
 
         cur_avatar = str(matched_member.get('avatar', ''))
-        # Replace if picture_url is new or replaces unsplash mockup
-        if picture_url and (picture_url != cur_avatar or 'unsplash.com' in cur_avatar or not cur_avatar):
+        has_custom_r2_avatar = cur_avatar.startswith("https://assets.siwasup.com/avatars/") or bool(matched_member.get('avatarUpdatedAt'))
+        # Replace if picture_url is new or replaces unsplash mockup (never overwrite custom R2 avatar)
+        if not has_custom_r2_avatar and picture_url and (picture_url != cur_avatar or 'unsplash.com' in cur_avatar or not cur_avatar):
             matched_member['avatar'] = picture_url
             changed = True
 
@@ -6883,6 +6884,106 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 self.end_headers()
             return
 
+        # Dynamic Open Graph Preview Endpoint (/og/<ref>?prop=...&t=...)
+        if path.startswith("/og/"):
+            m_og = re.fullmatch(r'/og/([A-Za-z0-9_-]{2,24})', path)
+            if not m_og:
+                self.send_response(302)
+                self.send_header("Location", "https://siwasup.com/")
+                self.end_headers()
+                return
+            import html as _html
+            og_ref = m_og.group(1)
+            qs = urllib.parse.parse_qs(parsed_url.query or "")
+            raw_prop = str((qs.get("prop") or [""])[0]).strip()
+            raw_t = str((qs.get("t") or [""])[0]).strip()
+            safe_prop = raw_prop if re.fullmatch(r'[A-Za-z0-9_-]{1,64}', raw_prop) else ""
+            safe_t = raw_t if re.fullmatch(r'[A-Za-z0-9_-]{1,128}', raw_t) else ""
+
+            matched_prop = None
+            canon_prop = safe_prop
+            if safe_prop:
+                prop_up = safe_prop.upper()
+                for sp in SIWASUP_PROPS:
+                    sp_id = str(sp.get("id") or "").strip().upper()
+                    sp_masked = str(sp.get("masked_code") or _mask_client_prop_code(sp_id)).strip().upper()
+                    if prop_up == sp_id or prop_up == sp_masked:
+                        matched_prop = sp
+                        canon_prop = sp_masked or safe_prop
+                        break
+
+            og_title = "ศิวาทรัพย์ แอสเซท — แคตตาล็อกทรัพย์คัดพิเศษ"
+            og_desc = f"ศูนย์รวมทรัพย์สินรอการขาย (NPA) และบ้านมือสองคุณภาพมาตรฐานธนาคาร นัดชมทรัพย์และรับคำปรึกษาโดยตัวแทนศิวาทรัพย์ ({og_ref})"
+            og_image = "https://assets.siwasup.com/assets/siwasup_og_logo.png"
+
+            if matched_prop:
+                raw_title = str(matched_prop.get("title") or "ทรัพย์คัดพิเศษ").strip()
+                clean_title = _sanitize_client_title(raw_title) if callable(_sanitize_client_title) else raw_title
+                price_str = _format_prop_price_text(matched_prop.get("price")) if callable(_format_prop_price_text) else str(matched_prop.get("price") or "กรุณาสอบถาม").strip()
+                loc_str = str(matched_prop.get("location") or "").strip()
+                size_str = str(matched_prop.get("size") or "").strip()
+                og_title = f"{clean_title} — {price_str} | ศิวาทรัพย์"
+                desc_parts = []
+                if loc_str:
+                    desc_parts.append(f"📍 {loc_str}")
+                if size_str:
+                    desc_parts.append(f"📐 {size_str}")
+                desc_parts.append(f"นัดชมทรัพย์และรับคำปรึกษาโดยตัวแทนศิวาทรัพย์ ({og_ref})")
+                og_desc = " | ".join(desc_parts)
+                main_img = str(matched_prop.get("main_image") or "").strip()
+                if main_img.startswith("https://"):
+                    og_image = main_img
+
+            q_parts = []
+            if canon_prop:
+                q_parts.append(f"prop={urllib.parse.quote(canon_prop)}")
+            if safe_t:
+                q_parts.append(f"t={urllib.parse.quote(safe_t)}")
+            qs_str = ("?" + "&".join(q_parts)) if q_parts else ""
+            og_canonical_url = f"{PUBLIC_BASE_URL}/og/{urllib.parse.quote(og_ref)}{qs_str}"
+            redirect_url = f"https://siwasup.com/c/{urllib.parse.quote(og_ref)}{qs_str}"
+
+            esc_title = _html.escape(og_title, quote=True)
+            esc_desc = _html.escape(og_desc, quote=True)
+            esc_img = _html.escape(og_image, quote=True)
+            esc_og_url = _html.escape(og_canonical_url, quote=True)
+            esc_url = _html.escape(redirect_url, quote=True)
+            js_url = json.dumps(redirect_url)
+
+            og_html = f"""<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc_title}</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{esc_og_url}">
+  <meta property="og:title" content="{esc_title}">
+  <meta property="og:description" content="{esc_desc}">
+  <meta property="og:image" content="{esc_img}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc_title}">
+  <meta name="twitter:description" content="{esc_desc}">
+  <meta name="twitter:image" content="{esc_img}">
+  <meta http-equiv="refresh" content="0;url={esc_url}">
+  <script>window.location.replace({js_url});</script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;background:#150E0B;color:#F5EBE1;">
+  <p>กำลังพาคุณไปยังหน้าทรัพย์สิน...</p>
+  <p><a href="{esc_url}" style="color:#E6C875;">คลิกที่นี่หากหน้าเว็บไม่เปลี่ยนอัตโนมัติ</a></p>
+</body>
+</html>"""
+            body_bytes = og_html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "public, max-age=300")
+            self.send_header("Content-Length", str(len(body_bytes)))
+            self.end_headers()
+            self.wfile.write(body_bytes)
+            return
+
         # Agent QR Comment Card PNG Endpoint (/api/qr-card/<agent_code>.png)
         if path.startswith("/api/qr-card/"):
             m_qr_card = re.fullmatch(r'/api/qr-card/([A-Za-z0-9_-]{2,24})\.png', path)
@@ -9710,6 +9811,74 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                 self._send_json(400, {"error": str(ve)})
             except LookupError as le:
                 self._send_json(404, {"error": str(le)})
+            except Exception as e:
+                self._send_json(500, {"error": str(e)})
+            return
+
+        if path == "/api/v1/me/avatar":
+            acting = self._require("member")
+            if not acting:
+                return
+            if not is_real_agent_member(acting):
+                self._send_json(403, {"error": "เฉพาะตัวแทนและทีมงานเท่านั้น"})
+                return
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                if content_length <= 0 or content_length > 2 * 1024 * 1024:
+                    self._send_json(400, {"error": "ไฟล์ใหญ่เกินกำหนด (สูงสุด 1.5MB)"})
+                    return
+                payload = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                data_url = str(payload.get("data_url") or "")
+                if ";base64," not in data_url:
+                    self._send_json(400, {"error": "ข้อมูลรูปภาพไม่ถูกต้อง"})
+                    return
+                raw_b64 = data_url.split(";base64,", 1)[1]
+                file_bytes = base64.b64decode(raw_b64, validate=True)
+                if len(file_bytes) == 0 or len(file_bytes) > 1536 * 1024:
+                    self._send_json(400, {"error": "ขนาดรูปภาพต้องไม่เกิน 1.5MB"})
+                    return
+                ext = None
+                ctype = None
+                if file_bytes.startswith(b"\xff\xd8\xff"):
+                    ext, ctype = "jpg", "image/jpeg"
+                elif file_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+                    ext, ctype = "png", "image/png"
+                elif len(file_bytes) >= 12 and file_bytes[:4] == b"RIFF" and file_bytes[8:12] == b"WEBP":
+                    ext, ctype = "webp", "image/webp"
+                if not ext:
+                    self._send_json(400, {"error": "รองรับเฉพาะไฟล์ JPG, PNG, WebP"})
+                    return
+                if not put_object_r2:
+                    self._send_json(503, {"error": "R2 storage not configured"})
+                    return
+                raw_code = str(acting.get("code") or acting.get("id") or "SW000").strip().upper()
+                clean_code = re.sub(r"[^A-Za-z0-9_-]", "", raw_code) or "SW000"
+                r2_key = f"avatars/{clean_code}_{secrets.token_hex(6)}.{ext}"
+                st = put_object_r2(r2_key, file_bytes, ctype)
+                if int(st) not in (200, 201):
+                    self._send_json(502, {"error": f"R2 upload failed ({st})"})
+                    return
+                out_url = f"https://assets.siwasup.com/{r2_key}"
+                member_id = str(acting.get("id") or "").strip().upper()
+                with _LOBBY_OP_LOCK:
+                    store = load_lobby_data()
+                    approved = store.get("approved", [])
+                    target = next(
+                        (x for x in approved if str(x.get("id") or "").strip().upper() == member_id),
+                        None,
+                    )
+                    if not target:
+                        self._send_json(404, {"error": "ไม่พบข้อมูลสมาชิกในระบบ"})
+                        return
+                    target["avatar"] = out_url
+                    target["avatarUpdatedAt"] = bkk_now().isoformat()
+                    target["updated_at"] = bkk_now().strftime("%Y-%m-%d %H:%M:%S")
+                    save_lobby_data(store)
+                self._send_json(200, {
+                    "status": "ok",
+                    "avatar_url": out_url,
+                    "agent_code": clean_code,
+                })
             except Exception as e:
                 self._send_json(500, {"error": str(e)})
             return
