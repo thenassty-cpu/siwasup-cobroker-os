@@ -2,6 +2,21 @@
 <html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KD7QXK22M9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KD7QXK22M9');
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/^(tel:)/i.test(h)) gtag('event', 'lead_phone_click', { link_url: h });
+      else if (/(line\.me|lin\.ee)/i.test(h)) gtag('event', 'lead_line_click', { link_url: h });
+    }, true);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ศิวาทรัพย์ แอสเซท (Siwasup Asset) ศูนย์รวมบ้านมือสอง ทรัพย์สินรอการขาย (NPA) และบ้านรีโนเวทคุณภาพมาตรฐานธนาคารกว่า 5,000 รายการทั่วไทย พร้อมบริการยื่นกู้และให้คำปรึกษาฟรี">
   <link rel="canonical" href="https://www.siwasup.com/">
