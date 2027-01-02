@@ -352,7 +352,38 @@
           <button onclick="setBamCashFilter('published')" data-bc-filter="published" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-emerald-700 hover:bg-emerald-50 transition">ปล่อยขึ้นเว็บแล้ว</button>
           <button onclick="setBamCashFilter('draft')" data-bc-filter="draft" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-amber-700 hover:bg-amber-50 transition">ยังไม่ปล่อย</button>
         </div>
-        <input id="bamCashSearchInput" type="text" oninput="renderBamCashGrid()" placeholder="ค้นหารหัส BAM / ชื่อ / จังหวัด..." class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs w-56 focus:outline-none focus:border-[#C2A460]">
+        <input id="bamCashSearchInput" type="text" oninput="renderBamCashGrid()" placeholder="ค้นหารหัส BAM / ชื่อ / จังหวัด..." class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs w-full sm:w-56 focus:outline-none focus:border-[#C2A460]">
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="bamCashCategorySelect" onchange="renderBamCashGrid()" class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
+          <option value="all">ทุกประเภททรัพย์</option>
+        </select>
+        <select id="bamCashPriceSelect" onchange="renderBamCashGrid()" class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
+          <option value="all">ทุกช่วงราคาซื้อสด</option>
+          <option value="0-1500000">ไม่เกิน 1.5 ล้าน (ขายง่าย)</option>
+          <option value="1500000-3000000">1.5 – 3 ล้าน</option>
+          <option value="3000000-5000000">3 – 5 ล้าน</option>
+          <option value="5000000-10000000">5 – 10 ล้าน</option>
+          <option value="10000000+">มากกว่า 10 ล้าน</option>
+        </select>
+        <select id="bamCashSortSelect" onchange="renderBamCashGrid()" class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
+          <option value="discount_pct_desc">เรียง: ส่วนลดซื้อสด % มากสุด</option>
+          <option value="discount_baht_desc">เรียง: ลดเป็นบาทมากสุด</option>
+          <option value="price_asc">เรียง: ราคาซื้อสด ต่ำ → สูง</option>
+          <option value="price_desc">เรียง: ราคาซื้อสด สูง → ต่ำ</option>
+          <option value="default">เรียง: ลำดับเดิม</option>
+        </select>
+      </div>
+
+      <div id="bamCashBulkBar" class="hidden gold-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 bg-[#FAF2E1]/70">
+        <span id="bamCashSelectionSummary" class="text-xs font-bold text-[#2C2218]">แสดง 0 จาก 0 หลัง • เลือกแล้ว 0 หลัง</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="selectAllFilteredBamCash()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-[#2C2218] hover:bg-[#FAF2E1] transition cursor-pointer">เลือกทั้งหมดที่กรอง</button>
+          <button type="button" onclick="clearBamCashSelection()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-[#E5D5B5] text-[#6E5A44] hover:bg-[#FAF2E1] transition cursor-pointer">ล้างที่เลือก</button>
+          <button type="button" id="bamCashBulkPublishBtn" onclick="bulkToggleBamCashPublish(true)" disabled class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#990000] text-white hover:bg-[#7A0000] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">ปล่อยขึ้นเว็บ (0)</button>
+          <button type="button" id="bamCashBulkUnpublishBtn" onclick="bulkToggleBamCashPublish(false)" disabled class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">เก็บเข้า Sandbox (0)</button>
+        </div>
       </div>
 
       <div id="bamCashGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -3305,6 +3336,31 @@
 
     let bamCashItems = [];
     let bamCashFilter = 'all';
+    let bamCashSelectedIds = new Set();
+    let bamCashLastFilteredIds = [];
+
+    function _bamCashDiscountStats(it) {
+      const center = Number(it.price_center) || 0;
+      const special = Number(it.price_special) || 0;
+      const diff = (center > 0 && special > 0 && center > special) ? (center - special) : 0;
+      const pct = (center > 0 && diff > 0) ? Math.round((diff / center) * 100) : 0;
+      return { center, special, diff, pct };
+    }
+
+    function populateBamCashCategoryOptions() {
+      const sel = document.getElementById('bamCashCategorySelect');
+      if (!sel) return;
+      const prev = sel.value || 'all';
+      const counts = {};
+      bamCashItems.forEach(it => {
+        const c = String(it.category || '').trim() || 'อื่นๆ';
+        counts[c] = (counts[c] || 0) + 1;
+      });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      sel.innerHTML = `<option value="all">ทุกประเภททรัพย์ (${bamCashItems.length})</option>` +
+        sorted.map(([c, n]) => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${n})</option>`).join('');
+      if (prev !== 'all' && counts[prev]) sel.value = prev;
+    }
 
     async function loadBamCashItems() {
       try {
@@ -3312,6 +3368,7 @@
         if (res.ok) {
           const data = await res.json().catch(() => ({}));
           bamCashItems = Array.isArray(data.items) ? data.items : [];
+          populateBamCashCategoryOptions();
           renderBamCashGrid();
           return;
         }
@@ -3322,6 +3379,7 @@
           if (localRes.ok) {
             const localData = await localRes.json().catch(() => ({}));
             bamCashItems = Array.isArray(localData.items) ? localData.items : [];
+            populateBamCashCategoryOptions();
             renderBamCashGrid();
           }
         } catch (e2) {}
@@ -3339,6 +3397,46 @@
       renderBamCashGrid();
     }
 
+    function updateBamCashBulkBar() {
+      const bar = document.getElementById('bamCashBulkBar');
+      if (!bar) return;
+      const canEdit = _canEditHybrid();
+      bar.classList.toggle('hidden', !canEdit);
+      if (!canEdit) return;
+      const selCount = bamCashSelectedIds.size;
+      const sumEl = document.getElementById('bamCashSelectionSummary');
+      if (sumEl) sumEl.textContent = `แสดง ${bamCashLastFilteredIds.length} จาก ${bamCashItems.length} หลัง • เลือกแล้ว ${selCount} หลัง`;
+      const pubBtn = document.getElementById('bamCashBulkPublishBtn');
+      const unpubBtn = document.getElementById('bamCashBulkUnpublishBtn');
+      if (pubBtn) {
+        pubBtn.textContent = `ปล่อยขึ้นเว็บ (${selCount})`;
+        pubBtn.disabled = selCount === 0;
+      }
+      if (unpubBtn) {
+        unpubBtn.textContent = `เก็บเข้า Sandbox (${selCount})`;
+        unpubBtn.disabled = selCount === 0;
+      }
+    }
+
+    function toggleBamCashSelect(id, checked) {
+      if (checked) bamCashSelectedIds.add(id);
+      else bamCashSelectedIds.delete(id);
+      const card = document.querySelector(`[data-bc-card="${CSS.escape(id)}"]`);
+      if (card) card.classList.toggle('ring-2', checked);
+      if (card) card.classList.toggle('ring-[#990000]', checked);
+      updateBamCashBulkBar();
+    }
+
+    function selectAllFilteredBamCash() {
+      bamCashLastFilteredIds.forEach(id => bamCashSelectedIds.add(id));
+      renderBamCashGrid();
+    }
+
+    function clearBamCashSelection() {
+      bamCashSelectedIds.clear();
+      renderBamCashGrid();
+    }
+
     function renderBamCashGrid() {
       const grid = document.getElementById('bamCashGrid');
       const statsEl = document.getElementById('bamCashStatsLabel');
@@ -3346,34 +3444,69 @@
       const pubCount = bamCashItems.filter(x => x.published).length;
       if (statsEl) statsEl.textContent = `ทั้งหมด ${bamCashItems.length} หลัง • ปล่อยขึ้นเว็บแล้ว ${pubCount} หลัง`;
       const q = (document.getElementById('bamCashSearchInput')?.value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('bamCashCategorySelect')?.value || 'all';
+      const priceFilter = document.getElementById('bamCashPriceSelect')?.value || 'all';
+      const sortMode = document.getElementById('bamCashSortSelect')?.value || 'discount_pct_desc';
       const canEdit = _canEditHybrid();
+
       const filtered = bamCashItems.filter(it => {
         if (bamCashFilter === 'bkk' && !it.is_bkk_vicinity) return false;
         if (bamCashFilter === 'upcountry' && it.is_bkk_vicinity) return false;
         if (bamCashFilter === 'published' && !it.published) return false;
         if (bamCashFilter === 'draft' && it.published) return false;
-        if (q && !`${it.id} ${it.title} ${it.location} ${it.province}`.toLowerCase().includes(q)) return false;
+        if (catFilter !== 'all' && (String(it.category || '').trim() || 'อื่นๆ') !== catFilter) return false;
+        if (priceFilter !== 'all') {
+          const p = Number(it.price_special) || Number(it.price_center) || 0;
+          if (priceFilter === '0-1500000' && p > 1500000) return false;
+          if (priceFilter === '1500000-3000000' && (p <= 1500000 || p > 3000000)) return false;
+          if (priceFilter === '3000000-5000000' && (p <= 3000000 || p > 5000000)) return false;
+          if (priceFilter === '5000000-10000000' && (p <= 5000000 || p > 10000000)) return false;
+          if (priceFilter === '10000000+' && p <= 10000000) return false;
+        }
+        if (q && !`${it.id} ${it.market_code || ''} ${it.title} ${it.location} ${it.province} ${it.category || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
+
+      if (sortMode !== 'default') {
+        filtered.sort((a, b) => {
+          const da = _bamCashDiscountStats(a);
+          const db = _bamCashDiscountStats(b);
+          if (sortMode === 'discount_pct_desc') return (db.pct - da.pct) || (db.diff - da.diff);
+          if (sortMode === 'discount_baht_desc') return (db.diff - da.diff) || (db.pct - da.pct);
+          if (sortMode === 'price_asc') return (da.special || da.center) - (db.special || db.center);
+          if (sortMode === 'price_desc') return (db.special || db.center) - (da.special || da.center);
+          return 0;
+        });
+      }
+
+      bamCashLastFilteredIds = filtered.map(x => x.id);
+      updateBamCashBulkBar();
+
       if (!filtered.length) {
         grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-[#6E5A44]">ไม่พบรายการทรัพย์ในหมวดนี้</div>`;
         return;
       }
-      grid.innerHTML = filtered.slice(0, 60).map(it => {
+      grid.innerHTML = filtered.slice(0, 200).map(it => {
         const isPub = !!it.published;
-        const pCenter = it.price_center ? Number(it.price_center).toLocaleString() : '-';
-        const pSpecial = it.price_special ? Number(it.price_special).toLocaleString() : '-';
+        const isSel = bamCashSelectedIds.has(it.id);
+        const { center, special, diff, pct } = _bamCashDiscountStats(it);
+        const pCenter = center ? center.toLocaleString() : '-';
+        const pSpecial = special ? special.toLocaleString() : '-';
         const rawImg = String(it.main_image || '').trim();
         const imgUrl = rawImg.startsWith('https://') ? escapeHtml(rawImg) : 'https://assets.siwasup.com/fallback_property.jpg';
         const rawSrc = String(it.source_url || '').trim();
         const srcUrl = rawSrc.startsWith('https://') ? escapeHtml(rawSrc) : '#';
         return `
-          <div class="gold-card rounded-2xl overflow-hidden flex flex-col justify-between bg-white">
+          <div data-bc-card="${escapeHtml(it.id)}" class="gold-card rounded-2xl overflow-hidden flex flex-col justify-between bg-white ${isSel ? 'ring-2 ring-[#990000]' : ''}">
             <div>
               <div class="relative h-40 bg-[#FAF2E1]">
                 <img src="${imgUrl}" alt="" class="w-full h-full object-cover" loading="lazy">
                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/70 text-white">${escapeHtml(it.market_code || it.id)}</span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold ${isPub ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'}">${isPub ? 'ปล่อยขึ้นเว็บแล้ว' : 'Sandbox'}</span>
+                <div class="absolute top-2 right-2 flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isPub ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'}">${isPub ? 'ปล่อยขึ้นเว็บแล้ว' : 'Sandbox'}</span>
+                  ${canEdit ? `<label class="flex items-center justify-center w-6 h-6 rounded-md bg-white/95 shadow cursor-pointer" title="เลือกหลายรายการ"><input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleBamCashSelect('${escapeHtml(it.id)}', this.checked)" class="w-4 h-4 accent-[#990000] cursor-pointer"></label>` : ''}
+                </div>
+                ${diff > 0 ? `<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#990000] text-white shadow">ลด ${pct}% (-${diff.toLocaleString()} บ.)</span>` : ''}
               </div>
               <div class="p-3.5 space-y-1.5">
                 <div class="text-xs font-extrabold text-[#2C2218] line-clamp-2">${escapeHtml(it.title)}</div>
@@ -3394,6 +3527,34 @@
           </div>
         `;
       }).join('');
+    }
+
+    async function bulkToggleBamCashPublish(nextState) {
+      const ids = Array.from(bamCashSelectedIds);
+      if (!ids.length) return;
+      const actionLabel = nextState ? 'ปล่อยขึ้นเว็บ' : 'เก็บเข้า Sandbox';
+      if (!confirm(`ยืนยัน "${actionLabel}" จำนวน ${ids.length} รายการ?`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/bam-cash/toggle-publish`, {
+          method: 'POST',
+          headers: { ..._hybridAuthHeaders(), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids, published: nextState }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          const idSet = new Set(ids);
+          bamCashItems.forEach(x => {
+            if (idSet.has(x.id)) x.published = nextState;
+          });
+          bamCashSelectedIds.clear();
+          renderBamCashGrid();
+          alert(`${actionLabel}สำเร็จ ${data.updated ?? ids.length} รายการ`);
+        } else {
+          alert(data.error || `อัปเดตไม่สำเร็จ (HTTP ${res.status})`);
+        }
+      } catch (e) {
+        alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+      }
     }
 
     async function toggleBamCashPublish(id, nextState) {
