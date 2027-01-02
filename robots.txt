@@ -1,0 +1,43 @@
+User-agent: *
+Allow: /
+Allow: /welcome_landing.html
+Allow: /catalog.html
+Allow: /index.html
+Allow: /assets/
+
+# Block internal admin, executive, audit, and test pages
+Disallow: /admin_*.html
+Disallow: /gool_*.html
+Disallow: /bua_*.html
+Disallow: /executive_*.html
+Disallow: /crawler_dashboard.html
+Disallow: /line_chat_monitor.html
+Disallow: /offline_log_exporter.html
+Disallow: /simulator.html
+Disallow: /simulation_workshop_station.html
+Disallow: /scoring_debate_dashboard.html
+Disallow: /siwasup_viewing_flow_tester.html
+Disallow: /siwasup_keybox_interactive_roleplay.html
+Disallow: /meeting_dashboard_*.html
+Disallow: /agent_registration.html
+Disallow: /agent_card.html
+Disallow: /agent_profile.html
+Disallow: /exclusive_contracts.html
+Disallow: /contract_print.html
+Disallow: /client_tracking.html
+Disallow: /kkp_curation_hub.html
+Disallow: /property_curator.html
+Disallow: /npa_spotlight_curator.html
+Disallow: /squad_hub_system.html
+Disallow: /launchpad.html
+Disallow: /mobile_app_lab.html
+
+# Block raw data, config, docs, and scripts
+Disallow: /*.json$
+Disallow: /*.csv$
+Disallow: /*.md$
+Disallow: /*.py$
+Disallow: /*.bat$
+Disallow: /*.sql$
+
+Sitemap: https://www.siwasup.com/sitemap.xml
