@@ -8673,6 +8673,9 @@ class WebhookHandler(http.server.BaseHTTPRequestHandler):
                     self._send_json(400, {"error": "Payload size out of range"})
                     return
                 payload = json.loads(self.rfile.read(content_length).decode("utf-8"))
+                if not isinstance(payload, dict):
+                    self._send_json(400, {"error": "Invalid JSON payload"})
+                    return
                 target_ids = payload.get("ids")
                 if not isinstance(target_ids, list):
                     single_id = str(payload.get("id") or "").strip()

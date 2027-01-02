@@ -356,10 +356,10 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <select id="bamCashCategorySelect" onchange="renderBamCashGrid()" class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
+        <select id="bamCashCategorySelect" onchange="renderBamCashGrid()" class="w-full sm:w-auto min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
           <option value="all">ทุกประเภททรัพย์</option>
         </select>
-        <select id="bamCashPriceSelect" onchange="renderBamCashGrid()" class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
+        <select id="bamCashPriceSelect" onchange="renderBamCashGrid()" class="w-full sm:w-auto min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
           <option value="all">ทุกช่วงราคาซื้อสด</option>
           <option value="0-1500000">ไม่เกิน 1.5 ล้าน (ขายง่าย)</option>
           <option value="1500000-3000000">1.5 – 3 ล้าน</option>
@@ -367,7 +367,7 @@
           <option value="5000000-10000000">5 – 10 ล้าน</option>
           <option value="10000000+">มากกว่า 10 ล้าน</option>
         </select>
-        <select id="bamCashSortSelect" onchange="renderBamCashGrid()" class="px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
+        <select id="bamCashSortSelect" onchange="renderBamCashGrid()" class="w-full sm:w-auto min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E5D5B5] bg-white text-xs font-semibold text-[#2C2218] focus:outline-none focus:border-[#C2A460]">
           <option value="discount_pct_desc">เรียง: ส่วนลดซื้อสด % มากสุด</option>
           <option value="discount_baht_desc">เรียง: ลดเป็นบาทมากสุด</option>
           <option value="price_asc">เรียง: ราคาซื้อสด ต่ำ → สูง</option>
@@ -1040,6 +1040,10 @@
         const syncBtn = document.getElementById('btnSyncHybridSheet');
         if (syncBtn) syncBtn.classList.toggle('hidden', !_canEditHybrid());
         if (typeof renderHybridGrid === 'function') renderHybridGrid();
+      }
+      const bcPanel = document.getElementById('bamCashTabPanel');
+      if (bcPanel && !bcPanel.classList.contains('hidden') && typeof renderBamCashGrid === 'function') {
+        renderBamCashGrid();
       }
       const btnAdd = document.getElementById('btnAddProperty');
       const btnCsv = document.getElementById('btnImportCsv');
@@ -3338,6 +3342,13 @@
     let bamCashFilter = 'all';
     let bamCashSelectedIds = new Set();
     let bamCashLastFilteredIds = [];
+    let bamCashBusy = false;
+
+    function _escapeCssAttr(val) {
+      return (window.CSS && typeof CSS.escape === 'function')
+        ? CSS.escape(val)
+        : String(val).replace(/["\\]/g, '\\$&');
+    }
 
     function _bamCashDiscountStats(it) {
       const center = Number(it.price_center) || 0;
@@ -3397,7 +3408,7 @@
       renderBamCashGrid();
     }
 
-    function updateBamCashBulkBar() {
+    function updateBamCashBulkBar(totalFilteredCount) {
       const bar = document.getElementById('bamCashBulkBar');
       if (!bar) return;
       const canEdit = _canEditHybrid();
@@ -3405,23 +3416,30 @@
       if (!canEdit) return;
       const selCount = bamCashSelectedIds.size;
       const sumEl = document.getElementById('bamCashSelectionSummary');
-      if (sumEl) sumEl.textContent = `แสดง ${bamCashLastFilteredIds.length} จาก ${bamCashItems.length} หลัง • เลือกแล้ว ${selCount} หลัง`;
+      if (sumEl) {
+        const shown = bamCashLastFilteredIds.length;
+        const capNote = (typeof totalFilteredCount === 'number' && totalFilteredCount > shown)
+          ? ` (แสดงสูงสุด ${shown} จาก ${totalFilteredCount} รายการที่กรอง)`
+          : '';
+        sumEl.textContent = `แสดง ${shown} จาก ${bamCashItems.length} หลัง${capNote} • เลือกแล้ว ${selCount} หลัง`;
+      }
       const pubBtn = document.getElementById('bamCashBulkPublishBtn');
       const unpubBtn = document.getElementById('bamCashBulkUnpublishBtn');
       if (pubBtn) {
-        pubBtn.textContent = `ปล่อยขึ้นเว็บ (${selCount})`;
-        pubBtn.disabled = selCount === 0;
+        pubBtn.textContent = bamCashBusy ? 'กำลังอัปเดต...' : `ปล่อยขึ้นเว็บ (${selCount})`;
+        pubBtn.disabled = selCount === 0 || bamCashBusy;
       }
       if (unpubBtn) {
-        unpubBtn.textContent = `เก็บเข้า Sandbox (${selCount})`;
-        unpubBtn.disabled = selCount === 0;
+        unpubBtn.textContent = bamCashBusy ? 'กำลังอัปเดต...' : `เก็บเข้า Sandbox (${selCount})`;
+        unpubBtn.disabled = selCount === 0 || bamCashBusy;
       }
     }
 
     function toggleBamCashSelect(id, checked) {
+      if (!id) return;
       if (checked) bamCashSelectedIds.add(id);
       else bamCashSelectedIds.delete(id);
-      const card = document.querySelector(`[data-bc-card="${CSS.escape(id)}"]`);
+      const card = document.querySelector(`[data-bc-card="${_escapeCssAttr(id)}"]`);
       if (card) card.classList.toggle('ring-2', checked);
       if (card) card.classList.toggle('ring-[#990000]', checked);
       updateBamCashBulkBar();
@@ -3457,7 +3475,7 @@
         if (catFilter !== 'all' && (String(it.category || '').trim() || 'อื่นๆ') !== catFilter) return false;
         if (priceFilter !== 'all') {
           const p = Number(it.price_special) || Number(it.price_center) || 0;
-          if (priceFilter === '0-1500000' && p > 1500000) return false;
+          if (priceFilter === '0-1500000' && (p <= 0 || p > 1500000)) return false;
           if (priceFilter === '1500000-3000000' && (p <= 1500000 || p > 3000000)) return false;
           if (priceFilter === '3000000-5000000' && (p <= 3000000 || p > 5000000)) return false;
           if (priceFilter === '5000000-10000000' && (p <= 5000000 || p > 10000000)) return false;
@@ -3473,20 +3491,29 @@
           const db = _bamCashDiscountStats(b);
           if (sortMode === 'discount_pct_desc') return (db.pct - da.pct) || (db.diff - da.diff);
           if (sortMode === 'discount_baht_desc') return (db.diff - da.diff) || (db.pct - da.pct);
-          if (sortMode === 'price_asc') return (da.special || da.center) - (db.special || db.center);
+          if (sortMode === 'price_asc') {
+            const pa = (da.special || da.center) || Infinity;
+            const pb = (db.special || db.center) || Infinity;
+            return pa - pb;
+          }
           if (sortMode === 'price_desc') return (db.special || db.center) - (da.special || da.center);
           return 0;
         });
       }
 
-      bamCashLastFilteredIds = filtered.map(x => x.id);
-      updateBamCashBulkBar();
+      const visibleItems = filtered.slice(0, 200);
+      bamCashLastFilteredIds = visibleItems.map(x => x.id);
+      const visSet = new Set(bamCashLastFilteredIds);
+      for (const id of Array.from(bamCashSelectedIds)) {
+        if (!visSet.has(id)) bamCashSelectedIds.delete(id);
+      }
+      updateBamCashBulkBar(filtered.length);
 
-      if (!filtered.length) {
+      if (!visibleItems.length) {
         grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-[#6E5A44]">ไม่พบรายการทรัพย์ในหมวดนี้</div>`;
         return;
       }
-      grid.innerHTML = filtered.slice(0, 200).map(it => {
+      grid.innerHTML = visibleItems.map(it => {
         const isPub = !!it.published;
         const isSel = bamCashSelectedIds.has(it.id);
         const { center, special, diff, pct } = _bamCashDiscountStats(it);
@@ -3496,21 +3523,22 @@
         const imgUrl = rawImg.startsWith('https://') ? escapeHtml(rawImg) : 'https://assets.siwasup.com/fallback_property.jpg';
         const rawSrc = String(it.source_url || '').trim();
         const srcUrl = rawSrc.startsWith('https://') ? escapeHtml(rawSrc) : '#';
+        const safeId = escapeHtml(it.id);
         return `
-          <div data-bc-card="${escapeHtml(it.id)}" class="gold-card rounded-2xl overflow-hidden flex flex-col justify-between bg-white ${isSel ? 'ring-2 ring-[#990000]' : ''}">
+          <div data-bc-card="${safeId}" class="gold-card rounded-2xl overflow-hidden flex flex-col justify-between bg-white ${isSel ? 'ring-2 ring-[#990000]' : ''}">
             <div>
               <div class="relative h-40 bg-[#FAF2E1]">
                 <img src="${imgUrl}" alt="" class="w-full h-full object-cover" loading="lazy">
                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/70 text-white">${escapeHtml(it.market_code || it.id)}</span>
                 <div class="absolute top-2 right-2 flex items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isPub ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'}">${isPub ? 'ปล่อยขึ้นเว็บแล้ว' : 'Sandbox'}</span>
-                  ${canEdit ? `<label class="flex items-center justify-center w-6 h-6 rounded-md bg-white/95 shadow cursor-pointer" title="เลือกหลายรายการ"><input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleBamCashSelect('${escapeHtml(it.id)}', this.checked)" class="w-4 h-4 accent-[#990000] cursor-pointer"></label>` : ''}
+                  ${canEdit ? `<label class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/95 shadow cursor-pointer" title="เลือกหลายรายการ"><input type="checkbox" data-id="${safeId}" ${isSel ? 'checked' : ''} onchange="toggleBamCashSelect(this.dataset.id, this.checked)" class="w-4 h-4 accent-[#990000] cursor-pointer"></label>` : ''}
                 </div>
                 ${diff > 0 ? `<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#990000] text-white shadow">ลด ${pct}% (-${diff.toLocaleString()} บ.)</span>` : ''}
               </div>
               <div class="p-3.5 space-y-1.5">
                 <div class="text-xs font-extrabold text-[#2C2218] line-clamp-2">${escapeHtml(it.title)}</div>
-                <div class="text-[11px] text-[#6E5A44] line-clamp-1">📍 ${escapeHtml(it.location || it.province)}</div>
+                <div class="text-[11px] text-[#6E5A44] flex items-center gap-1 truncate"><i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 text-[#967332]" stroke-width="1.75"></i><span class="truncate">${escapeHtml(it.location || it.province)}</span></div>
                 <div class="flex items-baseline justify-between pt-1 border-t border-[#F0E6D2]">
                   <div>
                     <div class="text-[10px] text-slate-400 line-through">ปกติ ${pCenter} บ.</div>
@@ -3521,19 +3549,23 @@
               </div>
             </div>
             <div class="px-3.5 pb-3.5 flex items-center gap-2">
-              ${canEdit ? `<button onclick="toggleBamCashPublish('${escapeHtml(it.id)}', ${!isPub})" class="flex-1 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isPub ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-[#990000] hover:bg-[#7A0000] text-white'}">${isPub ? 'เก็บเข้า Sandbox' : 'ปล่อยขึ้นเว็บ'}</button>` : ''}
+              ${canEdit ? `<button type="button" data-id="${safeId}" data-next="${!isPub}" onclick="toggleBamCashPublish(this.dataset.id, this.dataset.next === 'true', this)" class="flex-1 py-2 rounded-xl text-xs font-bold transition cursor-pointer disabled:opacity-50 ${isPub ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-[#990000] hover:bg-[#7A0000] text-white'}">${isPub ? 'เก็บเข้า Sandbox' : 'ปล่อยขึ้นเว็บ'}</button>` : ''}
               <a href="${srcUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-bold border border-[#E5D5B5] text-[#6E5A44] hover:bg-[#FAF2E1]">ดูต้นทาง</a>
             </div>
           </div>
         `;
       }).join('');
+      if (window.lucide) lucide.createIcons();
     }
 
     async function bulkToggleBamCashPublish(nextState) {
+      if (bamCashBusy) return;
       const ids = Array.from(bamCashSelectedIds);
       if (!ids.length) return;
       const actionLabel = nextState ? 'ปล่อยขึ้นเว็บ' : 'เก็บเข้า Sandbox';
       if (!confirm(`ยืนยัน "${actionLabel}" จำนวน ${ids.length} รายการ?`)) return;
+      bamCashBusy = true;
+      updateBamCashBulkBar();
       try {
         const res = await fetch(`${API_BASE}/api/bam-cash/toggle-publish`, {
           method: 'POST',
@@ -3554,10 +3586,21 @@
         }
       } catch (e) {
         alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+      } finally {
+        bamCashBusy = false;
+        updateBamCashBulkBar();
       }
     }
 
-    async function toggleBamCashPublish(id, nextState) {
+    async function toggleBamCashPublish(id, nextState, btnEl) {
+      if (!id || bamCashBusy) return;
+      bamCashBusy = true;
+      const prevText = btnEl ? btnEl.textContent : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'กำลังอัปเดต...';
+      }
+      updateBamCashBulkBar();
       try {
         const res = await fetch(`${API_BASE}/api/bam-cash/toggle-publish`, {
           method: 'POST',
@@ -3574,6 +3617,13 @@
         }
       } catch (e) {
         alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
+      } finally {
+        bamCashBusy = false;
+        if (btnEl && btnEl.isConnected) {
+          btnEl.disabled = false;
+          btnEl.textContent = prevText;
+        }
+        updateBamCashBulkBar();
       }
     }
   </script>
